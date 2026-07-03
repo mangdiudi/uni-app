@@ -1,0 +1,104 @@
+<view class="page-container">
+  <!-- 状态区域 -->
+  <view class="status-section animate-fadeIn">
+    <view class="status-icon pending" wx:if="{{status === 'pending'}}">
+      <view class="pulse-ring"></view>
+      <text class="iconfont icon-time"></text>
+    </view>
+    <view class="status-icon confirmed" wx:if="{{status === 'confirmed'}}">
+      <text class="iconfont icon-check"></text>
+    </view>
+    <text class="status-title" wx:if="{{status === 'pending'}}">等待商家确认</text>
+    <text class="status-title" wx:if="{{status === 'confirmed'}}">预约已确认</text>
+    <text class="status-desc" wx:if="{{status === 'pending'}}">商家通常会在30分钟内确认您的预约</text>
+    <text class="status-desc" wx:if="{{status === 'confirmed'}}">请按时到店，祝您体验愉快</text>
+  </view>
+
+  <!-- 预约信息卡片 -->
+  <view class="booking-card animate-slideUp">
+    <view class="card-header">
+      <text class="booking-id">{{bookingId}}</text>
+    </view>
+
+    <view class="card-content">
+      <text class="merchant-name">{{merchantName}}</text>
+
+      <view class="info-row">
+        <text class="iconfont icon-service"></text>
+        <view class="info-content">
+          <text class="info-label">服务项目</text>
+          <text class="info-value">{{serviceName}}</text>
+        </view>
+      </view>
+
+      <view class="info-row" wx:if="{{staffName}}">
+        <text class="iconfont icon-user"></text>
+        <view class="info-content">
+          <text class="info-label">服务人员</text>
+          <text class="info-value">{{staffName}}</text>
+        </view>
+      </view>
+
+      <view class="info-row">
+        <text class="iconfont icon-calendar"></text>
+        <view class="info-content">
+          <text class="info-label">预约时间</text>
+          <text class="info-value">{{date}} {{time}}</text>
+        </view>
+      </view>
+
+      <view class="info-row">
+        <text class="iconfont icon-phone"></text>
+        <view class="info-content">
+          <text class="info-label">联系电话</text>
+          <text class="info-value">{{phone}}</text>
+        </view>
+      </view>
+
+      <view class="info-row" wx:if="{{remark}}">
+        <text class="iconfont icon-edit"></text>
+        <view class="info-content">
+          <text class="info-label">备注</text>
+          <text class="info-value">{{remark}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card-footer">
+      <view class="price-row">
+        <text class="price-label">合计：</text>
+        <text class="price-value">¥{{servicePrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons animate-slideUp">
+    <button class="action-btn call-btn" bindtap="onCallMerchant">
+      <text class="iconfont icon-phone"></text>
+      <text>联系商家</text>
+    </button>
+
+    <button class="action-btn cancel-btn" bindtap="onCancelBooking" wx:if="{{status === 'pending'}}">
+      <text class="iconfont icon-close"></text>
+      <text>取消预约</text>
+    </button>
+  </view>
+
+  <!-- 测试按钮 -->
+  <view class="test-section animate-fadeIn" wx:if="{{status === 'pending'}}">
+    <button class="test-btn" bindtap="onSimulateConfirm">
+      模拟商家确认（测试）
+    </button>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons animate-fadeIn" wx:if="{{status === 'confirmed'}}">
+    <button class="btn-secondary" bindtap="goHome">
+      返回首页
+    </button>
+    <button class="btn-primary" bindtap="viewBooking">
+      查看预约
+    </button>
+  </view>
+</view>

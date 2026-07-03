@@ -1,0 +1,134 @@
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-content">
+      <view class="greeting">
+        <text class="nav-title">Boka</text>
+        <text class="nav-subtitle">发现美好，预约从这里开始</text>
+      </view>
+      <view class="nav-icons">
+        <view class="notify-btn">
+          <image src="/images/ling.png" class="iconfont icon-notify" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <view class="search-input" bindtap="onSearch">
+      <image class="search-icon" src="/images/搜索.png" mode="aspectFit"></image>
+      <text class="search-placeholder">搜索商家、活动、好友...</text>
+    </view>
+    <view class="search-btn" bindtap="onSearch">
+      <text>搜索</text>
+    </view>
+  </view>
+
+  <!-- Banner -->
+  <view class="banner animate-fadeIn">
+    <image class="banner-bg-img" src="/images/banner.png" mode="widthFix"></image>
+    <!-- <view class="banner-icon-wrap">
+      <image class="banner-icon-img" src="/images/homeIcon.png" mode="aspectFit"></image>
+    </view> -->
+    <view class="banner-content">
+      <view class="banner-text">
+        <text class="banner-title">发现周边好服务</text>
+        <text class="banner-desc">预约服务，享受美好生活</text>
+        <view class="banner-btn" bindtap="viewAllMerchants">
+          <text>立即探索</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心入口卡片 -->
+  <view class="main-entrance animate-fadeIn">
+    <view class="entrance-card friend-card" bindtap="goFriendBooking">
+      <view class="card-left">
+        <view class="card-icon-wrap">
+          <image class="card-icon-img friend-icon" src="/images/homeIcon.png"></image>
+        </view>
+        <view class="card-arrow friend-arrow">
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </view>
+      <view class="card-text">
+        <text class="card-title">约好友</text>
+        <text class="card-desc">发起活动，约上好友一起</text>
+      </view>
+    </view>
+
+    <view class="entrance-card merchant-card" bindtap="goMerchantBooking">
+      <view class="card-left">
+        <view class="card-icon-wrap">
+          <image  class="card-icon-img merchant-icon" src="/images/homeIcon.png"></image>
+        </view>
+        <view class="card-arrow merchant-arrow">
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </view>
+      <view class="card-text">
+        <text class="card-title">约商家</text>
+        <text class="card-desc">预约服务，享受美好时光</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务分类 -->
+  <view class="section animate-fadeIn">
+    <view class="section-header">
+      <text class="section-title">热门服务</text>
+      <text class="section-more" bindtap="viewAllMerchants">全部服务 ></text>
+    </view>
+    <view class="type-grid">
+      <view class="type-item" wx:for="{{merchantTypes}}" wx:key="_id"
+            bindtap="goMerchantBooking" data-type="{{item._id}}">
+        <view class="type-icon" wx:if="{{item.iconPath}}">
+          <image src="{{item.iconPath}}" mode="aspectFit" binderror="onIconError" data-index="{{index}}"></image>
+        </view>
+        <view class="type-icon type-icon-text" wx:else>
+          <text>{{item.name[0]}}</text>
+        </view>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section animate-fadeIn">
+    <view class="section-header">
+      <text class="section-title">热门推荐</text>
+      <text class="section-more" bindtap="viewAllMerchants">查看更多 ></text>
+    </view>
+    <view class="merchant-list">
+      <view class="hot-merchant-card" wx:for="{{hotMerchants}}" wx:key="_id"
+            bindtap="goMerchantDetail" data-id="{{item._id}}">
+        <view class="merchant-avatar">
+          <image src="{{item.avatar}}" mode="aspectFill"></image>
+        </view>
+        <view class="merchant-info">
+          <view class="merchant-name-row">
+            <text class="merchant-name">{{item.name}}</text>
+            <text class="merchant-tag" wx:if="{{item.isPremium}}">优质商家</text>
+          </view>
+          <view class="merchant-meta">
+            <text class="merchant-rating">
+              <text class="rating-num">{{item.rating}}</text>
+              <text class="rating-text">分</text>
+            </text>
+            <text class="merchant-reviews">{{item.reviewCount}}条评价</text>
+          </view>
+          <view class="merchant-tags">
+            <text class="tag-price">{{item.price}}</text>
+            <text class="tag-type" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+          <text class="merchant-distance">距离你 {{item.distance}}</text>
+        </view>
+        <view class="merchant-action">
+          <view class="book-btn">立即预约</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

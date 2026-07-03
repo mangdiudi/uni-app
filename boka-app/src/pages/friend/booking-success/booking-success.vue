@@ -1,0 +1,161 @@
+<template>
+  <view class="page-container">
+    <!-- 成功动画 -->
+    <view class="success-animation animate-fadeIn">
+      <view class="success-circle">
+        <view class="success-icon"><text>✓</text></view>
+      </view>
+      <text class="success-title">预约成功！</text>
+      <text class="success-desc">活动已创建，快去通知好友吧</text>
+    </view>
+
+    <!-- 活动信息卡片 -->
+    <view class="booking-card animate-slideUp">
+      <view class="card-header">
+        <view class="activity-tag"><text>👥 {{ activity }}</text></view>
+        <text class="booking-id">{{ bookingId }}</text>
+      </view>
+      <view class="card-content">
+        <text class="booking-title">{{ title }}</text>
+        <view class="info-row"><text>📅</text><text class="info-text">{{ date }} {{ time }}</text></view>
+        <view class="info-row" v-if="locationName"><text>📍</text><view class="loc-text-wrap"><text class="info-text">{{ locationName }}</text><text class="info-sub" v-if="locationAddress">{{ locationAddress }}</text></view></view>
+        <view class="info-row"><text>💰</text><text class="info-text">{{ costModeText }}</text></view>
+        <view class="info-row"><text>👥</text><text class="info-text">{{ friends.join('、') }}</text></view>
+        <view class="info-row" v-if="remark"><text>📝</text><text class="info-text">{{ remark }}</text></view>
+      </view>
+      <view class="card-footer">
+        <view class="reminder-badge">
+          <text>🔔 预约前{{ reminder }}分钟提醒</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 地图展示 -->
+    <view class="map-card animate-slideUp" v-if="latitude && longitude">
+      <map
+        class="booking-map"
+        :latitude="latitude"
+        :longitude="longitude"
+        :markers="mapMarkers"
+        :scale="16"
+        @click="onOpenMap"
+      ></map>
+      <view class="map-tip"><text>点击地图可导航前往</text></view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons animate-slideUp">
+      <button class="action-btn share-btn" @click="onShare"><text>📤 分享给好友</text></button>
+      <button class="action-btn copy-btn" @click="onCopyInfo"><text>📋 复制邀请信息</text></button>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="bottom-buttons animate-fadeIn">
+      <button class="btn-secondary" @click="goHome">返回首页</button>
+      <button class="btn-primary" @click="viewBooking">查看预约</button>
+    </view>
+  </view>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      activity: '', title: '', date: '', time: '',
+      locationName: '', locationAddress: '', latitude: null, longitude: null,
+      costMode: '', costModeText: '', friends: [], remark: '',
+      reminder: 30, bookingId: ''
+    }
+  },
+  computed: {
+    mapMarkers() {
+      if (!this.latitude || !this.longitude) return []
+      return [{
+        id: 1,
+        latitude: this.latitude,
+        longitude: this.longitude,
+        title: this.locationName,
+        width: 32,
+        height: 32
+      }]
+    }
+  },
+  onLoad(options) {
+    const dec = (v) => { try { return decodeURIComponent(v || '') } catch { return v || '' } }
+    const friendsList = options.friends ? dec(options.friends).split(',') : []
+    const costMode = dec(options.costMode) || 'aa'
+    this.activity = dec(options.activity)
+    this.title = dec(options.title)
+    this.date = dec(options.date)
+    this.time = dec(options.time)
+    this.locationName = dec(options.locationName)
+    this.locationAddress = dec(options.locationAddress)
+    this.latitude = parseFloat(options.latitude) || null
+    this.longitude = parseFloat(options.longitude) || null
+    this.costMode = costMode
+    this.costModeText = costMode === 'aa' ? 'AA制' : '我请客'
+    this.friends = friendsList
+    this.remark = dec(options.remark)
+    this.reminder = parseInt(options.reminder) || 30
+    this.bookingId = dec(options.bookingId) || 'BK' + Date.now()
+  },
+  methods: {
+    onShare() {
+      uni.showToast({ title: '分享功能需在小程序端使用', icon: 'none' })
+    },
+    onCopyInfo() {
+      const { title, date, time, locationName, locationAddress, friends, costModeText } = this
+      const locText = locationName ? `${locationName}${locationAddress ? '（' + locationAddress + '）' : ''}` : '待定'
+      const info = `📅 Boka活动邀请\n\n🎯 ${title}\n📆 ${date} ${time}\n📍 ${locText}\n💰 ${costModeText}\n👥 ${friends.join('、')}\n\n快来确认你的预约吧！`
+      uni.setClipboardData({ data: info, success: () => { uni.showToast({ title: '已复制到剪贴板', icon: 'success' }) } })
+    },
+    onOpenMap() {
+      // #ifdef MP-WEIXIN
+      uni.openLocation({
+        latitude: this.latitude,
+        longitude: this.longitude,
+        name: this.locationName,
+        address: this.locationAddress,
+        scale: 18
+      })
+      // #endif
+    },
+    goHome() { uni.switchTab({ url: '/pages/index/index' }) },
+    viewBooking() { uni.switchTab({ url: '/pages/booking/my-bookings/my-bookings' }) }
+  }
+}
+</script>
+
+<style scoped>
+.page-container { padding: 30rpx; min-height: 100vh; background: linear-gradient(180deg, #5B7FFF 0%, #F5F7FA 300rpx); }
+.success-animation { display: flex; flex-direction: column; align-items: center; padding-top: 80rpx; margin-bottom: 40rpx; }
+.success-circle { width: 160rpx; height: 160rpx; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 32rpx; box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.15); animation: successPulse 1s ease-out; }
+@keyframes successPulse { 0% { transform: scale(0.5); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+.success-icon { width: 100rpx; height: 100rpx; background: linear-gradient(135deg, #00B894 0%, #55EFC4 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.success-icon text { font-size: 48rpx; color: #fff; font-weight: bold; }
+.success-title { font-size: 40rpx; font-weight: 700; color: #fff; margin-bottom: 12rpx; }
+.success-desc { font-size: 28rpx; color: rgba(255,255,255,0.9); }
+.booking-card { background: #fff; border-radius: 24rpx; overflow: hidden; box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.1); margin-bottom: 32rpx; }
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 32rpx; background: #F8F9FB; border-bottom: 1rpx solid #EEE; }
+.activity-tag { display: inline-flex; align-items: center; gap: 8rpx; background: rgba(91,127,255,0.1); color: #5B7FFF; padding: 8rpx 20rpx; border-radius: 16rpx; font-size: 24rpx; }
+.booking-id { font-size: 22rpx; color: #999; font-family: monospace; }
+.card-content { padding: 32rpx; }
+.booking-title { font-size: 36rpx; font-weight: 600; color: #333; margin-bottom: 28rpx; display: block; }
+.info-row { display: flex; align-items: flex-start; margin-bottom: 20rpx; gap: 16rpx; }
+.info-row:last-child { margin-bottom: 0; }
+.info-text { font-size: 28rpx; color: #666; line-height: 1.6; }
+.card-footer { padding: 20rpx 32rpx; background: #F8F9FB; border-top: 1rpx solid #EEE; }
+.reminder-badge { display: inline-flex; align-items: center; background: rgba(253,203,110,0.15); color: #E17055; padding: 10rpx 20rpx; border-radius: 16rpx; font-size: 24rpx; }
+.action-buttons { display: flex; gap: 20rpx; margin-bottom: 32rpx; }
+.action-btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 88rpx; background: #fff; border-radius: 16rpx; border: none; font-size: 28rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
+.share-btn { color: #07C160; }
+.copy-btn { color: #5B7FFF; }
+.bottom-buttons { display: flex; gap: 24rpx; padding: 24rpx 0; }
+.btn-secondary { flex: 1; height: 96rpx; background: #F5F7FA; color: #666; border: none; border-radius: 48rpx; font-size: 32rpx; }
+.btn-primary { flex: 1; height: 96rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 48rpx; font-size: 32rpx; font-weight: 600; }
+.loc-text-wrap { display: flex; flex-direction: column; gap: 4rpx; flex: 1; }
+.info-sub { font-size: 24rpx; color: #999; line-height: 1.4; }
+.map-card { background: #fff; border-radius: 24rpx; overflow: hidden; box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.1); margin-bottom: 32rpx; }
+.booking-map { width: 100%; height: 360rpx; }
+.map-tip { padding: 16rpx 32rpx; text-align: center; font-size: 24rpx; color: #999; background: #F8F9FB; }
+</style>

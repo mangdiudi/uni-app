@@ -1,0 +1,64 @@
+
+  {
+    "nickName": "微信用户",
+    "avatarUrl": "/images/avatar-me.png",
+    "gender": 1,
+    "phone": "13800001111",
+    "role": "user",
+    "createdAt": "2026-05-01 10:00:00",
+    "updatedAt": "2026-05-01 10:00:00"
+  }
+  {
+    "nickName": "小明",
+    "avatarUrl": "/images/avatar-1.png",
+    "gender": 1,
+    "phone": "13800002222",
+    "role": "user",
+    "createdAt": "2026-05-02 10:00:00",
+    "updatedAt": "2026-05-02 10:00:00"
+  }
+  {
+    "nickName": "小红",
+    "avatarUrl": "/images/avatar-2.png",
+    "gender": 2,
+    "phone": "13800003333",
+    "role": "user",
+    "createdAt": "2026-05-03 10:00:00",
+    "updatedAt": "2026-05-03 10:00:00"
+  }
+  {
+    "nickName": "小刚",
+    "avatarUrl": "/images/avatar-3.png",
+    "gender": 1,
+    "phone": "13800004444",
+    "role": "user",
+    "createdAt": "2026-05-04 10:00:00",
+    "updatedAt": "2026-05-04 10:00:00"
+  }
+  {
+    "nickName": "小美",
+    "avatarUrl": "/images/avatar-4.png",
+    "gender": 2,
+    "phone": "13800005555",
+    "role": "user",
+    "createdAt": "2026-05-05 10:00:00",
+    "updatedAt": "2026-05-05 10:00:00"
+  }
+  {
+    "nickName": "小华",
+    "avatarUrl": "/images/avatar-5.png",
+    "gender": 1,
+    "phone": "13800006666",
+    "role": "user",
+    "createdAt": "2026-05-06 10:00:00",
+    "updatedAt": "2026-05-06 10:00:00"
+  }
+  {
+    "nickName": "小李",
+    "avatarUrl": "/images/avatar-6.png",
+    "gender": 1,
+    "phone": "13800007777",
+    "role": "user",
+    "createdAt": "2026-05-07 10:00:00",
+    "updatedAt": "2026-05-07 10:00:00"
+  }

@@ -1,0 +1,210 @@
+<template>
+  <view class="page-container">
+    <!-- 用户信息卡片 -->
+    <view class="user-card animate-fadeIn" @click="isLoggedIn ? goEditProfile() : goLogin()">
+      <view class="user-avatar">
+        <image :src="isLoggedIn ? userInfo.avatarUrl : '/static/avatar-default.png'" mode="aspectFill"></image>
+        <view class="avatar-badge" v-if="isLoggedIn">
+          <text>📷</text>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="user-name" v-if="isLoggedIn">{{ userInfo.nickName || '用户' }}</text>
+        <text class="user-name" v-else>点击登录</text>
+        <text class="user-desc" v-if="isLoggedIn">完善资料，让更多好友认识你</text>
+        <text class="user-desc" v-else>登录后享受完整服务</text>
+      </view>
+      <view class="user-arrow" v-if="!isLoggedIn">
+        <text>›</text>
+      </view>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="stats-card animate-fadeIn">
+      <view class="stat-item">
+        <text class="stat-value">{{ stats.bookingCount }}</text>
+        <text class="stat-label">预约次数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{ stats.friendCount }}</text>
+        <text class="stat-label">好友数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{ stats.favoriteCount }}</text>
+        <text class="stat-label">收藏数</text>
+      </view>
+    </view>
+
+    <!-- 商家端入口 -->
+    <view class="merchant-entry animate-fadeIn" @click="goMerchantManage">
+      <view class="entry-left">
+        <view class="entry-icon">
+          <text>🏪</text>
+        </view>
+        <view class="entry-content">
+          <text class="entry-title">商家管理</text>
+          <text class="entry-desc">管理您的店铺和预约</text>
+        </view>
+      </view>
+      <text style="font-size: 28rpx; color: rgba(255,255,255,0.8)">›</text>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-card animate-fadeIn">
+      <view class="menu-item" @click="goFriends">
+        <view class="menu-left">
+          <view class="menu-icon"><text>👥</text></view>
+          <text class="menu-title">好友管理</text>
+        </view>
+        <text style="font-size: 24rpx; color: #CCC">›</text>
+      </view>
+      <view class="menu-item" v-for="item in menuList" :key="item.id"
+            @click="onMenuTap(item.path, item.title)">
+        <view class="menu-left">
+          <view class="menu-icon">
+            <text>{{ item.emoji }}</text>
+          </view>
+          <text class="menu-title">{{ item.title }}</text>
+        </view>
+        <text style="font-size: 24rpx; color: #CCC">›</text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-btn animate-fadeIn" v-if="isLoggedIn" @click="onLogout">
+      <text>退出登录</text>
+    </view>
+  </view>
+</template>
+
+<script>
+import { useUserStore } from '@/stores/user'
+import { useFeatureStore } from '@/stores/features'
+import { getUserStats } from '@/utils/request'
+
+export default {
+  data() {
+    return {
+      userInfo: null,
+      isLoggedIn: false,
+      stats: { bookingCount: 0, friendCount: 0, favoriteCount: 0 },
+      menuList: [
+        { id: 1, emoji: '📅', title: '我的预约', path: '/pages/booking/my-bookings/my-bookings' },
+        { id: 2, emoji: '✏️', title: '编辑资料', path: '/pages/profile/profile-edit/profile-edit' },
+        { id: 3, emoji: '🎫', title: '优惠券', path: '' },
+        { id: 4, emoji: '🎁', title: '邀请好友', path: '' },
+        { id: 5, emoji: '💬', title: '意见反馈', path: '' },
+        { id: 6, emoji: '⚙️', title: '设置', path: '/pages/profile/settings/settings' }
+      ]
+    }
+  },
+  computed: {
+    merchantEnabled() {
+      const featureStore = useFeatureStore()
+      return featureStore.merchantEnabled
+    }
+  },
+  onShow() {
+    const userStore = useUserStore()
+    this.userInfo = userStore.userInfo
+    this.isLoggedIn = userStore.isLoggedIn
+    if (this.userInfo) this.loadStats()
+  },
+  methods: {
+    async loadStats() {
+      try {
+        const res = await getUserStats()
+        if (res.success && res.data) {
+          this.stats = {
+            bookingCount: res.data.bookingCount || 0,
+            friendCount: res.data.friendCount || 0,
+            favoriteCount: res.data.favoriteCount || 0
+          }
+        }
+      } catch (e) {
+        console.error('加载统计数据失败:', e)
+      }
+    },
+    goLogin() {
+      uni.navigateTo({ url: '/pages/login/login' })
+    },
+    goFriends() {
+      if (!this.isLoggedIn) { this.goLogin(); return }
+      uni.navigateTo({ url: '/pages/profile/friends/friends' })
+    },
+    goEditProfile() {
+      uni.navigateTo({ url: '/pages/profile/profile-edit/profile-edit' })
+    },
+    onMenuTap(path, title) {
+      if (path) {
+        if (path === '/pages/booking/my-bookings/my-bookings') {
+          uni.switchTab({ url: path })
+        } else {
+          uni.navigateTo({ url: path })
+        }
+      } else {
+        uni.showToast({ title: `${title}功能开发中`, icon: 'none' })
+      }
+    },
+    goMerchantManage() {
+      if (!this.isLoggedIn) { this.goLogin(); return }
+      if (!this.merchantEnabled) {
+        uni.showToast({ title: '商家功能暂未开通', icon: 'none' })
+        return
+      }
+      uni.navigateTo({ url: '/pages/merchant-manage/manage-home/manage-home' })
+    },
+    onLogout() {
+      uni.showModal({
+        title: '提示',
+        content: '确定要退出登录吗？',
+        success: (res) => {
+          if (res.confirm) {
+            const userStore = useUserStore()
+            userStore.logout()
+            this.userInfo = null
+            this.isLoggedIn = false
+            this.stats = { bookingCount: 0, friendCount: 0, favoriteCount: 0 }
+            uni.showToast({ title: '已退出登录', icon: 'success' })
+          }
+        }
+      })
+    }
+  }
+}
+</script>
+
+<style scoped>
+.page-container { padding: 30rpx; min-height: 100vh; background: linear-gradient(180deg, #5B7FFF 0%, #F5F7FA 400rpx); }
+.user-card { display: flex; align-items: center; padding: 40rpx 32rpx; background: #fff; border-radius: 24rpx; box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.1); margin-bottom: 24rpx; }
+.user-avatar { width: 128rpx; height: 128rpx; border-radius: 50%; overflow: hidden; margin-right: 28rpx; position: relative; border: 6rpx solid #fff; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1); }
+.user-avatar image { width: 100%; height: 100%; }
+.avatar-badge { position: absolute; bottom: 0; right: 0; width: 40rpx; height: 40rpx; background: #5B7FFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4rpx solid #fff; }
+.avatar-badge text { font-size: 20rpx; }
+.user-info { flex: 1; display: flex; flex-direction: column; }
+.user-name { font-size: 36rpx; font-weight: 600; color: #333; margin-bottom: 8rpx; }
+.user-desc { font-size: 24rpx; color: #999; }
+.user-arrow text { font-size: 28rpx; color: #ccc; }
+.stats-card { display: flex; align-items: center; justify-content: space-around; background: #fff; border-radius: 24rpx; padding: 36rpx 24rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
+.stat-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.stat-value { font-size: 44rpx; font-weight: 700; color: #5B7FFF; margin-bottom: 8rpx; }
+.stat-label { font-size: 24rpx; color: #999; }
+.stat-divider { width: 1rpx; height: 60rpx; background: #EEE; }
+.merchant-entry { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 24rpx; padding: 32rpx; margin-bottom: 24rpx; box-shadow: 0 8rpx 30rpx rgba(91,127,255,0.3); }
+.entry-left { display: flex; align-items: center; }
+.entry-icon { width: 80rpx; height: 80rpx; background: rgba(255,255,255,0.2); border-radius: 20rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; }
+.entry-icon text { font-size: 40rpx; }
+.entry-content { display: flex; flex-direction: column; }
+.entry-title { font-size: 32rpx; font-weight: 600; color: #fff; margin-bottom: 4rpx; }
+.entry-desc { font-size: 24rpx; color: rgba(255,255,255,0.8); }
+.menu-card { background: #fff; border-radius: 24rpx; overflow: hidden; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
+.menu-item { display: flex; align-items: center; justify-content: space-between; padding: 32rpx; border-bottom: 1rpx solid #F5F5F5; }
+.menu-item:last-child { border-bottom: none; }
+.menu-left { display: flex; align-items: center; }
+.menu-icon { width: 64rpx; height: 64rpx; background: rgba(91,127,255,0.1); border-radius: 16rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; }
+.menu-icon text { font-size: 32rpx; }
+.menu-title { font-size: 30rpx; color: #333; }
+.logout-btn { margin-top: 40rpx; padding: 32rpx; background: #fff; border-radius: 24rpx; text-align: center; font-size: 30rpx; color: #FF6B6B; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
+</style>

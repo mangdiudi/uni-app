@@ -1,0 +1,74 @@
+
+  {
+    "type": "friend",
+    "activityType": "吃饭",
+    "activityIcon": "icon-food",
+    "title": "和小明约火锅",
+    "date": "2026-05-15",
+    "time": "18:30",
+    "location": "海底捞火锅（国贸店）",
+    "participants": [
+      { "name": "微信用户", "avatar": "/images/avatar-me.png" },
+      { "name": "小明", "avatar": "/images/avatar-1.png" }
+    ],
+    "costMode": "aa",
+    "maxParticipants": 4,
+    "remark": "吃完再去逛商场",
+    "reminder": 30,
+    "status": "confirmed",
+    "statusText": "已确认",
+    "createdAt": "2026-05-10 14:30:00",
+    "updatedAt": "2026-05-10 14:30:00"
+  }
+  {
+    "type": "merchant",
+    "merchantName": "Studio Hair 潮剪工作室",
+    "merchantIcon": "icon-hair",
+    "serviceName": "精剪",
+    "staffName": "Tony",
+    "date": "2026-05-16",
+    "time": "14:30",
+    "phone": "13800001111",
+    "remark": "想要剪个清爽的短发",
+    "status": "pending",
+    "statusText": "待确认",
+    "createdAt": "2026-05-11 09:20:00",
+    "updatedAt": "2026-05-11 09:20:00"
+  }
+  {
+    "type": "merchant",
+    "merchantName": "华夏良子足道",
+    "merchantIcon": "icon-massage",
+    "serviceName": "全身SPA",
+    "staffName": "技师08号",
+    "date": "2026-05-18",
+    "time": "20:00",
+    "phone": "13800001111",
+    "remark": "周末放松一下",
+    "status": "completed",
+    "statusText": "已完成",
+    "createdAt": "2026-05-08 16:45:00",
+    "updatedAt": "2026-05-12 10:00:00"
+  }
+  {
+    "type": "friend",
+    "activityType": "露营",
+    "activityIcon": "icon-camping",
+    "title": "周六露营活动",
+    "date": "2026-05-20",
+    "time": "09:00",
+    "location": "怀柔区青龙峡风景区",
+    "participants": [
+      { "name": "微信用户", "avatar": "/images/avatar-me.png" },
+      { "name": "小红", "avatar": "/images/avatar-2.png" },
+      { "name": "小刚", "avatar": "/images/avatar-3.png" }
+    ],
+    "costMode": "aa",
+    "maxParticipants": 6,
+    "remark": "",
+    "reminder": 60,
+    "status": "pending",
+    "statusText": "待确认",
+    "createdAt": "2026-05-11 20:00:00",
+    "updatedAt": "2026-05-11 20:00:00"
+  }

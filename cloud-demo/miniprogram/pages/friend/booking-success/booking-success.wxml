@@ -1,0 +1,82 @@
+<view class="page-container">
+  <!-- 成功动画 -->
+  <view class="success-animation animate-fadeIn">
+    <view class="success-circle">
+      <view class="success-icon">
+        <text class="iconfont icon-check"></text>
+      </view>
+    </view>
+    <text class="success-title">预约成功！</text>
+    <text class="success-desc">活动已创建，快去通知好友吧</text>
+  </view>
+
+  <!-- 活动信息卡片 -->
+  <view class="booking-card animate-slideUp">
+    <view class="card-header">
+      <view class="activity-tag">
+        <text class="iconfont icon-friend"></text>
+        <text>{{activity}}</text>
+      </view>
+      <text class="booking-id">{{bookingId}}</text>
+    </view>
+
+    <view class="card-content">
+      <text class="booking-title">{{title}}</text>
+
+      <view class="info-row">
+        <text class="iconfont icon-calendar"></text>
+        <text class="info-text">{{date}} {{time}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{location}}">
+        <text class="iconfont icon-location"></text>
+        <text class="info-text">{{location}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="iconfont icon-cost"></text>
+        <text class="info-text">{{costModeText}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="iconfont icon-friend"></text>
+        <text class="info-text">{{friends.join('、')}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{remark}}">
+        <text class="iconfont icon-edit"></text>
+        <text class="info-text">{{remark}}</text>
+      </view>
+    </view>
+
+    <view class="card-footer">
+      <view class="reminder-badge">
+        <text class="iconfont icon-bell"></text>
+        <text>预约前{{reminder}}分钟提醒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons animate-slideUp">
+    <button class="action-btn share-btn" bindtap="onShare">
+      <text class="iconfont icon-share"></text>
+      <text>分享给好友</text>
+    </button>
+
+    <button class="action-btn copy-btn" bindtap="onCopyInfo">
+      <text class="iconfont icon-copy"></text>
+      <text>复制邀请信息</text>
+    </button>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons animate-fadeIn">
+    <button class="btn-secondary" bindtap="goHome">
+      返回首页
+    </button>
+    <button class="btn-primary" bindtap="viewBooking">
+      查看预约
+    </button>
+  </view>
+</view>

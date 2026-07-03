@@ -1,0 +1,39 @@
+<view class="page-container">
+  <!-- 排序选项 -->
+  <view class="sort-bar animate-fadeIn">
+    <view class="sort-item {{sortType === item.value ? 'active' : ''}}"
+          wx:for="{{sortOptions}}" wx:key="value"
+          bindtap="onSortChange" data-value="{{item.value}}">
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 商家列表 -->
+  <view class="merchant-list animate-fadeIn">
+    <view class="merchant-card" wx:for="{{merchants}}" wx:key="_id"
+          bindtap="goBooking" data-id="{{item._id}}">
+      <view class="merchant-avatar">
+        <image src="{{item.logo || '/images/avatar-default.png'}}" mode="aspectFill"></image>
+      </view>
+      <view class="merchant-info">
+        <view class="merchant-header">
+          <text class="merchant-name">{{item.name}}</text>
+          <view class="merchant-rating" wx:if="{{item.rating > 0}}">
+            <text class="iconfont icon-star"></text>
+            <text>{{item.rating}}</text>
+          </view>
+        </view>
+        <view class="merchant-meta">
+          <text class="review-count">{{item.reviewCount || 0}}条评价</text>
+        </view>
+        <view class="merchant-tags" wx:if="{{item.serviceTags.length > 0}}">
+          <text class="tag" wx:for="{{item.serviceTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+        <view class="merchant-address" wx:if="{{item.address}}">
+          <text class="iconfont icon-location"></text>
+          <text>{{item.address}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

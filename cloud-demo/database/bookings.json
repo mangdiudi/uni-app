@@ -1,0 +1,79 @@
+[
+  {
+    "_openid": "user_openid_001",
+    "merchantId": "__REPLACE_WITH_Studio_Hair_ID__",
+    "merchantName": "Studio Hair 潮剪工作室",
+    "type": "merchant",
+    "title": "精剪",
+    "serviceName": "精剪",
+    "staffName": "Tony",
+    "date": "2026-05-15",
+    "time": "14:30",
+    "status": "confirmed",
+    "statusText": "已确认",
+    "createdAt": "2026-05-11T09:20:00Z",
+    "updatedAt": "2026-05-11T10:00:00Z"
+  },
+  {
+    "_openid": "user_openid_002",
+    "merchantId": "__REPLACE_WITH_华夏良子_ID__",
+    "merchantName": "华夏良子足道",
+    "type": "merchant",
+    "title": "全身SPA",
+    "serviceName": "全身SPA",
+    "staffName": "技师08号",
+    "date": "2026-05-18",
+    "time": "20:00",
+    "status": "pending",
+    "statusText": "待确认",
+    "createdAt": "2026-05-12T16:45:00Z",
+    "updatedAt": "2026-05-12T16:45:00Z"
+  },
+  {
+    "_openid": "user_openid_001",
+    "merchantId": "__REPLACE_WITH_海底捞_ID__",
+    "merchantName": "海底捞火锅（国贸店）",
+    "type": "merchant",
+    "title": "堂食",
+    "serviceName": "堂食",
+    "staffName": "",
+    "date": "2026-05-14",
+    "time": "18:00",
+    "status": "completed",
+    "statusText": "已完成",
+    "createdAt": "2026-05-10T14:30:00Z",
+    "updatedAt": "2026-05-14T19:30:00Z"
+  },
+  {
+    "_openid": "user_openid_003",
+    "merchantId": "__REPLACE_WITH_Studio_Hair_ID__",
+    "merchantName": "Studio Hair 潮剪工作室",
+    "type": "merchant",
+    "title": "烫发",
+    "serviceName": "烫发",
+    "staffName": "Kevin",
+    "date": "2026-05-16",
+    "time": "10:00",
+    "status": "pending",
+    "statusText": "待确认",
+    "createdAt": "2026-05-13T08:30:00Z",
+    "updatedAt": "2026-05-13T08:30:00Z"
+  },
+  {
+    "_openid": "user_openid_002",
+    "type": "friend",
+    "title": "和小明约火锅",
+    "merchantId": "",
+    "merchantName": "海底捞火锅（国贸店）",
+    "date": "2026-05-12",
+    "time": "18:30",
+    "status": "confirmed",
+    "statusText": "已确认",
+    "participants": [
+      {"name": "我", "avatar": "/images/avatar-me.png"},
+      {"name": "小明", "avatar": "/images/avatar-1.png"}
+    ],
+    "createdAt": "2026-05-10T14:30:00Z",
+    "updatedAt": "2026-05-10T15:00:00Z"
+  }
+]

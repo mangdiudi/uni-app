@@ -1,0 +1,32 @@
+[
+  {
+    "_openid": "test_user_001",
+    "nickName": "微信用户",
+    "avatarUrl": "/images/avatar-me.png",
+    "gender": 1,
+    "phone": "13800001111",
+    "role": "user",
+    "createdAt": "2026-05-01T10:00:00Z",
+    "updatedAt": "2026-05-01T10:00:00Z"
+  },
+  {
+    "_openid": "test_user_002",
+    "nickName": "小明",
+    "avatarUrl": "/images/avatar-1.png",
+    "gender": 1,
+    "phone": "13800002222",
+    "role": "user",
+    "createdAt": "2026-05-02T10:00:00Z",
+    "updatedAt": "2026-05-02T10:00:00Z"
+  },
+  {
+    "_openid": "test_user_003",
+    "nickName": "小红",
+    "avatarUrl": "/images/avatar-2.png",
+    "gender": 2,
+    "phone": "13800003333",
+    "role": "user",
+    "createdAt": "2026-05-03T10:00:00Z",
+    "updatedAt": "2026-05-03T10:00:00Z"
+  }
+]

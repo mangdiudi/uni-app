@@ -1,0 +1,158 @@
+.page-container {
+  padding: 30rpx;
+  padding-bottom: 180rpx;
+  min-height: 100vh;
+  background: #F5F7FA;
+}
+
+/* 步骤指示器 */
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 60rpx;
+  padding: 24rpx 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #D0D0D0;
+  margin-bottom: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.step.active .step-dot {
+  background: #5B7FFF;
+  box-shadow: 0 0 0 8rpx rgba(91, 127, 255, 0.2);
+}
+
+.step-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.step.active .step-text {
+  color: #5B7FFF;
+  font-weight: 500;
+}
+
+.step-line {
+  width: 60rpx;
+  height: 4rpx;
+  background: #D0D0D0;
+  margin: 0 8rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 活动类型网格 */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.activity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 16rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.activity-item:active {
+  transform: scale(0.95);
+}
+
+.activity-item.selected {
+  background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%);
+  box-shadow: 0 8rpx 24rpx rgba(91, 127, 255, 0.4);
+}
+
+.activity-icon {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.activity-item.selected .activity-icon {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.activity-icon .iconfont {
+  font-size: 44rpx;
+}
+
+.activity-item.selected .activity-icon .iconfont {
+  color: #ffffff !important;
+}
+
+.activity-name {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+.activity-item.selected .activity-name {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 自定义活动 */
+.custom-section {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.custom-input {
+  width: 100%;
+  height: 88rpx;
+  background: #F8F9FB;
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+  border-color: #5B7FFF;
+  background: #ffffff;
+}
+
+/* 底部按钮 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 30rpx;
+  background: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,255 @@
+/* 全局样式 */
+page {
+  font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 28rpx;
+  color: #333333;
+  background-color: #F5F7FA;
+  line-height: 1.5;
+}
+
+/* 颜色变量 */
+page {
+  --primary-color: #7B68EE;
+  --primary-gradient: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%);
+  --secondary-color: #FF7043;
+  --success-color: #00B894;
+  --warning-color: #FDCB6E;
+  --error-color: #FF6B6B;
+  --bg-color: #F5F7FA;
+  --card-color: #FFFFFF;
+  --text-primary: #1A1A2E;
+  --text-secondary: #666666;
+  --text-placeholder: #999999;
+  --border-color: #EEEEEE;
+  --shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8rpx 30rpx rgba(123, 104, 238, 0.2);
+}
+
+/* 通用容器 */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--card-color);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  width: 100%;
+  height: 96rpx;
+  background: var(--primary-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(123, 104, 238, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(123, 104, 238, 0.25);
+}
+
+.btn-secondary {
+  width: 100%;
+  height: 96rpx;
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2rpx solid var(--primary-color);
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:active {
+  background-color: rgba(123, 104, 238, 0.05);
+}
+
+/* 文字样式 */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-placeholder {
+  color: var(--text-placeholder);
+}
+
+.text-gradient {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Flex布局 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.tag-warning {
+  background-color: rgba(253, 203, 110, 0.15);
+  color: #E17055;
+}
+
+.tag-success {
+  background-color: rgba(0, 184, 148, 0.15);
+  color: #00B894;
+}
+
+.tag-primary {
+  background-color: rgba(123, 104, 238, 0.15);
+  color: var(--primary-color);
+}
+
+.tag-default {
+  background-color: rgba(153, 153, 153, 0.15);
+  color: #999999;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background-color: var(--border-color);
+  margin: 24rpx 0;
+}
+
+/* 输入框 */
+.input {
+  width: 100%;
+  height: 88rpx;
+  background-color: #F8F9FB;
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  border-color: var(--primary-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4rpx rgba(123, 104, 238, 0.1);
+}
+
+.input-placeholder {
+  color: var(--text-placeholder);
+}
+
+/* 图标字体样式 - 使用Unicode符号代替 */
+/* 由于微信小程序不支持外部字体，以下使用emoji和Unicode作为图标 */
+.iconfont {
+  font-style: normal;
+}
+
+/* 通知铃铛图标 */
+.icon-notify::before {
+  content: "\1F514";
+  font-size: 40rpx;
+}
+
+/* 搜索图标 */
+.icon-search::before {
+  content: "\1F50D";
+  font-size: 36rpx;
+}
+
+/* 右箭头图标 */
+.icon-arrow-right::before {
+  content: "\203A";
+  font-size: 28rpx;
+}

@@ -1,0 +1,99 @@
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-content">
+      <view class="greeting">
+        <text class="greeting-text">{{isLoggedIn ? '你好，' : '欢迎使用'}}</text>
+        <text class="user-name" wx:if="{{isLoggedIn}}">{{userInfo.nickName || '用户'}}</text>
+        <text class="user-name" wx:else bindtap="goLogin">点击登录</text>
+      </view>
+      <view class="nav-icons">
+        <view class="search-btn" bindtap="onSearch">
+          <text class="iconfont icon-search"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box" bindtap="onSearch">
+    <text class="iconfont icon-search"></text>
+    <text class="search-placeholder">搜索商家、活动、好友...</text>
+  </view>
+
+  <!-- 核心入口卡片 -->
+  <view class="main-entrance animate-fadeIn">
+    <view class="entrance-card friend-card" bindtap="goFriendBooking">
+      <view class="card-icon">
+        <text class="iconfont icon-friend"></text>
+      </view>
+      <view class="card-content">
+        <text class="card-title">约好友</text>
+        <text class="card-desc">发起活动，约上好友一起</text>
+      </view>
+      <view class="card-arrow">
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+
+    <view class="entrance-card merchant-card" bindtap="goMerchantBooking">
+      <view class="card-icon">
+        <text class="iconfont icon-merchant"></text>
+      </view>
+      <view class="card-content">
+        <text class="card-title">约商家</text>
+        <text class="card-desc">预约服务，享受美好时光</text>
+      </view>
+      <view class="card-arrow">
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商家类型分类 -->
+  <view class="section animate-fadeIn">
+    <view class="section-header">
+      <text class="section-title">服务分类</text>
+    </view>
+    <view class="type-grid">
+      <view class="type-item" wx:for="{{merchantTypes}}" wx:key="id"
+            bindtap="goMerchantBooking" data-type="{{item.id}}">
+        <view class="type-icon" style="background-color: {{item.color}}20;">
+          <text class="iconfont {{item.icon}}" style="color: {{item.color}};"></text>
+        </view>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section animate-fadeIn">
+    <view class="section-header">
+      <text class="section-title">热门推荐</text>
+      <text class="section-more" bindtap="viewAllMerchants">查看全部</text>
+    </view>
+    <view class="merchant-list">
+      <view class="merchant-card" wx:for="{{hotMerchants}}" wx:key="id"
+            bindtap="goMerchantDetail" data-id="{{item.id}}">
+        <view class="merchant-avatar">
+          <image src="{{item.avatar}}" mode="aspectFill"></image>
+        </view>
+        <view class="merchant-info">
+          <text class="merchant-name">{{item.name}}</text>
+          <view class="merchant-meta">
+            <text class="merchant-rating">
+              <text class="iconfont icon-star"></text>
+              {{item.rating}}
+            </text>
+            <text class="merchant-reviews">{{item.reviewCount}}条评价</text>
+            <text class="merchant-distance">{{item.distance}}</text>
+          </view>
+          <view class="merchant-tags">
+            <text class="tag tag-primary" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+          <text class="merchant-price">{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

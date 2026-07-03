@@ -1,0 +1,138 @@
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">商家入驻申请</text>
+    <text class="page-subtitle">填写店铺信息，开始接单</text>
+  </view>
+
+  <!-- 入驻表单 -->
+  <view class="form-section">
+    <!-- 店铺Logo -->
+    <view class="form-item">
+      <text class="form-label">店铺Logo <text class="required">*</text></text>
+      <view class="logo-upload" bindtap="onChooseLogo">
+        <image wx:if="{{formData.logo}}" class="logo-preview" src="{{formData.logo}}" mode="aspectFill" />
+        <view wx:else class="logo-placeholder">
+          <text class="iconfont icon-camera"></text>
+          <text class="placeholder-text">上传Logo</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 店铺名称 -->
+    <view class="form-item">
+      <text class="form-label">店铺名称 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入店铺名称" value="{{formData.name}}" bindinput="onInputChange" data-field="name" />
+    </view>
+
+    <!-- 店铺类型 -->
+    <view class="form-item">
+      <text class="form-label">店铺类型 <text class="required">*</text></text>
+      <picker mode="selector" range="{{typeList}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">
+          <text>{{typeIndex >= 0 ? typeList[typeIndex].name : '请选择店铺类型'}}</text>
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 联系电话 -->
+    <view class="form-item">
+      <text class="form-label">联系电话 <text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="请输入联系电话" value="{{formData.phone}}" bindinput="onInputChange" data-field="phone" />
+    </view>
+
+    <!-- 详细地址 -->
+    <view class="form-item">
+      <text class="form-label">详细地址 <text class="required">*</text></text>
+      <textarea class="form-textarea" placeholder="请输入详细地址" value="{{formData.address}}" bindinput="onInputChange" data-field="address" />
+      <view class="address-actions">
+        <view class="action-btn" bindtap="onChooseLocation">
+          <text class="iconfont icon-location"></text>
+          <text>地图选点</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 营业时间 -->
+    <view class="form-item">
+      <text class="form-label">营业时间 <text class="required">*</text></text>
+      <view class="time-range">
+        <picker mode="time" value="{{formData.openTime}}" bindchange="onOpenTimeChange">
+          <view class="time-picker">
+            <text>{{formData.openTime || '开始时间'}}</text>
+          </view>
+        </picker>
+        <text class="time-separator">至</text>
+        <picker mode="time" value="{{formData.closeTime}}" bindchange="onCloseTimeChange">
+          <view class="time-picker">
+            <text>{{formData.closeTime || '结束时间'}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 店铺照片 -->
+    <view class="form-item">
+      <text class="form-label">店铺照片 <text class="required">*</text></text>
+      <view class="photos-grid">
+        <view class="photo-item" wx:for="{{formData.images}}" wx:key="index">
+          <image class="photo-image" src="{{item}}" mode="aspectFill" />
+          <view class="photo-delete" bindtap="onDeletePhoto" data-index="{{index}}">
+            <text class="iconfont icon-close"></text>
+          </view>
+        </view>
+        <view class="photo-add" wx:if="{{formData.images.length < 6}}" bindtap="onChoosePhotos">
+          <text class="iconfont icon-plus"></text>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+      <text class="form-hint">最多上传6张店铺环境照片</text>
+    </view>
+
+    <!-- 店铺介绍 -->
+    <view class="form-item">
+      <text class="form-label">店铺介绍</text>
+      <textarea class="form-textarea large" placeholder="请介绍您的店铺特色、服务理念等" value="{{formData.description}}" bindinput="onInputChange" data-field="description" maxlength="500" />
+      <text class="form-hint">已有 {{formData.description.length || 0}}/500 字</text>
+    </view>
+
+    <!-- 服务项目 -->
+    <view class="form-item">
+      <text class="form-label">服务项目</text>
+      <view class="services-list">
+        <view class="service-tag" wx:for="{{formData.serviceTags}}" wx:key="index">
+          <text>{{item}}</text>
+          <text class="tag-delete" bindtap="onDeleteService" data-index="{{index}}">×</text>
+        </view>
+        <view class="service-add" bindtap="onAddService">
+          <text class="iconfont icon-plus"></text>
+          <text>添加</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="onSubmit" loading="{{loading}}" disabled="{{loading}}">
+      <text>提交入驻申请</text>
+    </button>
+    <text class="submit-hint">提交后将由管理员审核，审核通过后即可开始接单</text>
+  </view>
+</view>
+
+<!-- 添加服务弹窗 -->
+<view class="modal-mask" wx:if="{{showServiceModal}}" bindtap="onCloseServiceModal">
+  <view class="modal-content" catchtap="preventBubble">
+    <view class="modal-header">
+      <text class="modal-title">添加服务项目</text>
+      <text class="modal-close" bindtap="onCloseServiceModal">×</text>
+    </view>
+    <input class="modal-input" placeholder="请输入服务项目名称" value="{{newService}}" bindinput="onServiceInput" />
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="onCloseServiceModal">取消</button>
+      <button class="modal-btn confirm" bindtap="onConfirmAddService">确定</button>
+    </view>
+  </view>
+</view>

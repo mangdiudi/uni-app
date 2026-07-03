@@ -1,0 +1,65 @@
+
+  {
+    "name": "理发店",
+    "icon": "icon-hair",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/barbershops.png",
+    "color": "#E84393",
+    "status": "active",
+    "sort": 1
+  }
+  {
+    "name": "餐饮美食",
+    "icon": "icon-food",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/foodBeverage.png",
+    "color": "#FF7043",
+    "status": "active",
+    "sort": 2
+  }
+  {
+    "name": "足浴按摩",
+    "icon": "icon-massage",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/footMassage.png",
+    "color": "#00B894",
+    "status": "active",
+    "sort": 3
+  }
+  {
+    "name": "美容美甲",
+    "icon": "icon-beauty",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/beautyNailArt.png",
+    "color": "#FD79A8",
+    "status": "active",
+    "sort": 4
+  }
+  {
+    "name": "健身运动",
+    "icon": "icon-gym",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/fitnessSports.png",
+    "color": "#0984E3",
+    "status": "active",
+    "sort": 5
+  }
+  {
+    "name": "休闲娱乐",
+    "icon": "icon-fun",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/leisureEnt.png",
+    "color": "#6C5CE7",
+    "status": "active",
+    "sort": 6
+  }
+  {
+    "name": "亲子教育",
+    "icon": "icon-fun",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/parentChildEdu.png",
+    "color": "#6C5CE7",
+    "status": "active",
+    "sort": 7
+  }
+  {
+    "name": "更多服务",
+    "icon": "icon-fun",
+    "iconPath": "cloud://cloud1-d5gt36j8m53dcb144.636c-cloud1-d5gt36j8m53dcb144-1343361389/merchant-types/icon-images/moreServices.png",
+    "color": "#6C5CE7",
+    "status": "active",
+    "sort": 8
+  }

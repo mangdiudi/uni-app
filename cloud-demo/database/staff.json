@@ -1,0 +1,85 @@
+
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "Tony",
+    "title": "首席设计师",
+    "phone": "13700001111",
+    "image": "/images/staff-1.png",
+    "description": "10年美发经验，擅长各类潮流发型设计",
+    "tags": ["首席", "潮流", "烫染专家"],
+    "status": "active",
+    "rating": 4.9,
+    "bookingCount": 328,
+    "createdAt": "2026-04-20T10:00:00Z",
+    "updatedAt": "2026-05-10T08:00:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "Kevin",
+    "title": "资深设计师",
+    "phone": "13700002222",
+    "image": "/images/staff-2.png",
+    "description": "8年美发经验，日系风格达人",
+    "tags": ["资深", "日系", "剪发"],
+    "status": "active",
+    "rating": 4.8,
+    "bookingCount": 256,
+    "createdAt": "2026-04-20T10:00:00Z",
+    "updatedAt": "2026-05-10T08:00:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "Eric",
+    "title": "设计师",
+    "phone": "13700003333",
+    "image": "/images/staff-3.png",
+    "description": "5年美发经验，擅长短发造型",
+    "tags": ["设计师", "短发"],
+    "status": "active",
+    "rating": 4.7,
+    "bookingCount": 168,
+    "createdAt": "2026-04-20T10:00:00Z",
+    "updatedAt": "2026-05-10T08:00:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "技师01号",
+    "title": "高级技师",
+    "phone": "13700004444",
+    "image": "/images/staff-4.png",
+    "description": "12年按摩经验，中医推拿资格认证",
+    "tags": ["高级", "中医推拿", "足疗"],
+    "status": "active",
+    "rating": 4.9,
+    "bookingCount": 412,
+    "createdAt": "2026-04-22T10:00:00Z",
+    "updatedAt": "2026-05-10T08:00:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "技师08号",
+    "title": "资深技师",
+    "phone": "13700005555",
+    "image": "/images/staff-5.png",
+    "description": "8年SPA经验，擅长精油开背",
+    "tags": ["资深", "SPA", "精油"],
+    "status": "active",
+    "rating": 4.8,
+    "bookingCount": 289,
+    "createdAt": "2026-04-22T10:00:00Z",
+    "updatedAt": "2026-05-10T08:00:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "技师15号",
+    "title": "技师",
+    "phone": "13700006666",
+    "image": "/images/staff-6.png",
+    "description": "3年按摩经验，手法轻柔舒适",
+    "tags": ["技师", "泰式按摩"],
+    "status": "active",
+    "rating": 4.6,
+    "bookingCount": 98,
+    "createdAt": "2026-04-22T10:00:00Z",
+    "updatedAt": "2026-05-10T08:00:00Z"
+  }

@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/index/index",
+    "pages/login/login",
+    "pages/profile/profile",
+    "pages/friend/select-activity/select-activity",
+    "pages/friend/fill-details/fill-details",
+    "pages/friend/select-friends/select-friends",
+    "pages/friend/booking-success/booking-success",
+    "pages/merchant/select-type/select-type",
+    "pages/merchant/merchant-list/merchant-list",
+    "pages/merchant/booking-form/booking-form",
+    "pages/merchant/booking-pending/booking-pending",
+    "pages/merchant-manage/manage-home/manage-home",
+    "pages/merchant-manage/booking-list/booking-list",
+    "pages/merchant-manage/booking-confirm/booking-confirm",
+    "pages/booking/my-bookings/my-bookings",
+    "pages/messages/message-center/message-center"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#5B7FFF",
+    "navigationBarTitleText": "约起来",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F7FA"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#5B7FFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/booking/my-bookings/my-bookings",
+        "text": "预约",
+        "iconPath": "images/tab-booking.png",
+        "selectedIconPath": "images/tab-booking-active.png"
+      },
+      {
+        "pagePath": "pages/messages/message-center/message-center",
+        "text": "消息",
+        "iconPath": "images/tab-message.png",
+        "selectedIconPath": "images/tab-message-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

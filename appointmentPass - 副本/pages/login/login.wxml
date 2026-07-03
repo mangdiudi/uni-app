@@ -1,0 +1,48 @@
+<view class="login-container">
+  <!-- Logo区域 -->
+  <view class="logo-section animate-fadeIn">
+    <view class="logo-wrapper">
+      <text class="logo-text">约</text>
+    </view>
+    <text class="app-name">约起来</text>
+    <text class="app-slogan">社交预约 · 智能生活 · 便捷服务</text>
+  </view>
+
+  <!-- 登录按钮区域 -->
+  <view class="login-section animate-slideUp">
+    <!-- 微信一键登录 -->
+    <button class="wx-login-btn" bindtap="onWxLogin" loading="{{loading}}">
+      <text class="iconfont icon-wechat"></text>
+      <text class="btn-text">微信一键登录</text>
+    </button>
+
+    <!-- 手机号登录 -->
+    <button class="phone-login-btn" open-type="getPhoneNumber" bindgetphonenumber="onPhoneLogin">
+      <text class="iconfont icon-phone"></text>
+      <text class="btn-text">手机号登录</text>
+    </button>
+
+    <!-- 协议勾选 -->
+    <view class="agreement">
+      <text class="agreement-text">
+        登录即表示同意
+        <text class="link">《用户协议》</text>
+        和
+        <text class="link">《隐私政策》</text>
+      </text>
+    </view>
+  </view>
+
+  <!-- 底部商家入驻 -->
+  <view class="footer-section animate-fadeIn">
+    <view class="divider-line">
+      <view class="line"></view>
+      <text class="divider-text">我是商家</text>
+      <view class="line"></view>
+    </view>
+    <view class="merchant-entry" bindtap="goMerchantEntry">
+      <text class="entry-text">商家入驻</text>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+  </view>
+</view>

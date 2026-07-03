@@ -1,0 +1,88 @@
+<view class="page-container">
+  <!-- 状态筛选 -->
+  <view class="filter-bar animate-fadeIn">
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-list">
+        <view class="filter-item {{statusFilter === item.value ? 'active' : ''}}"
+              wx:for="{{statusOptions}}" wx:key="value"
+              bindtap="onFilterChange" data-value="{{item.value}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="booking-list animate-fadeIn">
+    <view class="booking-card" wx:for="{{filteredBookings}}" wx:key="_id"
+          bindtap="viewDetail" data-id="{{item._id}}" data-type="{{item.type}}">
+      <!-- 好友活动卡片 -->
+      <view class="card-header" wx:if="{{item.type === 'friend'}}">
+        <view class="header-left">
+          <view class="type-icon friend">
+            <text class="iconfont icon-friend"></text>
+          </view>
+          <text class="card-type">好友活动</text>
+        </view>
+        <view class="status-tag {{item.status}}">
+          <text>{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <!-- 商家预约卡片 -->
+      <view class="card-header" wx:if="{{item.type === 'merchant'}}">
+        <view class="header-left">
+          <view class="type-icon merchant">
+            <text class="iconfont icon-merchant"></text>
+          </view>
+          <text class="card-type">商家预约</text>
+        </view>
+        <view class="status-tag {{item.status}}">
+          <text>{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="card-content">
+        <text class="card-title">{{item.title || item.merchantName}}</text>
+
+        <view class="card-meta">
+          <text class="iconfont icon-calendar"></text>
+          <text>{{item.date}} {{item.time}}</text>
+        </view>
+
+        <view class="card-meta" wx:if="{{item.serviceName}}">
+          <text class="iconfont icon-service"></text>
+          <text>{{item.serviceName}} · {{item.staffName}}</text>
+        </view>
+
+        <view class="card-meta" wx:if="{{item.location}}">
+          <text class="iconfont icon-location"></text>
+          <text>{{item.location}}</text>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <view class="footer-left">
+          <text class="create-time">{{item.createdAt}}</text>
+        </view>
+        <view class="footer-actions">
+          <view class="action-btn cancel" wx:if="{{item.status === 'pending'}}"
+                catchtap="onCancelBooking" data-id="{{item._id}}">
+            <text>取消</text>
+          </view>
+          <view class="action-btn rebook" wx:if="{{item.status === 'completed' || item.status === 'cancelled'}}"
+                catchtap="onRebook" data-type="{{item.type}}" data-merchant-id="{{item._id}}">
+            <text>再次预约</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredBookings.length === 0}}">
+    <text class="iconfont icon-booking"></text>
+    <text class="empty-text">暂无预约记录</text>
+    <button class="empty-btn" bindtap="goBooking">去预约</button>
+  </view>
+</view>

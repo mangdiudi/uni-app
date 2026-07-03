@@ -1,0 +1,70 @@
+<view class="login-container">
+  <!-- Logo区域 -->
+  <view class="logo-section animate-fadeIn">
+    <view class="logo-wrapper">
+      <text class="logo-text">约</text>
+    </view>
+    <text class="app-name">Boka</text>
+    <text class="app-slogan">社交预约 · 智能生活 · 便捷服务</text>
+  </view>
+
+  <!-- 登录表单区域 -->
+  <view class="login-section animate-slideUp">
+    <!-- 头像选择 -->
+    <view class="avatar-section">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar-image" src="{{avatarUrl || '/images/avatar-default.png'}}" mode="aspectFill"></image>
+        <view class="avatar-mask">
+          <text class="iconfont icon-camera"></text>
+        </view>
+      </button>
+      <text class="avatar-hint">点击选择头像</text>
+    </view>
+
+    <!-- 昵称输入 -->
+    <view class="nickname-section">
+      <text class="label">昵称</text>
+      <input class="nickname-input" type="nickname" placeholder="请输入昵称" value="{{nickName}}" bindinput="onNicknameInput" />
+    </view>
+
+    <!-- 微信一键登录 -->
+    <button class="wx-login-btn" bindtap="onWxLogin" loading="{{loading}}" disabled="{{!avatarUrl || !nickName}}">
+      <text class="iconfont icon-wechat"></text>
+      <text class="btn-text">微信一键登录</text>
+    </button>
+
+    <!-- 手机号登录 -->
+    <button class="phone-login-btn" open-type="getPhoneNumber" bindgetphonenumber="onPhoneLogin">
+      <text class="iconfont icon-phone"></text>
+      <text class="btn-text">手机号登录</text>
+    </button>
+
+    <!-- 协议勾选 -->
+    <view class="agreement">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="agree" checked="{{isAgreed}}" color="#5B7FFF" />
+          <text class="agreement-text">
+            登录即表示同意
+            <text class="link">《用户协议》</text>
+            和
+            <text class="link">《隐私政策》</text>
+          </text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <!-- 底部商家入驻 -->
+  <view class="footer-section animate-fadeIn">
+    <view class="divider-line">
+      <view class="line"></view>
+      <text class="divider-text">我是商家</text>
+      <view class="line"></view>
+    </view>
+    <view class="merchant-entry" bindtap="goMerchantEntry">
+      <text class="entry-text">商家入驻</text>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+  </view>
+</view>

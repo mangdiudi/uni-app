@@ -1,0 +1,261 @@
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #5B7FFF 0%, #7C5CFC 40%, #ffffff 40%);
+  display: flex;
+  flex-direction: column;
+  padding: 0 60rpx;
+}
+
+/* Logo区域 */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 180rpx;
+  margin-bottom: 100rpx;
+}
+
+.logo-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  margin-bottom: 32rpx;
+}
+
+.logo-text {
+  font-size: 72rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16rpx;
+}
+
+.app-slogan {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 登录按钮区域 */
+.login-section {
+  width: 100%;
+}
+
+/* 头像选择 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.avatar-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48rpx;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 80rpx 80rpx;
+}
+
+.avatar-mask .iconfont {
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+.avatar-hint {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 16rpx;
+}
+
+/* 昵称输入 */
+.nickname-section {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 50rpx;
+  padding: 0 32rpx;
+  height: 100rpx;
+  margin-bottom: 30rpx;
+  border: 2rpx solid #E8E8E8;
+}
+
+.nickname-section .label {
+  font-size: 30rpx;
+  color: #333333;
+  margin-right: 24rpx;
+  white-space: nowrap;
+}
+
+.nickname-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.wx-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100rpx;
+  background: linear-gradient(135deg, #07C160 0%, #06AD56 100%);
+  border-radius: 50rpx;
+  border: none;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(7, 193, 96, 0.35);
+  transition: all 0.3s ease;
+}
+
+.wx-login-btn:active {
+  transform: scale(0.98);
+}
+
+.wx-login-btn .iconfont {
+  font-size: 44rpx;
+  color: #ffffff;
+  margin-right: 16rpx;
+}
+
+.wx-login-btn .btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.phone-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100rpx;
+  background: #ffffff;
+  border: 2rpx solid #5B7FFF;
+  border-radius: 50rpx;
+  margin-bottom: 40rpx;
+  transition: all 0.3s ease;
+}
+
+.phone-login-btn:active {
+  background: rgba(91, 127, 255, 0.05);
+}
+
+.phone-login-btn .iconfont {
+  font-size: 40rpx;
+  color: #5B7FFF;
+  margin-right: 16rpx;
+}
+
+.phone-login-btn .btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #5B7FFF;
+}
+
+/* 协议 */
+.agreement {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60rpx;
+}
+
+.agreement-label {
+  display: flex;
+  align-items: center;
+}
+
+.agreement-label checkbox {
+  transform: scale(0.7);
+  margin-right: 4rpx;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.link {
+  color: #5B7FFF;
+}
+
+/* 底部商家入驻 */
+.footer-section {
+  margin-top: auto;
+  padding-bottom: 80rpx;
+}
+
+.divider-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.divider-line .line {
+  width: 120rpx;
+  height: 1rpx;
+  background: #E0E0E0;
+}
+
+.divider-text {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  margin: 0 24rpx;
+}
+
+.merchant-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 20rpx;
+}
+
+.entry-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.merchant-entry .iconfont {
+  font-size: 24rpx;
+  color: #999999;
+}

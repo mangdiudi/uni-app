@@ -1,0 +1,61 @@
+
+  {
+    "_openid": "user_openid_001",
+    "nickName": "张三",
+    "avatarUrl": "/images/avatar-1.png",
+    "phone": "13800001111",
+    "gender": 1,
+    "role": "user",
+    "createdAt": "2026-05-01T10:00:00Z",
+    "updatedAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "_openid": "user_openid_002",
+    "nickName": "李四",
+    "avatarUrl": "/images/avatar-2.png",
+    "phone": "13800002222",
+    "gender": 0,
+    "role": "user",
+    "createdAt": "2026-05-02T14:30:00Z",
+    "updatedAt": "2026-05-02T14:30:00Z"
+  }
+  {
+    "_openid": "user_openid_003",
+    "nickName": "王五",
+    "avatarUrl": "/images/avatar-3.png",
+    "phone": "13800003333",
+    "gender": 1,
+    "role": "user",
+    "createdAt": "2026-05-03T09:15:00Z",
+    "updatedAt": "2026-05-03T09:15:00Z"
+  }
+  {
+    "_openid": "merchant_openid_001",
+    "nickName": "Tony设计师",
+    "avatarUrl": "/images/staff-1.png",
+    "phone": "13900001111",
+    "gender": 1,
+    "role": "merchant",
+    "createdAt": "2026-04-20T08:00:00Z",
+    "updatedAt": "2026-04-20T08:00:00Z"
+  }
+  {
+    "_openid": "merchant_openid_002",
+    "nickName": "海底捞店长",
+    "avatarUrl": "/images/staff-2.png",
+    "phone": "13900002222",
+    "gender": 1,
+    "role": "merchant",
+    "createdAt": "2026-04-21T08:00:00Z",
+    "updatedAt": "2026-04-21T08:00:00Z"
+  }
+  {
+    "_openid": "merchant_openid_003",
+    "nickName": "华夏良子经理",
+    "avatarUrl": "/images/staff-3.png",
+    "phone": "13900003333",
+    "gender": 0,
+    "role": "merchant",
+    "createdAt": "2026-04-22T08:00:00Z",
+    "updatedAt": "2026-04-22T08:00:00Z"
+  }

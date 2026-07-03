@@ -1,0 +1,107 @@
+<view class="page-container" wx:if="{{booking}}">
+  <!-- 状态栏 -->
+  <view class="status-bar {{status}}">
+    <view class="status-icon">
+      <text class="iconfont {{status === 'pending' ? 'icon-time' : status === 'confirmed' ? 'icon-check' : 'icon-close'}}"></text>
+    </view>
+    <text class="status-text">
+      {{status === 'pending' ? '待确认' : status === 'confirmed' ? '已确认' : '已拒绝'}}
+    </text>
+  </view>
+
+  <!-- 用户信息 -->
+  <view class="user-card animate-fadeIn">
+    <view class="user-avatar">
+      <view class="avatar-placeholder">
+        <text class="iconfont icon-user"></text>
+      </view>
+    </view>
+    <view class="user-info">
+      <text class="user-name">用户</text>
+      <text class="user-phone">138****8888</text>
+    </view>
+    <view class="call-btn" bindtap="onCallUser">
+      <text class="iconfont icon-phone"></text>
+    </view>
+  </view>
+
+  <!-- 预约详情 -->
+  <view class="detail-card animate-slideUp">
+    <view class="detail-header">
+      <text class="booking-id">{{booking.id}}</text>
+      <view class="status-tag {{status}}">
+        <text>{{status === 'pending' ? '待确认' : status === 'confirmed' ? '已确认' : '已拒绝'}}</text>
+      </view>
+    </view>
+
+    <view class="detail-content">
+      <text class="booking-title">{{booking.title || booking.merchantName}}</text>
+
+      <view class="info-row">
+        <text class="iconfont icon-type"></text>
+        <view class="info-content">
+          <text class="info-label">预约类型</text>
+          <text class="info-value">{{booking.type === 'friend' ? '好友活动' : '商家服务'}}</text>
+        </view>
+      </view>
+
+      <view class="info-row" wx:if="{{booking.activityType}}">
+        <text class="iconfont icon-friend"></text>
+        <view class="info-content">
+          <text class="info-label">活动类型</text>
+          <text class="info-value">{{booking.activityType}}</text>
+        </view>
+      </view>
+
+      <view class="info-row" wx:if="{{booking.serviceName}}">
+        <text class="iconfont icon-service"></text>
+        <view class="info-content">
+          <text class="info-label">服务项目</text>
+          <text class="info-value">{{booking.serviceName}}</text>
+        </view>
+      </view>
+
+      <view class="info-row" wx:if="{{booking.staffName}}">
+        <text class="iconfont icon-user"></text>
+        <view class="info-content">
+          <text class="info-label">服务人员</text>
+          <text class="info-value">{{booking.staffName}}</text>
+        </view>
+      </view>
+
+      <view class="info-row">
+        <text class="iconfont icon-calendar"></text>
+        <view class="info-content">
+          <text class="info-label">预约时间</text>
+          <text class="info-value">{{booking.date}} {{booking.time}}</text>
+        </view>
+      </view>
+
+      <view class="info-row">
+        <text class="iconfont icon-time"></text>
+        <view class="info-content">
+          <text class="info-label">创建时间</text>
+          <text class="info-value">{{booking.createdAt}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons animate-slideUp" wx:if="{{status === 'pending'}}">
+    <button class="action-btn reject-btn" bindtap="onReject">
+      <text class="iconfont icon-close"></text>
+      <text>拒绝</text>
+    </button>
+    <button class="action-btn confirm-btn" bindtap="onConfirm">
+      <text class="iconfont icon-check"></text>
+      <text>确认预约</text>
+    </button>
+  </view>
+
+  <view class="action-buttons animate-slideUp" wx:if="{{status !== 'pending'}}">
+    <button class="btn-primary" bindtap="goBack" style="width: 100%;">
+      返回列表
+    </button>
+  </view>
+</view>

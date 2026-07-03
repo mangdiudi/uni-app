@@ -1,0 +1,85 @@
+<view class="page-container">
+  <!-- 步骤指示器 -->
+  <view class="steps">
+    <view class="step completed">
+      <view class="step-dot">
+        <text class="iconfont icon-check"></text>
+      </view>
+      <text class="step-text">选择活动</text>
+    </view>
+    <view class="step-line active"></view>
+    <view class="step completed">
+      <view class="step-dot">
+        <text class="iconfont icon-check"></text>
+      </view>
+      <text class="step-text">填写详情</text>
+    </view>
+    <view class="step-line active"></view>
+    <view class="step active">
+      <view class="step-dot"></view>
+      <text class="step-text">选择好友</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step">
+      <view class="step-dot"></view>
+      <text class="step-text">完成</text>
+    </view>
+  </view>
+
+  <!-- 已选好友预览 -->
+  <view class="selected-preview animate-fadeIn" wx:if="{{selectedFriends.length > 0}}">
+    <text class="preview-label">已选择 {{selectedFriends.length}} 位好友</text>
+    <scroll-view scroll-x class="selected-scroll">
+      <view class="selected-list">
+        <view class="selected-avatar" wx:for="{{selectedFriends}}" wx:key="id">
+          <image src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="remove-btn" bindtap="onSelectFriend" data-id="{{item.id}}">
+            <text class="iconfont icon-close"></text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box animate-fadeIn">
+    <text class="iconfont icon-search"></text>
+    <input class="search-input"
+           placeholder="搜索好友"
+           value="{{searchKey}}"
+           bindinput="onSearch" />
+  </view>
+
+  <!-- 好友列表 -->
+  <view class="friend-list animate-fadeIn">
+    <view class="friend-item {{item.isSelected ? 'selected' : ''}}"
+          wx:for="{{friends}}" wx:key="id"
+          bindtap="onSelectFriend" data-id="{{item.id}}">
+      <view class="friend-avatar">
+        <image src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="check-mark" wx:if="{{item.isSelected}}">
+          <text class="iconfont icon-check"></text>
+        </view>
+      </view>
+      <view class="friend-info">
+        <text class="friend-name">{{item.name}}</text>
+      </view>
+      <view class="checkbox {{item.isSelected ? 'checked' : ''}}">
+        <text class="iconfont icon-check" wx:if="{{item.isSelected}}"></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{friends.length === 0}}">
+    <text class="iconfont icon-friend"></text>
+    <text class="empty-text">没有找到相关好友</text>
+  </view>
+
+  <!-- 确认按钮 -->
+  <view class="bottom-bar safe-area-bottom">
+    <button class="btn-primary" bindtap="onConfirm">
+      确认预约 ({{selectedFriends.length}}/{{maxParticipants - 1}})
+    </button>
+  </view>
+</view>

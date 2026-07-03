@@ -1,0 +1,47 @@
+<view class="page-container">
+  <!-- 搜索框 -->
+  <view class="search-box animate-fadeIn" bindtap="onSearch">
+    <text class="iconfont icon-search"></text>
+    <text class="search-placeholder">搜索商家、服务...</text>
+  </view>
+
+  <!-- 商家类型网格 -->
+  <view class="type-section animate-fadeIn">
+    <text class="section-title">服务分类</text>
+    <view class="type-grid">
+      <view class="type-item" wx:for="{{merchantTypes}}" wx:key="id"
+            bindtap="onSelectType" data-id="{{item.id}}" data-name="{{item.name}}">
+        <view class="type-icon" style="background-color: {{item.color}}20;">
+          <text class="iconfont {{item.icon}}" style="color: {{item.color}};"></text>
+        </view>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐商家 -->
+  <view class="recommend-section animate-fadeIn">
+    <text class="section-title">为你推荐</text>
+    <view class="recommend-list">
+      <view class="recommend-card" wx:for="{{3}}" wx:key="*this">
+        <view class="card-left">
+          <view class="card-avatar">
+            <image src="/images/merchant-{{index + 1}}.png" mode="aspectFill"></image>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{index === 0 ? 'Studio Hair 潮剪工作室' : index === 1 ? '海底捞火锅' : '华夏良子足道'}}</text>
+            <view class="card-meta">
+              <text class="rating">
+                <text class="iconfont icon-star"></text>
+                {{index === 0 ? '4.9' : index === 1 ? '4.8' : '4.7'}}
+              </text>
+              <text class="distance">{{index === 0 ? '350m' : index === 1 ? '800m' : '1.2km'}}</text>
+            </view>
+            <text class="price">{{index === 0 ? '¥68起' : index === 1 ? '¥120/人' : '¥128起'}}</text>
+          </view>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+  </view>
+</view>

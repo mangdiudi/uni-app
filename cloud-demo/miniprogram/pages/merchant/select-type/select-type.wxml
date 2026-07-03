@@ -1,0 +1,56 @@
+<view class="page-container">
+  <!-- 搜索框 -->
+  <view class="search-box animate-fadeIn" bindtap="onSearch">
+    <text class="iconfont icon-search"></text>
+    <text class="search-placeholder">搜索商家、服务...</text>
+  </view>
+
+  <!-- 商家类型网格 -->
+  <view class="type-section animate-fadeIn">
+    <text class="section-title">服务分类</text>
+    <view class="type-grid">
+      <view class="type-item" wx:for="{{merchantTypes}}" wx:key="_id"
+            bindtap="onSelectType" data-id="{{item._id}}" data-name="{{item.name}}">
+        <view class="type-icon" style="background-color: {{item.color || '#5B7FFF'}}20;">
+          <text class="iconfont {{item.icon || 'icon-shop'}}" style="color: {{item.color || '#5B7FFF'}};"></text>
+        </view>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐商家 -->
+  <view class="recommend-section animate-fadeIn">
+    <text class="section-title">为你推荐</text>
+    <view class="recommend-list">
+      <view class="recommend-card" wx:for="{{recommendMerchants}}" wx:key="_id"
+            bindtap="goMerchantDetail" data-id="{{item._id}}">
+        <view class="card-left">
+          <view class="card-avatar">
+            <image wx:if="{{item.logo}}" src="{{item.logo}}" mode="aspectFill"></image>
+            <view wx:else class="avatar-placeholder">
+              <text class="iconfont icon-shop"></text>
+            </view>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <view class="card-meta">
+              <text class="rating">
+                <text class="iconfont icon-star"></text>
+                {{item.rating || '5.0'}}
+              </text>
+              <text class="distance" wx:if="{{item.distance}}">{{item.distance}}</text>
+            </view>
+            <text class="price" wx:if="{{item.price}}">{{item.price}}</text>
+          </view>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{!loading && recommendMerchants.length === 0}}">
+        <text class="empty-text">暂无推荐商家</text>
+      </view>
+    </view>
+  </view>
+</view>

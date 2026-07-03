@@ -1,0 +1,101 @@
+
+  {
+    "merchantId": "merchant_id_001",
+    "name": "精剪",
+    "price": 68,
+    "duration": 30,
+    "description": "专业设计师精剪服务",
+    "status": "active",
+    "sort": 1,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_001",
+    "name": "烫发",
+    "price": 288,
+    "duration": 120,
+    "description": "时尚烫发造型",
+    "status": "active",
+    "sort": 2,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_001",
+    "name": "染发",
+    "price": 198,
+    "duration": 90,
+    "description": "潮流染发服务",
+    "status": "active",
+    "sort": 3,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_001",
+    "name": "护理",
+    "price": 128,
+    "duration": 45,
+    "description": "深层头发护理",
+    "status": "active",
+    "sort": 4,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_002",
+    "name": "堂食",
+    "price": 120,
+    "duration": 90,
+    "description": "店内用餐服务",
+    "status": "active",
+    "sort": 1,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_002",
+    "name": "外带",
+    "price": 100,
+    "duration": 15,
+    "description": "外带打包服务",
+    "status": "active",
+    "sort": 2,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "足底按摩",
+    "price": 128,
+    "duration": 60,
+    "description": "专业足底按摩",
+    "status": "active",
+    "sort": 1,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "全身SPA",
+    "price": 298,
+    "duration": 90,
+    "description": "全身放松SPA",
+    "status": "active",
+    "sort": 2,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "泰式按摩",
+    "price": 258,
+    "duration": 75,
+    "description": "正宗泰式按摩",
+    "status": "active",
+    "sort": 3,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "精油开背",
+    "price": 198,
+    "duration": 60,
+    "description": "精油舒缓开背",
+    "status": "active",
+    "sort": 4,
+    "createdAt": "2026-05-01T10:00:00Z"
+  }

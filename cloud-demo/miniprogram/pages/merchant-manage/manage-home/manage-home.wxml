@@ -1,0 +1,119 @@
+<view class="page-container">
+  <!-- 统计卡片 -->
+  <view class="stats-card animate-fadeIn">
+    <view class="stats-header">
+      <text class="stats-title">今日预约</text>
+      <text class="stats-date">{{stats.todayTotal}}个</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item pending" bindtap="goBookingConfirm">
+        <text class="stat-value">{{stats.pending}}</text>
+        <text class="stat-label">待确认</text>
+      </view>
+      <view class="stat-item confirmed" bindtap="goBookingList">
+        <text class="stat-value">{{stats.confirmed}}</text>
+        <text class="stat-label">已确认</text>
+      </view>
+      <view class="stat-item completed" bindtap="goBookingList">
+        <text class="stat-value">{{stats.completed}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions animate-fadeIn">
+    <view class="action-item" bindtap="goBookingConfirm">
+      <view class="action-icon pending">
+        <text class="iconfont icon-time"></text>
+      </view>
+      <text class="action-text">待确认预约</text>
+      <view class="badge" wx:if="{{stats.pending > 0}}">
+        <text>{{stats.pending}}</text>
+      </view>
+    </view>
+    <view class="action-item" bindtap="goBookingList">
+      <view class="action-icon">
+        <text class="iconfont icon-booking"></text>
+      </view>
+      <text class="action-text">全部预约</text>
+    </view>
+  </view>
+
+  <!-- 店铺管理 -->
+  <view class="manage-section animate-fadeIn">
+    <view class="section-header">
+      <text class="section-title">店铺管理</text>
+    </view>
+    <view class="manage-grid">
+      <view class="manage-item" bindtap="goMerchantInfo">
+        <view class="manage-icon">
+          <text class="iconfont icon-shop"></text>
+        </view>
+        <text class="manage-text">店铺资料</text>
+      </view>
+      <view class="manage-item" bindtap="goServices">
+        <view class="manage-icon">
+          <text class="iconfont icon-service"></text>
+        </view>
+        <text class="manage-text">服务项目</text>
+      </view>
+      <view class="manage-item" bindtap="goStaff">
+        <view class="manage-icon">
+          <text class="iconfont icon-staff"></text>
+        </view>
+        <text class="manage-text">技师管理</text>
+      </view>
+      <view class="manage-item">
+        <view class="manage-icon">
+          <text class="iconfont icon-stat"></text>
+        </view>
+        <text class="manage-text">数据统计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日预约列表 -->
+  <view class="section animate-fadeIn">
+    <view class="section-header">
+      <text class="section-title">今日预约</text>
+      <text class="section-more" bindtap="goBookingList">查看全部</text>
+    </view>
+
+    <view class="booking-list" wx:if="{{todayBookings.length > 0}}">
+      <view class="booking-item" wx:for="{{todayBookings}}" wx:key="_id"
+            bindtap="viewDetail" data-id="{{item._id}}">
+        <view class="booking-avatar">
+          <view class="avatar-placeholder">
+            <text class="iconfont {{item.type === 'friend' ? 'icon-friend' : 'icon-user'}}"></text>
+          </view>
+        </view>
+        <view class="booking-info">
+          <view class="booking-header">
+            <text class="booking-title">{{item.title || item.merchantName}}</text>
+            <view class="status-tag {{item.status}}">
+              <text>{{item.statusText}}</text>
+            </view>
+          </view>
+          <view class="booking-meta">
+            <text class="iconfont icon-calendar"></text>
+            <text>{{item.date}} {{item.time}}</text>
+          </view>
+        </view>
+        <view class="booking-actions" wx:if="{{item.status === 'pending'}}">
+          <view class="confirm-btn" bindtap="onConfirmBooking" catchtap="onConfirmBooking" data-id="{{item._id}}">
+            <text class="iconfont icon-check"></text>
+          </view>
+          <view class="reject-btn" catchtap="onRejectBooking" data-id="{{item._id}}">
+            <text class="iconfont icon-close"></text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && todayBookings.length === 0}}">
+      <text class="iconfont icon-booking"></text>
+      <text class="empty-text">今日暂无预约</text>
+    </view>
+  </view>
+</view>

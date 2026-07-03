@@ -1,0 +1,73 @@
+
+  {
+    "merchantId": "merchant_id_001",
+    "name": "Tony",
+    "title": "首席设计师",
+    "avatar": "/images/staff-1.png",
+    "phone": "13800001111",
+    "skills": ["精剪", "烫发", "染发"],
+    "rating": 4.9,
+    "serviceCount": 520,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_001",
+    "name": "Kevin",
+    "title": "资深设计师",
+    "avatar": "/images/staff-2.png",
+    "phone": "13800001112",
+    "skills": ["精剪", "染发"],
+    "rating": 4.8,
+    "serviceCount": 380,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_001",
+    "name": "Eric",
+    "title": "设计师",
+    "avatar": "/images/staff-3.png",
+    "phone": "13800001113",
+    "skills": ["精剪"],
+    "rating": 4.7,
+    "serviceCount": 210,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "技师01号",
+    "title": "高级技师",
+    "avatar": "/images/staff-4.png",
+    "phone": "13800003331",
+    "skills": ["足底按摩", "全身SPA", "泰式按摩"],
+    "rating": 4.9,
+    "serviceCount": 890,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "技师08号",
+    "title": "资深技师",
+    "avatar": "/images/staff-5.png",
+    "phone": "13800003332",
+    "skills": ["足底按摩", "精油开背"],
+    "rating": 4.8,
+    "serviceCount": 650,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }
+  {
+    "merchantId": "merchant_id_003",
+    "name": "技师15号",
+    "title": "技师",
+    "avatar": "/images/staff-6.png",
+    "phone": "13800003333",
+    "skills": ["足底按摩"],
+    "rating": 4.6,
+    "serviceCount": 320,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }

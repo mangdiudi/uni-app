@@ -1,0 +1,68 @@
+{
+  "pages": [
+    { "path": "pages/splash/splash", "style": { "navigationBarTitleText": "Boke", "navigationStyle": "custom" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } },
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "Boke", "navigationStyle": "custom" } },
+    { "path": "pages/index/search/search", "style": { "navigationBarTitleText": "搜索商家" } },
+    { "path": "pages/profile/profile", "style": { "navigationBarTitleText": "个人中心" } },
+    { "path": "pages/friend/select-activity/select-activity", "style": { "navigationBarTitleText": "选择活动" } },
+    { "path": "pages/friend/fill-details/fill-details", "style": { "navigationBarTitleText": "填写详情" } },
+    { "path": "pages/friend/select-friends/select-friends", "style": { "navigationBarTitleText": "选择好友" } },
+    { "path": "pages/friend/booking-success/booking-success", "style": { "navigationBarTitleText": "预约成功" } },
+    { "path": "pages/merchant/select-type/select-type", "style": { "navigationBarTitleText": "选择类型" } },
+    { "path": "pages/merchant/merchant-list/merchant-list", "style": { "navigationBarTitleText": "商家列表" } },
+    { "path": "pages/merchant/booking-form/booking-form", "style": { "navigationBarTitleText": "预约" } },
+    { "path": "pages/merchant/booking-pending/booking-pending", "style": { "navigationBarTitleText": "预约状态", "navigationStyle": "custom" } },
+    { "path": "pages/merchant/entry/entry", "style": { "navigationBarTitleText": "商家入驻" } },
+    { "path": "pages/merchant-manage/manage-home/manage-home", "style": { "navigationBarTitleText": "店铺管理" } },
+    { "path": "pages/merchant-manage/info/info", "style": { "navigationBarTitleText": "店铺资料" } },
+    { "path": "pages/merchant-manage/booking-list/booking-list", "style": { "navigationBarTitleText": "预约列表" } },
+    { "path": "pages/merchant-manage/booking-confirm/booking-confirm", "style": { "navigationBarTitleText": "预约详情", "navigationStyle": "custom" } },
+    { "path": "pages/merchant-manage/services/services", "style": { "navigationBarTitleText": "服务项目" } },
+    { "path": "pages/merchant-manage/staff/staff", "style": { "navigationBarTitleText": "技师管理" } },
+    { "path": "pages/booking/my-bookings/my-bookings", "style": { "navigationBarTitleText": "我的预约" } },
+    { "path": "pages/messages/message-center/message-center", "style": { "navigationBarTitleText": "消息中心" } },
+        { "path": "pages/profile/profile-edit/profile-edit", "style": { "navigationBarTitleText": "编辑资料" } },
+        { "path": "pages/profile/friends/friends", "style": { "navigationBarTitleText": "好友管理" } },
+        { "path": "pages/profile/settings/settings", "style": { "navigationBarTitleText": "设置" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Boke",
+    "navigationBarBackgroundColor": "#5B7FFF",
+    "backgroundColor": "#F5F7FA",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#5B7FFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tab-home.png",
+        "selectedIconPath": "static/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/booking/my-bookings/my-bookings",
+        "text": "预约",
+        "iconPath": "static/tab-booking.png",
+        "selectedIconPath": "static/tab-booking-active.png"
+      },
+      {
+        "pagePath": "pages/messages/message-center/message-center",
+        "text": "消息",
+        "iconPath": "static/tab-message.png",
+        "selectedIconPath": "static/tab-message-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/tab-profile.png",
+        "selectedIconPath": "static/tab-profile-active.png"
+      }
+    ]
+  }
+}

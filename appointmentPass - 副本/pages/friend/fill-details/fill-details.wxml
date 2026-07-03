@@ -1,0 +1,145 @@
+<view class="page-container">
+  <!-- 步骤指示器 -->
+  <view class="steps">
+    <view class="step completed">
+      <view class="step-dot">
+        <text class="iconfont icon-check"></text>
+      </view>
+      <text class="step-text">选择活动</text>
+    </view>
+    <view class="step-line active"></view>
+    <view class="step active">
+      <view class="step-dot"></view>
+      <text class="step-text">填写详情</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step">
+      <view class="step-dot"></view>
+      <text class="step-text">选择好友</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step">
+      <view class="step-dot"></view>
+      <text class="step-text">完成</text>
+    </view>
+  </view>
+
+  <!-- 活动类型标签 -->
+  <view class="activity-tag animate-fadeIn">
+    <text class="iconfont icon-friend"></text>
+    <text>{{activity}}</text>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-section animate-fadeIn">
+    <!-- 活动名称 -->
+    <view class="form-item">
+      <text class="form-label">活动名称</text>
+      <input class="form-input"
+             placeholder="例如：周六聚餐"
+             value="{{formData.title}}"
+             bindinput="onInputChange"
+             data-field="title" />
+    </view>
+
+    <!-- 日期选择 -->
+    <view class="form-item">
+      <text class="form-label">选择日期</text>
+      <scroll-view scroll-x class="date-scroll">
+        <view class="date-list">
+          <view class="date-item {{formData.date === item.value ? 'selected' : ''}}"
+                wx:for="{{dateRange}}" wx:key="value"
+                bindtap="onSelectDate" data-value="{{item.value}}">
+            <text class="date-label">{{item.label}}</text>
+            <text class="date-value">{{item.date}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 时间选择 -->
+    <view class="form-item">
+      <text class="form-label">选择时间</text>
+      <scroll-view scroll-x class="time-scroll">
+        <view class="time-list">
+          <view class="time-item {{formData.time === item ? 'selected' : ''}}"
+                wx:for="{{timeSlots}}" wx:key="*this"
+                bindtap="onSelectTime" data-value="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 活动地点 -->
+    <view class="form-item">
+      <text class="form-label">活动地点</text>
+      <view class="location-input">
+        <text class="iconfont icon-location"></text>
+        <input class="form-input"
+               placeholder="选择或输入地点"
+               value="{{formData.location}}"
+               bindinput="onInputChange"
+               data-field="location" />
+      </view>
+    </view>
+
+    <!-- 费用模式 -->
+    <view class="form-item">
+      <text class="form-label">费用模式</text>
+      <view class="cost-options">
+        <view class="cost-item {{formData.costMode === item.value ? 'selected' : ''}}"
+              wx:for="{{costModes}}" wx:key="value"
+              bindtap="onSelectCostMode" data-value="{{item.value}}">
+          <text class="iconfont {{item.value === 'aa' ? 'icon-cost' : 'icon-gift'}}"></text>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 参与人数 -->
+    <view class="form-item">
+      <text class="form-label">参与人数</text>
+      <view class="counter">
+        <view class="counter-btn {{formData.maxParticipants <= 2 ? 'disabled' : ''}}"
+              bindtap="onParticipantsChange" data-type="subtract">
+          <text class="iconfont icon-minus"></text>
+        </view>
+        <text class="counter-value">{{formData.maxParticipants}}人</text>
+        <view class="counter-btn {{formData.maxParticipants >= 20 ? 'disabled' : ''}}"
+              bindtap="onParticipantsChange" data-type="add">
+          <text class="iconfont icon-plus"></text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提醒时间 -->
+    <view class="form-item">
+      <text class="form-label">提醒时间</text>
+      <picker bindchange="onSelectReminder" range="{{reminderOptions}}" range-key="label" value="{{formData.reminder}}">
+        <view class="picker-value">
+          <text>{{reminderOptions[formData.reminder / 15 || 2].label}}</text>
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea"
+                placeholder="添加备注信息（选填）"
+                value="{{formData.remark}}"
+                bindinput="onInputChange"
+                data-field="remark"
+                maxlength="200" />
+    </view>
+  </view>
+
+  <!-- 下一步按钮 -->
+  <view class="bottom-bar safe-area-bottom">
+    <button class="btn-primary" bindtap="onNext">
+      下一步 - 选择好友
+    </button>
+  </view>
+</view>

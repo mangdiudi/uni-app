@@ -1,0 +1,68 @@
+[
+  {
+    "_openid": "test_merchant_001",
+    "name": "Studio Hair 潮剪工作室",
+    "type": "理发店",
+    "typeId": "1",
+    "avatar": "/images/merchant-1.png",
+    "address": "朝阳区三里屯太古里北区B1层",
+    "phone": "010-12345678",
+    "businessHours": "10:00-22:00",
+    "weekDays": [1, 2, 3, 4, 5, 6, 0],
+    "timeSlotConfig": {
+      "interval": 30,
+      "maxPerSlot": 5
+    },
+    "timeSlots": ["10:00", "10:30", "11:00", "11:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
+    "tags": ["好评如潮", "回头客多"],
+    "rating": 4.9,
+    "reviewCount": 256,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z",
+    "updatedAt": "2026-05-01T10:00:00Z"
+  },
+  {
+    "_openid": "test_merchant_002",
+    "name": "海底捞火锅",
+    "type": "餐饮美食",
+    "typeId": "2",
+    "avatar": "/images/merchant-2.png",
+    "address": "朝阳区建国门外大街1号国贸商城B1层",
+    "phone": "010-87654321",
+    "businessHours": "11:00-次日07:00",
+    "weekDays": [1, 2, 3, 4, 5, 6, 0],
+    "timeSlotConfig": {
+      "interval": 30,
+      "maxPerSlot": 10
+    },
+    "timeSlots": ["11:00", "11:30", "12:00", "12:30", "13:00", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
+    "tags": ["服务至上", "排队热门"],
+    "rating": 4.8,
+    "reviewCount": 1024,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z",
+    "updatedAt": "2026-05-01T10:00:00Z"
+  },
+  {
+    "_openid": "test_merchant_003",
+    "name": "华夏良子足道",
+    "type": "足浴按摩",
+    "typeId": "3",
+    "avatar": "/images/merchant-3.png",
+    "address": "朝阳区东三环中路7号财富中心A座3层",
+    "phone": "010-11223344",
+    "businessHours": "10:00-次日02:00",
+    "weekDays": [1, 2, 3, 4, 5, 6, 0],
+    "timeSlotConfig": {
+      "interval": 60,
+      "maxPerSlot": 8
+    },
+    "timeSlots": ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00", "00:00", "01:00"],
+    "tags": ["环境优雅", "技师专业"],
+    "rating": 4.7,
+    "reviewCount": 512,
+    "status": "active",
+    "createdAt": "2026-05-01T10:00:00Z",
+    "updatedAt": "2026-05-01T10:00:00Z"
+  }
+]

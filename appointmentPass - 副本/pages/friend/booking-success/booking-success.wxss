@@ -1,0 +1,235 @@
+.page-container {
+  padding: 30rpx;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #5B7FFF 0%, #F5F7FA 300rpx);
+}
+
+/* 成功动画 */
+.success-animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx;
+  margin-bottom: 40rpx;
+}
+
+.success-circle {
+  width: 160rpx;
+  height: 160rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.15);
+  animation: successPulse 1s ease-out;
+}
+
+@keyframes successPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-icon {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #00B894 0%, #55EFC4 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: checkBounce 0.6s ease-out 0.3s both;
+}
+
+@keyframes checkBounce {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.success-icon .iconfont {
+  font-size: 48rpx;
+  color: #ffffff;
+}
+
+.success-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12rpx;
+}
+
+.success-desc {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 预约卡片 */
+.booking-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 32rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: #F8F9FB;
+  border-bottom: 1rpx solid #EEEEEE;
+}
+
+.activity-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(91, 127, 255, 0.1);
+  color: #5B7FFF;
+  padding: 8rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+}
+
+.activity-tag .iconfont {
+  font-size: 24rpx;
+}
+
+.booking-id {
+  font-size: 22rpx;
+  color: #999999;
+  font-family: monospace;
+}
+
+.card-content {
+  padding: 32rpx;
+}
+
+.booking-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 28rpx;
+  display: block;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-row .iconfont {
+  font-size: 32rpx;
+  color: #5B7FFF;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+}
+
+.info-text {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.card-footer {
+  padding: 20rpx 32rpx;
+  background: #F8F9FB;
+  border-top: 1rpx solid #EEEEEE;
+}
+
+.reminder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(253, 203, 110, 0.15);
+  color: #E17055;
+  padding: 10rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+}
+
+.reminder-badge .iconfont {
+  font-size: 24rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  height: 88rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  border: none;
+  font-size: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.action-btn .iconfont {
+  font-size: 32rpx;
+}
+
+.share-btn {
+  color: #07C160;
+}
+
+.share-btn .iconfont {
+  color: #07C160;
+}
+
+.copy-btn {
+  color: #5B7FFF;
+}
+
+.copy-btn .iconfont {
+  color: #5B7FFF;
+}
+
+/* 底部按钮 */
+.bottom-buttons {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 0;
+}
+
+.bottom-buttons .btn-secondary,
+.bottom-buttons .btn-primary {
+  flex: 1;
+  height: 96rpx;
+}

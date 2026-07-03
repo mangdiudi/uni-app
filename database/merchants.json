@@ -1,0 +1,82 @@
+
+  {
+    "name": "Studio Hair 潮剪工作室",
+    "type": "理发店",
+    "typeIcon": "icon-hair",
+    "avatar": "/images/merchant-1.png",
+    "rating": 4.9,
+    "reviewCount": 256,
+    "distance": "350m",
+    "price": "¥68起",
+    "tags": ["好评如潮", "回头客多"],
+    "address": "朝阳区三里屯太古里北区B1层",
+    "phone": "010-12345678",
+    "businessHours": "10:00-22:00",
+    "services": [
+      { "name": "精剪", "price": 68, "duration": 30 },
+      { "name": "烫发", "price": 288, "duration": 120 },
+      { "name": "染发", "price": 198, "duration": 90 },
+      { "name": "护理", "price": 128, "duration": 45 }
+    ],
+    "staff": [
+      { "name": "Tony", "title": "首席设计师", "rating": 4.9, "avatar": "/images/staff-1.png" },
+      { "name": "Kevin", "title": "资深设计师", "rating": 4.8, "avatar": "/images/staff-2.png" },
+      { "name": "Eric", "title": "设计师", "rating": 4.7, "avatar": "/images/staff-3.png" }
+    ],
+    "timeSlots": ["10:00", "10:30", "11:00", "11:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
+    "status": "active",
+    "createdAt": "2026-05-01 10:00:00",
+    "updatedAt": "2026-05-01 10:00:00"
+  }
+  {
+    "name": "海底捞火锅",
+    "type": "餐饮美食",
+    "typeIcon": "icon-food",
+    "avatar": "/images/merchant-2.png",
+    "rating": 4.8,
+    "reviewCount": 1024,
+    "distance": "800m",
+    "price": "¥120/人",
+    "tags": ["服务至上", "排队热门"],
+    "address": "朝阳区建国门外大街1号国贸商城B1层",
+    "phone": "010-87654321",
+    "businessHours": "11:00-次日07:00",
+    "services": [
+      { "name": "堂食", "price": 120, "duration": 90 },
+      { "name": "外带", "price": 100, "duration": 15 }
+    ],
+    "staff": [],
+    "timeSlots": ["11:00", "11:30", "12:00", "12:30", "13:00", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
+    "status": "active",
+    "createdAt": "2026-05-01 10:00:00",
+    "updatedAt": "2026-05-01 10:00:00"
+  }
+  {
+    "name": "华夏良子足道",
+    "type": "足浴按摩",
+    "typeIcon": "icon-massage",
+    "avatar": "/images/merchant-3.png",
+    "rating": 4.7,
+    "reviewCount": 512,
+    "distance": "1.2km",
+    "price": "¥128起",
+    "tags": ["环境优雅", "技师专业"],
+    "address": "朝阳区东三环中路7号财富中心A座3层",
+    "phone": "010-11223344",
+    "businessHours": "10:00-次日02:00",
+    "services": [
+      { "name": "足底按摩", "price": 128, "duration": 60 },
+      { "name": "全身SPA", "price": 298, "duration": 90 },
+      { "name": "泰式按摩", "price": 258, "duration": 75 },
+      { "name": "精油开背", "price": 198, "duration": 60 }
+    ],
+    "staff": [
+      { "name": "技师01号", "title": "高级技师", "rating": 4.9, "avatar": "/images/staff-4.png" },
+      { "name": "技师08号", "title": "资深技师", "rating": 4.8, "avatar": "/images/staff-5.png" },
+      { "name": "技师15号", "title": "技师", "rating": 4.6, "avatar": "/images/staff-6.png" }
+    ],
+    "timeSlots": ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00", "00:00", "01:00"],
+    "status": "active",
+    "createdAt": "2026-05-01 10:00:00",
+    "updatedAt": "2026-05-01 10:00:00"
+  }

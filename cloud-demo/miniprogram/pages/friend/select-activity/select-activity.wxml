@@ -1,0 +1,53 @@
+<view class="page-container">
+  <!-- 步骤指示器 -->
+  <view class="steps">
+    <view class="step active">
+      <view class="step-dot"></view>
+      <text class="step-text">选择活动</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step">
+      <view class="step-dot"></view>
+      <text class="step-text">填写详情</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step">
+      <view class="step-dot"></view>
+      <text class="step-text">选择好友</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step">
+      <view class="step-dot"></view>
+      <text class="step-text">完成</text>
+    </view>
+  </view>
+
+  <!-- 活动类型网格 -->
+  <view class="activity-grid animate-fadeIn">
+    <view class="activity-item {{selectedType.id === item.id ? 'selected' : ''}}"
+          wx:for="{{activityTypes}}" wx:key="id"
+          bindtap="onSelectType" data-id="{{item.id}}" data-name="{{item.name}}">
+      <view class="activity-icon" style="background-color: {{item.color}}20;">
+        <text class="iconfont {{item.icon}}" style="color: {{item.color}};"></text>
+      </view>
+      <text class="activity-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 自定义活动输入 -->
+  <view class="custom-section animate-fadeIn" wx:if="{{selectedType.id === 8}}">
+    <text class="section-title">自定义活动名称</text>
+    <input class="custom-input"
+           placeholder="请输入活动名称"
+           value="{{customActivity}}"
+           bindinput="onCustomInput"
+           maxlength="20" />
+  </view>
+
+  <!-- 确认按钮 -->
+  <view class="bottom-bar safe-area-bottom">
+    <button class="btn-primary" bindtap="onConfirm">
+      下一步
+    </button>
+  </view>
+</view>

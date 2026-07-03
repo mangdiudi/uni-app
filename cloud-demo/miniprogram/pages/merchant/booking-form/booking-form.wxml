@@ -1,0 +1,129 @@
+<view class="page-container">
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading && merchant}}">
+  <!-- 商家信息 -->
+  <view class="merchant-card animate-fadeIn" wx:if="{{merchant}}">
+    <view class="merchant-avatar">
+      <image src="{{merchant.logo || '/images/avatar-default.png'}}" mode="aspectFill"></image>
+    </view>
+    <view class="merchant-info">
+      <text class="merchant-name">{{merchant.name}}</text>
+      <view class="merchant-meta">
+        <text class="rating">
+          <text class="iconfont icon-star"></text>
+          {{merchant.rating || '暂无评分'}}
+        </text>
+        <text class="review-count">{{merchant.reviewCount || 0}}条评价</text>
+      </view>
+      <view class="merchant-tags" wx:if="{{merchant.serviceTags.length > 0}}">
+        <text class="tag" wx:for="{{merchant.serviceTags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务项目选择 -->
+  <view class="section animate-fadeIn" wx:if="{{services.length > 0}}">
+    <text class="section-title">选择服务</text>
+    <view class="service-list">
+      <view class="service-item {{selectedService._id === item._id ? 'selected' : ''}}"
+            wx:for="{{services}}" wx:key="_id"
+            bindtap="onSelectService" data-id="{{item._id}}">
+        <view class="service-info">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-duration" wx:if="{{item.duration}}">约{{item.duration}}分钟</text>
+        </view>
+        <text class="service-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务人员选择 -->
+  <view class="section animate-fadeIn" wx:if="{{staffList.length > 0}}">
+    <text class="section-title">选择服务人员</text>
+    <view class="staff-list">
+      <view class="staff-item {{selectedStaff._id === item._id ? 'selected' : ''}}"
+            wx:for="{{staffList}}" wx:key="_id"
+            bindtap="onSelectStaff" data-id="{{item._id}}">
+        <view class="staff-avatar">
+          <image src="{{item.image || '/images/avatar-default.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="staff-info">
+          <text class="staff-name">{{item.name}}</text>
+          <text class="staff-title">{{item.title}}</text>
+          <view class="staff-rating">
+            <text class="iconfont icon-star"></text>
+            {{item.rating}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="section animate-fadeIn">
+    <text class="section-title">选择日期</text>
+    <scroll-view scroll-x class="date-scroll">
+      <view class="date-list">
+        <view class="date-item {{selectedDate === item.value ? 'selected' : ''}}"
+              wx:for="{{dateRange}}" wx:key="value"
+              bindtap="onSelectDate" data-value="{{item.value}}">
+          <text class="date-label">{{item.label}}</text>
+          <text class="date-value">{{item.date}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 时间选择 -->
+  <view class="section animate-fadeIn">
+    <text class="section-title">选择时间</text>
+    <scroll-view scroll-x class="time-scroll">
+      <view class="time-list">
+        <view class="time-item {{selectedTime === item ? 'selected' : ''}}"
+              wx:for="{{timeSlots}}" wx:key="*this"
+              bindtap="onSelectTime" data-value="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 联系电话 -->
+  <view class="section animate-fadeIn">
+    <text class="section-title">联系电话</text>
+    <input class="form-input"
+           placeholder="请输入您的联系电话"
+           type="number"
+           value="{{formData.phone}}"
+           bindinput="onInputChange"
+           data-field="phone" />
+  </view>
+
+  <!-- 备注 -->
+  <view class="section animate-fadeIn">
+    <text class="section-title">备注（选填）</text>
+    <textarea class="form-textarea"
+              placeholder="添加备注信息"
+              value="{{formData.remark}}"
+              bindinput="onInputChange"
+              data-field="remark"
+              maxlength="200" />
+  </view>
+
+  <!-- 底部提交 -->
+  <view class="bottom-bar safe-area-bottom">
+    <view class="price-info">
+      <text class="price-label">合计：</text>
+      <text class="price-value">¥{{totalPrice}}</text>
+    </view>
+    <button class="submit-btn" bindtap="onSubmit">
+      提交预约
+    </button>
+  </view>
+  </block>
+</view>

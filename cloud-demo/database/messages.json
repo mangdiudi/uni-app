@@ -1,0 +1,46 @@
+
+  {
+    "_openid": "merchant_openid_001",
+    "type": "booking",
+    "title": "新预约提醒",
+    "content": "您有一个新的预约，请及时处理",
+    "isRead": false,
+    "relatedId": "75bfc3166a056841000299fa3f8fa4f8",
+    "createdAt": "2026-05-11T09:20:00Z"
+  }
+  {
+    "_openid": "user_openid_001",
+    "type": "booking",
+    "title": "预约确认",
+    "content": "您预约的\"Studio Hair 潮剪工作室\"已被商家确认",
+    "isRead": true,
+    "relatedId": "75bfc3166a056841000299fa3f8fa4f8",
+    "createdAt": "2026-05-11T10:00:00Z"
+  }
+  {
+    "_openid": "user_openid_002",
+    "type": "booking",
+    "title": "预约提醒",
+    "content": "您明天20:00在\"华夏良子足道\"有一个预约",
+    "isRead": false,
+    "relatedId": "78167c7f6a05660d0e8057ae4dbae751",
+    "createdAt": "2026-05-13T09:00:00Z"
+  }
+  {
+    "_openid": "user_openid_003",
+    "type": "booking",
+    "title": "预约确认",
+    "content": "您预约的\"Studio Hair 潮剪工作室\"已被商家确认",
+    "isRead": false,
+    "relatedId": "75bfc3166a056841000299fa3f8fa4f8",
+    "createdAt": "2026-05-13T10:00:00Z"
+  }
+  {
+    "_openid": "user_openid_001",
+    "type": "system",
+    "title": "系统通知",
+    "content": "欢迎使用云预约小程序，享受便捷的预约服务！",
+    "isRead": true,
+    "relatedId": "",
+    "createdAt": "2026-05-01T10:00:00Z"
+  }

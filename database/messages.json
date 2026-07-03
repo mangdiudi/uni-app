@@ -1,0 +1,33 @@
+
+  {
+    "type": "booking",
+    "title": "预约确认",
+    "content": "您预约的 Studio Hair 潮剪工作室 已被商家确认",
+    "isRead": false,
+    "createdAt": "2026-05-12 08:30:00",
+    "updatedAt": "2026-05-12 08:30:00"
+  }
+  {
+    "type": "friend",
+    "title": "好友邀请",
+    "content": "小明邀请你参加 周六露营活动",
+    "isRead": false,
+    "createdAt": "2026-05-11 20:00:00",
+    "updatedAt": "2026-05-11 20:00:00"
+  }
+  {
+    "type": "system",
+    "title": "系统通知",
+    "content": "您的账户已完成实名认证",
+    "isRead": true,
+    "createdAt": "2026-05-11 15:00:00",
+    "updatedAt": "2026-05-12 09:00:00"
+  }
+  {
+    "type": "booking",
+    "title": "预约提醒",
+    "content": "您明天14:30在 Studio Hair 潮剪工作室 有一个预约",
+    "isRead": true,
+    "createdAt": "2026-05-10 09:00:00",
+    "updatedAt": "2026-05-11 10:00:00"
+  }

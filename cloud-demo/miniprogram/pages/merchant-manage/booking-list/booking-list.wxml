@@ -1,0 +1,56 @@
+<view class="page-container">
+  <!-- 状态筛选 -->
+  <view class="filter-bar animate-fadeIn">
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-list">
+        <view class="filter-item {{statusFilter === item.value ? 'active' : ''}}"
+              wx:for="{{statusOptions}}" wx:key="value"
+              bindtap="onFilterChange" data-value="{{item.value}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="booking-list animate-fadeIn">
+    <view class="booking-item" wx:for="{{filteredBookings}}" wx:key="_id"
+          bindtap="viewDetail" data-id="{{item._id}}">
+      <view class="booking-avatar">
+        <view class="avatar-placeholder">
+          <text class="iconfont {{item.type === 'friend' ? 'icon-friend' : 'icon-user'}}"></text>
+        </view>
+      </view>
+      <view class="booking-info">
+        <view class="booking-header">
+          <text class="booking-title">{{item.title || item.merchantName}}</text>
+          <view class="status-tag {{item.status}}">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+        <view class="booking-detail">
+          <text class="detail-text" wx:if="{{item.activityType}}">{{item.activityType}}</text>
+          <text class="detail-text" wx:if="{{item.serviceName}}">{{item.serviceName}}</text>
+        </view>
+        <view class="booking-meta">
+          <text class="iconfont icon-calendar"></text>
+          <text>{{item.date}} {{item.time}}</text>
+        </view>
+      </view>
+      <view class="booking-actions" wx:if="{{item.status === 'pending'}}">
+        <view class="confirm-btn" catchtap="onConfirmBooking" data-id="{{item._id}}">
+          <text class="iconfont icon-check"></text>
+        </view>
+        <view class="reject-btn" catchtap="onRejectBooking" data-id="{{item._id}}">
+          <text class="iconfont icon-close"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredBookings.length === 0}}">
+    <text class="iconfont icon-booking"></text>
+    <text class="empty-text">暂无预约记录</text>
+  </view>
+</view>

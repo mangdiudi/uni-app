@@ -1,0 +1,121 @@
+
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "精剪",
+    "image": "/images/service-1.png",
+    "price": 68,
+    "duration": 30,
+    "description": "资深设计师一对一精剪，根据脸型设计专属发型",
+    "status": "active",
+    "sort": 1,
+    "createdAt": "2026-04-20T09:30:00Z",
+    "updatedAt": "2026-04-20T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "烫发",
+    "image": "/images/service-2.png",
+    "price": 288,
+    "duration": 120,
+    "description": "韩式纹理烫、空气烫等多种烫发方式可选",
+    "status": "active",
+    "sort": 2,
+    "createdAt": "2026-04-20T09:30:00Z",
+    "updatedAt": "2026-04-20T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "染发",
+    "image": "/images/service-3.png",
+    "price": 198,
+    "duration": 90,
+    "description": "进口染剂，色彩持久，不伤发质",
+    "status": "active",
+    "sort": 3,
+    "createdAt": "2026-04-20T09:30:00Z",
+    "updatedAt": "2026-04-20T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ac30500270",
+    "name": "头皮护理",
+    "image": "",
+    "price": 128,
+    "duration": 45,
+    "description": "深层清洁头皮，滋养发根，改善头皮环境",
+    "status": "active",
+    "sort": 4,
+    "createdAt": "2026-04-20T09:30:00Z",
+    "updatedAt": "2026-04-20T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ad5374cb42",
+    "name": "堂食",
+    "image": "",
+    "price": 120,
+    "duration": 90,
+    "description": "到店享用，多种锅底和菜品可选",
+    "status": "active",
+    "sort": 1,
+    "createdAt": "2026-04-21T09:30:00Z",
+    "updatedAt": "2026-04-21T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ad5374cb42",
+    "name": "外带",
+    "image": "",
+    "price": 100,
+    "duration": 15,
+    "description": "火锅外带套餐，美味带回家",
+    "status": "active",
+    "sort": 2,
+    "createdAt": "2026-04-21T09:30:00Z",
+    "updatedAt": "2026-04-21T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "足底按摩",
+    "image": "",
+    "price": 128,
+    "duration": 60,
+    "description": "专业足底按摩，缓解疲劳，促进血液循环",
+    "status": "active",
+    "sort": 1,
+    "createdAt": "2026-04-22T09:30:00Z",
+    "updatedAt": "2026-04-22T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "全身SPA",
+    "image": "",
+    "price": 298,
+    "duration": 90,
+    "description": "全身精油SPA，放松身心，焕发活力",
+    "status": "active",
+    "sort": 2,
+    "createdAt": "2026-04-22T09:30:00Z",
+    "updatedAt": "2026-04-22T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "泰式按摩",
+    "image": "",
+    "price": 258,
+    "duration": 75,
+    "description": "正宗泰式按摩，拉伸筋骨，疏通经络",
+    "status": "active",
+    "sort": 3,
+    "createdAt": "2026-04-22T09:30:00Z",
+    "updatedAt": "2026-04-22T09:30:00Z"
+  }
+  {
+    "merchantId": "78167c7f6a05660d0e8057ae4dbae751",
+    "name": "精油开背",
+    "image": "",
+    "price": 198,
+    "duration": 60,
+    "description": "精油开背按摩，舒缓肩颈疲劳",
+    "status": "active",
+    "sort": 4,
+    "createdAt": "2026-04-22T09:30:00Z",
+    "updatedAt": "2026-04-22T09:30:00Z"
+  }
