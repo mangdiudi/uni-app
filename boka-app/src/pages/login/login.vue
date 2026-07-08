@@ -16,7 +16,7 @@
         <view class="avatar-btn" @click="onChooseAvatar">
           <image class="avatar-image" :src="avatarUrl || '/static/avatar-default.png'" mode="aspectFill" />
           <view class="avatar-mask">
-            <text class="iconfont">📷</text>
+            <image src="/static/icons/icon-camera.svg" class="camera-icon" mode="aspectFit" />
           </view>
         </view>
         <text class="avatar-hint">点击选择头像（可选）</text>
@@ -30,12 +30,14 @@
 
       <!-- 微信一键登录 -->
       <button class="wx-login-btn" @click="onWxLogin" :loading="loading">
-        <text class="btn-text">💬 微信一键登录</text>
+        <image src="/static/icons/icon-wechat.svg" class="login-btn-icon" mode="aspectFit" />
+        <text class="btn-text">微信一键登录</text>
       </button>
 
       <!-- 手机号登录 -->
       <button class="phone-login-btn" @click="onPhoneLogin">
-        <text class="btn-text">📱 手机号登录</text>
+        <image src="/static/icons/icon-phone.svg" class="login-btn-icon" mode="aspectFit" />
+        <text class="btn-text">手机号登录</text>
       </button>
 
       <!-- 协议勾选 -->
@@ -51,7 +53,7 @@
     </view>
 
     <!-- 底部商家入驻 -->
-    <view class="footer-section animate-fadeIn">
+    <view class="footer-section animate-fadeIn" v-if="merchantEnabled">
       <view class="divider-line">
         <view class="line"></view>
         <text class="divider-text">我是商家</text>
@@ -59,7 +61,7 @@
       </view>
       <view class="merchant-entry" @click="goMerchantEntry">
         <text class="entry-text">商家入驻</text>
-        <text class="iconfont">›</text>
+        <view class="chevron-right"></view>
       </view>
     </view>
   </view>
@@ -67,6 +69,7 @@
 
 <script>
 import { useUserStore } from '../../stores/user'
+import { useFeatureStore } from '../../stores/features'
 import { wxLogin, updateUserInfo, uploadFile } from '../../utils/request'
 
 export default {
@@ -76,6 +79,12 @@ export default {
       avatarUrl: '',
       nickName: '',
       isAgreed: false
+    }
+  },
+  computed: {
+    merchantEnabled() {
+      const featureStore = useFeatureStore()
+      return featureStore.merchantEnabled
     }
   },
   methods: {
@@ -234,6 +243,8 @@ export default {
   background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center;
 }
 .avatar-hint { font-size: 24rpx; color: #999999; margin-top: 16rpx; }
+.camera-icon { width: 28rpx; height: 28rpx; }
+.login-btn-icon { width: 36rpx; height: 36rpx; flex-shrink: 0; }
 .nickname-section {
   display: flex; align-items: center; background: #ffffff; border-radius: 50rpx;
   padding: 0 32rpx; height: 100rpx; margin-bottom: 30rpx; border: 2rpx solid #E8E8E8;
@@ -241,14 +252,14 @@ export default {
 .nickname-section .label { font-size: 30rpx; color: #333333; margin-right: 24rpx; white-space: nowrap; }
 .nickname-input { flex: 1; font-size: 30rpx; color: #333333; }
 .wx-login-btn {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 100rpx;
+  display: flex; align-items: center; justify-content: center; gap: 12rpx; width: 100%; height: 100rpx;
   background: linear-gradient(135deg, #07C160 0%, #06AD56 100%); border-radius: 50rpx;
   border: none; margin-bottom: 30rpx; box-shadow: 0 8rpx 30rpx rgba(7, 193, 96, 0.35);
 }
 .wx-login-btn:active { transform: scale(0.98); }
 .wx-login-btn .btn-text { font-size: 32rpx; font-weight: 600; color: #ffffff; }
 .phone-login-btn {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 100rpx;
+  display: flex; align-items: center; justify-content: center; gap: 12rpx; width: 100%; height: 100rpx;
   background: #ffffff; border: 2rpx solid #5B7FFF; border-radius: 50rpx; margin-bottom: 40rpx;
 }
 .phone-login-btn .btn-text { font-size: 32rpx; font-weight: 600; color: #5B7FFF; }

@@ -17,7 +17,7 @@
             v-for="item in activityTypes" :key="item.id"
             @click="onSelectType(item)">
         <view class="activity-icon" :style="{ backgroundColor: item.color + '20' }">
-          <text :style="{ color: item.color, fontSize: '44rpx' }">{{ item.icon }}</text>
+          <image :src="item.icon" mode="aspectFit" class="activity-icon-img"></image>
         </view>
         <text class="activity-name">{{ item.name }}</text>
       </view>
@@ -76,10 +76,11 @@ export default {
 .step-text { font-size: 22rpx; color: #999; }
 .step.active .step-text { color: #5B7FFF; font-weight: 500; }
 .step-line { width: 60rpx; height: 4rpx; background: #D0D0D0; margin: 0 8rpx; margin-bottom: 32rpx; }
-.activity-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24rpx; margin-bottom: 40rpx; }
+.activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24rpx; margin-bottom: 40rpx; }
 .activity-item { display: flex; flex-direction: column; align-items: center; padding: 28rpx 16rpx; background: #fff; border-radius: 20rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .activity-item.selected { background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); box-shadow: 0 8rpx 24rpx rgba(91,127,255,0.4); }
 .activity-icon { width: 88rpx; height: 88rpx; display: flex; align-items: center; justify-content: center; border-radius: 24rpx; margin-bottom: 12rpx; }
+.activity-icon-img { width: 44rpx; height: 44rpx; }
 .activity-item.selected .activity-icon { background: rgba(255,255,255,0.2); }
 .activity-name { font-size: 24rpx; color: #333; }
 .activity-item.selected .activity-name { color: #fff; font-weight: 500; }
@@ -87,5 +88,4 @@ export default {
 .section-title { font-size: 28rpx; font-weight: 500; color: #333; margin-bottom: 20rpx; display: block; }
 .custom-input { width: 100%; height: 88rpx; background: #F8F9FB; border-radius: 16rpx; padding: 0 24rpx; font-size: 28rpx; box-sizing: border-box; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 24rpx 30rpx; background: #fff; box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05); }
-.btn-primary { width: 100%; height: 96rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 48rpx; font-size: 32rpx; font-weight: 600; }
 </style>

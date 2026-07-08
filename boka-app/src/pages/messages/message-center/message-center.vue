@@ -19,7 +19,8 @@
     <view class="action-bar animate-fadeIn" v-if="!loading && filteredMessages.length > 0">
       <text class="message-count">共{{ filteredMessages.length }}条消息</text>
       <view class="action-btn" @click="markAllRead">
-        <text>✅ 全部已读</text>
+        <image src="/static/icons/icon-check-circle.svg" mode="aspectFit" class="action-icon-img"></image>
+        <text>全部已读</text>
       </view>
     </view>
 
@@ -30,7 +31,7 @@
             @click="viewMessage(item)">
         <view class="message-icon">
           <view :class="['icon-circle', item.type]">
-            <text>{{ item.type === 'booking' ? '📅' : item.type === 'friend' ? '👥' : '🔔' }}</text>
+            <image :src="item.type === 'booking' ? '/static/icons/icon-calendar.svg' : item.type === 'friend' ? '/static/icons/icon-friends.svg' : '/static/icons/icon-bell.svg'" mode="aspectFit" class="icon-type-img"></image>
           </view>
           <view class="unread-dot" v-if="!item.isRead"></view>
         </view>
@@ -46,13 +47,13 @@
 
     <!-- 空状态 -->
     <view class="empty-state" v-if="!loading && filteredMessages.length === 0 && !loadError">
-      <text class="empty-icon">📭</text>
+      <image src="/static/icons/icon-inbox.svg" mode="aspectFit" class="empty-icon-img"></image>
       <text class="empty-text">暂无消息</text>
     </view>
 
     <!-- 网络错误重试 -->
     <view class="error-state" v-if="loadError">
-      <text class="error-icon">⚠️</text>
+      <image src="/static/icons/icon-warning.svg" mode="aspectFit" class="error-icon-img"></image>
       <text class="error-text">网络加载失败</text>
       <view class="retry-btn" @click="loadMessages"><text>点击重试</text></view>
     </view>
@@ -147,11 +148,13 @@ export default {
 .action-bar { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 30rpx; }
 .message-count { font-size: 24rpx; color: #999; }
 .action-btn { display: flex; align-items: center; gap: 8rpx; font-size: 24rpx; color: #5B7FFF; }
+.action-icon-img { width: 28rpx; height: 28rpx; }
 .message-list { padding: 0 30rpx; }
 .message-item { display: flex; padding: 28rpx 0; border-bottom: 1rpx solid #F5F5F5; }
 .message-item.unread { background-color: rgba(91,127,255,0.02); }
 .message-icon { position: relative; margin-right: 20rpx; }
 .icon-circle { width: 80rpx; height: 80rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36rpx; }
+.icon-type-img { width: 36rpx; height: 36rpx; }
 .icon-circle.booking { background: rgba(253,203,110,0.15); }
 .icon-circle.friend { background: rgba(91,127,255,0.15); }
 .icon-circle.system { background: rgba(153,153,153,0.15); }
@@ -163,12 +166,12 @@ export default {
 .message-time { font-size: 22rpx; color: #CCC; }
 .message-desc { font-size: 26rpx; color: #999; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 160rpx 0; }
-.empty-icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.empty-icon-img { width: 120rpx; height: 120rpx; margin-bottom: 24rpx; }
 .empty-text { font-size: 28rpx; color: #999; }
 .loading-state { display: flex; align-items: center; justify-content: center; padding: 160rpx 0; }
 .loading-text { font-size: 28rpx; color: #999; }
 .error-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 160rpx 0; }
-.error-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.error-icon-img { width: 80rpx; height: 80rpx; margin-bottom: 16rpx; }
 .error-text { font-size: 28rpx; color: #999; margin-bottom: 24rpx; }
 .retry-btn { padding: 16rpx 48rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 40rpx; }
 .retry-btn text { color: #fff; font-size: 28rpx; }

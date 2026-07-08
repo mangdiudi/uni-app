@@ -28,7 +28,7 @@
             <text class="tag" v-for="tag in item.serviceTags" :key="tag">{{ tag }}</text>
           </view>
           <view class="merchant-address" v-if="item.address">
-            <text>📍 {{ item.address }}</text>
+            <image src="/static/icons/icon-location.svg" class="addr-icon" mode="aspectFit" /><text>{{ item.address }}</text>
           </view>
         </view>
       </view>
@@ -111,5 +111,6 @@ export default {
 .review-count { font-size: 24rpx; color: #999; }
 .merchant-tags { display: flex; gap: 8rpx; margin-bottom: 12rpx; flex-wrap: wrap; }
 .tag { font-size: 22rpx; padding: 6rpx 16rpx; background: rgba(91,127,255,0.1); color: #5B7FFF; border-radius: 8rpx; }
-.merchant-address { font-size: 24rpx; color: #999; }
+.merchant-address { display: flex; align-items: center; gap: 8rpx; font-size: 24rpx; color: #999; }
+.addr-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; }
 </style>

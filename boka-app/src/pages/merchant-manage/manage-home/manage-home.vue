@@ -25,12 +25,12 @@
     <!-- 快捷操作 -->
     <view class="quick-actions animate-fadeIn">
       <view class="action-item" @click="goBookingConfirm">
-        <view class="action-icon pending"><text>⏳</text></view>
+        <view class="action-icon pending"><image src="/static/icons/icon-clock.svg" class="action-icon-img" mode="aspectFit" /></view>
         <text class="action-text">待确认预约</text>
         <view class="badge" v-if="stats.pending > 0"><text>{{ stats.pending }}</text></view>
       </view>
       <view class="action-item" @click="goBookingList">
-        <view class="action-icon"><text>📋</text></view>
+        <view class="action-icon"><image src="/static/icons/icon-clipboard.svg" class="action-icon-img" mode="aspectFit" /></view>
         <text class="action-text">全部预约</text>
       </view>
     </view>
@@ -40,19 +40,19 @@
       <view class="section-header"><text class="section-title">店铺管理</text></view>
       <view class="manage-grid">
         <view class="manage-item" @click="goMerchantInfo">
-          <view class="manage-icon"><text>🏪</text></view>
+          <view class="manage-icon"><image src="/static/icons/icon-store.svg" class="manage-icon-img" mode="aspectFit" /></view>
           <text class="manage-text">店铺资料</text>
         </view>
         <view class="manage-item" @click="goServices">
-          <view class="manage-icon"><text>🛎️</text></view>
+          <view class="manage-icon"><image src="/static/icons/icon-bell.svg" class="manage-icon-img" mode="aspectFit" /></view>
           <text class="manage-text">服务项目</text>
         </view>
         <view class="manage-item" @click="goStaff">
-          <view class="manage-icon"><text>👥</text></view>
+          <view class="manage-icon"><image src="/static/icons/icon-friends.svg" class="manage-icon-img" mode="aspectFit" /></view>
           <text class="manage-text">技师管理</text>
         </view>
         <view class="manage-item">
-          <view class="manage-icon"><text>📊</text></view>
+          <view class="manage-icon"><image src="/static/icons/icon-chart.svg" class="manage-icon-img" mode="aspectFit" /></view>
           <text class="manage-text">数据统计</text>
         </view>
       </view>
@@ -67,14 +67,14 @@
       <view class="booking-list" v-if="todayBookings.length > 0">
         <view class="booking-item" v-for="item in todayBookings" :key="item._id" @click="viewDetail(item._id)">
           <view class="booking-avatar">
-            <view class="avatar-placeholder"><text>{{ item.type === 'friend' ? '👥' : '👤' }}</text></view>
+            <view class="avatar-placeholder"></view>
           </view>
           <view class="booking-info">
             <view class="booking-header">
               <text class="booking-title">{{ item.title || item.merchantName }}</text>
               <view :class="['status-tag', item.status]"><text>{{ item.statusText }}</text></view>
             </view>
-            <view class="booking-meta"><text>📅 {{ item.date }} {{ item.time }}</text></view>
+            <view class="booking-meta"><image src="/static/icons/icon-calendar.svg" class="meta-icon" mode="aspectFit" /><text>{{ item.date }} {{ item.time }}</text></view>
           </view>
           <view class="booking-actions" v-if="item.status === 'pending'">
             <view class="confirm-btn" @click.stop="onConfirmBooking(item._id)"><text>✓</text></view>
@@ -159,7 +159,8 @@ export default {
 .stat-label { font-size: 24rpx; color: rgba(255,255,255,0.9); }
 .quick-actions { display: flex; gap: 24rpx; margin-bottom: 40rpx; }
 .action-item { flex: 1; display: flex; align-items: center; padding: 28rpx 24rpx; background: #fff; border-radius: 20rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); position: relative; }
-.action-icon { width: 80rpx; height: 80rpx; display: flex; align-items: center; justify-content: center; background: rgba(91,127,255,0.1); border-radius: 20rpx; margin-right: 20rpx; font-size: 36rpx; }
+.action-icon { width: 80rpx; height: 80rpx; display: flex; align-items: center; justify-content: center; background: rgba(91,127,255,0.1); border-radius: 20rpx; margin-right: 20rpx; }
+.action-icon-img { width: 40rpx; height: 40rpx; }
 .action-icon.pending { background: rgba(253,203,110,0.15); }
 .action-text { font-size: 28rpx; color: #333; font-weight: 500; }
 .badge { position: absolute; top: 16rpx; right: 16rpx; min-width: 36rpx; height: 36rpx; background: #FF6B6B; border-radius: 18rpx; display: flex; align-items: center; justify-content: center; padding: 0 10rpx; }
@@ -167,7 +168,8 @@ export default {
 .manage-section { background: #fff; border-radius: 20rpx; padding: 24rpx; margin-bottom: 32rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .manage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24rpx; }
 .manage-item { display: flex; flex-direction: column; align-items: center; padding: 20rpx 0; }
-.manage-icon { width: 88rpx; height: 88rpx; background: linear-gradient(135deg, rgba(91,127,255,0.1) 0%, rgba(124,92,252,0.1) 100%); border-radius: 24rpx; display: flex; align-items: center; justify-content: center; margin-bottom: 12rpx; font-size: 40rpx; }
+.manage-icon { width: 88rpx; height: 88rpx; background: linear-gradient(135deg, rgba(91,127,255,0.1) 0%, rgba(124,92,252,0.1) 100%); border-radius: 24rpx; display: flex; align-items: center; justify-content: center; margin-bottom: 12rpx; }
+.manage-icon-img { width: 44rpx; height: 44rpx; }
 .manage-text { font-size: 24rpx; color: #333; }
 .section { margin-bottom: 32rpx; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24rpx; }
@@ -175,14 +177,15 @@ export default {
 .section-more { font-size: 26rpx; color: #5B7FFF; }
 .booking-list { display: flex; flex-direction: column; gap: 16rpx; }
 .booking-item { display: flex; align-items: center; background: #fff; border-radius: 20rpx; padding: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
-.avatar-placeholder { width: 80rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36rpx; }
+.avatar-placeholder { width: 80rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 50%; }
 .booking-info { flex: 1; }
 .booking-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8rpx; }
 .booking-title { font-size: 28rpx; font-weight: 500; color: #333; }
 .status-tag { padding: 6rpx 16rpx; border-radius: 12rpx; font-size: 22rpx; }
 .status-tag.pending { background: rgba(253,203,110,0.15); color: #E17055; }
 .status-tag.confirmed { background: rgba(0,184,148,0.15); color: #00B894; }
-.booking-meta { font-size: 24rpx; color: #999; }
+.booking-meta { display: flex; align-items: center; gap: 8rpx; font-size: 24rpx; color: #999; }
+.meta-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; }
 .booking-actions { display: flex; gap: 12rpx; margin-left: 16rpx; }
 .confirm-btn, .reject-btn { width: 64rpx; height: 64rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28rpx; }
 .confirm-btn { background: rgba(0,184,148,0.1); color: #00B894; }

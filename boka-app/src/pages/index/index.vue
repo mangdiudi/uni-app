@@ -5,7 +5,7 @@
       <view class="nav-content">
         <view class="greeting">
           <text class="nav-title">Boka</text>
-          <text class="nav-subtitle">发现美好，预约从这里开始</text>
+          <text class="nav-subtitle">约好友，玩起来</text>
         </view>
         <view class="nav-icons">
           <view class="notify-btn" @click="goMessageCenter">
@@ -19,7 +19,7 @@
     <view class="search-box">
       <view class="search-input" @click="onSearch">
         <image class="search-icon" src="/static/搜索.png" mode="aspectFit"></image>
-        <text class="search-placeholder">搜索商家、活动、好友...</text>
+        <text class="search-placeholder">搜索活动、好友...</text>
       </view>
       <view class="search-btn" @click="onSearch">
         <text>搜索</text>
@@ -31,8 +31,8 @@
       <image class="banner-bg-img" src="/static/banner.png" mode="widthFix"></image>
       <view class="banner-content">
         <view class="banner-text">
-          <text class="banner-title">发现周边好服务</text>
-          <text class="banner-desc">预约服务，享受美好生活</text>
+          <text class="banner-title">约上好友，一起出发</text>
+          <text class="banner-desc">发起活动，邀请好友参加</text>
           <view class="banner-btn" @click="merchantEnabled ? viewAllMerchants() : goFriendBooking()">
             <text>{{ merchantEnabled ? '立即探索' : '约起来' }}</text>
           </view>
@@ -48,7 +48,7 @@
             <image class="card-icon-img friend-icon" src="/static/homeIcon.png"></image>
           </view>
           <view class="card-arrow friend-arrow">
-            <text class="arrow-text">›</text>
+            <view class="chevron-right" style="border-color: #fff; width: 12rpx; height: 12rpx;"></view>
           </view>
         </view>
         <view class="card-text">
@@ -57,13 +57,13 @@
         </view>
       </view>
 
-      <view class="entrance-card merchant-card" @click="goMerchantBooking()">
+      <view class="entrance-card merchant-card" v-if="merchantEnabled" @click="goMerchantBooking()">
         <view class="card-left">
           <view class="card-icon-wrap">
             <image class="card-icon-img merchant-icon" src="/static/homeIcon.png"></image>
           </view>
           <view class="card-arrow merchant-arrow">
-            <text class="arrow-text">›</text>
+            <view class="chevron-right" style="border-color: #fff; width: 12rpx; height: 12rpx;"></view>
           </view>
         </view>
         <view class="card-text">
@@ -73,59 +73,20 @@
       </view>
     </view>
 
-    <!-- 服务分类 -->
+    <!-- 热门活动 -->
     <view class="section animate-fadeIn">
       <view class="section-header">
-        <text class="section-title">热门服务</text>
-        <text class="section-more" @click="viewAllMerchants">全部服务 ></text>
+        <text class="section-title">热门活动</text>
+        <text class="section-more" @click="goFriendBooking">发起活动</text>
+        <view class="chevron-right section-chevron" @click="goFriendBooking"></view>
       </view>
       <view class="type-grid">
-        <view class="type-item" v-for="(item, index) in merchantTypes" :key="item._id"
-              @click="goMerchantBooking(item._id)">
-          <view class="type-icon" v-if="item.iconPath">
-            <image :src="item.iconPath" mode="aspectFit" @error="onIconError(index)"></image>
-          </view>
-          <view class="type-icon type-icon-text" v-else>
-            <text>{{ item.name[0] }}</text>
+        <view class="type-item" v-for="item in homeCategories" :key="item.id"
+              @click="goCategory(item)">
+          <view class="category-icon">
+            <image :src="item.image" mode="aspectFit"></image>
           </view>
           <text class="type-name">{{ item.name }}</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 热门推荐 -->
-    <view class="section animate-fadeIn">
-      <view class="section-header">
-        <text class="section-title">热门推荐</text>
-        <text class="section-more" @click="viewAllMerchants">查看更多 ></text>
-      </view>
-      <view class="merchant-list">
-        <view class="hot-merchant-card" v-for="item in hotMerchants" :key="item._id"
-              @click="goMerchantDetail(item._id)">
-          <view class="merchant-avatar">
-            <image :src="item.avatar" mode="aspectFill"></image>
-          </view>
-          <view class="merchant-info">
-            <view class="merchant-name-row">
-              <text class="merchant-name">{{ item.name }}</text>
-              <text class="merchant-tag" v-if="item.isPremium">优质商家</text>
-            </view>
-            <view class="merchant-meta">
-              <text class="merchant-rating">
-                <text class="rating-num">{{ item.rating }}</text>
-                <text class="rating-text">分</text>
-              </text>
-              <text class="merchant-reviews">{{ item.reviewCount }}条评价</text>
-            </view>
-            <view class="merchant-tags">
-              <text class="tag-price">{{ item.price }}</text>
-              <text class="tag-type" v-for="tag in item.tags" :key="tag">{{ tag }}</text>
-            </view>
-            <text class="merchant-distance">距离你 {{ item.distance }}</text>
-          </view>
-          <view class="merchant-action">
-            <view class="book-btn">立即预约</view>
-          </view>
         </view>
       </view>
     </view>
@@ -133,19 +94,17 @@
 </template>
 
 <script>
-import { getMerchantTypes, getMerchantList } from '@/utils/request'
 import { useUserStore } from '@/stores/user'
 import { useFeatureStore } from '@/stores/features'
-import { activityTypes } from '@/utils/mock'
+import { homeCategories } from '@/utils/mock'
 
 export default {
   data() {
     return {
       userInfo: null,
       isLoggedIn: false,
-      merchantTypes: [],
-      hotMerchants: [],
-      loading: true
+      homeCategories,
+      loading: false
     }
   },
   computed: {
@@ -154,36 +113,23 @@ export default {
       return featureStore.merchantEnabled
     }
   },
-  onLoad() {
-    this.loadData()
-  },
   onShow() {
     const userStore = useUserStore()
     this.userInfo = userStore.userInfo
     this.isLoggedIn = userStore.isLoggedIn
   },
-  onPullDownRefresh() {
-    this.loadData()
-    uni.stopPullDownRefresh()
-  },
   methods: {
-    async loadData() {
-      this.loading = true
-      try {
-        const [typesRes, merchantsRes] = await Promise.all([
-          getMerchantTypes(),
-          getMerchantList({ pageSize: 3 })
-        ])
-        if (typesRes && typesRes.success && typesRes.data) this.merchantTypes = typesRes.data
-        if (merchantsRes && merchantsRes.success) this.hotMerchants = merchantsRes.data
-      } catch (e) {
-        console.error('加载数据失败:', e)
-      } finally {
-        this.loading = false
-      }
-    },
     goFriendBooking() {
       uni.navigateTo({ url: '/pages/friend/select-activity/select-activity' })
+    },
+    goCategory(item) {
+      if (item.activityId === 0) {
+        uni.navigateTo({ url: '/pages/friend/select-activity/select-activity' })
+      } else {
+        uni.navigateTo({
+          url: `/pages/friend/fill-details/fill-details?activity=${encodeURIComponent(item.name)}&activityId=${item.activityId}`
+        })
+      }
     },
     goMerchantBooking(typeId) {
       if (!this.merchantEnabled) {
@@ -191,20 +137,10 @@ export default {
         return
       }
       if (typeId) {
-        const type = this.merchantTypes.find(t => t._id === typeId)
-        uni.navigateTo({
-          url: `/pages/merchant/merchant-list/merchant-list?typeId=${typeId}&typeName=${encodeURIComponent(type ? type.name : '全部')}`
-        })
+        uni.navigateTo({ url: '/pages/merchant/select-type/select-type' })
       } else {
         uni.navigateTo({ url: '/pages/merchant/select-type/select-type' })
       }
-    },
-    goMerchantDetail(id) {
-      if (!this.merchantEnabled) {
-        uni.showToast({ title: '商家功能暂未开通', icon: 'none' })
-        return
-      }
-      uni.navigateTo({ url: `/pages/merchant/booking-form/booking-form?merchantId=${id}` })
     },
     viewAllMerchants() {
       if (!this.merchantEnabled) {
@@ -219,9 +155,7 @@ export default {
     onSearch() {
       uni.navigateTo({ url: '/pages/index/search/search' })
     },
-    onIconError(index) {
-      this.merchantTypes[index].iconPath = ''
-    },
+
     goMessageCenter() {
       uni.switchTab({ url: '/pages/messages/message-center/message-center' })
     }
@@ -258,7 +192,7 @@ export default {
 .search-input { flex: 1; display: flex; align-items: center; height: 100%; padding: 0 32rpx; }
 .search-icon { width: 40rpx; height: 40rpx; margin-right: 16rpx; }
 .search-placeholder { font-size: 28rpx; color: #999; }
-.search-btn { width: 140rpx; height: 64rpx; margin-right: 12rpx; background: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28rpx; font-weight: 500; border-radius: 32rpx; }
+.search-btn { width: 140rpx; height: 64rpx; margin-right: 12rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28rpx; font-weight: 500; border-radius: 32rpx; }
 .banner { position: relative; height: 280rpx; border-radius: 24rpx; overflow: hidden; z-index: 2; }
 .banner-bg-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
 .banner-content { position: absolute; left: 0; top: 0; width: 55%; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 40rpx; z-index: 3; }
@@ -276,7 +210,7 @@ export default {
 .friend-icon { left: -2rpx; top: -196rpx; }
 .merchant-icon { left: -156rpx; top: -368rpx; }
 .card-arrow { width: 30rpx; height: 30rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-.friend-arrow { background: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%); }
+.friend-arrow { background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); }
 .merchant-arrow { background: linear-gradient(135deg, #FF8A65 0%, #FF7043 100%); }
 .arrow-text { font-size: 20rpx; color: #fff; }
 .card-text { flex: 1; display: flex; flex-direction: column; padding-top: 4rpx; }
@@ -286,29 +220,10 @@ export default {
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24rpx; }
 .section-title { font-size: 34rpx; font-weight: 600; color: #333; }
 .section-more { font-size: 24rpx; color: #999; }
+.section-chevron { border-color: #999; }
 .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24rpx; background: #fff; border-radius: 24rpx; padding: 32rpx 16rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.04); }
 .type-item { display: flex; flex-direction: column; align-items: center; gap: 12rpx; }
-.type-icon { width: 96rpx; height: 96rpx; display: flex; align-items: center; justify-content: center; border-radius: 24rpx; overflow: hidden; }
-.type-icon-text { background: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%); color: #fff; font-size: 36rpx; font-weight: 600; }
-.type-icon image { width: 100%; height: 100%; }
+.category-icon { width: 96rpx; height: 96rpx; display: flex; align-items: center; justify-content: center; border-radius: 20rpx; overflow: hidden; }
+.category-icon image { width: 100%; height: 100%; }
 .type-name { font-size: 24rpx; color: #333; }
-.merchant-list { display: flex; flex-direction: column; gap: 20rpx; }
-.hot-merchant-card { display: flex; background: #fff; border-radius: 24rpx; padding: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04); }
-.merchant-avatar { width: 160rpx; height: 160rpx; border-radius: 16rpx; overflow: hidden; margin-right: 24rpx; flex-shrink: 0; }
-.merchant-avatar image { width: 100%; height: 100%; }
-.merchant-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.merchant-name-row { display: flex; align-items: center; gap: 12rpx; margin-bottom: 8rpx; }
-.merchant-name { font-size: 30rpx; font-weight: 600; color: #333; }
-.merchant-tag { font-size: 20rpx; color: #7B68EE; background: rgba(123,104,238,0.1); padding: 4rpx 12rpx; border-radius: 8rpx; }
-.merchant-meta { display: flex; align-items: center; gap: 12rpx; margin-bottom: 8rpx; }
-.merchant-rating { display: flex; align-items: baseline; }
-.rating-num { font-size: 28rpx; color: #FF7043; font-weight: 600; }
-.rating-text { font-size: 20rpx; color: #FF7043; margin-left: 2rpx; }
-.merchant-reviews { font-size: 22rpx; color: #999; }
-.merchant-tags { display: flex; gap: 8rpx; margin-bottom: 8rpx; }
-.tag-price { font-size: 22rpx; color: #FF7043; background: rgba(255,112,67,0.1); padding: 4rpx 12rpx; border-radius: 8rpx; }
-.tag-type { font-size: 22rpx; color: #666; background: #F5F5F5; padding: 4rpx 12rpx; border-radius: 8rpx; }
-.merchant-distance { font-size: 22rpx; color: #999; }
-.merchant-action { display: flex; align-items: flex-end; }
-.book-btn { padding: 12rpx 28rpx; background: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%); color: #fff; font-size: 24rpx; font-weight: 500; border-radius: 32rpx; }
 </style>

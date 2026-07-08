@@ -4,7 +4,7 @@
     <view class="search-bar">
       <view class="search-input-wrap">
         <image class="search-icon" src="/static/搜索.png" mode="aspectFit"></image>
-        <input class="search-input" placeholder="搜索商家、服务..." v-model="keyword"
+        <input class="search-input" placeholder="搜索活动、好友..." v-model="keyword"
                @confirm="onSearch" :focus="true" confirm-type="search" />
         <view class="clear-btn" v-if="keyword" @click="onClear">
           <text>✕</text>
@@ -39,10 +39,17 @@
       </view>
     </view>
 
+    <!-- 搜索功能预告 -->
+    <view class="empty-state" v-if="!searched && !merchantEnabled">
+      <image src="/static/icons/icon-search.svg" class="empty-icon-img" mode="aspectFit" />
+      <text class="empty-text">搜索功能即将上线</text>
+      <text class="empty-hint">敬请期待</text>
+    </view>
+
     <!-- 空状态 -->
-    <view class="empty-state" v-if="searched && results.length === 0 && !loading">
-      <text class="empty-icon">🔍</text>
-      <text class="empty-text">未找到相关商家</text>
+    <view class="empty-state" v-if="searched && results.length === 0 && !loading && merchantEnabled">
+      <image src="/static/icons/icon-search.svg" class="empty-icon-img" mode="aspectFit" />
+      <text class="empty-text">未找到相关结果</text>
       <text class="empty-hint">换个关键词试试吧</text>
     </view>
 
@@ -84,7 +91,7 @@ export default {
     },
     async onSearch() {
       if (!this.merchantEnabled) {
-        uni.showToast({ title: '商家功能暂未开通', icon: 'none' })
+        this.searched = true
         return
       }
       if (!this.keyword.trim()) {
@@ -140,7 +147,7 @@ export default {
 .search-input { flex: 1; font-size: 28rpx; color: #333; }
 .clear-btn { width: 40rpx; height: 40rpx; display: flex; align-items: center; justify-content: center; }
 .clear-btn text { font-size: 24rpx; color: #999; }
-.search-btn { margin-left: 20rpx; padding: 0 24rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%); border-radius: 36rpx; color: #fff; font-size: 28rpx; font-weight: 500; }
+.search-btn { margin-left: 20rpx; padding: 0 24rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 36rpx; color: #fff; font-size: 28rpx; font-weight: 500; }
 .result-list { padding: 20rpx 30rpx; }
 .result-item { display: flex; align-items: center; padding: 24rpx; background: #fff; border-radius: 20rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
 .result-avatar { width: 120rpx; height: 120rpx; border-radius: 16rpx; overflow: hidden; margin-right: 20rpx; flex-shrink: 0; }
@@ -154,13 +161,13 @@ export default {
 .result-tags .tag { font-size: 20rpx; color: #666; background: #F5F5F5; padding: 4rpx 12rpx; border-radius: 8rpx; }
 .result-address { font-size: 22rpx; color: #999; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .result-action { margin-left: 16rpx; }
-.book-btn { padding: 12rpx 28rpx; background: linear-gradient(135deg, #7B68EE 0%, #9B8FFF 100%); color: #fff; font-size: 24rpx; font-weight: 500; border-radius: 32rpx; }
+.book-btn { padding: 12rpx 28rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; font-size: 24rpx; font-weight: 500; border-radius: 32rpx; }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 200rpx 0; }
-.empty-icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.empty-icon-img { width: 120rpx; height: 120rpx; margin-bottom: 24rpx; }
 .empty-text { font-size: 30rpx; color: #666; margin-bottom: 12rpx; }
 .empty-hint { font-size: 24rpx; color: #999; }
 .loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80rpx 0; }
-.loading-spinner { width: 48rpx; height: 48rpx; border: 4rpx solid #EEE; border-top-color: #7B68EE; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16rpx; }
+.loading-spinner { width: 48rpx; height: 48rpx; border: 4rpx solid #EEE; border-top-color: #5B7FFF; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16rpx; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .loading-text { font-size: 26rpx; color: #999; }
 </style>

@@ -17,9 +17,7 @@
     <view class="booking-list animate-fadeIn">
       <view class="booking-item" v-for="item in bookings" :key="item._id" @click="viewDetail(item._id)">
         <view class="booking-avatar">
-          <view class="avatar-placeholder">
-            <text>{{ item.type === 'friend' ? '👥' : '👤' }}</text>
-          </view>
+          <view class="avatar-placeholder"></view>
         </view>
         <view class="booking-info">
           <view class="booking-header">
@@ -30,7 +28,7 @@
             <text class="detail-text" v-if="item.activityType">{{ item.activityType }}</text>
             <text class="detail-text" v-if="item.serviceName">{{ item.serviceName }}</text>
           </view>
-          <view class="booking-meta"><text>📅 {{ item.date }} {{ item.time }}</text></view>
+          <view class="booking-meta"><image src="/static/icons/icon-calendar.svg" class="meta-icon" mode="aspectFit" /><text>{{ item.date }} {{ item.time }}</text></view>
         </view>
         <view class="booking-actions" v-if="item.status === 'pending'">
           <view class="confirm-btn" @click.stop="onConfirmBooking(item._id)"><text>✓</text></view>
@@ -41,7 +39,7 @@
 
     <!-- 空状态 -->
     <view class="empty-state" v-if="!loading && bookings.length === 0">
-      <text class="empty-icon">📋</text>
+      <image src="/static/icons/icon-clipboard.svg" class="empty-icon-img" mode="aspectFit" />
       <text class="empty-text">暂无预约记录</text>
     </view>
   </view>
@@ -122,7 +120,7 @@ export default {
 .booking-list { display: flex; flex-direction: column; gap: 16rpx; }
 .booking-item { display: flex; align-items: center; background: #fff; border-radius: 20rpx; padding: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .booking-avatar { margin-right: 20rpx; }
-.avatar-placeholder { width: 80rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36rpx; }
+.avatar-placeholder { width: 80rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 50%; }
 .booking-info { flex: 1; }
 .booking-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8rpx; }
 .booking-title { font-size: 30rpx; font-weight: 500; color: #333; }
@@ -133,12 +131,13 @@ export default {
 .status-tag.cancelled { background: rgba(153,153,153,0.15); color: #999; }
 .booking-detail { margin-bottom: 8rpx; }
 .detail-text { font-size: 24rpx; color: #666; margin-right: 16rpx; }
-.booking-meta { display: flex; align-items: center; font-size: 24rpx; color: #999; }
+.booking-meta { display: flex; align-items: center; gap: 8rpx; font-size: 24rpx; color: #999; }
+.meta-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; }
 .booking-actions { display: flex; gap: 12rpx; margin-left: 16rpx; }
 .confirm-btn, .reject-btn { width: 64rpx; height: 64rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28rpx; }
 .confirm-btn { background: rgba(0,184,148,0.1); color: #00B894; }
 .reject-btn { background: rgba(255,107,107,0.1); color: #FF6B6B; }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120rpx 0; background: #fff; border-radius: 20rpx; }
-.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-icon-img { width: 100rpx; height: 100rpx; margin-bottom: 24rpx; }
 .empty-text { font-size: 28rpx; color: #999; }
 </style>

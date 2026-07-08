@@ -4,30 +4,30 @@
     <view class="settings-card">
       <view class="settings-item" @click="onClearCache">
         <view class="item-left">
-          <view class="item-icon"><text>🗑️</text></view>
+          <view class="item-icon"><image src="/static/icons/icon-trash.svg" mode="aspectFit" class="item-icon-img"></image></view>
           <text class="item-title">清除缓存</text>
         </view>
         <view class="item-right">
           <text class="cache-size">{{ cacheSize }}</text>
-          <text class="arrow">›</text>
+          <view class="chevron-right"></view>
         </view>
       </view>
       <view class="settings-item" @click="onAbout">
         <view class="item-left">
-          <view class="item-icon"><text>ℹ️</text></view>
+          <view class="item-icon"><image src="/static/icons/icon-info.svg" mode="aspectFit" class="item-icon-img"></image></view>
           <text class="item-title">关于我们</text>
         </view>
         <view class="item-right">
-          <text class="arrow">›</text>
+          <view class="chevron-right"></view>
         </view>
       </view>
       <view class="settings-item" @click="onFeedback">
         <view class="item-left">
-          <view class="item-icon"><text>💬</text></view>
+          <view class="item-icon"><image src="/static/icons/icon-chat.svg" mode="aspectFit" class="item-icon-img"></image></view>
           <text class="item-title">意见反馈</text>
         </view>
         <view class="item-right">
-          <text class="arrow">›</text>
+          <view class="chevron-right"></view>
         </view>
       </view>
     </view>
@@ -124,6 +124,7 @@ export default {
 .item-left { display: flex; align-items: center; }
 .item-icon { width: 64rpx; height: 64rpx; background: rgba(91,127,255,0.1); border-radius: 16rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; }
 .item-icon text { font-size: 32rpx; }
+.item-icon-img { width: 36rpx; height: 36rpx; }
 .item-title { font-size: 30rpx; color: #333; }
 .item-right { display: flex; align-items: center; gap: 12rpx; }
 .cache-size { font-size: 24rpx; color: #999; }

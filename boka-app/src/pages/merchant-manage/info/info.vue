@@ -14,7 +14,7 @@
         <view class="logo-upload" @click="onChooseLogo">
           <image v-if="formData.logo" class="logo-preview" :src="formData.logo" mode="aspectFill" />
           <view v-else class="logo-placeholder">
-            <text>📷</text>
+            <image src="/static/icons/icon-camera-gray.svg" class="logo-camera-icon" mode="aspectFit" />
             <text class="placeholder-text">更换Logo</text>
           </view>
         </view>
@@ -32,7 +32,7 @@
         <picker mode="selector" :range="typeList" range-key="name" :value="typeIndex" @change="onTypeChange">
           <view class="picker-value">
             <text>{{ typeIndex >= 0 ? typeList[typeIndex].name : '请选择店铺类型' }}</text>
-            <text>›</text>
+            <view class="chevron-right"></view>
           </view>
         </picker>
       </view>
@@ -49,7 +49,7 @@
         <textarea class="form-textarea" placeholder="请输入详细地址" v-model="formData.address" />
         <view class="address-actions">
           <view class="map-btn" @click="onChooseLocation">
-            <text>📍 地图选点</text>
+            <image src="/static/icons/icon-location.svg" class="map-btn-icon" mode="aspectFit" /><text>地图选点</text>
           </view>
         </view>
       </view>
@@ -77,7 +77,7 @@
             <view class="photo-delete" @click="onDeletePhoto(index)"><text>✕</text></view>
           </view>
           <view class="photo-add" v-if="formData.images.length < 6" @click="onChoosePhotos">
-            <text>➕</text>
+            <text class="add-plus">+</text>
             <text class="add-text">添加照片</text>
           </view>
         </view>
@@ -229,18 +229,21 @@ export default {
 .form-hint { display: block; font-size: 22rpx; color: #999; margin-top: 12rpx; text-align: right; }
 .logo-upload { width: 160rpx; height: 160rpx; border-radius: 16rpx; overflow: hidden; background: #F5F7FA; border: 2rpx dashed #D9D9D9; }
 .logo-preview { width: 100%; height: 100%; }
-.logo-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 48rpx; }
+.logo-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.logo-camera-icon { width: 48rpx; height: 48rpx; margin-bottom: 8rpx; }
 .placeholder-text { font-size: 22rpx; color: #CCC; }
 .time-range { display: flex; align-items: center; }
 .time-picker { flex: 1; height: 88rpx; background: #F5F7FA; border-radius: 12rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #333; }
 .time-separator { margin: 0 20rpx; color: #999; }
 .address-actions { display: flex; justify-content: flex-end; margin-top: 12rpx; }
 .map-btn { display: flex; align-items: center; gap: 8rpx; padding: 12rpx 20rpx; background: #F5F7FA; border-radius: 8rpx; font-size: 24rpx; color: #5B7FFF; }
+.map-btn-icon { width: 32rpx; height: 32rpx; }
 .photos-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
 .photo-item { width: 200rpx; height: 200rpx; border-radius: 12rpx; overflow: hidden; position: relative; }
 .photo-image { width: 100%; height: 100%; }
 .photo-delete { position: absolute; top: 0; right: 0; width: 40rpx; height: 40rpx; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; border-radius: 0 12rpx 0 12rpx; color: #fff; font-size: 24rpx; }
-.photo-add { width: 200rpx; height: 200rpx; border-radius: 12rpx; background: #F5F7FA; border: 2rpx dashed #D9D9D9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 48rpx; }
+.photo-add { width: 200rpx; height: 200rpx; border-radius: 12rpx; background: #F5F7FA; border: 2rpx dashed #D9D9D9; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.add-plus { font-size: 48rpx; color: #CCC; }
 .add-text { font-size: 22rpx; color: #CCC; }
 .picker-value { width: 100%; height: 88rpx; background: #F5F7FA; border-radius: 12rpx; padding: 0 24rpx; display: flex; align-items: center; justify-content: space-between; font-size: 28rpx; color: #333; box-sizing: border-box; }
 .required { color: #FF4D4F; }

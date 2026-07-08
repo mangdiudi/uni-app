@@ -12,20 +12,20 @@
     <!-- 活动信息卡片 -->
     <view class="booking-card animate-slideUp">
       <view class="card-header">
-        <view class="activity-tag"><text>👥 {{ activity }}</text></view>
+        <view class="activity-tag"><image src="/static/icons/icon-friends.svg" class="tag-icon" mode="aspectFit" /><text>{{ activity }}</text></view>
         <text class="booking-id">{{ bookingId }}</text>
       </view>
       <view class="card-content">
         <text class="booking-title">{{ title }}</text>
-        <view class="info-row"><text>📅</text><text class="info-text">{{ date }} {{ time }}</text></view>
-        <view class="info-row" v-if="locationName"><text>📍</text><view class="loc-text-wrap"><text class="info-text">{{ locationName }}</text><text class="info-sub" v-if="locationAddress">{{ locationAddress }}</text></view></view>
-        <view class="info-row"><text>💰</text><text class="info-text">{{ costModeText }}</text></view>
-        <view class="info-row"><text>👥</text><text class="info-text">{{ friends.join('、') }}</text></view>
-        <view class="info-row" v-if="remark"><text>📝</text><text class="info-text">{{ remark }}</text></view>
+        <view class="info-row"><image src="/static/icons/icon-calendar.svg" class="info-icon" mode="aspectFit" /><text class="info-text">{{ date }} {{ time }}</text></view>
+        <view class="info-row" v-if="locationName"><image src="/static/icons/icon-location.svg" class="info-icon" mode="aspectFit" /><view class="loc-text-wrap"><text class="info-text">{{ locationName }}</text><text class="info-sub" v-if="locationAddress">{{ locationAddress }}</text></view></view>
+        <view class="info-row"><image src="/static/icons/icon-money.svg" class="info-icon" mode="aspectFit" /><text class="info-text">{{ costModeText }}</text></view>
+        <view class="info-row"><image src="/static/icons/icon-friends.svg" class="info-icon" mode="aspectFit" /><text class="info-text">{{ friends.join('、') }}</text></view>
+        <view class="info-row" v-if="remark"><image src="/static/icons/icon-note.svg" class="info-icon" mode="aspectFit" /><text class="info-text">{{ remark }}</text></view>
       </view>
       <view class="card-footer">
-        <view class="reminder-badge">
-          <text>🔔 预约前{{ reminder }}分钟提醒</text>
+        <view class="reminder-badge" v-if="reminder">
+          <image src="/static/icons/icon-bell.svg" class="reminder-icon" mode="aspectFit" /><text>预约提醒：{{ reminder }}</text>
         </view>
       </view>
     </view>
@@ -45,8 +45,8 @@
 
     <!-- 操作按钮 -->
     <view class="action-buttons animate-slideUp">
-      <button class="action-btn share-btn" @click="onShare"><text>📤 分享给好友</text></button>
-      <button class="action-btn copy-btn" @click="onCopyInfo"><text>📋 复制邀请信息</text></button>
+      <button class="action-btn share-btn" @click="onShare"><image src="/static/icons/icon-share.svg" class="btn-icon" mode="aspectFit" /><text>分享给好友</text></button>
+      <button class="action-btn copy-btn" @click="onCopyInfo"><image src="/static/icons/icon-clipboard.svg" class="btn-icon" mode="aspectFit" /><text>复制邀请信息</text></button>
     </view>
 
     <!-- 底部按钮 -->
@@ -64,7 +64,7 @@ export default {
       activity: '', title: '', date: '', time: '',
       locationName: '', locationAddress: '', latitude: null, longitude: null,
       costMode: '', costModeText: '', friends: [], remark: '',
-      reminder: 30, bookingId: ''
+      reminder: '', bookingId: ''
     }
   },
   computed: {
@@ -96,7 +96,7 @@ export default {
     this.costModeText = costMode === 'aa' ? 'AA制' : '我请客'
     this.friends = friendsList
     this.remark = dec(options.remark)
-    this.reminder = parseInt(options.reminder) || 30
+    this.reminder = dec(options.reminder)
     this.bookingId = dec(options.bookingId) || 'BK' + Date.now()
   },
   methods: {
@@ -106,7 +106,7 @@ export default {
     onCopyInfo() {
       const { title, date, time, locationName, locationAddress, friends, costModeText } = this
       const locText = locationName ? `${locationName}${locationAddress ? '（' + locationAddress + '）' : ''}` : '待定'
-      const info = `📅 Boka活动邀请\n\n🎯 ${title}\n📆 ${date} ${time}\n📍 ${locText}\n💰 ${costModeText}\n👥 ${friends.join('、')}\n\n快来确认你的预约吧！`
+      const info = `Boka活动邀请\n\n活动：${title}\n时间：${date} ${time}\n地点：${locText}\n费用：${costModeText}\n参与好友：${friends.join('、')}\n\n快来确认你的预约吧！`
       uni.setClipboardData({ data: info, success: () => { uni.showToast({ title: '已复制到剪贴板', icon: 'success' }) } })
     },
     onOpenMap() {
@@ -138,16 +138,20 @@ export default {
 .booking-card { background: #fff; border-radius: 24rpx; overflow: hidden; box-shadow: 0 8rpx 40rpx rgba(0,0,0,0.1); margin-bottom: 32rpx; }
 .card-header { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 32rpx; background: #F8F9FB; border-bottom: 1rpx solid #EEE; }
 .activity-tag { display: inline-flex; align-items: center; gap: 8rpx; background: rgba(91,127,255,0.1); color: #5B7FFF; padding: 8rpx 20rpx; border-radius: 16rpx; font-size: 24rpx; }
+.tag-icon { width: 28rpx; height: 28rpx; }
 .booking-id { font-size: 22rpx; color: #999; font-family: monospace; }
 .card-content { padding: 32rpx; }
 .booking-title { font-size: 36rpx; font-weight: 600; color: #333; margin-bottom: 28rpx; display: block; }
 .info-row { display: flex; align-items: flex-start; margin-bottom: 20rpx; gap: 16rpx; }
+.info-icon { width: 32rpx; height: 32rpx; flex-shrink: 0; margin-top: 4rpx; }
 .info-row:last-child { margin-bottom: 0; }
 .info-text { font-size: 28rpx; color: #666; line-height: 1.6; }
 .card-footer { padding: 20rpx 32rpx; background: #F8F9FB; border-top: 1rpx solid #EEE; }
-.reminder-badge { display: inline-flex; align-items: center; background: rgba(253,203,110,0.15); color: #E17055; padding: 10rpx 20rpx; border-radius: 16rpx; font-size: 24rpx; }
+.reminder-badge { display: inline-flex; align-items: center; gap: 8rpx; background: rgba(253,203,110,0.15); color: #E17055; padding: 10rpx 20rpx; border-radius: 16rpx; font-size: 24rpx; }
+.reminder-icon { width: 28rpx; height: 28rpx; }
 .action-buttons { display: flex; gap: 20rpx; margin-bottom: 32rpx; }
-.action-btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 88rpx; background: #fff; border-radius: 16rpx; border: none; font-size: 28rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
+.action-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8rpx; height: 88rpx; background: #fff; border-radius: 16rpx; border: none; font-size: 28rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
+.btn-icon { width: 32rpx; height: 32rpx; }
 .share-btn { color: #07C160; }
 .copy-btn { color: #5B7FFF; }
 .bottom-buttons { display: flex; gap: 24rpx; padding: 24rpx 0; }

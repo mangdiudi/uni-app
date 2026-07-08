@@ -1,7 +1,7 @@
 <template>
   <view class="splash-container">
     <view class="logo-wrapper">
-      <text class="logo-text">B</text>
+      <text class="logo-text">约</text>
     </view>
     <text class="app-name">Boka</text>
     <text class="app-slogan">社交预约 · 智能生活 · 便捷服务</text>

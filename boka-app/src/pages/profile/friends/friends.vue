@@ -24,7 +24,7 @@
         </view>
       </view>
       <view class="empty-state" v-else>
-        <text class="empty-icon">👥</text>
+        <image src="/static/icons/icon-friends.svg" class="empty-icon-img" mode="aspectFit" />
         <text class="empty-text">还没有好友</text>
         <text class="empty-tip">去「添加好友」搜索添加吧</text>
       </view>
@@ -33,7 +33,7 @@
     <!-- 搜索用户 -->
     <view v-if="activeTab === 'search'">
       <view class="search-box">
-        <text>🔍</text>
+        <image src="/static/icons/icon-search.svg" class="search-icon-img" mode="aspectFit" />
         <input class="search-input" placeholder="输入昵称搜索用户" v-model="searchKeyword"
                @confirm="onSearch" confirm-type="search" />
         <view class="search-btn" @click="onSearch"><text>搜索</text></view>
@@ -48,7 +48,7 @@
         </view>
       </view>
       <view class="empty-state" v-if="searched && searchResults.length === 0">
-        <text class="empty-icon">🔍</text>
+        <image src="/static/icons/icon-search.svg" class="empty-icon-img" mode="aspectFit" />
         <text class="empty-text">未找到相关用户</text>
       </view>
       <view class="search-tip" v-if="!searched">
@@ -74,7 +74,7 @@
         </view>
       </view>
       <view class="empty-state" v-else>
-        <text class="empty-icon">📨</text>
+        <image src="/static/icons/icon-inbox.svg" class="empty-icon-img" mode="aspectFit" />
         <text class="empty-text">暂无好友请求</text>
       </view>
     </view>
@@ -212,7 +212,8 @@ export default {
 .search-input { flex: 1; height: 80rpx; font-size: 28rpx; }
 .search-btn { padding: 12rpx 24rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; font-size: 26rpx; border-radius: 24rpx; }
 .empty-state { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; }
-.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-icon-img { width: 100rpx; height: 100rpx; margin-bottom: 24rpx; }
+.search-icon-img { width: 32rpx; height: 32rpx; flex-shrink: 0; }
 .empty-text { font-size: 28rpx; color: #999; margin-bottom: 8rpx; }
 .empty-tip { font-size: 24rpx; color: #ccc; }
 .search-tip { text-align: center; padding: 80rpx 0; font-size: 26rpx; color: #999; }

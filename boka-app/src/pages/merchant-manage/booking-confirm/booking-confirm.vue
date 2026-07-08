@@ -3,7 +3,7 @@
     <!-- 状态栏 -->
     <view :class="['status-bar', status]">
       <view class="status-icon">
-        <text>{{ status === 'pending' ? '⏳' : status === 'confirmed' ? '✅' : '❌' }}</text>
+        <image :src="status === 'pending' ? '/static/icons/icon-clock.svg' : status === 'confirmed' ? '/static/icons/icon-check-circle.svg' : '/static/icons/icon-warning.svg'" class="status-icon-img" mode="aspectFit" />
       </view>
       <text class="status-text">{{ status === 'pending' ? '待确认' : status === 'confirmed' ? '已确认' : '已拒绝' }}</text>
     </view>
@@ -11,13 +11,13 @@
     <!-- 用户信息 -->
     <view class="user-card animate-fadeIn">
       <view class="user-avatar">
-        <view class="avatar-placeholder"><text>👤</text></view>
+        <view class="avatar-placeholder"></view>
       </view>
       <view class="user-info">
         <text class="user-name">用户</text>
         <text class="user-phone">{{ booking.userPhone || '138****8888' }}</text>
       </view>
-      <view class="call-btn" @click="onCallUser"><text>📞</text></view>
+      <view class="call-btn" @click="onCallUser"><image src="/static/icons/icon-phone.svg" class="call-icon" mode="aspectFit" /></view>
     </view>
 
     <!-- 预约详情 -->
@@ -31,42 +31,42 @@
       <view class="detail-content">
         <text class="booking-title">{{ booking.title || booking.merchantName }}</text>
         <view class="info-row">
-          <text class="row-icon">📋</text>
+          <image class="row-icon" src="/static/icons/icon-clipboard.svg" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">预约类型</text>
             <text class="info-value">{{ booking.type === 'friend' ? '好友活动' : '商家服务' }}</text>
           </view>
         </view>
         <view class="info-row" v-if="booking.activityType">
-          <text class="row-icon">🎯</text>
+          <image class="row-icon" src="/static/icons/icon-booking.svg" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">活动类型</text>
             <text class="info-value">{{ booking.activityType }}</text>
           </view>
         </view>
         <view class="info-row" v-if="booking.serviceName">
-          <text class="row-icon">🛎️</text>
+          <image class="row-icon" src="/static/icons/icon-bell.svg" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">服务项目</text>
             <text class="info-value">{{ booking.serviceName }}</text>
           </view>
         </view>
         <view class="info-row" v-if="booking.staffName">
-          <text class="row-icon">👤</text>
+          <image class="row-icon" src="/static/icons/icon-friends.svg" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">服务人员</text>
             <text class="info-value">{{ booking.staffName }}</text>
           </view>
         </view>
         <view class="info-row">
-          <text class="row-icon">📅</text>
+          <image class="row-icon" src="/static/icons/icon-calendar.svg" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">预约时间</text>
             <text class="info-value">{{ booking.date }} {{ booking.time }}</text>
           </view>
         </view>
         <view class="info-row">
-          <text class="row-icon">🕐</text>
+          <image class="row-icon" src="/static/icons/icon-clock.svg" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">创建时间</text>
             <text class="info-value">{{ booking.createdAt }}</text>
@@ -146,15 +146,17 @@ export default {
 .status-bar.pending { background: linear-gradient(180deg, #FDCB6E 0%, #F5F7FA 100%); }
 .status-bar.confirmed { background: linear-gradient(180deg, #00B894 0%, #F5F7FA 100%); }
 .status-bar.cancelled { background: linear-gradient(180deg, #D0D0D0 0%, #F5F7FA 100%); }
-.status-icon { width: 120rpx; height: 120rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16rpx; background: #fff; box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.1); font-size: 56rpx; }
+.status-icon { width: 120rpx; height: 120rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16rpx; background: #fff; box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.1); }
+.status-icon-img { width: 56rpx; height: 56rpx; }
 .status-text { font-size: 32rpx; font-weight: 600; color: #333; }
 .user-card { display: flex; align-items: center; margin: 0 30rpx 24rpx; padding: 24rpx; background: #fff; border-radius: 20rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .user-avatar { margin-right: 20rpx; }
-.avatar-placeholder { width: 80rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36rpx; }
+.avatar-placeholder { width: 80rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .user-info { flex: 1; }
 .user-name { font-size: 30rpx; font-weight: 500; color: #333; display: block; margin-bottom: 4rpx; }
 .user-phone { font-size: 24rpx; color: #999; }
-.call-btn { width: 72rpx; height: 72rpx; background: rgba(0,184,148,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36rpx; }
+.call-btn { width: 72rpx; height: 72rpx; background: rgba(0,184,148,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.call-icon { width: 36rpx; height: 36rpx; }
 .detail-card { margin: 0 30rpx 32rpx; background: #fff; border-radius: 20rpx; overflow: hidden; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .detail-header { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 24rpx; background: #F8F9FB; border-bottom: 1rpx solid #EEE; }
 .booking-id { font-size: 24rpx; color: #999; font-family: monospace; }
@@ -166,7 +168,7 @@ export default {
 .booking-title { font-size: 34rpx; font-weight: 600; color: #333; margin-bottom: 24rpx; display: block; }
 .info-row { display: flex; align-items: flex-start; margin-bottom: 20rpx; }
 .info-row:last-child { margin-bottom: 0; }
-.row-icon { font-size: 32rpx; margin-right: 16rpx; margin-top: 4rpx; }
+.row-icon { width: 32rpx; height: 32rpx; margin-right: 16rpx; margin-top: 4rpx; flex-shrink: 0; }
 .info-content { flex: 1; display: flex; flex-direction: column; }
 .info-label { font-size: 24rpx; color: #999; margin-bottom: 4rpx; }
 .info-value { font-size: 28rpx; color: #333; }

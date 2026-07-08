@@ -2,8 +2,8 @@
   <view class="page-container">
     <!-- 搜索框 -->
     <view class="search-box animate-fadeIn" @click="onSearch">
-      <text>🔍</text>
-      <text class="search-placeholder">搜索商家、服务...</text>
+      <image src="/static/icons/icon-search.svg" class="search-icon-img" mode="aspectFit" />
+      <text class="search-placeholder">搜索服务...</text>
     </view>
 
     <!-- 商家类型网格 -->
@@ -13,7 +13,7 @@
         <view class="type-item" v-for="item in merchantTypes" :key="item._id"
               @click="onSelectType(item._id, item.name)">
           <view class="type-icon" :style="{ backgroundColor: (item.color || '#5B7FFF') + '20' }">
-            <text :style="{ color: item.color || '#5B7FFF', fontSize: '48rpx' }">{{ item.emoji || '🏪' }}</text>
+            <image :src="item.icon || '/static/icons/icon-store.svg'" class="type-icon-img" mode="aspectFit" />
           </view>
           <text class="type-name">{{ item.name }}</text>
         </view>
@@ -29,7 +29,7 @@
           <view class="card-left">
             <view class="card-avatar">
               <image v-if="item.logo" :src="item.logo" mode="aspectFill"></image>
-              <view v-else class="avatar-placeholder"><text>🏪</text></view>
+              <view v-else class="avatar-placeholder"><image src="/static/icons/icon-store.svg" class="placeholder-icon" mode="aspectFit" /></view>
             </view>
             <view class="card-info">
               <text class="card-name">{{ item.name }}</text>
@@ -40,7 +40,7 @@
               <text class="price" v-if="item.price">{{ item.price }}</text>
             </view>
           </view>
-          <text style="font-size: 28rpx; color: #CCC">›</text>
+          <view class="chevron-right" style="border-color: #CCC; width: 12rpx; height: 12rpx;"></view>
         </view>
 
         <view class="empty-state" v-if="!loading && recommendMerchants.length === 0">
@@ -93,11 +93,13 @@ export default {
 .page-container { padding: 30rpx; min-height: 100vh; background: #F5F7FA; }
 .search-box { display: flex; align-items: center; background: #fff; border-radius: 40rpx; padding: 0 28rpx; height: 88rpx; margin-bottom: 40rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06); gap: 16rpx; }
 .search-placeholder { font-size: 28rpx; color: #999; }
+.search-icon-img { width: 32rpx; height: 32rpx; flex-shrink: 0; }
 .type-section, .recommend-section { margin-bottom: 40rpx; }
 .section-title { font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 24rpx; display: block; }
 .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24rpx; }
 .type-item { display: flex; flex-direction: column; align-items: center; padding: 32rpx 16rpx; background: #fff; border-radius: 20rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .type-icon { width: 100rpx; height: 100rpx; display: flex; align-items: center; justify-content: center; border-radius: 28rpx; margin-bottom: 16rpx; }
+.type-icon-img { width: 56rpx; height: 56rpx; }
 .type-name { font-size: 26rpx; color: #333; font-weight: 500; }
 .recommend-list { display: flex; flex-direction: column; gap: 20rpx; }
 .recommend-card { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 20rpx; padding: 28rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
@@ -110,7 +112,8 @@ export default {
 .rating { display: flex; align-items: center; font-size: 24rpx; color: #FF9500; font-weight: 500; }
 .distance { font-size: 22rpx; color: #999; }
 .price { font-size: 26rpx; color: #FF7043; font-weight: 600; }
-.avatar-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #F0F2F5; font-size: 48rpx; }
+.avatar-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #F0F2F5; }
+.placeholder-icon { width: 56rpx; height: 56rpx; }
 .empty-state { display: flex; justify-content: center; padding: 60rpx 0; }
 .empty-text { font-size: 26rpx; color: #999; }
 </style>

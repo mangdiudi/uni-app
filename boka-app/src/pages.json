@@ -1,9 +1,9 @@
 {
   "pages": [
-    { "path": "pages/splash/splash", "style": { "navigationBarTitleText": "Boke", "navigationStyle": "custom" } },
+    { "path": "pages/splash/splash", "style": { "navigationBarTitleText": "Boka", "navigationStyle": "custom" } },
     { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } },
-    { "path": "pages/index/index", "style": { "navigationBarTitleText": "Boke", "navigationStyle": "custom" } },
-    { "path": "pages/index/search/search", "style": { "navigationBarTitleText": "搜索商家" } },
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "Boka", "navigationStyle": "custom" } },
+    { "path": "pages/index/search/search", "style": { "navigationBarTitleText": "搜索" } },
     { "path": "pages/profile/profile", "style": { "navigationBarTitleText": "个人中心" } },
     { "path": "pages/friend/select-activity/select-activity", "style": { "navigationBarTitleText": "选择活动" } },
     { "path": "pages/friend/fill-details/fill-details", "style": { "navigationBarTitleText": "填写详情" } },
@@ -28,7 +28,7 @@
   ],
   "globalStyle": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "Boke",
+    "navigationBarTitleText": "Boka",
     "navigationBarBackgroundColor": "#5B7FFF",
     "backgroundColor": "#F5F7FA",
     "backgroundTextStyle": "light"

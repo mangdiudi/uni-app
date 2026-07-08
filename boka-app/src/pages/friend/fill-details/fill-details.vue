@@ -13,7 +13,7 @@
 
     <!-- 活动类型标签 -->
     <view class="activity-tag animate-fadeIn">
-      <text>👥 {{ activity }}</text>
+      <image src="/static/icons/icon-friends.svg" class="tag-icon" mode="aspectFit" /><text>{{ activity }}</text>
     </view>
 
     <!-- 表单 -->
@@ -25,42 +25,35 @@
 
       <view class="form-item">
         <text class="form-label">选择日期</text>
-        <scroll-view scroll-x class="date-scroll">
-          <view class="date-list">
-            <view :class="['date-item', formData.date === item.value ? 'selected' : '']"
-                  v-for="item in dateRange" :key="item.value"
-                  @click="onSelectDate(item.value)">
-              <text class="date-label">{{ item.label }}</text>
-              <text class="date-value">{{ item.date }}</text>
-            </view>
+        <picker mode="date" :value="formData.date" :start="todayStr" @change="onDateChange">
+          <view class="picker-row">
+            <text :class="['picker-value', !formData.date ? 'placeholder' : '']">{{ formData.date || '请选择日期' }}</text>
+            <view class="chevron-right"></view>
           </view>
-        </scroll-view>
+        </picker>
       </view>
 
       <view class="form-item">
         <text class="form-label">选择时间</text>
-        <scroll-view scroll-x class="time-scroll">
-          <view class="time-list">
-            <view :class="['time-item', formData.time === item ? 'selected' : '']"
-                  v-for="item in timeSlots" :key="item"
-                  @click="onSelectTime(item)">
-              <text>{{ item }}</text>
-            </view>
+        <picker mode="time" :value="formData.time" @change="onTimeChange">
+          <view class="picker-row">
+            <text :class="['picker-value', !formData.time ? 'placeholder' : '']">{{ formData.time || '请选择时间' }}</text>
+            <view class="chevron-right"></view>
           </view>
-        </scroll-view>
+        </picker>
       </view>
 
       <view class="form-item">
         <text class="form-label">活动地点</text>
         <view class="location-picker" @click="onChooseLocation">
           <view class="location-empty" v-if="!formData.locationName">
-            <text class="loc-icon">📍</text>
+            <image src="/static/icons/icon-location.svg" class="loc-icon-img" mode="aspectFit" />
             <text class="loc-placeholder">点击选择活动地点</text>
-            <text class="loc-arrow">›</text>
+            <view class="chevron-right"></view>
           </view>
           <view class="location-selected" v-else>
             <view class="loc-info">
-              <text class="loc-name">📍 {{ formData.locationName }}</text>
+              <view class="loc-name-row"><image src="/static/icons/icon-location.svg" class="loc-name-icon" mode="aspectFit" /><text class="loc-name">{{ formData.locationName }}</text></view>
               <text class="loc-address" v-if="formData.locationAddress">{{ formData.locationAddress }}</text>
             </view>
             <text class="loc-change">更换</text>
@@ -74,7 +67,7 @@
           <view :class="['cost-item', formData.costMode === item.value ? 'selected' : '']"
                 v-for="item in costModes" :key="item.value"
                 @click="onSelectCostMode(item.value)">
-            <text class="cost-emoji">{{ item.value === 'aa' ? '💰' : '🎁' }}</text>
+            <image :src="item.value === 'aa' ? '/static/icons/icon-money.svg' : '/static/icons/icon-gift.svg'" class="cost-icon-img" mode="aspectFit" />
             <text>{{ item.label }}</text>
           </view>
         </view>
@@ -95,12 +88,19 @@
 
       <view class="form-item">
         <text class="form-label">提醒时间</text>
-        <view class="reminder-options">
-          <view :class="['reminder-item', formData.reminder === item.value ? 'selected' : '']"
-                v-for="item in reminderOptions" :key="item.value"
-                @click="onSelectReminder(item.value)">
-            <text>{{ item.label }}</text>
-          </view>
+        <view class="reminder-pickers">
+          <picker mode="date" :value="formData.reminderDate" :start="todayStr" @change="onReminderDateChange">
+            <view class="picker-row">
+              <text :class="['picker-value', !formData.reminderDate ? 'placeholder' : '']">{{ formData.reminderDate || '提醒日期' }}</text>
+              <view class="chevron-right"></view>
+            </view>
+          </picker>
+          <picker mode="time" :value="formData.reminderTime" @change="onReminderTimeChange">
+            <view class="picker-row">
+              <text :class="['picker-value', !formData.reminderTime ? 'placeholder' : '']">{{ formData.reminderTime || '提醒时间' }}</text>
+              <view class="chevron-right"></view>
+            </view>
+          </picker>
         </view>
       </view>
 
@@ -128,57 +128,28 @@ export default {
       formData: {
         title: '', date: '', time: '',
         locationName: '', locationAddress: '', latitude: null, longitude: null,
-        costMode: 'aa', maxParticipants: 2, remark: '', reminder: 30
+        costMode: 'aa', maxParticipants: 2, remark: '',
+        reminderDate: '', reminderTime: ''
       },
-      dateRange: [],
-      timeSlots: [],
+      todayStr: '',
       costModes: [
         { value: 'aa', label: 'AA制' },
         { value: 'treat', label: '我请客' }
-      ],
-      reminderOptions: [
-        { value: 0, label: '不提醒' },
-        { value: 15, label: '提前15分钟' },
-        { value: 30, label: '提前30分钟' },
-        { value: 60, label: '提前1小时' },
-        { value: 1440, label: '提前1天' }
       ]
     }
   },
   onLoad(options) {
     this.activity = decodeURIComponent(options.activity || '')
     this.activityId = options.activityId || 0
-    const dates = []
     const today = new Date()
-    for (let i = 0; i < 14; i++) {
-      const d = new Date(today)
-      d.setDate(today.getDate() + i)
-      const dayNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
-      dates.push({
-        value: this.formatDate(d),
-        label: i === 0 ? '今天' : i === 1 ? '明天' : dayNames[d.getDay()],
-        date: `${d.getMonth() + 1}/${d.getDate()}`
-      })
-    }
-    const times = []
-    for (let h = 8; h < 23; h++) {
-      times.push(`${String(h).padStart(2, '0')}:00`)
-      times.push(`${String(h).padStart(2, '0')}:30`)
-    }
-    this.dateRange = dates
-    this.timeSlots = times
+    this.todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
   },
   methods: {
-    formatDate(date) {
-      const y = date.getFullYear()
-      const m = String(date.getMonth() + 1).padStart(2, '0')
-      const d = String(date.getDate()).padStart(2, '0')
-      return `${y}-${m}-${d}`
-    },
-    onSelectDate(value) { this.formData.date = value },
-    onSelectTime(value) { this.formData.time = value },
+    onDateChange(e) { this.formData.date = e.detail.value },
+    onTimeChange(e) { this.formData.time = e.detail.value },
+    onReminderDateChange(e) { this.formData.reminderDate = e.detail.value },
+    onReminderTimeChange(e) { this.formData.reminderTime = e.detail.value },
     onSelectCostMode(value) { this.formData.costMode = value },
-    onSelectReminder(value) { this.formData.reminder = value },
     onParticipantsChange(type) {
       if (type === 'add' && this.formData.maxParticipants < 20) this.formData.maxParticipants++
       else if (type === 'subtract' && this.formData.maxParticipants > 2) this.formData.maxParticipants--
@@ -236,12 +207,15 @@ export default {
       if (!formData.date) { uni.showToast({ title: '请选择日期', icon: 'none' }); return }
       if (!formData.time) { uni.showToast({ title: '请选择时间', icon: 'none' }); return }
       if (!formData.locationName) { uni.showToast({ title: '请选择活动地点', icon: 'none' }); return }
+      const reminder = formData.reminderDate && formData.reminderTime
+        ? `${formData.reminderDate} ${formData.reminderTime}`
+        : ''
       const params = buildQuery({
         activity, title: formData.title, date: formData.date, time: formData.time,
         locationName: formData.locationName, locationAddress: formData.locationAddress,
         latitude: formData.latitude || '', longitude: formData.longitude || '',
         costMode: formData.costMode,
-        maxParticipants: formData.maxParticipants, remark: formData.remark, reminder: formData.reminder
+        maxParticipants: formData.maxParticipants, remark: formData.remark, reminder
       })
       uni.navigateTo({ url: `/pages/friend/select-friends/select-friends?${params}` })
     }
@@ -263,25 +237,23 @@ export default {
 .step-line { width: 50rpx; height: 4rpx; background: #D0D0D0; margin: 0 6rpx; margin-bottom: 32rpx; }
 .step-line.active { background: #5B7FFF; }
 .activity-tag { display: inline-flex; align-items: center; gap: 8rpx; background: rgba(91,127,255,0.1); color: #5B7FFF; padding: 12rpx 24rpx; border-radius: 20rpx; font-size: 26rpx; font-weight: 500; margin-bottom: 30rpx; }
-.form-section { background: #fff; border-radius: 24rpx; padding: 8rpx 32rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
+.tag-icon { width: 28rpx; height: 28rpx; }
+.form-section { background: #fff; border-radius: 24rpx; padding: 24rpx 32rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
 .form-item { padding: 28rpx 0; border-bottom: 1rpx solid #F5F5F5; }
 .form-item:last-child { border-bottom: none; }
 .form-label { font-size: 28rpx; font-weight: 500; color: #333; margin-bottom: 20rpx; display: block; }
 .form-input { width: 100%; height: 80rpx; background: #F8F9FB; border-radius: 12rpx; padding: 0 20rpx; font-size: 28rpx; box-sizing: border-box; }
-.date-scroll, .time-scroll { white-space: nowrap; }
-.date-list, .time-list { display: inline-flex; gap: 16rpx; }
-.date-item { display: inline-flex; flex-direction: column; align-items: center; padding: 20rpx 28rpx; background: #F8F9FB; border-radius: 16rpx; }
-.date-item.selected { background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); }
-.date-label { font-size: 24rpx; color: #666; margin-bottom: 4rpx; }
-.date-value { font-size: 28rpx; font-weight: 500; color: #333; }
-.date-item.selected .date-label, .date-item.selected .date-value { color: #fff; }
-.time-item { display: inline-flex; padding: 16rpx 24rpx; background: #F8F9FB; border-radius: 12rpx; font-size: 26rpx; color: #333; }
-.time-item.selected { background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; }
+.picker-row { display: flex; align-items: center; justify-content: space-between; height: 80rpx; background: #F8F9FB; border-radius: 12rpx; padding: 0 20rpx; }
+.picker-value { font-size: 28rpx; color: #333; }
+.picker-value.placeholder { color: #999; }
+.reminder-pickers { display: flex; gap: 20rpx; }
+.reminder-pickers picker { flex: 1; }
 .location-picker { background: #F8F9FB; border-radius: 16rpx; padding: 24rpx 20rpx; }
 .location-empty { display: flex; align-items: center; gap: 12rpx; }
-.loc-icon { font-size: 32rpx; }
+.loc-icon-img { width: 32rpx; height: 32rpx; flex-shrink: 0; }
 .loc-placeholder { flex: 1; font-size: 28rpx; color: #999; }
-.loc-arrow { font-size: 36rpx; color: #ccc; }
+.loc-name-row { display: flex; align-items: center; gap: 8rpx; }
+.loc-name-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; }
 .location-selected { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
 .loc-info { flex: 1; display: flex; flex-direction: column; gap: 8rpx; }
 .loc-name { font-size: 28rpx; color: #333; font-weight: 500; }
@@ -290,16 +262,12 @@ export default {
 .cost-options { display: flex; gap: 20rpx; }
 .cost-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 24rpx; background: #F8F9FB; border-radius: 16rpx; border: 2rpx solid transparent; }
 .cost-item.selected { background: rgba(91,127,255,0.1); border-color: #5B7FFF; }
-.cost-emoji { font-size: 36rpx; margin-bottom: 8rpx; }
+.cost-icon-img { width: 40rpx; height: 40rpx; margin-bottom: 8rpx; }
 .cost-item text:last-child { font-size: 26rpx; color: #333; }
 .counter { display: flex; align-items: center; gap: 24rpx; }
 .counter-btn { width: 64rpx; height: 64rpx; display: flex; align-items: center; justify-content: center; background: #F8F9FB; border-radius: 50%; font-size: 32rpx; }
 .counter-btn.disabled { opacity: 0.5; }
 .counter-value { font-size: 32rpx; font-weight: 600; color: #333; min-width: 80rpx; text-align: center; }
-.reminder-options { display: flex; flex-wrap: wrap; gap: 16rpx; }
-.reminder-item { padding: 12rpx 24rpx; background: #F8F9FB; border-radius: 12rpx; font-size: 26rpx; color: #333; border: 2rpx solid transparent; }
-.reminder-item.selected { background: rgba(91,127,255,0.1); border-color: #5B7FFF; color: #5B7FFF; }
 .form-textarea { width: 100%; min-height: 160rpx; background: #F8F9FB; border-radius: 12rpx; padding: 20rpx; font-size: 28rpx; box-sizing: border-box; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 24rpx 30rpx; background: #fff; box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05); }
-.btn-primary { width: 100%; height: 96rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 48rpx; font-size: 32rpx; font-weight: 600; }
 </style>

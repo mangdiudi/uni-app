@@ -3,23 +3,39 @@
  */
 
 export const activityTypes = [
-  { id: 1, name: '吃饭', icon: '🍽️', color: '#FF7043' },
-  { id: 2, name: '购物', icon: '🛍️', color: '#E84393' },
-  { id: 3, name: '露营', icon: '⛺', color: '#00B894' },
-  { id: 4, name: '电影', icon: '🎬', color: '#6C5CE7' },
-  { id: 5, name: '运动', icon: '⚽', color: '#0984E3' },
-  { id: 6, name: 'KTV', icon: '🎤', color: '#FDCB6E' },
-  { id: 7, name: '咖啡', icon: '☕', color: '#A0522D' },
-  { id: 8, name: '自定义', icon: '✏️', color: '#999999' }
+  { id: 1, name: '吃饭', icon: '/static/icons/icon-food.svg', color: '#FF7043' },
+  { id: 2, name: '购物', icon: '/static/icons/icon-shopping.svg', color: '#E84393' },
+  { id: 3, name: '露营', icon: '/static/icons/icon-camping.svg', color: '#00B894' },
+  { id: 4, name: '电影', icon: '/static/icons/icon-movie.svg', color: '#6C5CE7' },
+  { id: 5, name: '运动', icon: '/static/icons/icon-sport.svg', color: '#0984E3' },
+  { id: 6, name: 'KTV', icon: '/static/icons/icon-music.svg', color: '#FDCB6E' },
+  { id: 7, name: '咖啡', icon: '/static/icons/icon-coffee.svg', color: '#A0522D' },
+  { id: 8, name: '自定义', icon: '/static/icons/icon-edit.svg', color: '#999999' }
 ]
 
 export const merchantTypes = [
-  { id: 1, name: '理发店', icon: '💇', color: '#E84393' },
-  { id: 2, name: '餐饮美食', icon: '🍜', color: '#FF7043' },
-  { id: 3, name: '足浴按摩', icon: '🦶', color: '#00B894' },
-  { id: 4, name: '美容美甲', icon: '💅', color: '#FD79A8' },
-  { id: 5, name: '健身运动', icon: '💪', color: '#0984E3' },
-  { id: 6, name: '休闲娱乐', icon: '🎮', color: '#6C5CE7' }
+  { id: 1, name: '理发店', icon: '/static/icons/icon-scissors.svg', color: '#E84393' },
+  { id: 2, name: '餐饮美食', icon: '/static/icons/icon-food.svg', color: '#FF7043' },
+  { id: 3, name: '足浴按摩', icon: '/static/icons/icon-foot.svg', color: '#00B894' },
+  { id: 4, name: '美容美甲', icon: '/static/icons/icon-beauty.svg', color: '#FD79A8' },
+  { id: 5, name: '健身运动', icon: '/static/icons/icon-muscle.svg', color: '#0984E3' },
+  { id: 6, name: '休闲娱乐', icon: '/static/icons/icon-game.svg', color: '#6C5CE7' }
+]
+
+/**
+ * 首页热门分类 - 使用 static 图片图标
+ * activityId 对应 activityTypes 的 id，点击后预选该活动类型
+ * activityId 为 0 表示跳转到完整选活动流程
+ */
+export const homeCategories = [
+  { id: 1, name: '美食聚餐', image: '/static/foodBeverage.png', activityId: 1 },
+  { id: 2, name: '运动健身', image: '/static/fitnessSports.png', activityId: 5 },
+  { id: 3, name: '休闲娱乐', image: '/static/leisureEnt.png', activityId: 6 },
+  { id: 4, name: '理发造型', image: '/static/barbershops.png', activityId: 8 },
+  { id: 5, name: '美容美甲', image: '/static/beautyNailArt.png', activityId: 8 },
+  { id: 6, name: '足浴放松', image: '/static/footMassage.png', activityId: 8 },
+  { id: 7, name: '亲子时光', image: '/static/parentChildEdu.png', activityId: 8 },
+  { id: 8, name: '更多活动', image: '/static/moreServices.png', activityId: 0 }
 ]
 
 export const friends = [

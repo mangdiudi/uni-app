@@ -28,7 +28,7 @@
 
     <!-- 搜索框 -->
     <view class="search-box animate-fadeIn">
-      <text>🔍</text>
+      <image src="/static/icons/icon-search.svg" class="search-icon-img" mode="aspectFit" />
       <input class="search-input" placeholder="搜索好友" v-model="searchKey" @input="onSearch" />
     </view>
 
@@ -54,7 +54,7 @@
 
     <!-- 空状态 -->
     <view class="empty-state" v-if="!loadingFriends && filteredFriends.length === 0">
-      <text class="empty-icon">👥</text>
+      <image src="/static/icons/icon-friends.svg" class="empty-icon-img" mode="aspectFit" />
       <text class="empty-text" v-if="allFriends.length === 0">还没有好友，去添加好友吧</text>
       <text class="empty-text" v-else>没有找到相关好友</text>
       <button class="empty-btn" v-if="allFriends.length === 0" @click="goAddFriend">添加好友</button>
@@ -83,7 +83,7 @@ export default {
     return {
       activity: '', title: '', date: '', time: '',
       locationName: '', locationAddress: '', latitude: null, longitude: null,
-      costMode: '', maxParticipants: 2, remark: '', reminder: 30,
+      costMode: '', maxParticipants: 2, remark: '', reminder: '',
       allFriends: [], filteredFriends: [], selectedFriends: [], searchKey: '', loadingFriends: true
     }
   },
@@ -100,7 +100,7 @@ export default {
     this.costMode = dec(options.costMode) || 'aa'
     this.maxParticipants = parseInt(options.maxParticipants) || 2
     this.remark = dec(options.remark)
-    this.reminder = parseInt(options.reminder) || 30
+    this.reminder = dec(options.reminder)
     this.allFriends = []
     this.filteredFriends = []
     this.loadFriends()
@@ -162,7 +162,7 @@ export default {
           date: this.date,
           time: this.time,
           activityType: this.activity,
-          activityIcon: '👥',
+          activityIcon: '/static/icons/icon-friends.svg',
           participants: this.selectedFriends.map(f => ({
             userId: f.id,
             name: f.name,
@@ -239,11 +239,11 @@ export default {
 .checkbox.checked { background: #5B7FFF; border-color: #5B7FFF; }
 .checkbox text { font-size: 24rpx; color: #fff; }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120rpx 0; }
-.empty-icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.empty-icon-img { width: 120rpx; height: 120rpx; margin-bottom: 24rpx; }
+.search-icon-img { width: 32rpx; height: 32rpx; flex-shrink: 0; }
 .empty-text { font-size: 28rpx; color: #999; margin-bottom: 24rpx; }
 .empty-btn { width: 240rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 40rpx; font-size: 28rpx; font-weight: 600; }
 .loading-state { display: flex; align-items: center; justify-content: center; padding: 80rpx 0; }
 .loading-text { font-size: 28rpx; color: #999; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 24rpx 30rpx; background: #fff; box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05); }
-.btn-primary { width: 100%; height: 96rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 48rpx; font-size: 32rpx; font-weight: 600; }
 </style>

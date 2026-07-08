@@ -3,7 +3,7 @@
     <!-- 顶部操作栏 -->
     <view class="header-bar">
       <text class="header-title">服务项目 ({{ services.length }})</text>
-      <view class="add-btn" @click="onAddService"><text>➕ 新增服务</text></view>
+      <view class="add-btn" @click="onAddService"><text>新增服务</text></view>
     </view>
 
     <!-- 加载状态 -->
@@ -14,7 +14,7 @@
 
     <!-- 空状态 -->
     <view class="empty-state" v-else-if="services.length === 0">
-      <text class="empty-icon">📦</text>
+      <image src="/static/icons/icon-inbox.svg" class="empty-icon-img" mode="aspectFit" />
       <text class="empty-text">暂无服务项目</text>
       <text class="empty-hint">点击上方按钮添加服务</text>
     </view>
@@ -25,7 +25,7 @@
         <view class="service-content" @click="onEditService(item._id)">
           <view class="service-image">
             <image v-if="item.image" :src="item.image" mode="aspectFill" />
-            <view v-else class="image-placeholder"><text>🖼️</text></view>
+            <view v-else class="image-placeholder"><image src="/static/icons/icon-image.svg" class="placeholder-icon" mode="aspectFit" /></view>
           </view>
           <view class="service-info">
             <text class="service-name">{{ item.name }}</text>
@@ -41,10 +41,10 @@
         </view>
         <view class="service-actions">
           <view class="action-btn" @click="onToggleStatus(item._id, item.status)">
-            <text>{{ item.status === 'active' ? '⏸ 下架' : '▶ 上架' }}</text>
+            <text>{{ item.status === 'active' ? '下架' : '上架' }}</text>
           </view>
-          <view class="action-btn" @click="onEditService(item._id)"><text>✏️ 编辑</text></view>
-          <view class="action-btn delete" @click="onDeleteService(item._id, item.name)"><text>🗑️ 删除</text></view>
+          <view class="action-btn" @click="onEditService(item._id)"><image src="/static/icons/icon-edit.svg" class="action-icon" mode="aspectFit" /><text>编辑</text></view>
+          <view class="action-btn delete" @click="onDeleteService(item._id, item.name)"><image src="/static/icons/icon-trash.svg" class="action-icon" mode="aspectFit" /><text>删除</text></view>
         </view>
       </view>
     </view>
@@ -61,7 +61,7 @@
             <text class="form-label">服务图片</text>
             <view class="image-upload" @click="onChooseImage">
               <image v-if="formData.image" class="preview-image" :src="formData.image" mode="aspectFill" />
-              <view v-else class="upload-placeholder"><text>📷</text><text>上传图片</text></view>
+              <view v-else class="upload-placeholder"><image src="/static/icons/icon-camera-gray.svg" class="upload-icon" mode="aspectFit" /><text>上传图片</text></view>
             </view>
           </view>
           <view class="form-item">
@@ -170,7 +170,7 @@ export default {
 @keyframes spin { to { transform: rotate(360deg); } }
 .loading-text { font-size: 26rpx; color: #999; margin-top: 20rpx; }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 400rpx; }
-.empty-icon { font-size: 120rpx; margin-bottom: 20rpx; }
+.empty-icon-img { width: 120rpx; height: 120rpx; margin-bottom: 20rpx; }
 .empty-text { font-size: 30rpx; color: #999; margin-bottom: 12rpx; }
 .empty-hint { font-size: 24rpx; color: #CCC; }
 .service-list { padding: 20rpx 30rpx; }
@@ -178,7 +178,8 @@ export default {
 .service-content { display: flex; align-items: center; padding: 24rpx; }
 .service-image { width: 120rpx; height: 120rpx; border-radius: 12rpx; overflow: hidden; margin-right: 24rpx; flex-shrink: 0; }
 .service-image image { width: 100%; height: 100%; }
-.image-placeholder { width: 100%; height: 100%; background: #F5F7FA; display: flex; align-items: center; justify-content: center; font-size: 48rpx; }
+.image-placeholder { width: 100%; height: 100%; background: #F5F7FA; display: flex; align-items: center; justify-content: center; }
+.placeholder-icon { width: 48rpx; height: 48rpx; }
 .service-info { flex: 1; min-width: 0; }
 .service-name { display: block; font-size: 30rpx; font-weight: 600; color: #333; margin-bottom: 8rpx; }
 .service-desc { display: block; font-size: 24rpx; color: #999; margin-bottom: 12rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -209,6 +210,8 @@ export default {
 .form-textarea { width: 100%; min-height: 160rpx; background: #F5F7FA; border-radius: 12rpx; padding: 16rpx 20rpx; font-size: 28rpx; color: #333; box-sizing: border-box; }
 .image-upload { width: 200rpx; height: 200rpx; border-radius: 12rpx; overflow: hidden; background: #F5F7FA; border: 2rpx dashed #D9D9D9; }
 .preview-image { width: 100%; height: 100%; }
-.upload-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 48rpx; color: #CCC; }
+.upload-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #CCC; }
+.upload-icon { width: 48rpx; height: 48rpx; margin-bottom: 8rpx; }
+.action-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; }
 .upload-placeholder text { font-size: 22rpx; color: #CCC; }
 </style>

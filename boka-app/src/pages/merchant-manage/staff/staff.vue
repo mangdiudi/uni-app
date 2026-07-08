@@ -3,7 +3,7 @@
     <!-- 顶部操作栏 -->
     <view class="header-bar">
       <text class="header-title">技师团队 ({{ staffList.length }})</text>
-      <view class="add-btn" @click="onAddStaff"><text>➕ 添加技师</text></view>
+      <view class="add-btn" @click="onAddStaff"><text>添加技师</text></view>
     </view>
 
     <!-- 加载状态 -->
@@ -14,7 +14,7 @@
 
     <!-- 空状态 -->
     <view class="empty-state" v-else-if="staffList.length === 0">
-      <text class="empty-icon">👥</text>
+      <image src="/static/icons/icon-friends.svg" class="empty-icon-img" mode="aspectFit" />
       <text class="empty-text">暂无技师</text>
       <text class="empty-hint">点击上方按钮添加技师</text>
     </view>
@@ -25,7 +25,7 @@
         <view class="staff-content" @click="onEditStaff(item._id)">
           <view class="staff-avatar">
             <image v-if="item.image" :src="item.image" mode="aspectFill" />
-            <view v-else class="avatar-placeholder"><text>👤</text></view>
+            <view v-else class="avatar-placeholder"></view>
           </view>
           <view class="staff-info">
             <view class="staff-header">
@@ -36,7 +36,7 @@
             </view>
             <text class="staff-title" v-if="item.title">{{ item.title }}</text>
             <view class="staff-meta">
-              <view class="meta-item" v-if="item.rating"><text>⭐ {{ item.rating }}</text></view>
+              <view class="meta-item" v-if="item.rating"><text>★ {{ item.rating }}</text></view>
               <view class="meta-item"><text>预约 {{ item.bookingCount || 0 }}</text></view>
             </view>
             <view class="staff-tags" v-if="item.tags && item.tags.length > 0">
@@ -46,10 +46,10 @@
         </view>
         <view class="staff-actions">
           <view class="action-btn" @click="onToggleStatus(item._id, item.status)">
-            <text>{{ item.status === 'active' ? '⏸ 离职' : '▶ 复职' }}</text>
+            <text>{{ item.status === 'active' ? '离职' : '复职' }}</text>
           </view>
-          <view class="action-btn" @click="onEditStaff(item._id)"><text>✏️ 编辑</text></view>
-          <view class="action-btn delete" @click="onDeleteStaff(item._id, item.name)"><text>🗑️ 删除</text></view>
+          <view class="action-btn" @click="onEditStaff(item._id)"><image src="/static/icons/icon-edit.svg" class="action-icon" mode="aspectFit" /><text>编辑</text></view>
+          <view class="action-btn delete" @click="onDeleteStaff(item._id, item.name)"><image src="/static/icons/icon-trash.svg" class="action-icon" mode="aspectFit" /><text>删除</text></view>
         </view>
       </view>
     </view>
@@ -66,7 +66,7 @@
             <text class="form-label">头像</text>
             <view class="avatar-upload" @click="onChooseAvatar">
               <image v-if="formData.image" class="preview-avatar" :src="formData.image" mode="aspectFill" />
-              <view v-else class="upload-placeholder"><text>📷</text><text>上传头像</text></view>
+              <view v-else class="upload-placeholder"><image src="/static/icons/icon-camera-gray.svg" class="upload-icon" mode="aspectFit" /><text>上传头像</text></view>
             </view>
           </view>
           <view class="form-item">
@@ -92,7 +92,7 @@
                 <text>{{ tag }}</text>
                 <text class="tag-delete" @click="onDeleteTag(index)">×</text>
               </view>
-              <view class="tag-add" @click="onAddTag"><text>➕ 添加标签</text></view>
+              <view class="tag-add" @click="onAddTag"><text>添加标签</text></view>
             </view>
           </view>
         </scroll-view>
@@ -208,7 +208,7 @@ export default {
 @keyframes spin { to { transform: rotate(360deg); } }
 .loading-text { font-size: 26rpx; color: #999; margin-top: 20rpx; }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 400rpx; }
-.empty-icon { font-size: 120rpx; margin-bottom: 20rpx; }
+.empty-icon-img { width: 120rpx; height: 120rpx; margin-bottom: 20rpx; }
 .empty-text { font-size: 30rpx; color: #999; margin-bottom: 12rpx; }
 .empty-hint { font-size: 24rpx; color: #CCC; }
 .staff-list { padding: 20rpx 30rpx; }
@@ -216,7 +216,7 @@ export default {
 .staff-content { display: flex; padding: 24rpx; }
 .staff-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; overflow: hidden; margin-right: 24rpx; flex-shrink: 0; }
 .staff-avatar image { width: 100%; height: 100%; }
-.avatar-placeholder { width: 100%; height: 100%; background: #F5F7FA; display: flex; align-items: center; justify-content: center; font-size: 48rpx; }
+.avatar-placeholder { width: 100%; height: 100%; background: #F5F7FA; display: flex; align-items: center; justify-content: center; }
 .staff-info { flex: 1; min-width: 0; }
 .staff-header { display: flex; align-items: center; margin-bottom: 8rpx; }
 .staff-name { font-size: 30rpx; font-weight: 600; color: #333; margin-right: 12rpx; }
@@ -249,7 +249,9 @@ export default {
 .form-textarea { width: 100%; min-height: 160rpx; background: #F5F7FA; border-radius: 12rpx; padding: 16rpx 20rpx; font-size: 28rpx; color: #333; box-sizing: border-box; }
 .avatar-upload { width: 160rpx; height: 160rpx; border-radius: 50%; overflow: hidden; background: #F5F7FA; border: 2rpx dashed #D9D9D9; }
 .preview-avatar { width: 100%; height: 100%; }
-.upload-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 48rpx; color: #CCC; }
+.upload-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #CCC; }
+.upload-icon { width: 48rpx; height: 48rpx; margin-bottom: 8rpx; }
+.action-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; }
 .upload-placeholder text { font-size: 20rpx; color: #CCC; }
 .tags-container { display: flex; flex-wrap: wrap; gap: 12rpx; }
 .tag-item { display: flex; align-items: center; gap: 8rpx; padding: 10rpx 16rpx; background: #F0F5FF; border-radius: 8rpx; font-size: 24rpx; color: #5B7FFF; }

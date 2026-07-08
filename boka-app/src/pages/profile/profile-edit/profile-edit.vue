@@ -4,7 +4,7 @@
     <view class="avatar-section" @click="onChangeAvatar">
       <view class="avatar-wrap">
         <image :src="formData.avatarUrl || '/static/avatar-default.png'" mode="aspectFill" class="avatar-img"></image>
-        <view class="avatar-edit-badge"><text>📷</text></view>
+        <view class="avatar-edit-badge"><image src="/static/icons/icon-camera.svg" class="camera-badge-icon" mode="aspectFit" /></view>
       </view>
       <text class="avatar-hint">点击更换头像</text>
     </view>
@@ -19,13 +19,13 @@
         <text class="form-label">性别</text>
         <view class="gender-options">
           <view :class="['gender-item', formData.gender === 1 ? 'selected' : '']" @click="formData.gender = 1">
-            <text>👨 男</text>
+            <image src="/static/icons/icon-male.svg" class="gender-icon" mode="aspectFit" /><text>男</text>
           </view>
           <view :class="['gender-item', formData.gender === 2 ? 'selected' : '']" @click="formData.gender = 2">
-            <text>👩 女</text>
+            <image src="/static/icons/icon-female.svg" class="gender-icon" mode="aspectFit" /><text>女</text>
           </view>
           <view :class="['gender-item', formData.gender === 0 ? 'selected' : '']" @click="formData.gender = 0">
-            <text>🤝 保密</text>
+            <image src="/static/icons/icon-neutral.svg" class="gender-icon" mode="aspectFit" /><text>保密</text>
           </view>
         </view>
       </view>
@@ -143,7 +143,7 @@ export default {
 .avatar-wrap { width: 160rpx; height: 160rpx; border-radius: 50%; overflow: hidden; position: relative; border: 6rpx solid rgba(255,255,255,0.5); box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.2); }
 .avatar-img { width: 100%; height: 100%; }
 .avatar-edit-badge { position: absolute; bottom: 0; right: 0; width: 48rpx; height: 48rpx; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15); }
-.avatar-edit-badge text { font-size: 24rpx; }
+.camera-badge-icon { width: 24rpx; height: 24rpx; }
 .avatar-hint { font-size: 24rpx; color: rgba(255,255,255,0.8); margin-top: 16rpx; }
 .form-card { margin: 24rpx 30rpx; background: #fff; border-radius: 24rpx; padding: 8rpx 32rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
 .form-item { padding: 28rpx 0; border-bottom: 1rpx solid #F5F5F5; }
@@ -151,7 +151,8 @@ export default {
 .form-label { font-size: 28rpx; font-weight: 500; color: #333; margin-bottom: 16rpx; display: block; }
 .form-input { width: 100%; height: 80rpx; background: #F8F9FB; border-radius: 12rpx; padding: 0 20rpx; font-size: 28rpx; box-sizing: border-box; }
 .gender-options { display: flex; gap: 16rpx; }
-.gender-item { flex: 1; text-align: center; padding: 20rpx; background: #F8F9FB; border-radius: 12rpx; font-size: 28rpx; border: 2rpx solid transparent; }
+.gender-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8rpx; padding: 20rpx; background: #F8F9FB; border-radius: 12rpx; font-size: 28rpx; border: 2rpx solid transparent; }
+.gender-icon { width: 32rpx; height: 32rpx; flex-shrink: 0; }
 .gender-item.selected { background: rgba(91,127,255,0.1); border-color: #5B7FFF; color: #5B7FFF; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 24rpx 30rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05); }
 .btn-save { width: 100%; height: 96rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 48rpx; font-size: 32rpx; font-weight: 600; }

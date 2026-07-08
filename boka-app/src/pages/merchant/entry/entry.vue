@@ -12,7 +12,7 @@
         <view class="logo-upload" @click="onChooseLogo">
           <image v-if="formData.logo" class="logo-preview" :src="formData.logo" mode="aspectFill" />
           <view v-else class="logo-placeholder">
-            <text style="font-size: 48rpx; color: #CCC">📷</text>
+            <image src="/static/icons/icon-camera-gray.svg" class="logo-camera-icon" mode="aspectFit" />
             <text class="placeholder-text">上传Logo</text>
           </view>
         </view>
@@ -28,7 +28,7 @@
         <picker mode="selector" :range="typeList" range-key="name" :value="typeIndex" @change="onTypeChange">
           <view class="picker-value">
             <text>{{ typeIndex >= 0 ? typeList[typeIndex].name : '请选择店铺类型' }}</text>
-            <text>›</text>
+            <view class="chevron-right"></view>
           </view>
         </picker>
       </view>
@@ -215,6 +215,7 @@ export default {
 .logo-preview { width: 100%; height: 100%; }
 .logo-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .placeholder-text { font-size: 22rpx; color: #CCC; }
+.logo-camera-icon { width: 48rpx; height: 48rpx; margin-bottom: 8rpx; }
 .picker-value { display: flex; align-items: center; justify-content: space-between; height: 88rpx; background: #F5F7FA; border-radius: 12rpx; padding: 0 24rpx; font-size: 28rpx; }
 .time-range { display: flex; align-items: center; }
 .time-picker { flex: 1; height: 88rpx; background: #F5F7FA; border-radius: 12rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; }

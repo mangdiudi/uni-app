@@ -4,7 +4,7 @@
     <view class="status-section animate-fadeIn">
       <view :class="['status-icon', status]" v-if="status === 'pending'">
         <view class="pulse-ring"></view>
-        <text style="font-size: 64rpx; color: #fff">⏳</text>
+        <image src="/static/icons/icon-clock-white.svg" class="status-icon-img" mode="aspectFit" />
       </view>
       <view class="status-icon confirmed" v-if="status === 'confirmed'">
         <text style="font-size: 64rpx; color: #fff">✓</text>
@@ -23,35 +23,35 @@
       <view class="card-content">
         <text class="merchant-name">{{ booking.merchantName }}</text>
         <view class="info-row">
-          <text>🛎️</text>
+          <image src="/static/icons/icon-bell.svg" class="info-row-icon" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">服务项目</text>
             <text class="info-value">{{ booking.serviceName }}</text>
           </view>
         </view>
         <view class="info-row" v-if="booking.staffName">
-          <text>👤</text>
+          <image src="/static/icons/icon-person.svg" class="info-row-icon" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">服务人员</text>
             <text class="info-value">{{ booking.staffName }}</text>
           </view>
         </view>
         <view class="info-row">
-          <text>📅</text>
+          <image src="/static/icons/icon-calendar.svg" class="info-row-icon" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">预约时间</text>
             <text class="info-value">{{ booking.date }} {{ booking.time }}</text>
           </view>
         </view>
         <view class="info-row">
-          <text>📞</text>
+          <image src="/static/icons/icon-phone.svg" class="info-row-icon" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">联系电话</text>
             <text class="info-value">{{ booking.phone }}</text>
           </view>
         </view>
         <view class="info-row" v-if="booking.remark">
-          <text>📝</text>
+          <image src="/static/icons/icon-note.svg" class="info-row-icon" mode="aspectFit" />
           <view class="info-content">
             <text class="info-label">备注</text>
             <text class="info-value">{{ booking.remark }}</text>
@@ -69,7 +69,7 @@
     <!-- 操作按钮 -->
     <view class="action-buttons animate-slideUp">
       <button class="action-btn call-btn" @click="onCallMerchant">
-        <text>📞 联系商家</text>
+        <image src="/static/icons/icon-phone.svg" class="btn-row-icon" mode="aspectFit" /><text>联系商家</text>
       </button>
       <button class="action-btn cancel-btn" @click="onCancelBooking" v-if="status === 'pending'">
         <text>✕ 取消预约</text>
@@ -143,6 +143,7 @@ export default {
 .page-container { padding: 30rpx; min-height: 100vh; background: #F5F7FA; }
 .status-section { display: flex; flex-direction: column; align-items: center; padding: 60rpx 0; }
 .status-icon { width: 140rpx; height: 140rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 32rpx; position: relative; background: linear-gradient(135deg, #FDCB6E 0%, #FFEAA7 100%); }
+.status-icon-img { width: 64rpx; height: 64rpx; }
 .status-icon.confirmed { background: linear-gradient(135deg, #00B894 0%, #55EFC4 100%); }
 .pulse-ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 4rpx solid rgba(253,203,110,0.5); animation: pulse 2s ease-out infinite; }
 @keyframes pulse { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
@@ -154,6 +155,7 @@ export default {
 .card-content { padding: 32rpx; }
 .merchant-name { font-size: 36rpx; font-weight: 600; color: #333; margin-bottom: 28rpx; display: block; }
 .info-row { display: flex; align-items: flex-start; margin-bottom: 24rpx; gap: 20rpx; }
+.info-row-icon { width: 40rpx; height: 40rpx; flex-shrink: 0; margin-top: 4rpx; }
 .info-content { flex: 1; display: flex; flex-direction: column; }
 .info-label { font-size: 24rpx; color: #999; margin-bottom: 4rpx; }
 .info-value { font-size: 30rpx; color: #333; }
@@ -164,6 +166,7 @@ export default {
 .action-buttons { display: flex; gap: 24rpx; margin-bottom: 32rpx; }
 .action-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8rpx; height: 88rpx; background: #fff; border-radius: 16rpx; border: none; font-size: 28rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
 .call-btn { color: #5B7FFF; }
+.btn-row-icon { width: 32rpx; height: 32rpx; }
 .cancel-btn { color: #FF6B6B; }
 .bottom-buttons { display: flex; gap: 24rpx; padding: 24rpx 0; }
 .btn-secondary { flex: 1; height: 96rpx; background: #F5F7FA; color: #666; border: none; border-radius: 48rpx; font-size: 32rpx; }

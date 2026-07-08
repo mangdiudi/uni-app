@@ -31,17 +31,17 @@
       <view class="booking-card" v-for="item in bookings" :key="item._id" @click="viewDetail(item)">
         <view class="card-header">
           <view class="header-left">
-            <view :class="['type-icon', item.type]"><text>{{ item.type === 'friend' ? '👥' : '🏪' }}</text></view>
+            <view :class="['type-icon', item.type]"><image :src="item.type === 'friend' ? '/static/icons/icon-friends.svg' : '/static/icons/icon-store.svg'" mode="aspectFit" class="type-icon-img" /></view>
             <text class="card-type">{{ item.type === 'friend' ? '好友活动' : '商家预约' }}</text>
           </view>
           <view :class="['status-tag', item.status]"><text>{{ item.statusText }}</text></view>
         </view>
         <view class="card-content">
           <text class="card-title">{{ item.title || item.activityType || '活动' }}</text>
-          <view class="card-meta" v-if="bookingTab === 'invited' && item.userId"><text>👤 {{ item.userId.nickName || '好友' }} 邀请你</text></view>
-          <view class="card-meta"><text>📅 {{ item.date }} {{ item.time }}</text></view>
-          <view class="card-meta" v-if="item.locationName"><text>📍 {{ item.locationName }}</text></view>
-          <view class="card-meta" v-if="item.activityType"><text>🎯 {{ item.activityType }}</text></view>
+          <view class="card-meta" v-if="bookingTab === 'invited' && item.userId"><image src="/static/icons/icon-friends.svg" class="meta-icon" mode="aspectFit" /><text>{{ item.userId.nickName || '好友' }} 邀请你</text></view>
+          <view class="card-meta"><image src="/static/icons/icon-calendar.svg" class="meta-icon" mode="aspectFit" /><text>{{ item.date }} {{ item.time }}</text></view>
+          <view class="card-meta" v-if="item.locationName"><image src="/static/icons/icon-location.svg" class="meta-icon" mode="aspectFit" /><text>{{ item.locationName }}</text></view>
+          <view class="card-meta" v-if="item.activityType"><image src="/static/icons/icon-booking.svg" class="meta-icon" mode="aspectFit" /><text>{{ item.activityType }}</text></view>
         </view>
         <view class="card-footer">
           <text class="create-time">{{ formatDate(item.createdAt) }}</text>
@@ -60,7 +60,7 @@
     </view>
 
     <view class="empty-state" v-if="!loading && bookings.length === 0 && !loadError">
-      <text class="empty-icon">📋</text>
+      <image src="/static/icons/icon-clipboard.svg" class="empty-icon-img" mode="aspectFit" />
       <text class="empty-text" v-if="bookingTab === 'mine'">暂无预约记录</text>
       <text class="empty-text" v-else>暂无好友邀请</text>
       <button class="empty-btn" v-if="bookingTab === 'mine'" @click="goBooking">去预约</button>
@@ -68,7 +68,7 @@
 
     <!-- 网络错误重试 -->
     <view class="error-state" v-if="loadError">
-      <text class="error-icon">⚠️</text>
+      <image src="/static/icons/icon-warning.svg" class="error-icon-img" mode="aspectFit" />
       <text class="error-text">网络加载失败</text>
       <view class="retry-btn" @click="loadBookings(true)"><text>点击重试</text></view>
     </view>
@@ -222,7 +222,9 @@ export default {
 .status-tag.cancelled { background: rgba(153,153,153,0.15); color: #999; }
 .card-content { padding: 24rpx; }
 .card-title { font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; display: block; }
-.card-meta { margin-bottom: 12rpx; font-size: 26rpx; color: #666; }
+.card-meta { display: flex; align-items: center; margin-bottom: 12rpx; font-size: 26rpx; color: #666; gap: 8rpx; }
+.meta-icon { width: 32rpx; height: 32rpx; flex-shrink: 0; }
+.type-icon-img { width: 28rpx; height: 28rpx; }
 .card-footer { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 24rpx; background: #F8F9FB; border-top: 1rpx solid #EEE; }
 .create-time { font-size: 22rpx; color: #999; }
 .footer-actions { display: flex; gap: 16rpx; }
@@ -232,13 +234,13 @@ export default {
 .action-btn.reject { background: rgba(255,107,107,0.1); color: #FF6B6B; }
 .action-btn.rebook { background: rgba(91,127,255,0.1); color: #5B7FFF; }
 .empty-state { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; background: #fff; border-radius: 20rpx; }
-.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-icon-img { width: 120rpx; height: 120rpx; margin-bottom: 24rpx; }
 .empty-text { font-size: 28rpx; color: #999; margin-bottom: 32rpx; }
 .empty-btn { width: 240rpx; height: 80rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); color: #fff; border: none; border-radius: 40rpx; font-size: 28rpx; font-weight: 600; }
 .loading-state { display: flex; align-items: center; justify-content: center; padding: 120rpx 0; }
 .loading-text { font-size: 28rpx; color: #999; }
 .error-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120rpx 0; }
-.error-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.error-icon-img { width: 80rpx; height: 80rpx; margin-bottom: 16rpx; }
 .error-text { font-size: 28rpx; color: #999; margin-bottom: 24rpx; }
 .retry-btn { padding: 16rpx 48rpx; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 40rpx; }
 .retry-btn text { color: #fff; font-size: 28rpx; }

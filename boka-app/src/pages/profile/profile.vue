@@ -5,7 +5,7 @@
       <view class="user-avatar">
         <image :src="isLoggedIn ? userInfo.avatarUrl : '/static/avatar-default.png'" mode="aspectFill"></image>
         <view class="avatar-badge" v-if="isLoggedIn">
-          <text>📷</text>
+          <image src="/static/icons/icon-camera-gray.svg" mode="aspectFit" class="badge-icon"></image>
         </view>
       </view>
       <view class="user-info">
@@ -15,7 +15,7 @@
         <text class="user-desc" v-else>登录后享受完整服务</text>
       </view>
       <view class="user-arrow" v-if="!isLoggedIn">
-        <text>›</text>
+        <view class="chevron-right"></view>
       </view>
     </view>
 
@@ -38,37 +38,37 @@
     </view>
 
     <!-- 商家端入口 -->
-    <view class="merchant-entry animate-fadeIn" @click="goMerchantManage">
+    <view class="merchant-entry animate-fadeIn" v-if="merchantEnabled" @click="goMerchantManage">
       <view class="entry-left">
         <view class="entry-icon">
-          <text>🏪</text>
+          <image src="/static/icons/icon-store-white.svg" mode="aspectFit" class="entry-icon-img" />
         </view>
         <view class="entry-content">
           <text class="entry-title">商家管理</text>
           <text class="entry-desc">管理您的店铺和预约</text>
         </view>
       </view>
-      <text style="font-size: 28rpx; color: rgba(255,255,255,0.8)">›</text>
+      <view class="chevron-right" style="border-color: rgba(255,255,255,0.8); width: 16rpx; height: 16rpx;"></view>
     </view>
 
     <!-- 功能菜单 -->
     <view class="menu-card animate-fadeIn">
       <view class="menu-item" @click="goFriends">
         <view class="menu-left">
-          <view class="menu-icon"><text>👥</text></view>
+          <view class="menu-icon"><image src="/static/icons/icon-friends.svg" mode="aspectFit" class="menu-icon-img"></image></view>
           <text class="menu-title">好友管理</text>
         </view>
-        <text style="font-size: 24rpx; color: #CCC">›</text>
+        <view class="chevron-right"></view>
       </view>
       <view class="menu-item" v-for="item in menuList" :key="item.id"
             @click="onMenuTap(item.path, item.title)">
         <view class="menu-left">
           <view class="menu-icon">
-            <text>{{ item.emoji }}</text>
+            <image :src="item.icon" mode="aspectFit" class="menu-icon-img"></image>
           </view>
           <text class="menu-title">{{ item.title }}</text>
         </view>
-        <text style="font-size: 24rpx; color: #CCC">›</text>
+        <view class="chevron-right"></view>
       </view>
     </view>
 
@@ -91,12 +91,12 @@ export default {
       isLoggedIn: false,
       stats: { bookingCount: 0, friendCount: 0, favoriteCount: 0 },
       menuList: [
-        { id: 1, emoji: '📅', title: '我的预约', path: '/pages/booking/my-bookings/my-bookings' },
-        { id: 2, emoji: '✏️', title: '编辑资料', path: '/pages/profile/profile-edit/profile-edit' },
-        { id: 3, emoji: '🎫', title: '优惠券', path: '' },
-        { id: 4, emoji: '🎁', title: '邀请好友', path: '' },
-        { id: 5, emoji: '💬', title: '意见反馈', path: '' },
-        { id: 6, emoji: '⚙️', title: '设置', path: '/pages/profile/settings/settings' }
+        { id: 1, icon: '/static/icons/icon-calendar.svg', title: '我的预约', path: '/pages/booking/my-bookings/my-bookings' },
+        { id: 2, icon: '/static/icons/icon-edit.svg', title: '编辑资料', path: '/pages/profile/profile-edit/profile-edit' },
+        { id: 3, icon: '/static/icons/icon-ticket.svg', title: '优惠券', path: '' },
+        { id: 4, icon: '/static/icons/icon-gift.svg', title: '邀请好友', path: '' },
+        { id: 5, icon: '/static/icons/icon-chat.svg', title: '意见反馈', path: '' },
+        { id: 6, icon: '/static/icons/icon-gear.svg', title: '设置', path: '/pages/profile/settings/settings' }
       ]
     }
   },
@@ -183,6 +183,7 @@ export default {
 .user-avatar image { width: 100%; height: 100%; }
 .avatar-badge { position: absolute; bottom: 0; right: 0; width: 40rpx; height: 40rpx; background: #5B7FFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4rpx solid #fff; }
 .avatar-badge text { font-size: 20rpx; }
+.badge-icon { width: 24rpx; height: 24rpx; }
 .user-info { flex: 1; display: flex; flex-direction: column; }
 .user-name { font-size: 36rpx; font-weight: 600; color: #333; margin-bottom: 8rpx; }
 .user-desc { font-size: 24rpx; color: #999; }
@@ -195,7 +196,7 @@ export default {
 .merchant-entry { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #5B7FFF 0%, #7C5CFC 100%); border-radius: 24rpx; padding: 32rpx; margin-bottom: 24rpx; box-shadow: 0 8rpx 30rpx rgba(91,127,255,0.3); }
 .entry-left { display: flex; align-items: center; }
 .entry-icon { width: 80rpx; height: 80rpx; background: rgba(255,255,255,0.2); border-radius: 20rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; }
-.entry-icon text { font-size: 40rpx; }
+.entry-icon-img { width: 40rpx; height: 40rpx; }
 .entry-content { display: flex; flex-direction: column; }
 .entry-title { font-size: 32rpx; font-weight: 600; color: #fff; margin-bottom: 4rpx; }
 .entry-desc { font-size: 24rpx; color: rgba(255,255,255,0.8); }
@@ -205,6 +206,7 @@ export default {
 .menu-left { display: flex; align-items: center; }
 .menu-icon { width: 64rpx; height: 64rpx; background: rgba(91,127,255,0.1); border-radius: 16rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; }
 .menu-icon text { font-size: 32rpx; }
+.menu-icon-img { width: 36rpx; height: 36rpx; }
 .menu-title { font-size: 30rpx; color: #333; }
 .logout-btn { margin-top: 40rpx; padding: 32rpx; background: #fff; border-radius: 24rpx; text-align: center; font-size: 30rpx; color: #FF6B6B; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
 </style>
