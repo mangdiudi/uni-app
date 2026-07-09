@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 
 const express = require('express');
 const mongoose = require('mongoose');
@@ -43,6 +43,7 @@ app.use('/api/user', require('./routes/user'));
 app.use('/api/friend', require('./routes/friend'));
 app.use('/api/merchant', require('./routes/merchant'));
 app.use('/api/booking', require('./routes/booking'));
+app.use('/api/activity', require('./routes/activity'));
 app.use('/api/message', require('./routes/message'));
 app.use('/api/message', require('./routes/subscribe'));
 app.use('/api/admin', require('./routes/admin'));
