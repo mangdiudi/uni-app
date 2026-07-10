@@ -63,19 +63,36 @@ export default {
   },
   methods: {
     async loadProfile() {
+      const userStore = useUserStore()
+      const storeInfo = userStore.userInfo || {}
       try {
         const res = await getUserInfo()
+        console.log('[编辑资料] getUserInfo 返回:', JSON.stringify(res))
+        console.log('[编辑资料] storeInfo:', JSON.stringify(storeInfo))
         if (res.success && res.data) {
           const d = res.data
           this.formData = {
-            nickName: d.nickName || '',
-            avatarUrl: d.avatarUrl || '',
-            gender: d.gender || 0,
-            phone: d.phone || ''
+            nickName: d.nickName || storeInfo.nickName || '',
+            avatarUrl: d.avatarUrl || storeInfo.avatarUrl || '',
+            gender: d.gender || storeInfo.gender || 0,
+            phone: d.phone || storeInfo.phone || ''
+          }
+        } else {
+          this.formData = {
+            nickName: storeInfo.nickName || '',
+            avatarUrl: storeInfo.avatarUrl || '',
+            gender: storeInfo.gender || 0,
+            phone: storeInfo.phone || ''
           }
         }
       } catch (e) {
         console.error('加载资料失败:', e)
+        this.formData = {
+          nickName: storeInfo.nickName || '',
+          avatarUrl: storeInfo.avatarUrl || '',
+          gender: storeInfo.gender || 0,
+          phone: storeInfo.phone || ''
+        }
       }
     },
     onChangeAvatar() {
@@ -87,7 +104,7 @@ export default {
           const tempPath = res.tempFilePaths[0]
           uni.showLoading({ title: '上传中...' })
           try {
-            const uploadRes = await uploadFile(tempPath, 'avatar')
+            const uploadRes = await uploadFile(tempPath, { type: 'avatar' })
             uni.hideLoading()
             if (uploadRes && uploadRes.data) {
               this.formData.avatarUrl = uploadRes.data.url || uploadRes.data

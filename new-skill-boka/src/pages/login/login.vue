@@ -8,6 +8,8 @@
       <view class="aurora-blob blob-4"></view>
     </view>
 
+    <!-- Content wrapper for vertical centering -->
+    <view class="login-content">
     <!-- Brand -->
     <view class="brand animate-fadeIn">
       <view class="brand-mark">
@@ -24,23 +26,23 @@
 
       <!-- Avatar (optional) -->
       <view class="avatar-row">
-        <view class="avatar-btn" @click="onChooseAvatar">
+        <button class="avatar-btn" open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
           <image class="avatar-img" :src="avatarUrl || '/static/avatar-default.png'" mode="aspectFill" />
           <view class="avatar-cam">
             <image src="/static/icons/icon-camera.svg" class="cam-icon" mode="aspectFit" />
           </view>
-        </view>
+        </button>
         <text class="avatar-tip">点击设置头像 · 选填</text>
       </view>
 
       <!-- Nickname (optional) -->
       <view class="field">
         <text class="field-label">昵称</text>
-        <input class="field-input" type="text" placeholder="选填，不填默认「微信用户」" placeholder-class="ph" v-model="nickName" />
+        <input class="field-input" type="nickname" placeholder="选填，不填默认「微信用户」" placeholder-class="ph" v-model="nickName" :focus="nickNameFocus" @blur="onNickNameBlur" />
       </view>
 
       <!-- WeChat login -->
-      <button class="btn btn-wechat" @click="onWxLogin" :loading="loading">
+      <button class="btn btn-wechat" open-type="chooseAvatar" @chooseavatar="onWxLoginAvatar" :loading="loading">
         <image src="/static/icons/icon-wechat.svg" class="btn-ico" mode="aspectFit" />
         <text class="btn-label">微信一键登录</text>
       </button>
@@ -61,6 +63,7 @@
           </text>
         </label>
       </view>
+    </view>
     </view>
 
     <!-- Merchant entry -->
@@ -89,7 +92,10 @@ export default {
       loading: false,
       avatarUrl: '',
       nickName: '',
-      isAgreed: false
+      isAgreed: false,
+      nickNameFocus: false,
+      awaitingNickname: false,
+      avatarNeedUpload: false
     }
   },
   computed: {
@@ -99,15 +105,38 @@ export default {
     }
   },
   methods: {
-    onChooseAvatar() {
-      uni.chooseImage({
-        count: 1,
-        sizeType: ['compressed'],
-        sourceType: ['album', 'camera'],
-        success: (res) => {
-          this.avatarUrl = res.tempFilePaths[0]
-        }
-      })
+    onChooseAvatar(e) {
+      if (e.detail.avatarUrl) {
+        this.avatarUrl = e.detail.avatarUrl
+        this.avatarNeedUpload = true
+      }
+    },
+    onNickNameBlur(e) {
+      if (e.detail.value) {
+        this.nickName = e.detail.value
+      }
+      this.nickNameFocus = false
+      if (this.awaitingNickname) {
+        this.awaitingNickname = false
+        this.onWxLogin()
+      }
+    },
+    onWxLoginAvatar(e) {
+      if (e.detail.avatarUrl) {
+        this.avatarUrl = e.detail.avatarUrl
+        this.avatarNeedUpload = true
+      }
+      if (!this.isAgreed) {
+        uni.showToast({ title: '请同意用户协议', icon: 'none' })
+        return
+      }
+      if (!this.nickName) {
+        this.awaitingNickname = true
+        this.nickNameFocus = true
+        uni.showToast({ title: '头像已选择，请点击昵称选择微信昵称', icon: 'none' })
+        return
+      }
+      this.onWxLogin()
     },
     async onWxLogin() {
       if (!this.isAgreed) {
@@ -117,23 +146,6 @@ export default {
 
       this.loading = true
       try {
-        let wxUserInfo = null
-        try {
-          wxUserInfo = await new Promise((resolve, reject) => {
-            uni.getUserProfile({
-              desc: '用于完善用户资料',
-              success: (res) => resolve(res.userInfo),
-              fail: () => resolve(null)
-            })
-          })
-          if (wxUserInfo) {
-            if (!this.avatarUrl) this.avatarUrl = wxUserInfo.avatarUrl
-            if (!this.nickName) this.nickName = wxUserInfo.nickName || ''
-          }
-        } catch (e) {
-          console.log('[登录] 获取微信用户信息失败，继续登录流程')
-        }
-
         const loginRes = await new Promise((resolve, reject) => {
           const timer = setTimeout(() => reject(new Error('获取登录凭证超时，请检查网络后重试')), 10000)
           uni.login({
@@ -153,27 +165,35 @@ export default {
         userStore.setToken(res.data.token)
 
         const userInfo = {
-          nickName: this.nickName || (wxUserInfo && wxUserInfo.nickName) || res.data.userInfo.nickName || '微信用户',
-          avatarUrl: this.avatarUrl || (wxUserInfo && wxUserInfo.avatarUrl) || res.data.userInfo.avatarUrl || '/static/avatar-default.png'
+          nickName: this.nickName || res.data.userInfo.nickName || '微信用户',
+          avatarUrl: this.avatarUrl || res.data.userInfo.avatarUrl || '/static/avatar-default.png'
         }
 
-        if (this.avatarUrl && !this.avatarUrl.startsWith('http')) {
+        console.log('[登录] avatarNeedUpload:', this.avatarNeedUpload, 'avatarUrl:', this.avatarUrl)
+        if (this.avatarNeedUpload && this.avatarUrl) {
+          this.avatarNeedUpload = false
           try {
             const uploadRes = await uploadFile(this.avatarUrl, { type: 'avatar' })
-            userInfo.avatarUrl = uploadRes.data.url
+            console.log('[登录] 头像上传成功:', JSON.stringify(uploadRes))
+            userInfo.avatarUrl = uploadRes.data.url || uploadRes.data
           } catch (e) {
-            console.log('头像上传失败，使用默认头像', e)
+            console.log('[登录] 头像上传失败:', e)
+            uni.showToast({ title: '头像上传失败，将使用默认头像', icon: 'none' })
+            userInfo.avatarUrl = '/static/avatar-default.png'
           }
         }
+        console.log('[登录] 最终 userInfo:', JSON.stringify(userInfo))
 
         try {
           const saveRes = await updateUserInfo(userInfo)
+          console.log('[登录] updateUserInfo 返回:', JSON.stringify(saveRes))
           if (saveRes.success && saveRes.data) {
-            userStore.setUserInfo(saveRes.data)
+            userStore.setUserInfo({ ...userInfo, ...saveRes.data })
           } else {
             userStore.setUserInfo({ ...userInfo, ...res.data.userInfo })
           }
         } catch (e) {
+          console.log('[登录] updateUserInfo 失败:', e)
           userStore.setUserInfo({ ...userInfo, ...res.data.userInfo })
         }
 
@@ -252,8 +272,11 @@ export default {
 @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40rpx,-30rpx) scale(1.06); } }
 @keyframes drift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-26rpx,-36rpx) scale(1.1); } }
 
+/* Content wrapper */
+.login-content { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+
 /* Brand */
-.brand { display: flex; flex-direction: column; align-items: center; padding-top: 120rpx; margin-bottom: 56rpx; position: relative; z-index: 2; }
+.brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 48rpx; position: relative; z-index: 2; }
 .brand-mark {
   width: 148rpx; height: 148rpx; border-radius: 38rpx;
   background: rgba(255,255,255,0.16); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
@@ -274,7 +297,7 @@ export default {
 .form-card {
   width: 100%; background: #ffffff; border-radius: 36rpx;
   padding: 56rpx 44rpx 44rpx; position: relative; z-index: 2;
-  box-shadow: 0 32rpx 90rpx rgba(40,50,120,0.38);
+  box-shadow: 0 32rpx 90rpx rgba(40,50,120,0.38); box-sizing: border-box;
 }
 .card-accent {
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
@@ -286,9 +309,10 @@ export default {
 .avatar-row { display: flex; flex-direction: column; align-items: center; margin-bottom: 40rpx; }
 .avatar-btn {
   width: 132rpx; height: 132rpx; border-radius: 50%; position: relative; overflow: hidden;
-  padding: 0; margin: 0; background: transparent; border: 4rpx solid #EEF1FF;
+  padding: 0; margin: 0; background: transparent; border: 4rpx solid #EEF1FF; line-height: 1;
   box-shadow: 0 10rpx 28rpx rgba(91,127,255,0.16);
 }
+.avatar-btn::after { border: none; }
 .avatar-img { width: 100%; height: 100%; border-radius: 50%; }
 .avatar-cam {
   position: absolute; bottom: 0; left: 0; right: 0; height: 40rpx;
@@ -313,6 +337,7 @@ export default {
   display: flex; align-items: center; justify-content: center; gap: 12rpx;
   width: 100%; height: 96rpx; border-radius: 26rpx; border: none;
   margin-bottom: 20rpx; position: relative; overflow: hidden; transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
 }
 .btn-wechat { background: linear-gradient(135deg, #07C160 0%, #06AD56 100%); box-shadow: 0 14rpx 30rpx rgba(7,193,96,0.32); }
 .btn-wechat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 100%); pointer-events: none; }
