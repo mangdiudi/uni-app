@@ -1,0 +1,53 @@
+[
+  {
+    "name": "家常菜",
+    "icon": "🍲",
+    "sort": 1,
+    "enabled": true,
+    "_id": "1",
+    "createdAt": "2026-07-16T01:16:39.853Z",
+    "updatedAt": "2026-07-16T01:16:39.853Z",
+    "deletedAt": null
+  },
+  {
+    "name": "快手菜",
+    "icon": "⚡",
+    "sort": 2,
+    "enabled": true,
+    "_id": "2",
+    "createdAt": "2026-07-16T01:16:39.853Z",
+    "updatedAt": "2026-07-16T01:16:39.853Z",
+    "deletedAt": null
+  },
+  {
+    "name": "减脂餐",
+    "icon": "🥗",
+    "sort": 3,
+    "enabled": true,
+    "_id": "3",
+    "createdAt": "2026-07-16T01:16:39.853Z",
+    "updatedAt": "2026-07-16T01:16:39.853Z",
+    "deletedAt": null
+  },
+  {
+    "name": "儿童餐",
+    "icon": "👶",
+    "sort": 4,
+    "enabled": true,
+    "_id": "4",
+    "createdAt": "2026-07-16T01:16:39.853Z",
+    "updatedAt": "2026-07-16T01:16:39.853Z",
+    "deletedAt": null
+  },
+  {
+    "name": "硬菜大餐",
+    "icon": "🍖",
+    "sort": 5,
+    "enabled": false,
+    "_id": "5",
+    "createdAt": "2026-07-16T01:16:39.853Z",
+    "updatedAt": "2026-07-16T01:16:39.853Z",
+    "deletedAt": null,
+    "_featuredMigrated": true
+  }
+]

@@ -1,0 +1,305 @@
+// ===== 智味 AI 菜谱后台 - 设计系统 =====
+// 主题：暖金厨艺 (Warm Gold Kitchen)
+// 与小程序配色保持一致：金色主色 + 暖棕辅色 + 暖白基底
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap");
+
+// --- 色彩 Token ---
+$color-base: #f4f2ec; // 暖米基底 - 与小程序一致
+$color-surface: #ffffff; // 卡片白
+$color-surface-alt: #faf8f2; // 次级表面
+
+$color-ink: #2d2d2d; // 主文本 - 酱油墨
+$color-ink-soft: #555550; // 次要文本
+$color-muted: #8a8980; // 占位符
+
+$color-primary: #d4af37; // 主金色
+$color-primary-light: #fdf9ec; // 淡金底
+$color-primary-dark: #b8961e; // 深金
+
+$color-accent: #b8732e; // 暖棕辅色
+$color-accent-light: #fbf3e8;
+
+$color-olive: #8a9a5b; // 橄榄绿（成功/元数据）
+
+$color-danger: #c44a3d;
+$color-danger-light: #fdf0ee;
+$color-warning: #c89b3f;
+$color-success: #5b8c5a;
+$color-info: #6b7b8e;
+
+$color-border: #e0dcd1;
+$color-border-light: #f1efea;
+
+// 铁墨侧栏
+$color-wok-top: #2d2d2d;
+$color-wok-bottom: #3d3520;
+$color-wok-text: rgba(249, 248, 246, 0.55);
+$color-wok-text-active: #ffffff;
+$color-wok-hover: rgba(255, 255, 255, 0.04);
+$color-wok-active: $color-primary;
+
+// --- 字体 ---
+$font-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+$font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+  sans-serif;
+$font-mono: "SF Mono", "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+
+// --- 圆角 ---
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+
+// --- 阴影 ---
+$shadow-sm: 0 1px 2px rgba(45, 45, 45, 0.04);
+$shadow-md: 0 4px 12px rgba(45, 45, 45, 0.06);
+$shadow-lg: 0 8px 24px rgba(45, 45, 45, 0.08);
+
+// --- 全局重置 ---
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  font-family: $font-body;
+  color: $color-ink;
+  background: $color-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 数字等宽
+.tabular-nums {
+  font-family: $font-mono;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.02em;
+}
+
+// --- Element Plus 主题覆盖 ---
+:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-light-3: #e0c468;
+  --el-color-primary-light-5: #e8d68a;
+  --el-color-primary-light-7: #f0e2b0;
+  --el-color-primary-light-9: #{$color-primary-light};
+  --el-color-primary-dark-2: #{$color-primary-dark};
+  --el-border-radius-base: #{$radius-sm};
+  --el-border-color: #{$color-border};
+  --el-border-color-light: #{$color-border-light};
+  --el-bg-color: #{$color-surface};
+  --el-fill-color-blank: #{$color-surface};
+  --el-text-color-primary: #{$color-ink};
+  --el-text-color-regular: #{$color-ink-soft};
+  --el-font-size-base: 14px;
+}
+
+// --- 卡片 ---
+.el-card {
+  border: 1px solid $color-border-light !important;
+  border-radius: $radius-md !important;
+  box-shadow: $shadow-sm !important;
+
+  &:hover {
+    box-shadow: $shadow-md !important;
+  }
+}
+
+// --- 表格 ---
+.el-table {
+  --el-table-border-color: #{$color-border-light};
+  --el-table-header-bg-color: #{$color-surface-alt};
+  --el-table-row-hover-bg-color: #{$color-primary-light};
+
+  th.el-table__cell {
+    font-weight: 600;
+    color: $color-ink-soft;
+    font-size: 13px;
+  }
+}
+
+// --- 按钮 ---
+.el-button--primary {
+  font-weight: 500;
+  background: $color-primary;
+  border-color: $color-primary;
+
+  &:hover,
+  &:focus {
+    background: $color-primary-dark !important;
+    border-color: $color-primary-dark !important;
+  }
+}
+
+.el-button--danger {
+  font-weight: 500;
+}
+
+// --- 表单 ---
+.el-form-item__label {
+  font-weight: 500;
+  color: $color-ink-soft;
+}
+
+// --- 输入框 ---
+.el-input__wrapper {
+  &:hover {
+    box-shadow: 0 0 0 1px $color-accent inset !important;
+  }
+  &.is-focus {
+    box-shadow: 0 0 0 1px $color-primary inset !important;
+  }
+}
+
+// --- 菜单 ---
+.el-menu {
+  border-right: none !important;
+}
+
+// --- 统计卡片 ---
+.stat-card {
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: 22px 24px;
+  border: 1px solid $color-border-light;
+  box-shadow: $shadow-sm;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: $color-primary;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: $color-border;
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &--ai {
+    border-left: 3px solid $color-accent;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: $color-ink-soft;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: $color-ink;
+    font-family: $font-mono;
+    font-feature-settings: "tnum";
+    letter-spacing: -0.02em;
+  }
+
+  .stat-change {
+    font-size: 12px;
+    margin-top: 4px;
+    color: $color-muted;
+  }
+}
+
+// --- 页面标题 ---
+.page-header {
+  margin-bottom: 24px;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: 700;
+    color: $color-ink;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    font-size: 14px;
+    color: $color-ink-soft;
+    margin-top: 4px;
+  }
+}
+
+// --- 状态标签 ---
+.status-tag {
+  &.preset {
+    --el-tag-bg-color: #{$color-primary-light};
+    --el-tag-text-color: #{$color-primary-dark};
+    border-color: #f0e2b0;
+  }
+  &.ai {
+    --el-tag-bg-color: #{$color-accent-light};
+    --el-tag-text-color: #{$color-accent};
+    border-color: #e8c9a8;
+  }
+  &.vip {
+    --el-tag-bg-color: #{$color-accent-light};
+    --el-tag-text-color: #{$color-accent};
+    border-color: #e8c9a8;
+  }
+  &.admin {
+    --el-tag-bg-color: #{$color-primary-light};
+    --el-tag-text-color: #{$color-primary-dark};
+    border-color: #f0e2b0;
+  }
+  &.normal {
+    --el-tag-bg-color: #f1efea;
+    --el-tag-text-color: #{$color-muted};
+    border-color: #e0dcd1;
+  }
+}
+
+// --- 滚动条 ---
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-border;
+  border-radius: 3px;
+  &:hover {
+    background: $color-muted;
+  }
+}
+
+// --- 工具类 ---
+.text-primary {
+  color: $color-primary;
+}
+.text-accent {
+  color: $color-accent;
+}
+.text-muted {
+  color: $color-muted;
+}
+.text-danger {
+  color: $color-danger;
+}
+.font-display {
+  font-family: $font-display;
+}
+.font-mono {
+  font-family: $font-mono;
+}

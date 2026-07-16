@@ -1,0 +1,693 @@
+<template>
+  <div class="recipe-list">
+    <div class="page-header">
+      <h2>菜谱管理</h2>
+      <p>查看、搜索、编辑、删除系统中的菜谱</p>
+    </div>
+
+    <!-- 工具条 -->
+    <el-card shadow="never" class="toolbar-card">
+      <div class="toolbar">
+        <el-input
+          v-model="keyword"
+          placeholder="搜索菜名或食材..."
+          clearable
+          style="width: 280px"
+          @keyup.enter="handleSearch"
+        >
+          <template #prefix>
+            <el-icon><Search /></el-icon>
+          </template>
+        </el-input>
+        <el-select
+          v-model="categoryIdFilter"
+          placeholder="全部分类"
+          clearable
+          style="width: 150px"
+          @change="handleSearch"
+        >
+          <el-option
+            v-for="c in categories"
+            :key="c._id"
+            :label="`${c.icon} ${c.name}`"
+            :value="c._id"
+          />
+        </el-select>
+        <el-select
+          v-model="sourceFilter"
+          placeholder="全部来源"
+          clearable
+          style="width: 130px"
+          @change="handleSearch"
+        >
+          <el-option label="AI 生成" value="0" />
+          <el-option label="预置" value="1" />
+        </el-select>
+        <el-button type="primary" @click="handleSearch">
+          <el-icon><Search /></el-icon>搜索
+        </el-button>
+        <div class="toolbar-right">
+          <el-button type="success" @click="openCreateDialog">
+            <el-icon><Plus /></el-icon>新增菜谱
+          </el-button>
+          <el-button @click="fetchRecipes">
+            <el-icon><Refresh /></el-icon>刷新
+          </el-button>
+        </div>
+      </div>
+    </el-card>
+
+    <!-- 菜谱表格 -->
+    <el-card shadow="never" class="table-card">
+      <el-table :data="recipes" stripe v-loading="loading" style="width: 100%">
+        <el-table-column label="菜名" min-width="160">
+          <template #default="{ row }">
+            <span class="dish-name">{{ getFirstName(row) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="分类" width="120">
+          <template #default="{ row }">
+            <el-tag
+              v-if="getCategoryName(row.categoryId)"
+              size="small"
+              effect="plain"
+              type="info"
+            >
+              {{ getCategoryLabel(row.categoryId) }}
+            </el-tag>
+            <span v-else class="text-muted">未分类</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="食材" min-width="220">
+          <template #default="{ row }">
+            <span class="text-muted">{{ row.ingredients?.join("、") }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="烹饪时间" width="100">
+          <template #default="{ row }"
+            >{{ getFirstDish(row)?.cookTime || 0 }} 分钟</template
+          >
+        </el-table-column>
+        <el-table-column label="难度" width="90">
+          <template #default="{ row }">{{
+            getFirstDish(row)?.difficulty || "简单"
+          }}</template>
+        </el-table-column>
+        <el-table-column label="热量" width="100">
+          <template #default="{ row }"
+            >{{ getFirstDish(row)?.nutrition?.calories || 0 }} kcal</template
+          >
+        </el-table-column>
+        <el-table-column prop="viewCount" label="浏览" width="80" />
+        <el-table-column prop="likeCount" label="收藏" width="80" />
+        <el-table-column label="来源" width="100">
+          <template #default="{ row }">
+            <el-tag
+              :class="row.source === 1 ? 'status-tag preset' : 'status-tag ai'"
+              size="small"
+              effect="light"
+            >
+              {{ row.source === 1 ? "预置" : "AI生成" }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="封面图" width="90">
+          <template #default="{ row }">
+            <el-image
+              v-if="row.coverImage"
+              :src="row.coverImage"
+              :preview-src="[row.coverImage]"
+              fit="cover"
+              class="cover-thumb"
+            />
+            <span v-else class="text-muted">未设置</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="精选" width="80">
+          <template #default="{ row }">
+            <el-switch
+              :model-value="!!row.isFeatured"
+              @change="handleToggleFeatured(row)"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column label="创建时间" width="120">
+          <template #default="{ row }">
+            <span class="text-muted">{{ formatDate(row.createdAt) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="220" fixed="right">
+          <template #default="{ row }">
+            <el-button
+              type="primary"
+              text
+              size="small"
+              @click="openEditDialog(row)"
+            >
+              <el-icon><Edit /></el-icon>分类
+            </el-button>
+            <el-button
+              type="success"
+              text
+              size="small"
+              @click="openCoverDialog(row)"
+            >
+              <el-icon><Picture /></el-icon>封面
+            </el-button>
+            <el-button
+              type="danger"
+              text
+              size="small"
+              @click="handleDelete(row)"
+            >
+              <el-icon><Delete /></el-icon>删除
+            </el-button>
+          </template>
+        </el-table-column>
+        <template #empty>
+          <el-empty description="暂无菜谱数据" :image-size="80" />
+        </template>
+      </el-table>
+
+      <!-- 分页 -->
+      <div class="pagination">
+        <span class="pagination__info">共 {{ total }} 条</span>
+        <el-pagination
+          v-model:current-page="page"
+          :page-size="pageSize"
+          :total="total"
+          layout="prev, pager, next"
+          @current-change="fetchRecipes"
+        />
+      </div>
+    </el-card>
+
+    <!-- 新增菜谱对话框 -->
+    <el-dialog
+      v-model="createVisible"
+      title="新增菜谱"
+      width="600px"
+      :close-on-click-modal="false"
+    >
+      <el-form :model="createForm" label-width="100px">
+        <el-form-item label="菜谱名称" required>
+          <el-input v-model="createForm.name" placeholder="请输入菜谱名称" />
+        </el-form-item>
+        <el-form-item label="食材" required>
+          <el-input
+            v-model="createForm.ingredientsStr"
+            type="textarea"
+            :rows="2"
+            placeholder="多个食材用逗号分隔，如：番茄,鸡蛋,盐"
+          />
+        </el-form-item>
+        <el-form-item label="所属分类">
+          <el-select v-model="createForm.categoryId" placeholder="请选择分类" clearable style="width: 100%">
+            <el-option
+              v-for="c in categories"
+              :key="c._id"
+              :label="`${c.icon} ${c.name}`"
+              :value="c._id"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="是否精选">
+          <el-switch v-model="createForm.isFeatured" />
+          <div class="form-hint">精选菜谱将优先展示在小程序首页</div>
+        </el-form-item>
+        <el-form-item label="菜谱内容" required>
+          <el-input
+            v-model="createForm.contentStr"
+            type="textarea"
+            :rows="8"
+            placeholder="请输入 JSON 格式的菜谱内容，包含 dishes 数组"
+          />
+          <div class="form-hint">
+            示例格式：{"dishes":[{"name":"番茄炒蛋","cookTime":15,"difficulty":"简单","nutrition":{"calories":150},"ingredients":["番茄","鸡蛋"],"steps":[{"step":1,"desc":"番茄切块"}]}]}
+          </div>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="createVisible = false">取消</el-button>
+        <el-button type="primary" :loading="creating" @click="handleCreate">创建</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 编辑分类弹窗 -->
+    <el-dialog
+      v-model="editVisible"
+      :title="`编辑分类 - ${editing?.firstName || ''}`"
+      width="420px"
+      :close-on-click-modal="false"
+    >
+      <el-form v-if="editing" label-width="80px" label-position="right">
+        <el-form-item label="菜名">
+          <span class="edit-dish-name">{{ editing.firstName }}</span>
+        </el-form-item>
+        <el-form-item label="所属分类">
+          <el-select v-model="editing.categoryId" placeholder="请选择分类" clearable style="width: 100%">
+            <el-option
+              v-for="c in categories"
+              :key="c._id"
+              :label="`${c.icon} ${c.name}`"
+              :value="c._id"
+            />
+          </el-select>
+          <div class="form-hint">将此菜谱归入对应分类，小程序首页将按分类展示</div>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="editVisible = false">取消</el-button>
+        <el-button type="primary" :loading="saving" @click="saveEdit">保存</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 上传封面对话框 -->
+    <el-dialog
+      v-model="coverVisible"
+      :title="`上传封面图 - ${coverEditing?.firstName || ''}`"
+      width="460px"
+      :close-on-click-modal="false"
+    >
+      <div class="cover-upload">
+        <div class="cover-upload__preview" v-if="coverEditing?.coverImage">
+          <el-image :src="coverEditing.coverImage" fit="cover" class="cover-preview-img" />
+          <div class="cover-upload__hint">当前封面预览</div>
+        </div>
+        <div class="cover-upload__empty" v-else>
+          <el-icon class="cover-upload__empty-icon"><Picture /></el-icon>
+          <div class="cover-upload__hint">暂未设置封面图</div>
+        </div>
+        <el-upload
+          class="cover-upload__input"
+          :show-file-list="false"
+          :before-upload="beforeCoverUpload"
+          :http-request="handleCoverUpload"
+          accept=".jpg,.jpeg,.png,.webp"
+        >
+          <el-button type="primary" :loading="coverUploading">
+            <el-icon><Upload /></el-icon>选择图片上传
+          </el-button>
+          <div class="cover-upload__tip">
+            支持 jpg/png/webp 格式，大小不超过 500KB
+          </div>
+        </el-upload>
+        <div class="cover-upload__actions" v-if="coverEditing?.coverImage">
+          <el-button text type="danger" @click="handleRemoveCover">移除封面</el-button>
+        </div>
+      </div>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from "vue";
+import { ElMessageBox, ElMessage } from "element-plus";
+import {
+  getAdminRecipes,
+  createAdminRecipe,
+  deleteAdminRecipe,
+  updateAdminRecipe,
+  toggleRecipeFeatured,
+  uploadImage,
+  getAdminCategories,
+} from "../api/request";
+
+const keyword = ref("");
+const sourceFilter = ref("");
+const categoryIdFilter = ref("");
+const categories = ref([]);
+const recipes = ref([]);
+const page = ref(1);
+const pageSize = 20;
+const total = ref(0);
+const loading = ref(false);
+
+// 新增菜谱相关
+const createVisible = ref(false);
+const creating = ref(false);
+const createForm = ref({
+  name: "",
+  ingredientsStr: "",
+  categoryId: "",
+  isFeatured: false,
+  contentStr: ""
+});
+
+const editVisible = ref(false);
+const editing = ref(null);
+const saving = ref(false);
+
+// 封面上传相关
+const coverVisible = ref(false);
+const coverEditing = ref(null);
+const coverUploading = ref(false);
+
+const fetchCategories = async () => {
+  try {
+    const res = await getAdminCategories();
+    categories.value = res.data || [];
+  } catch (e) {
+    console.warn("获取分类失败:", e);
+  }
+};
+
+const fetchRecipes = async () => {
+  loading.value = true;
+  try {
+    const params = { page: page.value, pageSize };
+    if (keyword.value.trim()) params.keyword = keyword.value.trim();
+    if (sourceFilter.value !== "") params.source = sourceFilter.value;
+    if (categoryIdFilter.value) params.categoryId = categoryIdFilter.value;
+    const res = await getAdminRecipes(params);
+    recipes.value = res.data.list || [];
+    total.value = res.data.total || 0;
+  } catch (e) {
+    ElMessage.error("获取菜谱失败：" + e.message);
+    recipes.value = [];
+  } finally {
+    loading.value = false;
+  }
+};
+
+const handleSearch = () => {
+  page.value = 1;
+  fetchRecipes();
+};
+
+// 打开新增菜谱对话框
+const openCreateDialog = () => {
+  createForm.value = {
+    name: "",
+    ingredientsStr: "",
+    categoryId: "",
+    isFeatured: false,
+    contentStr: ""
+  };
+  createVisible.value = true;
+};
+
+// 创建菜谱
+const handleCreate = async () => {
+  const { name, ingredientsStr, categoryId, isFeatured, contentStr } = createForm.value;
+
+  if (!name.trim()) {
+    ElMessage.error("请输入菜谱名称");
+    return;
+  }
+  if (!ingredientsStr.trim()) {
+    ElMessage.error("请输入食材");
+    return;
+  }
+  if (!contentStr.trim()) {
+    ElMessage.error("请输入菜谱内容");
+    return;
+  }
+
+  // 解析 JSON 内容
+  let content;
+  try {
+    content = JSON.parse(contentStr);
+    if (!content.dishes || !Array.isArray(content.dishes)) {
+      ElMessage.error("菜谱内容必须包含 dishes 数组");
+      return;
+    }
+  } catch (e) {
+    ElMessage.error("菜谱内容 JSON 格式错误：" + e.message);
+    return;
+  }
+
+  // 解析食材数组
+  const ingredients = ingredientsStr.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+
+  creating.value = true;
+  try {
+    await createAdminRecipe({
+      name: name.trim(),
+      ingredients,
+      content,
+      categoryId: categoryId || "",
+      isFeatured: !!isFeatured
+    });
+    ElMessage.success("菜谱创建成功");
+    createVisible.value = false;
+    fetchRecipes();
+  } catch (e) {
+    ElMessage.error("创建失败：" + e.message);
+  } finally {
+    creating.value = false;
+  }
+};
+
+const openEditDialog = (recipe) => {
+  editing.value = {
+    _id: recipe._id,
+    firstName: getFirstName(recipe),
+    categoryId: recipe.categoryId || "",
+  };
+  editVisible.value = true;
+};
+
+const saveEdit = async () => {
+  if (!editing.value) return;
+  saving.value = true;
+  try {
+    await updateAdminRecipe(editing.value._id, {
+      categoryId: editing.value.categoryId,
+    });
+    ElMessage.success("分类已更新");
+    editVisible.value = false;
+    fetchRecipes();
+  } catch (e) {
+    ElMessage.error("保存失败：" + e.message);
+  } finally {
+    saving.value = false;
+  }
+};
+
+// 切换精选状态
+const handleToggleFeatured = async (recipe) => {
+  try {
+    await toggleRecipeFeatured(recipe._id);
+    ElMessage.success(recipe.isFeatured ? "已取消精选" : "已设为精选");
+    fetchRecipes();
+  } catch (e) {
+    ElMessage.error("操作失败：" + e.message);
+  }
+};
+
+// 打开封面上传对话框
+const openCoverDialog = (recipe) => {
+  coverEditing.value = {
+    _id: recipe._id,
+    firstName: getFirstName(recipe),
+    coverImage: recipe.coverImage || "",
+  };
+  coverVisible.value = true;
+};
+
+// 上传前校验
+const beforeCoverUpload = (file) => {
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowedTypes.includes(file.type)) {
+    ElMessage.error("仅支持 jpg/png/webp 格式");
+    return false;
+  }
+  const limit = 500 * 1024;
+  if (file.size > limit) {
+    ElMessage.error(`图片大小不能超过 500KB（当前 ${Math.round(file.size / 1024)}KB）`);
+    return false;
+  }
+  return true;
+};
+
+// 自定义上传
+const handleCoverUpload = async (option) => {
+  coverUploading.value = true;
+  try {
+    const upRes = await uploadImage(option.file);
+    const url = upRes.data.url;
+    // 后端返回的 url 是相对路径 /uploads/xxx.png，前端 baseURL 是 /api，
+    // 但 uploads 是独立静态服务，不带 /api 前缀，这里保存全路径给小程序使用
+    const fullUrl = (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : '') + url;
+    await updateAdminRecipe(coverEditing.value._id, { coverImage: fullUrl });
+    coverEditing.value.coverImage = fullUrl;
+    ElMessage.success("封面图上传成功");
+    fetchRecipes();
+  } catch (e) {
+    ElMessage.error("上传失败：" + e.message);
+  } finally {
+    coverUploading.value = false;
+  }
+};
+
+// 移除封面
+const handleRemoveCover = async () => {
+  try {
+    await updateAdminRecipe(coverEditing.value._id, { coverImage: "" });
+    coverEditing.value.coverImage = "";
+    ElMessage.success("封面已移除");
+    fetchRecipes();
+  } catch (e) {
+    ElMessage.error("移除失败：" + e.message);
+  }
+};
+
+const handleDelete = async (recipe) => {
+  const name = getFirstName(recipe);
+  try {
+    await ElMessageBox.confirm(
+      `确认删除菜谱「${name}」吗？\n此操作为软删除，可在数据库中恢复。`,
+      "删除确认",
+      {
+        type: "warning",
+        confirmButtonText: "确认删除",
+        cancelButtonText: "取消",
+      }
+    );
+    await deleteAdminRecipe(recipe._id);
+    ElMessage.success("删除成功");
+    fetchRecipes();
+  } catch (e) {
+    if (e !== "cancel") ElMessage.error("删除失败：" + e.message);
+  }
+};
+
+const getFirstName = (recipe) => recipe?.content?.dishes?.[0]?.name || "未知";
+const getFirstDish = (recipe) => recipe?.content?.dishes?.[0] || null;
+const formatDate = (iso) =>
+  iso ? new Date(iso).toLocaleDateString("zh-CN") : "--";
+
+const getCategoryName = (id) => {
+  if (!id) return "";
+  return categories.value.find((c) => String(c._id) === String(id))?.name || "";
+};
+const getCategoryLabel = (id) => {
+  const c = categories.value.find((c) => String(c._id) === String(id));
+  return c ? `${c.icon} ${c.name}` : "";
+};
+
+onMounted(async () => {
+  await fetchCategories();
+  fetchRecipes();
+});
+</script>
+
+<style lang="scss" scoped>
+.toolbar-card {
+  margin-bottom: 16px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar-right {
+  margin-left: auto;
+}
+
+.table-card {
+  margin-bottom: 16px;
+}
+
+.dish-name {
+  font-weight: 600;
+  color: #2d2d2d;
+}
+
+.edit-dish-name {
+  font-weight: 600;
+  color: #2d2d2d;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: #9a938a;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f1efea;
+
+  &__info {
+    font-size: 13px;
+    color: #8a8980;
+  }
+}
+
+/* 封面缩略图 */
+.cover-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  display: block;
+}
+
+/* 封面上传对话框 */
+.cover-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 30px 0;
+    color: #c0c4cc;
+  }
+
+  &__empty-icon {
+    font-size: 48px;
+  }
+
+  &__hint {
+    font-size: 12px;
+    color: #9a938a;
+  }
+
+  &__input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__tip {
+    font-size: 12px;
+    color: #9a938a;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  &__actions {
+    margin-top: 4px;
+  }
+}
+
+.cover-preview-img {
+  width: 200px;
+  height: 150px;
+  border-radius: 8px;
+  border: 1px solid #f1efea;
+}
+</style>

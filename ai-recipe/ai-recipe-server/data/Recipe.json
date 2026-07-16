@@ -1,0 +1,1395 @@
+[
+  {
+    "ingredients": [
+      "番茄",
+      "鸡蛋"
+    ],
+    "ingredientsHash": "preset_001",
+    "content": {
+      "dishes": [
+        {
+          "name": "番茄炒蛋",
+          "ingredients": [
+            {
+              "name": "番茄",
+              "amount": "2个"
+            },
+            {
+              "name": "鸡蛋",
+              "amount": "3个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "糖",
+              "amount": "少许"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "番茄洗净切块，鸡蛋打散加少许盐",
+            "热锅凉油，倒入蛋液炒至凝固盛出",
+            "锅中加油，放入番茄翻炒出汁",
+            "加糖、盐调味，倒入炒好的蛋翻炒均匀",
+            "出锅装盘"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 16,
+            "fat": 18,
+            "carbs": 12
+          },
+          "tips": "蛋液中加少许水，炒出来的蛋更嫩滑"
+        },
+        {
+          "name": "番茄蛋汤",
+          "ingredients": [
+            {
+              "name": "番茄",
+              "amount": "2个"
+            },
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            },
+            {
+              "name": "葱花",
+              "amount": "适量"
+            }
+          ],
+          "steps": [
+            "番茄去皮切块，鸡蛋打散",
+            "锅中加水烧开，放入番茄煮3分钟",
+            "淋入蛋液，用筷子搅散成蛋花",
+            "加盐调味，淋香油撒葱花出锅"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 8,
+            "fat": 6,
+            "carbs": 8
+          },
+          "tips": "蛋液沿锅边慢慢淋入，蛋花更漂亮"
+        }
+      ]
+    },
+    "source": 1,
+    "viewCount": 1006,
+    "likeCount": 89,
+    "_id": "1",
+    "createdAt": "2026-07-14T02:56:39.940Z",
+    "updatedAt": "2026-07-16T06:11:14.050Z",
+    "categoryId": "1",
+    "isFeatured": true
+  },
+  {
+    "ingredients": [
+      "土豆",
+      "排骨"
+    ],
+    "ingredientsHash": "preset_002",
+    "content": {
+      "dishes": [
+        {
+          "name": "土豆炖排骨",
+          "ingredients": [
+            {
+              "name": "排骨",
+              "amount": "500g"
+            },
+            {
+              "name": "土豆",
+              "amount": "2个"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "料酒",
+              "amount": "2勺"
+            },
+            {
+              "name": "生抽",
+              "amount": "3勺"
+            },
+            {
+              "name": "老抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            }
+          ],
+          "steps": [
+            "排骨冷水下锅焯水，捞出洗净",
+            "热锅加油放姜片，下排骨煎至微黄",
+            "加料酒、生抽、老抽翻炒上色",
+            "加水没过排骨，大火烧开转小火炖30分钟",
+            "土豆切块放入锅中，继续炖15分钟",
+            "大火收汁，加盐调味出锅"
+          ],
+          "cookTime": 50,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 520,
+            "protein": 35,
+            "fat": 28,
+            "carbs": 32
+          },
+          "tips": "土豆不要太早放，否则容易炖烂"
+        }
+      ]
+    },
+    "source": 1,
+    "viewCount": 668,
+    "likeCount": 55,
+    "_id": "2",
+    "createdAt": "2026-07-14T02:56:39.941Z",
+    "updatedAt": "2026-07-16T05:19:02.757Z",
+    "categoryId": "5",
+    "isFeatured": true
+  },
+  {
+    "ingredients": [
+      "鸡胸肉",
+      "西兰花"
+    ],
+    "ingredientsHash": "preset_003",
+    "content": {
+      "dishes": [
+        {
+          "name": "西兰花炒鸡胸肉",
+          "ingredients": [
+            {
+              "name": "鸡胸肉",
+              "amount": "200g"
+            },
+            {
+              "name": "西兰花",
+              "amount": "1颗"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "2勺"
+            },
+            {
+              "name": "蚝油",
+              "amount": "1勺"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "黑胡椒",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "鸡胸肉切丁，加生抽、料酒、淀粉腌制10分钟",
+            "西兰花掰小朵焯水1分钟捞出",
+            "热锅加油，放蒜末爆香",
+            "下鸡丁炒至变色",
+            "加入西兰花翻炒",
+            "加蚝油、盐、黑胡椒调味出锅"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 320,
+            "protein": 42,
+            "fat": 8,
+            "carbs": 18
+          },
+          "tips": "鸡胸肉腌制后口感更嫩，减脂首选"
+        }
+      ]
+    },
+    "source": 1,
+    "viewCount": 890,
+    "likeCount": 120,
+    "_id": "3",
+    "createdAt": "2026-07-14T02:56:39.941Z",
+    "updatedAt": "2026-07-15T01:14:38.376Z",
+    "categoryId": "3",
+    "isFeatured": true
+  },
+  {
+    "ingredients": [
+      "豆腐",
+      "肉末"
+    ],
+    "ingredientsHash": "preset_004",
+    "content": {
+      "dishes": [
+        {
+          "name": "麻婆豆腐",
+          "ingredients": [
+            {
+              "name": "嫩豆腐",
+              "amount": "1块"
+            },
+            {
+              "name": "猪肉末",
+              "amount": "100g"
+            },
+            {
+              "name": "豆瓣酱",
+              "amount": "2勺"
+            },
+            {
+              "name": "花椒粉",
+              "amount": "少许"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "葱花",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "淀粉水",
+              "amount": "适量"
+            }
+          ],
+          "steps": [
+            "豆腐切小块，冷水下锅焯水去豆腥",
+            "热锅加油，下肉末炒散变色",
+            "加豆瓣酱、蒜末炒出红油",
+            "加水烧开，放入豆腐煮3分钟",
+            "加生抽调味，淋淀粉水勾薄芡",
+            "撒花椒粉、葱花出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 250,
+            "protein": 18,
+            "fat": 15,
+            "carbs": 12
+          },
+          "tips": "豆腐焯水后不容易碎，勾芡分两次更均匀"
+        }
+      ]
+    },
+    "source": 1,
+    "viewCount": 779,
+    "likeCount": 66,
+    "_id": "4",
+    "createdAt": "2026-07-14T02:56:39.941Z",
+    "updatedAt": "2026-07-15T01:15:10.194Z",
+    "categoryId": "1",
+    "isFeatured": true
+  },
+  {
+    "ingredientsHash": "cb6d8101a41e98eaa48ad98ec9385cd0",
+    "ingredients": [
+      "土豆",
+      "牛肉",
+      "胡萝卜",
+      "洋葱"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "土豆炖牛肉",
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "200g"
+            },
+            {
+              "name": "土豆",
+              "amount": "150g"
+            },
+            {
+              "name": "胡萝卜",
+              "amount": "100g"
+            },
+            {
+              "name": "洋葱",
+              "amount": "80g"
+            },
+            {
+              "name": "生抽",
+              "amount": "15ml"
+            },
+            {
+              "name": "料酒",
+              "amount": "10ml"
+            },
+            {
+              "name": "盐",
+              "amount": "3g"
+            }
+          ],
+          "steps": [
+            "牛肉切块焯水去腥，土豆胡萝卜切滚刀块，洋葱切丝。",
+            "热锅冷油爆香洋葱，加入牛肉翻炒至表面微黄。",
+            "倒入生抽、料酒和清水没过食材，大火煮沸后转小火炖20分钟。",
+            "加入土豆和胡萝卜继续炖15分钟至软烂。",
+            "加盐调味，收汁至浓稠即可。"
+          ],
+          "cookTime": 40,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 380,
+            "protein": 28,
+            "fat": 12,
+            "carbs": 35
+          },
+          "tips": "牛肉选牛腩部位更软糯，炖煮时保持微沸状态不易柴。"
+        },
+        {
+          "name": "洋葱牛肉炒双丝",
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "150g"
+            },
+            {
+              "name": "土豆",
+              "amount": "120g"
+            },
+            {
+              "name": "胡萝卜",
+              "amount": "100g"
+            },
+            {
+              "name": "洋葱",
+              "amount": "100g"
+            },
+            {
+              "name": "淀粉",
+              "amount": "5g"
+            },
+            {
+              "name": "蚝油",
+              "amount": "10ml"
+            },
+            {
+              "name": "白胡椒",
+              "amount": "1g"
+            }
+          ],
+          "steps": [
+            "牛肉切薄片加淀粉抓匀，土豆胡萝卜切细丝，洋葱切菱形片。",
+            "热锅滑油快速滑炒牛肉至变色盛出。",
+            "原锅爆香洋葱，下土豆胡萝卜丝翻炒至断生。",
+            "加入牛肉和蚝油、白胡椒调味，大火翻炒均匀。",
+            "淋少许明油提亮出锅。"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 320,
+            "protein": 24,
+            "fat": 10,
+            "carbs": 30
+          },
+          "tips": "牛肉腌制时加少许蛋清更嫩，炒制时间需短保口感。"
+        },
+        {
+          "name": "蔬菜牛肉暖汤",
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "100g"
+            },
+            {
+              "name": "土豆",
+              "amount": "80g"
+            },
+            {
+              "name": "胡萝卜",
+              "amount": "80g"
+            },
+            {
+              "name": "洋葱",
+              "amount": "60g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "4g"
+            },
+            {
+              "name": "枸杞",
+              "amount": "5g"
+            }
+          ],
+          "steps": [
+            "牛肉切小块，土豆胡萝卜切块，洋葱切末备用。",
+            "冷水下牛肉加姜片焯水，撇去浮沫捞出。",
+            "砂锅中加清水煮沸，放入牛肉和洋葱末慢炖30分钟。",
+            "加入土豆胡萝卜块续炖15分钟至食材软熟。",
+            "加盐调味，撒枸杞焖2分钟即可。"
+          ],
+          "cookTime": 25,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 220,
+            "protein": 18,
+            "fat": 6,
+            "carbs": 22
+          },
+          "tips": "汤底清甜可加少许红枣，牛肉不宜久炖保持鲜嫩。"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "7",
+    "createdAt": "2026-07-14T05:55:49.325Z",
+    "updatedAt": "2026-07-16T04:59:18.897Z",
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": null,
+    "categoryId": "5",
+    "isFeatured": false
+  },
+  {
+    "ingredientsHash": "88b1193522266bb3f45e6050116f3b89",
+    "ingredients": [
+      "鸡丁",
+      "土豆",
+      "胡萝卜"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "宫保鸡丁（蔬菜版）",
+          "ingredients": [
+            {
+              "name": "鸡丁",
+              "amount": "200g"
+            },
+            {
+              "name": "土豆",
+              "amount": "150g"
+            },
+            {
+              "name": "胡萝卜",
+              "amount": "100g"
+            },
+            {
+              "name": "干辣椒",
+              "amount": "5g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "5g"
+            },
+            {
+              "name": "生抽",
+              "amount": "15ml"
+            },
+            {
+              "name": "料酒",
+              "amount": "10ml"
+            },
+            {
+              "name": "淀粉",
+              "amount": "5g"
+            },
+            {
+              "name": "食用油",
+              "amount": "20ml"
+            }
+          ],
+          "steps": [
+            "鸡丁加料酒、淀粉腌制10分钟",
+            "土豆胡萝卜切丁焯水备用",
+            "热锅凉油爆香蒜末和干辣椒",
+            "下鸡丁炒至变色盛出",
+            "加蔬菜丁翻炒，倒入鸡丁",
+            "加生抽调味，收汁即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 380,
+            "protein": 28,
+            "fat": 12,
+            "carbs": 42
+          },
+          "tips": "鸡丁提前腌制更嫩滑，蔬菜焯水缩短炒制时间"
+        },
+        {
+          "name": "土豆胡萝卜炒鸡丁",
+          "ingredients": [
+            {
+              "name": "鸡丁",
+              "amount": "200g"
+            },
+            {
+              "name": "土豆",
+              "amount": "200g"
+            },
+            {
+              "name": "胡萝卜",
+              "amount": "150g"
+            },
+            {
+              "name": "青椒",
+              "amount": "50g"
+            },
+            {
+              "name": "盐",
+              "amount": "3g"
+            },
+            {
+              "name": "蚝油",
+              "amount": "10g"
+            },
+            {
+              "name": "食用油",
+              "amount": "15ml"
+            }
+          ],
+          "steps": [
+            "所有食材切均匀丁状",
+            "鸡丁用盐抓匀静置5分钟",
+            "热油滑炒鸡丁至八成熟",
+            "下蔬菜丁中火翻炒3分钟",
+            "加蚝油调味，撒盐提鲜",
+            "翻炒均匀至蔬菜断生"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 320,
+            "protein": 25,
+            "fat": 9,
+            "carbs": 38
+          },
+          "tips": "蔬菜切丁大小一致确保受热均匀，蚝油替代部分盐更提鲜"
+        },
+        {
+          "name": "双蔬炖鸡丁",
+          "ingredients": [
+            {
+              "name": "鸡丁",
+              "amount": "250g"
+            },
+            {
+              "name": "土豆",
+              "amount": "180g"
+            },
+            {
+              "name": "胡萝卜",
+              "amount": "120g"
+            },
+            {
+              "name": "姜片",
+              "amount": "10g"
+            },
+            {
+              "name": "八角",
+              "amount": "1颗"
+            },
+            {
+              "name": "生抽",
+              "amount": "20ml"
+            },
+            {
+              "name": "老抽",
+              "amount": "5ml"
+            },
+            {
+              "name": "清水",
+              "amount": "300ml"
+            },
+            {
+              "name": "食用油",
+              "amount": "10ml"
+            }
+          ],
+          "steps": [
+            "鸡丁焯水去浮沫",
+            "土豆胡萝卜滚刀切块",
+            "热油爆香姜片和八角",
+            "下鸡丁炒至微黄",
+            "加蔬菜块翻炒出香",
+            "倒入调味料和清水炖15分钟",
+            "大火收汁至浓稠"
+          ],
+          "cookTime": 25,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 410,
+            "protein": 30,
+            "fat": 14,
+            "carbs": 45
+          },
+          "tips": "炖煮时保持小火防止糊底，收汁阶段需频繁搅拌"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "8",
+    "createdAt": "2026-07-15T01:18:12.060Z",
+    "updatedAt": "2026-07-16T05:53:32.059Z",
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": "2026-07-16T05:53:32.059Z",
+    "categoryId": "1"
+  },
+  {
+    "ingredientsHash": "3cca0443dd8a5376a972e0b85f449a97",
+    "ingredients": [
+      "龙虾"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "清蒸龙虾",
+          "ingredients": [
+            {
+              "name": "鲜活龙虾",
+              "amount": "500g"
+            },
+            {
+              "name": "姜片",
+              "amount": "5片"
+            },
+            {
+              "name": "葱段",
+              "amount": "3根"
+            },
+            {
+              "name": "蒸鱼豉油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "龙虾刷洗外壳，剪去长须。",
+            "盘中铺姜片和葱段，放上龙虾。",
+            "水沸后上锅大火蒸10分钟。",
+            "取出倒掉腥水，淋蒸鱼豉油。",
+            "撒葱花，淋热油激香即可。"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 32,
+            "fat": 8,
+            "carbs": 2
+          },
+          "tips": "蒸制时间勿超12分钟，保持肉质鲜嫩；豉油可替换为蒜蓉酱提味。"
+        },
+        {
+          "name": "龙虾炒面",
+          "ingredients": [
+            {
+              "name": "龙虾肉",
+              "amount": "300g"
+            },
+            {
+              "name": "碱水面",
+              "amount": "200g"
+            },
+            {
+              "name": "青菜",
+              "amount": "100g"
+            },
+            {
+              "name": "生抽",
+              "amount": "1.5勺"
+            },
+            {
+              "name": "蚝油",
+              "amount": "1勺"
+            }
+          ],
+          "steps": [
+            "龙虾去壳取肉，切段备用。",
+            "面条煮至八成熟过凉水。",
+            "热锅冷油爆香蒜末，下龙虾肉翻炒。",
+            "加入面条和青菜，淋生抽蚝油。",
+            "大火快速翻炒均匀即可出锅。"
+          ],
+          "cookTime": 20,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 420,
+            "protein": 28,
+            "fat": 12,
+            "carbs": 52
+          },
+          "tips": "面条勿煮过软；龙虾肉易熟，最后下锅保持弹性。"
+        },
+        {
+          "name": "龙虾番茄汤",
+          "ingredients": [
+            {
+              "name": "龙虾头尾",
+              "amount": "200g"
+            },
+            {
+              "name": "番茄",
+              "amount": "2个"
+            },
+            {
+              "name": "玉米粒",
+              "amount": "50g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            }
+          ],
+          "steps": [
+            "龙虾壳洗净，番茄划十字烫去皮。",
+            "锅中炒香姜片，加龙虾壳煸炒出红油。",
+            "倒入番茄块翻炒至软烂。",
+            "加清水煮沸，转小火熬15分钟。",
+            "捞出虾壳，加玉米粒煮5分钟，调味即可。"
+          ],
+          "cookTime": 30,
+          "difficulty": "较难",
+          "nutrition": {
+            "calories": 180,
+            "protein": 15,
+            "fat": 6,
+            "carbs": 18
+          },
+          "tips": "虾壳需充分煸炒释放鲜味；番茄去皮更顺滑。"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "9",
+    "createdAt": "2026-07-15T05:49:23.483Z",
+    "updatedAt": "2026-07-16T05:53:07.633Z",
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-16T05:53:07.632Z",
+    "categoryId": "5"
+  },
+  {
+    "ingredientsHash": "008017703e7dec2f958d54f2b32ae2a1",
+    "ingredients": [
+      "麻辣龙虾"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "经典麻辣龙虾",
+          "ingredients": [
+            {
+              "name": "麻辣龙虾",
+              "amount": "400g"
+            },
+            {
+              "name": "青红椒",
+              "amount": "各50g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "20g"
+            },
+            {
+              "name": "干辣椒",
+              "amount": "15g"
+            },
+            {
+              "name": "花椒",
+              "amount": "10g"
+            },
+            {
+              "name": "生抽",
+              "amount": "15ml"
+            },
+            {
+              "name": "料酒",
+              "amount": "10ml"
+            },
+            {
+              "name": "食用油",
+              "amount": "30ml"
+            }
+          ],
+          "steps": [
+            "龙虾去壳取肉，青红椒切段备用。",
+            "热锅冷油爆香蒜末、干辣椒和花椒。",
+            "加入龙虾肉翻炒至变色。",
+            "倒入青红椒段，加生抽、料酒调味。",
+            "大火快炒2分钟即可出锅。"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 24,
+            "fat": 12,
+            "carbs": 8
+          },
+          "tips": "龙虾肉易老，翻炒时间勿超过3分钟。"
+        },
+        {
+          "name": "龙虾蔬菜煲",
+          "ingredients": [
+            {
+              "name": "麻辣龙虾",
+              "amount": "350g"
+            },
+            {
+              "name": "豆腐",
+              "amount": "150g"
+            },
+            {
+              "name": "白菜",
+              "amount": "100g"
+            },
+            {
+              "name": "姜片",
+              "amount": "10g"
+            },
+            {
+              "name": "高汤",
+              "amount": "300ml"
+            },
+            {
+              "name": "盐",
+              "amount": "3g"
+            },
+            {
+              "name": "白胡椒粉",
+              "amount": "2g"
+            }
+          ],
+          "steps": [
+            "龙虾切块，豆腐切方丁，白菜撕片。",
+            "砂锅烧热放油，爆香姜片后加高汤煮沸。",
+            "放入豆腐和白菜煮5分钟。",
+            "加入龙虾块继续煮3分钟。",
+            "加盐和白胡椒粉调味即可。"
+          ],
+          "cookTime": 20,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 320,
+            "protein": 28,
+            "fat": 14,
+            "carbs": 12
+          },
+          "tips": "高汤可用鸡骨熬制提升鲜味。"
+        },
+        {
+          "name": "麻辣龙虾炒饭",
+          "ingredients": [
+            {
+              "name": "麻辣龙虾",
+              "amount": "300g"
+            },
+            {
+              "name": "隔夜米饭",
+              "amount": "200g"
+            },
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "葱花",
+              "amount": "15g"
+            },
+            {
+              "name": "酱油",
+              "amount": "10ml"
+            },
+            {
+              "name": "芝麻油",
+              "amount": "5ml"
+            },
+            {
+              "name": "食用油",
+              "amount": "20ml"
+            }
+          ],
+          "steps": [
+            "龙虾取肉切丁，鸡蛋打散备用。",
+            "热锅炒蛋至凝固后盛出。",
+            "原锅加米饭翻炒至粒粒分明。",
+            "加入龙虾丁、鸡蛋和酱油调匀。",
+            "撒葱花淋芝麻油出锅。"
+          ],
+          "cookTime": 12,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 410,
+            "protein": 22,
+            "fat": 18,
+            "carbs": 45
+          },
+          "tips": "隔夜饭水分少，炒饭更易散开。"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "10",
+    "createdAt": "2026-07-15T05:50:00.184Z",
+    "updatedAt": "2026-07-16T05:53:02.145Z",
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-16T05:53:02.145Z",
+    "categoryId": "5"
+  },
+  {
+    "ingredientsHash": "4874ac7d53ccd64f799e9a2ed2cc5726",
+    "ingredients": [
+      "川菜"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "麻婆豆腐",
+          "ingredients": [
+            {
+              "name": "嫩豆腐",
+              "amount": "300g"
+            },
+            {
+              "name": "猪肉末",
+              "amount": "50g"
+            },
+            {
+              "name": "郫县豆瓣酱",
+              "amount": "15g"
+            },
+            {
+              "name": "花椒粉",
+              "amount": "3g"
+            },
+            {
+              "name": "青蒜苗",
+              "amount": "20g"
+            }
+          ],
+          "steps": [
+            "豆腐切块焯水去腥",
+            "热锅冷油炒香肉末至变色",
+            "加入豆瓣酱炒出红油",
+            "倒入适量清水煮沸后滑入豆腐",
+            "小火炖煮3分钟勾芡",
+            "撒花椒粉和青蒜苗即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 15,
+            "carbs": 12
+          },
+          "tips": "豆腐焯水可防碎，勾芡分两次更入味"
+        },
+        {
+          "name": "宫保鸡丁",
+          "ingredients": [
+            {
+              "name": "鸡胸肉",
+              "amount": "200g"
+            },
+            {
+              "name": "炸花生米",
+              "amount": "30g"
+            },
+            {
+              "name": "干辣椒",
+              "amount": "8g"
+            },
+            {
+              "name": "花椒",
+              "amount": "5g"
+            },
+            {
+              "name": "葱姜蒜",
+              "amount": "各10g"
+            }
+          ],
+          "steps": [
+            "鸡肉切丁加料酒淀粉腌制10分钟",
+            "热油爆香干辣椒和花椒",
+            "滑炒鸡丁至变色盛出",
+            "留底油炒香葱姜蒜",
+            "倒入鸡丁和调好的酱汁翻炒",
+            "最后加入花生米快速拌匀"
+          ],
+          "cookTime": 25,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 320,
+            "protein": 25,
+            "fat": 18,
+            "carbs": 15
+          },
+          "tips": "酱汁提前调好：酱油2勺+醋1勺+糖半勺+淀粉1勺"
+        },
+        {
+          "name": "蒜苔炒肉丝",
+          "ingredients": [
+            {
+              "name": "蒜苔",
+              "amount": "200g"
+            },
+            {
+              "name": "猪里脊",
+              "amount": "150g"
+            },
+            {
+              "name": "泡椒",
+              "amount": "10g"
+            },
+            {
+              "name": "豆豉",
+              "amount": "5g"
+            },
+            {
+              "name": "生抽",
+              "amount": "10ml"
+            }
+          ],
+          "steps": [
+            "肉丝加生抽淀粉抓匀腌制",
+            "蒜苔切段焯水30秒",
+            "热锅冷油滑炒肉丝至变色",
+            "加入泡椒豆豉炒香",
+            "倒入蒜苔大火翻炒2分钟",
+            "调味后出锅保持脆嫩"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 240,
+            "protein": 22,
+            "fat": 12,
+            "carbs": 8
+          },
+          "tips": "焯水时加少许油保持蒜苔翠绿，肉丝滑炒时间勿过长"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "11",
+    "createdAt": "2026-07-15T05:51:27.988Z",
+    "updatedAt": "2026-07-16T05:52:55.486Z",
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-16T05:52:55.486Z",
+    "categoryId": "1"
+  },
+  {
+    "ingredientsHash": "ba17a910eef7f7e1418b3e5c7adb9a89",
+    "ingredients": [
+      "螃蟹"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "清蒸螃蟹",
+          "ingredients": [
+            {
+              "name": "活螃蟹",
+              "amount": "2只（约400g）"
+            },
+            {
+              "name": "生姜",
+              "amount": "3片"
+            },
+            {
+              "name": "葱段",
+              "amount": "2根"
+            },
+            {
+              "name": "料酒",
+              "amount": "1勺"
+            }
+          ],
+          "steps": [
+            "螃蟹刷洗外壳，去除腮部，对半切开。",
+            "盘中铺姜片葱段，放螃蟹淋料酒。",
+            "水沸后上锅蒸8分钟，关火焖2分钟。",
+            "取出配姜醋汁蘸食。"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 24,
+            "fat": 12,
+            "carbs": 3
+          },
+          "tips": "蒸制时肚皮朝上防蟹黄流失，搭配姜醋可驱寒提鲜。"
+        },
+        {
+          "name": "蟹黄豆腐煲",
+          "ingredients": [
+            {
+              "name": "嫩豆腐",
+              "amount": "1块（300g）"
+            },
+            {
+              "name": "蟹黄酱",
+              "amount": "2勺"
+            },
+            {
+              "name": "鸡蛋",
+              "amount": "1个"
+            },
+            {
+              "name": "高汤",
+              "amount": "200ml"
+            },
+            {
+              "name": "淀粉水",
+              "amount": "1勺"
+            }
+          ],
+          "steps": [
+            "豆腐切块焯水去腥，鸡蛋打散备用。",
+            "热锅炒香蟹黄酱，倒入高汤煮沸。",
+            "放入豆腐小火煮3分钟，淋蛋液搅匀。",
+            "加淀粉水勾芡，撒葱花出锅。"
+          ],
+          "cookTime": 20,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 320,
+            "protein": 18,
+            "fat": 15,
+            "carbs": 22
+          },
+          "tips": "用蟹黄酱替代鲜蟹黄更便捷，勾芡时保持微沸状态。"
+        },
+        {
+          "name": "蟹肉粥",
+          "ingredients": [
+            {
+              "name": "大米",
+              "amount": "80g"
+            },
+            {
+              "name": "熟蟹肉",
+              "amount": "100g"
+            },
+            {
+              "name": "姜丝",
+              "amount": "5g"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "白胡椒粉",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "大米洗净加少许油腌制10分钟。",
+            "水沸后下米，大火煮5分钟转小火熬30分钟。",
+            "加入蟹肉姜丝续煮10分钟至粘稠。",
+            "调味后撒胡椒粉即可。"
+          ],
+          "cookTime": 45,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 250,
+            "protein": 15,
+            "fat": 4,
+            "carbs": 42
+          },
+          "tips": "蟹肉需提前拆净碎壳，粥底加少许油更绵滑。"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "12",
+    "createdAt": "2026-07-15T05:53:49.030Z",
+    "updatedAt": "2026-07-16T05:52:46.416Z",
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-16T05:52:46.416Z",
+    "categoryId": "5"
+  },
+  {
+    "ingredientsHash": "fd67a6259a9f64bc9e495a6ca461a2df",
+    "ingredients": [
+      "鲫鱼"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "清蒸鲫鱼",
+          "ingredients": [
+            {
+              "name": "鲫鱼",
+              "amount": "1条（约400g）"
+            },
+            {
+              "name": "生姜",
+              "amount": "3片"
+            },
+            {
+              "name": "葱段",
+              "amount": "2根"
+            },
+            {
+              "name": "料酒",
+              "amount": "1勺"
+            },
+            {
+              "name": "蒸鱼豉油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "鲫鱼去鳞洗净，两面划斜刀，抹料酒腌制10分钟",
+            "盘底铺姜葱，放鲫鱼，水沸后上锅蒸8分钟",
+            "倒掉盘中汤汁，铺新葱丝，淋热油激香",
+            "沿盘边倒入蒸鱼豉油即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 250,
+            "protein": 25,
+            "fat": 10,
+            "carbs": 3
+          },
+          "tips": "蒸制时间勿超10分钟，鱼肉更嫩滑；倒掉腥水可去异味"
+        },
+        {
+          "name": "红烧鲫鱼",
+          "ingredients": [
+            {
+              "name": "鲫鱼",
+              "amount": "2条（共500g）"
+            },
+            {
+              "name": "生抽",
+              "amount": "2勺"
+            },
+            {
+              "name": "老抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "冰糖",
+              "amount": "5粒"
+            },
+            {
+              "name": "葱蒜末",
+              "amount": "各1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            }
+          ],
+          "steps": [
+            "鲫鱼擦干水分，表面拍薄淀粉防粘锅",
+            "热油煎鱼至两面金黄，盛出备用",
+            "爆香葱蒜，加调料和水煮沸，放入鱼",
+            "中火炖10分钟收汁，撒葱花出锅"
+          ],
+          "cookTime": 30,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 320,
+            "protein": 22,
+            "fat": 15,
+            "carbs": 20
+          },
+          "tips": "煎鱼前擦干可防溅油；收汁时翻动避免糊锅"
+        },
+        {
+          "name": "鲫鱼豆腐汤",
+          "ingredients": [
+            {
+              "name": "鲫鱼",
+              "amount": "1条（约400g）"
+            },
+            {
+              "name": "嫩豆腐",
+              "amount": "200g"
+            },
+            {
+              "name": "姜丝",
+              "amount": "5片"
+            },
+            {
+              "name": "白胡椒粉",
+              "amount": "少许"
+            },
+            {
+              "name": "盐",
+              "amount": "1小勺"
+            }
+          ],
+          "steps": [
+            "鲫鱼处理干净，豆腐切块备用",
+            "锅中少油煎鱼至微黄，加开水和姜丝",
+            "大火煮10分钟至汤色奶白，放入豆腐",
+            "转小火煮5分钟，加盐胡椒粉调味"
+          ],
+          "cookTime": 25,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 24,
+            "fat": 12,
+            "carbs": 8
+          },
+          "tips": "加开水是汤色奶白的关键；豆腐后放防碎"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "13",
+    "createdAt": "2026-07-16T02:02:10.871Z",
+    "updatedAt": "2026-07-16T05:52:40.929Z",
+    "categoryId": "",
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-16T05:52:40.929Z"
+  }
+]
