@@ -79,7 +79,9 @@
           <div class="admin-info">
             <div class="admin-avatar">{{ adminInitial }}</div>
             <div class="admin-detail">
-              <span class="admin-name">{{ adminUser.nickName || '管理员' }}</span>
+              <span class="admin-name">{{
+                adminUser.nickName || "管理员"
+              }}</span>
               <span class="admin-role">{{ roleLabel }}</span>
             </div>
           </div>
@@ -131,7 +133,9 @@ const currentPageTitle = computed(() => titleMap[route.path] || "智味后台");
 
 // 从 localStorage 读取管理员信息
 const adminUser = ref({});
-const adminInitial = computed(() => adminUser.value.nickName?.charAt(0) || "管");
+const adminInitial = computed(
+  () => adminUser.value.nickName?.charAt(0) || "管"
+);
 const roleLabel = computed(() => {
   const map = { super_admin: "超级管理员", admin: "管理员" };
   return map[adminUser.value.role] || "管理员";

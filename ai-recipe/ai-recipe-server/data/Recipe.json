@@ -91,13 +91,14 @@
       ]
     },
     "source": 1,
-    "viewCount": 1006,
+    "viewCount": 1010,
     "likeCount": 89,
     "_id": "1",
     "createdAt": "2026-07-14T02:56:39.940Z",
-    "updatedAt": "2026-07-16T06:11:14.050Z",
+    "updatedAt": "2026-07-17T05:59:20.162Z",
     "categoryId": "1",
-    "isFeatured": true
+    "isFeatured": true,
+    "deletedAt": "2026-07-17T05:59:20.162Z"
   },
   {
     "ingredients": [
@@ -160,11 +161,11 @@
       ]
     },
     "source": 1,
-    "viewCount": 668,
+    "viewCount": 670,
     "likeCount": 55,
     "_id": "2",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-16T05:19:02.757Z",
+    "updatedAt": "2026-07-17T07:41:35.604Z",
     "categoryId": "5",
     "isFeatured": true
   },
@@ -229,11 +230,11 @@
       ]
     },
     "source": 1,
-    "viewCount": 890,
+    "viewCount": 891,
     "likeCount": 120,
     "_id": "3",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-15T01:14:38.376Z",
+    "updatedAt": "2026-07-17T05:10:02.561Z",
     "categoryId": "3",
     "isFeatured": true
   },
@@ -472,8 +473,8 @@
     "source": 0,
     "_id": "7",
     "createdAt": "2026-07-14T05:55:49.325Z",
-    "updatedAt": "2026-07-16T04:59:18.897Z",
-    "viewCount": 3,
+    "updatedAt": "2026-07-17T05:16:24.615Z",
+    "viewCount": 4,
     "likeCount": 0,
     "deletedAt": null,
     "categoryId": "5",
@@ -1391,5 +1392,2551 @@
     "viewCount": 2,
     "likeCount": 0,
     "deletedAt": "2026-07-16T05:52:40.929Z"
+  },
+  {
+    "ingredientsHash": "ea03fcb8c47822bce772cf6c07d0ebbb",
+    "ingredients": [
+      "??",
+      "??"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "番茄炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "番茄",
+              "amount": "1个"
+            },
+            {
+              "name": "食用油",
+              "amount": "15ml"
+            },
+            {
+              "name": "盐",
+              "amount": "3g"
+            },
+            {
+              "name": "糖",
+              "amount": "5g"
+            }
+          ],
+          "steps": [
+            "鸡蛋打散加少许盐搅匀",
+            "番茄切块备用",
+            "热锅倒油，倒入蛋液炒至凝固盛出",
+            "余油爆香番茄至出汁",
+            "加入炒蛋翻炒，调味即可"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 20,
+            "carbs": 8
+          },
+          "tips": "番茄选熟透的更易出汁，蛋液加少量水更嫩滑"
+        },
+        {
+          "name": "清炒西兰花鸡胸肉",
+          "ingredients": [
+            {
+              "name": "鸡胸肉",
+              "amount": "150g"
+            },
+            {
+              "name": "西兰花",
+              "amount": "200g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "10g"
+            },
+            {
+              "name": "生抽",
+              "amount": "10ml"
+            },
+            {
+              "name": "料酒",
+              "amount": "5ml"
+            }
+          ],
+          "steps": [
+            "鸡胸肉切薄片加料酒腌制10分钟",
+            "西兰花掰小朵焯水30秒捞出",
+            "热锅少油爆香蒜末",
+            "下鸡胸肉滑炒至变色",
+            "加入西兰花翻炒，加生抽调味出锅"
+          ],
+          "cookTime": 20,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 320,
+            "protein": 28,
+            "fat": 12,
+            "carbs": 15
+          },
+          "tips": "鸡胸肉逆纹切更易入味，焯水时加少许盐保持翠绿"
+        },
+        {
+          "name": "麻婆豆腐",
+          "ingredients": [
+            {
+              "name": "嫩豆腐",
+              "amount": "200g"
+            },
+            {
+              "name": "猪肉末",
+              "amount": "50g"
+            },
+            {
+              "name": "豆瓣酱",
+              "amount": "15g"
+            },
+            {
+              "name": "花椒粉",
+              "amount": "3g"
+            },
+            {
+              "name": "水淀粉",
+              "amount": "20ml"
+            }
+          ],
+          "steps": [
+            "豆腐切块焯水去腥",
+            "热油炒香肉末至微黄",
+            "加豆瓣酱炒出红油",
+            "倒入豆腐块轻推翻炒",
+            "加水淀粉勾芡，撒花椒粉出锅"
+          ],
+          "cookTime": 25,
+          "difficulty": "较难",
+          "nutrition": {
+            "calories": 380,
+            "protein": 22,
+            "fat": 25,
+            "carbs": 18
+          },
+          "tips": "豆腐焯水时加盐可防碎，勾芡分两次更入味"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "14",
+    "createdAt": "2026-07-17T05:04:30.069Z",
+    "updatedAt": "2026-07-17T05:59:07.307Z",
+    "categoryId": "1",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T05:59:07.307Z"
+  },
+  {
+    "ingredientsHash": "2ddbcfb98b840c844c7a7d725b0da0b9",
+    "ingredients": [
+      "茄子",
+      "辣椒"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鱼香茄子",
+          "ingredients": [
+            {
+              "name": "茄子",
+              "amount": "2根"
+            },
+            {
+              "name": "青红辣椒",
+              "amount": "各1根"
+            },
+            {
+              "name": "蒜末",
+              "amount": "10g"
+            },
+            {
+              "name": "豆瓣酱",
+              "amount": "15g"
+            },
+            {
+              "name": "生抽",
+              "amount": "10ml"
+            },
+            {
+              "name": "糖",
+              "amount": "5g"
+            },
+            {
+              "name": "淀粉",
+              "amount": "5g"
+            }
+          ],
+          "steps": [
+            "茄子切条撒盐腌制10分钟，挤干水分。",
+            "青红辣椒切圈，蒜末备用。",
+            "热锅少油，爆香蒜末和豆瓣酱。",
+            "下茄子翻炒至软，加调料汁焖煮2分钟。",
+            "撒辣椒圈翻炒均匀即可出锅。"
+          ],
+          "cookTime": 20,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 280,
+            "protein": 6,
+            "fat": 12,
+            "carbs": 35
+          },
+          "tips": "茄子腌制后减少吸油量，豆瓣酱含盐需控制生抽用量。"
+        },
+        {
+          "name": "蒜蓉辣椒蒸茄子",
+          "ingredients": [
+            {
+              "name": "茄子",
+              "amount": "2根"
+            },
+            {
+              "name": "小米辣",
+              "amount": "3根"
+            },
+            {
+              "name": "蒜蓉",
+              "amount": "20g"
+            },
+            {
+              "name": "蚝油",
+              "amount": "10ml"
+            },
+            {
+              "name": "香油",
+              "amount": "5ml"
+            },
+            {
+              "name": "葱花",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "茄子整条蒸15分钟至软，撕成条。",
+            "小米辣切圈，蒜蓉加蚝油香油调成酱汁。",
+            "酱汁均匀淋在茄子上。",
+            "撒葱花，淋热油激香即可。"
+          ],
+          "cookTime": 25,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 4,
+            "fat": 8,
+            "carbs": 18
+          },
+          "tips": "蒸制保留营养，热油淋酱可提升香气，低脂健康。"
+        },
+        {
+          "name": "凉拌双椒茄子",
+          "ingredients": [
+            {
+              "name": "茄子",
+              "amount": "1根"
+            },
+            {
+              "name": "青辣椒",
+              "amount": "1根"
+            },
+            {
+              "name": "红辣椒",
+              "amount": "1根"
+            },
+            {
+              "name": "香醋",
+              "amount": "15ml"
+            },
+            {
+              "name": "生抽",
+              "amount": "10ml"
+            },
+            {
+              "name": "芝麻",
+              "amount": "5g"
+            }
+          ],
+          "steps": [
+            "茄子切段蒸熟，撕成细条。",
+            "青红辣椒切丝，用开水焯10秒。",
+            "混合茄子与辣椒，加醋、生抽拌匀。",
+            "撒芝麻，冷藏10分钟更入味。"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 3,
+            "fat": 4,
+            "carbs": 20
+          },
+          "tips": "焯辣椒去生涩味，冷藏后口感更爽脆，适合夏季。"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "15",
+    "createdAt": "2026-07-17T05:11:38.711Z",
+    "updatedAt": "2026-07-17T05:59:11.345Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T05:59:11.345Z"
+  },
+  {
+    "ingredientsHash": "deb8a2d993dc6457e159c72b193537f6",
+    "ingredients": [
+      "猪大肠",
+      "辣椒"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "爆炒香辣猪大肠",
+          "ingredients": [
+            {
+              "name": "猪大肠",
+              "amount": "300g"
+            },
+            {
+              "name": "青红辣椒",
+              "amount": "2根"
+            },
+            {
+              "name": "姜蒜末",
+              "amount": "10g"
+            },
+            {
+              "name": "豆瓣酱",
+              "amount": "15g"
+            },
+            {
+              "name": "生抽",
+              "amount": "10ml"
+            },
+            {
+              "name": "料酒",
+              "amount": "15ml"
+            },
+            {
+              "name": "食用油",
+              "amount": "20ml"
+            }
+          ],
+          "steps": [
+            "猪大肠加盐搓洗，沸水焯5分钟去腥，切段备用",
+            "青红辣椒切圈，姜蒜切末",
+            "热锅倒油，爆香姜蒜和豆瓣酱",
+            "下大肠中火翻炒3分钟至微焦",
+            "加辣椒圈、生抽、料酒，大火快炒2分钟",
+            "撒葱花出锅"
+          ],
+          "cookTime": 25,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 380,
+            "protein": 18,
+            "fat": 28,
+            "carbs": 12
+          },
+          "tips": "大肠需彻底清洗，焯水时加姜片料酒可去腥"
+        },
+        {
+          "name": "凉拌虎皮辣椒大肠",
+          "ingredients": [
+            {
+              "name": "猪大肠",
+              "amount": "250g"
+            },
+            {
+              "name": "线椒",
+              "amount": "4根"
+            },
+            {
+              "name": "蒜蓉",
+              "amount": "8g"
+            },
+            {
+              "name": "香醋",
+              "amount": "15ml"
+            },
+            {
+              "name": "辣椒油",
+              "amount": "10ml"
+            },
+            {
+              "name": "白糖",
+              "amount": "5g"
+            },
+            {
+              "name": "熟白芝麻",
+              "amount": "3g"
+            }
+          ],
+          "steps": [
+            "大肠煮熟切段，线椒烤至表皮微皱切段",
+            "调汁：蒜蓉、香醋、辣椒油、白糖混合",
+            "大肠与辣椒段放入大碗",
+            "淋入料汁拌匀",
+            "撒芝麻冷藏20分钟入味"
+          ],
+          "cookTime": 30,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 290,
+            "protein": 15,
+            "fat": 22,
+            "carbs": 8
+          },
+          "tips": "线椒用平底锅干煸出虎皮纹更香，醋量可按口味调整"
+        },
+        {
+          "name": "辣椒酿大肠煲",
+          "ingredients": [
+            {
+              "name": "猪大肠",
+              "amount": "200g"
+            },
+            {
+              "name": "小米椒",
+              "amount": "5根"
+            },
+            {
+              "name": "五花肉末",
+              "amount": "100g"
+            },
+            {
+              "name": "香菇丁",
+              "amount": "30g"
+            },
+            {
+              "name": "蚝油",
+              "amount": "15ml"
+            },
+            {
+              "name": "高汤",
+              "amount": "200ml"
+            },
+            {
+              "name": "淀粉",
+              "amount": "5g"
+            }
+          ],
+          "steps": [
+            "大肠切5cm段，内侧划十字刀",
+            "小米椒去籽切丁，与肉末、香菇丁混合",
+            "将馅料塞入大肠段压实",
+            "大肠煎至表面微黄，加蚝油、高汤",
+            "小火焖煮15分钟至软糯",
+            "淀粉水勾芡，撒葱段出锅"
+          ],
+          "cookTime": 40,
+          "difficulty": "较难",
+          "nutrition": {
+            "calories": 420,
+            "protein": 22,
+            "fat": 30,
+            "carbs": 15
+          },
+          "tips": "塞馅时勿过满，焖煮时加盖保持水分"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "16",
+    "createdAt": "2026-07-17T05:14:12.621Z",
+    "updatedAt": "2026-07-17T05:44:09.619Z",
+    "categoryId": "1",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 6,
+    "likeCount": 0,
+    "deletedAt": null
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "番茄炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "3个"
+            },
+            {
+              "name": "番茄",
+              "amount": "2个（约300g）"
+            },
+            {
+              "name": "食用油",
+              "amount": "2汤匙"
+            },
+            {
+              "name": "盐",
+              "amount": "1/2茶匙"
+            },
+            {
+              "name": "糖",
+              "amount": "1茶匙"
+            }
+          ],
+          "steps": [
+            "番茄切块，鸡蛋打散备用。",
+            "热锅倒油，炒蛋至半熟盛出。",
+            "原锅爆香蒜末，下番茄炒至软烂。",
+            "加入鸡蛋翻炒均匀，加盐糖调味。",
+            "撒葱花出锅。"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 320,
+            "protein": 18,
+            "fat": 14,
+            "carbs": 28
+          },
+          "tips": "番茄选熟透的更易出汁，加糖可中和酸味。"
+        },
+        {
+          "name": "番茄蛋花汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "番茄",
+              "amount": "1个（约200g）"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            },
+            {
+              "name": "盐",
+              "amount": "1/4茶匙"
+            },
+            {
+              "name": "香油",
+              "amount": "1茶匙"
+            }
+          ],
+          "steps": [
+            "番茄去皮切小块，鸡蛋打散。",
+            "水煮沸后下番茄煮3分钟至软。",
+            "缓缓倒入蛋液，轻搅形成蛋花。",
+            "加盐调味，滴香油提香。",
+            "撒葱花即可。"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 12,
+            "fat": 8,
+            "carbs": 12
+          },
+          "tips": "蛋液倒入时保持微沸，蛋花更蓬松。"
+        },
+        {
+          "name": "番茄鸡蛋饼",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "番茄",
+              "amount": "1个（约150g）"
+            },
+            {
+              "name": "中筋面粉",
+              "amount": "50g"
+            },
+            {
+              "name": "水",
+              "amount": "80ml"
+            },
+            {
+              "name": "盐",
+              "amount": "1/3茶匙"
+            },
+            {
+              "name": "食用油",
+              "amount": "1汤匙"
+            }
+          ],
+          "steps": [
+            "番茄切碎，鸡蛋打散混合。",
+            "加入面粉和水调成均匀面糊。",
+            "平底锅刷油，倒入面糊摊平。",
+            "中小火煎至底部金黄翻面。",
+            "两面熟透切块装盘。"
+          ],
+          "cookTime": 18,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 280,
+            "protein": 15,
+            "fat": 10,
+            "carbs": 32
+          },
+          "tips": "面糊稠度以能流动为宜，煎制时火候要均匀。"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "17",
+    "createdAt": "2026-07-17T06:00:54.310Z",
+    "updatedAt": "2026-07-17T06:26:12.131Z",
+    "categoryId": "1",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T06:26:12.131Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 207,
+            "protein": 6.7,
+            "fat": 19.4,
+            "carbs": 1.4
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 13.5,
+            "fat": 8.9,
+            "carbs": 4
+          },
+          "tips": "小火慢炖汤色更清亮",
+          "nutritionWarning": "以下食材未计入营养：清水"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 135,
+            "protein": 10.8,
+            "fat": 8.1,
+            "carbs": 4.6
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "18",
+    "createdAt": "2026-07-17T06:30:26.790Z",
+    "updatedAt": "2026-07-17T06:31:39.164Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T06:31:39.164Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 207,
+            "protein": 6.7,
+            "fat": 19.4,
+            "carbs": 1.4
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 13.5,
+            "fat": 8.9,
+            "carbs": 4
+          },
+          "tips": "小火慢炖汤色更清亮",
+          "nutritionWarning": "以下食材未计入营养：清水"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 135,
+            "protein": 10.8,
+            "fat": 8.1,
+            "carbs": 4.6
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "19",
+    "createdAt": "2026-07-17T06:32:45.660Z",
+    "updatedAt": "2026-07-17T06:33:08.398Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T06:33:08.398Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 207,
+            "protein": 6.7,
+            "fat": 19.4,
+            "carbs": 1.4
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 13.5,
+            "fat": 8.9,
+            "carbs": 4
+          },
+          "tips": "小火慢炖汤色更清亮",
+          "nutritionWarning": "以下食材未计入营养：清水"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 135,
+            "protein": 10.8,
+            "fat": 8.1,
+            "carbs": 4.6
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "20",
+    "createdAt": "2026-07-17T06:34:14.257Z",
+    "updatedAt": "2026-07-17T06:36:15.038Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T06:36:15.038Z"
+  },
+  {
+    "ingredientsHash": "0c35fafff92f5e50b3191c5a09d213f1",
+    "ingredients": [
+      "鸡蛋",
+      "小番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "21",
+    "createdAt": "2026-07-17T06:38:04.089Z",
+    "updatedAt": "2026-07-17T06:39:47.165Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T06:39:47.165Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "22",
+    "createdAt": "2026-07-17T06:42:35.404Z",
+    "updatedAt": "2026-07-17T06:43:40.518Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T06:43:40.518Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "23",
+    "createdAt": "2026-07-17T07:32:33.701Z",
+    "updatedAt": "2026-07-17T07:33:27.161Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T07:33:27.161Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "24",
+    "createdAt": "2026-07-17T07:35:10.451Z",
+    "updatedAt": "2026-07-17T07:41:46.621Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T07:41:46.621Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "25",
+    "createdAt": "2026-07-17T07:43:01.072Z",
+    "updatedAt": "2026-07-17T07:58:30.260Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T07:58:30.260Z"
+  },
+  {
+    "ingredientsHash": "0c35fafff92f5e50b3191c5a09d213f1",
+    "ingredients": [
+      "鸡蛋",
+      "小番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "26",
+    "createdAt": "2026-07-17T07:59:41.562Z",
+    "updatedAt": "2026-07-17T08:24:04.251Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T08:24:04.251Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "27",
+    "createdAt": "2026-07-17T08:26:24.020Z",
+    "updatedAt": "2026-07-17T08:30:08.019Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T08:30:08.019Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "28",
+    "createdAt": "2026-07-17T08:33:01.201Z",
+    "updatedAt": "2026-07-17T08:36:38.376Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T08:36:38.376Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "鸡蛋汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌鸡蛋",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "29",
+    "createdAt": "2026-07-17T08:37:02.359Z",
+    "updatedAt": "2026-07-17T08:55:17.225Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T08:55:17.225Z"
+  },
+  {
+    "ingredientsHash": "4713df65e5bd909a4b54346a36387217",
+    "ingredients": [
+      "西兰花",
+      "虾仁",
+      "红椒"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "西兰花炒蛋",
+          "ingredients": [
+            {
+              "name": "西兰花",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "西兰花汤",
+          "ingredients": [
+            {
+              "name": "西兰花",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌西兰花",
+          "ingredients": [
+            {
+              "name": "西兰花",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "30",
+    "createdAt": "2026-07-17T08:39:35.686Z",
+    "updatedAt": "2026-07-17T08:55:13.817Z",
+    "categoryId": "3",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T08:55:13.817Z"
+  },
+  {
+    "ingredientsHash": "4713df65e5bd909a4b54346a36387217",
+    "ingredients": [
+      "虾仁",
+      "西兰花",
+      "红椒"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "虾仁炒蛋",
+          "ingredients": [
+            {
+              "name": "虾仁",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "虾仁汤",
+          "ingredients": [
+            {
+              "name": "虾仁",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌虾仁",
+          "ingredients": [
+            {
+              "name": "虾仁",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "31",
+    "createdAt": "2026-07-17T08:56:03.434Z",
+    "updatedAt": "2026-07-17T08:56:38.330Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-17T08:56:38.330Z"
+  },
+  {
+    "ingredientsHash": "65cd54868fb8a9eda8656918da0cfbac",
+    "ingredients": [
+      "牛肉",
+      "香菜",
+      "鸡毛菜"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "牛肉炒蛋",
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "2个"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将食材洗净切好备用",
+            "鸡蛋打散加少许盐搅拌均匀",
+            "热锅凉油，倒入蛋液翻炒至凝固",
+            "加入食材翻炒均匀，调味即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 280,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "蛋液下锅后快速翻炒，保持嫩滑口感"
+        },
+        {
+          "name": "牛肉汤",
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "500ml"
+            }
+          ],
+          "steps": [
+            "食材洗净切块",
+            "锅中加水放入姜片烧开",
+            "放入食材大火煮沸转小火炖15分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 150,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "小火慢炖汤色更清亮"
+        },
+        {
+          "name": "凉拌牛肉",
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "150g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1勺"
+            },
+            {
+              "name": "醋",
+              "amount": "1勺"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "食材焯水后过凉水沥干",
+            "蒜末加生抽醋香油调成料汁",
+            "料汁浇在食材上拌匀即可"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长保持脆嫩"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "32",
+    "createdAt": "2026-07-17T08:58:52.215Z",
+    "updatedAt": "2026-07-17T08:58:52.219Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": null
   }
 ]

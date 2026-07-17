@@ -19,8 +19,12 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">今日 AI 调用</div>
-        <div class="stat-value tabular-nums text-primary">{{ stats.todayCalls }}</div>
-        <div class="stat-change">{{ stats.serverOnline ? "服务在线" : "服务离线" }}</div>
+        <div class="stat-value tabular-nums text-primary">
+          {{ stats.todayCalls }}
+        </div>
+        <div class="stat-change">
+          {{ stats.serverOnline ? "服务在线" : "服务离线" }}
+        </div>
       </div>
     </div>
 
@@ -104,7 +108,11 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
-import { getHotRecipes, getAdminDashboard, getAdminLogStats } from "../api/request";
+import {
+  getHotRecipes,
+  getAdminDashboard,
+  getAdminLogStats,
+} from "../api/request";
 import * as echarts from "echarts";
 
 const recipes = ref([]);

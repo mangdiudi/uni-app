@@ -74,7 +74,9 @@
         <el-table-column label="角色" width="100">
           <template #default="{ row }">
             <el-tag
-              :class="row.role === 'admin' ? 'status-tag admin' : 'status-tag normal'"
+              :class="
+                row.role === 'admin' ? 'status-tag admin' : 'status-tag normal'
+              "
               size="small"
               effect="light"
             >
@@ -89,7 +91,12 @@
         </el-table-column>
         <el-table-column label="操作" width="100" fixed="right">
           <template #default="{ row }">
-            <el-button type="primary" text size="small" @click="openEditDialog(row)">
+            <el-button
+              type="primary"
+              text
+              size="small"
+              @click="openEditDialog(row)"
+            >
               <el-icon><Edit /></el-icon>编辑
             </el-button>
           </template>
@@ -121,17 +128,29 @@
     >
       <el-form v-if="editing" label-width="90px" label-position="right">
         <el-form-item label="会员等级">
-          <el-input-number v-model="editing.vipLevel" :min="0" :max="3" :step="1" />
+          <el-input-number
+            v-model="editing.vipLevel"
+            :min="0"
+            :max="3"
+            :step="1"
+          />
           <div class="form-hint">0=普通 1=月卡 2=季卡 3=年卡</div>
         </el-form-item>
         <el-form-item label="免费次数">
-          <el-input-number v-model="editing.freeCount" :min="0" :max="999" :step="1" />
+          <el-input-number
+            v-model="editing.freeCount"
+            :min="0"
+            :max="999"
+            :step="1"
+          />
           <div class="form-hint">每日 AI 生成菜谱的剩余次数</div>
         </el-form-item>
       </el-form>
       <template #footer>
         <el-button @click="editVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="saveEdit">保存</el-button>
+        <el-button type="primary" :loading="saving" @click="saveEdit"
+          >保存</el-button
+        >
       </template>
     </el-dialog>
   </div>

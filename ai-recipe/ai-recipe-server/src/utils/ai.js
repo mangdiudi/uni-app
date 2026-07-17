@@ -22,7 +22,7 @@ async function getAiConfig(type) {
       apiKey: dbConfig.apiKey,
       model: dbConfig.model,
       temperature: dbConfig.temperature ?? 0.7,
-      maxTokens: dbConfig.maxTokens ?? 2000,
+      maxTokens: dbConfig.maxTokens ?? 4000,
       source: 'db',
       configId: dbConfig._id,
       configName: dbConfig.name
@@ -35,7 +35,7 @@ async function getAiConfig(type) {
     apiKey: process.env.AI_API_KEY,
     model: process.env.AI_MODEL || 'qwen3.6-35b',
     temperature: 0.7,
-    maxTokens: 2000,
+    maxTokens: 4000,
     source: 'env',
     configId: null,
     configName: process.env.AI_MODEL || 'qwen3.6-35b (env)'
@@ -75,38 +75,57 @@ function jaccardSimilarity(listA, listB) {
 
 // ========== Prompt 构建 ==========
 function buildRecipePrompt({ ingredients, preferences, allergies, healthConditions, servings, difficulty }) {
-  let prompt = `你是一个专业的中餐营养师和厨师。请根据以下信息为用户推荐菜谱：\n\n`;
-  prompt += `【用户食材】${ingredients.join('、')}\n`;
-  if (preferences) prompt += `【饮食偏好】${preferences}\n`;
+  let prompt = `# 任务：为用户推荐 3 道菜谱
+
+## 用户信息
+- 拥有食材：${ingredients.join('、')}
+- 用餐人数：${servings || 2} 人
+`;
+  if (preferences) prompt += `- 饮食偏好：${preferences}\n`;
   if (allergies && allergies.length > 0) {
-    prompt += `【过敏原-严禁出现】${allergies.join('、')}\n`;
+    prompt += `- 过敏原（严禁出现）：${allergies.join('、')}\n`;
   }
   if (healthConditions && healthConditions.length > 0) {
-    prompt += `【健康约束】${healthConditions.join('、')}\n`;
+    prompt += `- 健康约束：${healthConditions.join('、')}\n`;
   }
-  prompt += `【用餐人数】${servings || 2}\n`;
-  if (difficulty) prompt += `【烹饪难度】${difficulty}\n`;
+  if (difficulty) {
+    prompt += `- 烹饪难度要求：${difficulty}\n`;
+  }
 
-  prompt += `\n请推荐 3 道菜谱，每道菜包含：
-1. 菜名
-2. 所需食材及用量
-3. 详细烹饪步骤（编号列表，每个步骤不超过 50 字）
-4. 预估烹饪时间（分钟）
-5. 难度等级（简单/中等/较难）
-6. 营养成分估算（热量 kcal、蛋白质 g、脂肪 g、碳水化合物 g）
-7. 小贴士
+  prompt += `
+## 烹饪原则
+1. **食材利用**：优先消耗用户已有食材，辅料（盐/油/酱油等基础调味料）可默认具备
+2. **营养均衡**：2 道菜应涵盖不同类型（如一荤一素、一菜一汤）
+3. **难度区分**：2 道菜一道简单、一道中等，让用户有选择空间
+4. **过敏原安全**：严禁使用过敏原食材，包括隐藏来源（如酱油含小麦对麸质过敏者）
+5. **调味比例**：遵循"少许盐=3g、一勺=15ml、适量=按口味"的标准化描述
+6. **火候精确**：明确大火/中火/小火及具体时间，如"大火翻炒 2 分钟"
 
-请以 JSON 格式输出，结构如下：
+## 输出要求
+- 严格输出 JSON，不要任何额外文字、解释或 markdown 标记
+- 菜名简洁直观（4-8 字），体现主食材和烹饪方式
+- 步骤按时间顺序，每步 15-30 字，精简描述动作+火候+时间
+- 营养成分按 ${servings || 2} 人份估算
+- cookTime 为纯数字（分钟）
+- 每道菜步骤不超过 5 步，避免冗余
+
+## JSON 结构
 {
   "dishes": [
     {
-      "name": "菜名",
-      "ingredients": [{"name": "食材", "amount": "用量"}],
-      "steps": ["步骤1", "步骤2"],
+      "name": "菜名（含主食材）",
+      "ingredients": [
+        {"name": "主食材", "amount": "200g"},
+        {"name": "调味料", "amount": "1勺"}
+      ],
+      "steps": [
+        "动作+火候+时间",
+        "动作+火候+时间"
+      ],
       "cookTime": 15,
       "difficulty": "简单",
       "nutrition": {"calories": 350, "protein": 20, "fat": 10, "carbs": 45},
-      "tips": "小贴士"
+      "tips": "实用技巧（1句话）"
     }
   ]
 }`;
@@ -144,7 +163,16 @@ async function callQwen(prompt) {
     {
       model,
       messages: [
-        { role: 'system', content: '你是一个专业的中餐营养师和厨师，擅长根据食材推荐菜谱。请严格按 JSON 格式输出，不要输出其他内容。' },
+        {
+          role: 'system',
+          content: `你是一位拥有 20 年经验的中餐大厨和注册营养师。你擅长：
+1. 根据有限食材快速设计菜谱，善用调味料提鲜
+2. 精准控制火候和烹饪时间，确保菜品口感
+3. 计算营养成分，保证膳食均衡
+4. 规避常见过敏原和食材搭配禁忌（如菠菜+豆腐影响钙吸收）
+
+你的回答必须严格为 JSON 格式，不包含任何解释、markdown 标记或额外文字。`
+        },
         { role: 'user', content: prompt }
       ],
       temperature,
@@ -199,12 +227,18 @@ async function recognizeIngredients(imageBase64, mimeType) {
       messages: [
         {
           role: 'system',
-          content: '你是一个食材识别专家。请识别图片中的食材，以JSON数组格式返回，如["番茄","鸡蛋","小葱"]。只返回JSON数组，不要输出其他内容。如果无法识别食材，返回空数组[]。'
+          content: `你是食材识别专家，熟悉中式烹饪常用食材。识别要求：
+1. 识别图片中所有可见食材（蔬菜、肉类、蛋类、豆制品、调味料等）
+2. 返回标准中文名称（如"西红柿"统一为"番茄"）
+3. 无法确认的食材不要返回
+4. 严格返回 JSON 数组格式，如 ["番茄","鸡蛋","小葱"]
+
+不要返回任何其他文字。`
         },
         {
           role: 'user',
           content: [
-            { type: 'text', text: '请识别这张图片中的所有食材，包括蔬菜、肉类、蛋类、豆腐、调味料等。只返回食材名称的JSON数组。' },
+            { type: 'text', text: '请识别这张图片中的所有食材，返回标准中文名称的 JSON 数组。' },
             { type: 'image_url', image_url: { url: dataUrl } }
           ]
         }
@@ -279,65 +313,84 @@ async function generateRecipe(params) {
 
 // ========== 兜底数据（AI 不可用时） ==========
 function generateFallbackRecipe(params) {
-  const ingredients = params.ingredients;
+  const ingredients = params.ingredients || [];
+  const mainIngredients = ingredients.slice(0, 3); // 取前3个作为主食材
+  const allIngredientNames = ingredients.join('、');
+
   const dishes = [
     {
-      name: `${ingredients[0] || '食材'}炒蛋`,
+      name: ingredients.length > 1
+        ? `${mainIngredients[0]}炒${mainIngredients[1] || '蛋'}`
+        : `${mainIngredients[0] || '食材'}炒蛋`,
       ingredients: [
-        { name: ingredients[0] || '鸡蛋', amount: '2个' },
+        ...mainIngredients.map((ing, i) => ({
+          name: ing,
+          amount: i === 0 ? '200g' : '适量'
+        })),
         { name: '盐', amount: '适量' },
         { name: '食用油', amount: '2勺' }
       ],
       steps: [
-        '将食材洗净切好备用',
-        '鸡蛋打散加少许盐搅拌均匀',
-        '热锅凉油，倒入蛋液翻炒至凝固',
-        '加入食材翻炒均匀，调味即可出锅'
+        `将${allIngredientNames}洗净切好备用`,
+        '热锅凉油，大火加热至冒烟',
+        `先下${mainIngredients[0]}翻炒1分钟至断生`,
+        ingredients.length > 1 ? `加入${mainIngredients.slice(1).join('、')}翻炒均匀` : '加入调味料翻炒均匀',
+        '加盐调味，翻炒均匀即可出锅'
       ],
       cookTime: 15,
       difficulty: '简单',
-      nutrition: { calories: 280, protein: 18, fat: 12, carbs: 20 },
-      tips: '蛋液下锅后快速翻炒，保持嫩滑口感'
+      nutrition: { calories: 280 + ingredients.length * 30, protein: 18, fat: 12, carbs: 20 },
+      tips: '大火快炒保持食材口感，调味后快速翻炒均匀'
     },
     {
-      name: `${ingredients[0] || '食材'}汤`,
+      name: ingredients.length > 1
+        ? `${mainIngredients[0]}${mainIngredients[1]}汤`
+        : `${mainIngredients[0] || '食材'}汤`,
       ingredients: [
-        { name: ingredients[0] || '主食材', amount: '200g' },
+        ...mainIngredients.map((ing, i) => ({
+          name: ing,
+          amount: i === 0 ? '200g' : '100g'
+        })),
         { name: '姜片', amount: '3片' },
         { name: '盐', amount: '适量' },
-        { name: '清水', amount: '500ml' }
+        { name: '清水', amount: '800ml' }
       ],
       steps: [
-        '食材洗净切块',
-        '锅中加水放入姜片烧开',
-        '放入食材大火煮沸转小火炖15分钟',
+        `将${allIngredientNames}洗净切块`,
+        '锅中加水放入姜片，大火烧开',
+        `放入${mainIngredients[0]}大火煮沸`,
+        ingredients.length > 1 ? `加入${mainIngredients.slice(1).join('、')}转小火炖10分钟` : '转小火炖15分钟',
         '加盐调味即可'
       ],
       cookTime: 20,
       difficulty: '简单',
-      nutrition: { calories: 150, protein: 8, fat: 3, carbs: 18 },
-      tips: '小火慢炖汤色更清亮'
-    },
-    {
-      name: `凉拌${ingredients[0] || '食材'}`,
+      nutrition: { calories: 150 + ingredients.length * 20, protein: 8, fat: 3, carbs: 18 },
+      tips: '大火烧开后转小火慢炖，汤色更清亮'
+    }
+  ];
+
+  // 如果有3种以上食材，加一道凉拌菜
+  if (ingredients.length >= 3) {
+    dishes.push({
+      name: `凉拌${mainIngredients[2]}`,
       ingredients: [
-        { name: ingredients[0] || '主食材', amount: '150g' },
+        { name: mainIngredients[2], amount: '200g' },
         { name: '蒜末', amount: '适量' },
         { name: '生抽', amount: '1勺' },
         { name: '醋', amount: '1勺' },
         { name: '香油', amount: '少许' }
       ],
       steps: [
-        '食材焯水后过凉水沥干',
-        '蒜末加生抽醋香油调成料汁',
+        `${mainIngredients[2]}焯水后过凉水沥干`,
+        '蒜末加生抽、醋、香油调成料汁',
         '料汁浇在食材上拌匀即可'
       ],
       cookTime: 10,
       difficulty: '简单',
       nutrition: { calories: 120, protein: 5, fat: 4, carbs: 15 },
-      tips: '焯水时间不宜过长保持脆嫩'
-    }
-  ];
+      tips: '焯水时间不宜过长，保持脆嫩口感'
+    });
+  }
 
   return {
     result: { dishes },

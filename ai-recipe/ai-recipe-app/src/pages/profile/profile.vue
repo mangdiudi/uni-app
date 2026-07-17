@@ -157,7 +157,7 @@ export default {
     return {
       statusBarHeight: 20,
       allergyCount: 0,
-      nickName: '',
+      nickName: "",
       icons: {
         heart: "/static/icons/icon-heart.svg",
         heartAmber: "/static/icons/icon-heart-amber.svg",
@@ -170,7 +170,7 @@ export default {
     if (this.userStore.isLoggedIn) {
       this.fetchHealthProfile();
       // 初始化昵称
-      this.nickName = this.userStore.userInfo?.nickName || '';
+      this.nickName = this.userStore.userInfo?.nickName || "";
     }
   },
   methods: {
@@ -188,9 +188,9 @@ export default {
       const avatarUrl = e.detail.avatarUrl;
       try {
         await this.userStore.updateUserProfile({ avatarUrl });
-        uni.showToast({ title: '头像更新成功', icon: 'success' });
+        uni.showToast({ title: "头像更新成功", icon: "success" });
       } catch (err) {
-        uni.showToast({ title: '头像更新失败', icon: 'none' });
+        uni.showToast({ title: "头像更新失败", icon: "none" });
       }
     },
     // 昵称输入失焦回调
@@ -199,9 +199,9 @@ export default {
       if (nickName && nickName !== this.userStore.userInfo?.nickName) {
         try {
           await this.userStore.updateUserProfile({ nickName });
-          uni.showToast({ title: '昵称更新成功', icon: 'success' });
+          uni.showToast({ title: "昵称更新成功", icon: "success" });
         } catch (err) {
-          uni.showToast({ title: '昵称更新失败', icon: 'none' });
+          uni.showToast({ title: "昵称更新失败", icon: "none" });
         }
       }
     },

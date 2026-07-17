@@ -6,8 +6,9 @@
     "enabled": true,
     "_id": "1",
     "createdAt": "2026-07-16T01:16:39.853Z",
-    "updatedAt": "2026-07-16T01:16:39.853Z",
-    "deletedAt": null
+    "updatedAt": "2026-07-17T00:53:53.013Z",
+    "deletedAt": null,
+    "image": "http://localhost:3000/uploads/1784249633002-0uhmpl.png"
   },
   {
     "name": "快手菜",
@@ -16,8 +17,9 @@
     "enabled": true,
     "_id": "2",
     "createdAt": "2026-07-16T01:16:39.853Z",
-    "updatedAt": "2026-07-16T01:16:39.853Z",
-    "deletedAt": null
+    "updatedAt": "2026-07-17T00:53:46.383Z",
+    "deletedAt": null,
+    "image": "http://localhost:3000/uploads/1784249626359-sdppug.png"
   },
   {
     "name": "减脂餐",
@@ -26,8 +28,9 @@
     "enabled": true,
     "_id": "3",
     "createdAt": "2026-07-16T01:16:39.853Z",
-    "updatedAt": "2026-07-16T01:16:39.853Z",
-    "deletedAt": null
+    "updatedAt": "2026-07-17T00:53:39.735Z",
+    "deletedAt": null,
+    "image": "http://localhost:3000/uploads/1784249619711-gyxttq.png"
   },
   {
     "name": "儿童餐",
@@ -36,8 +39,9 @@
     "enabled": true,
     "_id": "4",
     "createdAt": "2026-07-16T01:16:39.853Z",
-    "updatedAt": "2026-07-16T01:16:39.853Z",
-    "deletedAt": null
+    "updatedAt": "2026-07-17T00:53:07.706Z",
+    "deletedAt": null,
+    "image": "http://localhost:3000/uploads/1784249587691-brcb9l.png"
   },
   {
     "name": "硬菜大餐",

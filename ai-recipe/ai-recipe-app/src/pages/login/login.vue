@@ -19,54 +19,62 @@
       </view>
 
       <view class="login__actions animate-fade-in-up delay-2">
-        <button class="login__btn login__btn--primary tap-scale" @tap="handleWxLogin" :disabled="loading">
-          <text class="login__btn-text">{{ loading ? '登录中...' : '微信一键登录' }}</text>
+        <button
+          class="login__btn login__btn--primary tap-scale"
+          @tap="handleWxLogin"
+          :disabled="loading"
+        >
+          <text class="login__btn-text">{{
+            loading ? "登录中..." : "微信一键登录"
+          }}</text>
         </button>
       </view>
 
       <view class="login__terms">
-        <text class="login__terms-text">登录即代表同意《用户协议》和《隐私政策》</text>
+        <text class="login__terms-text"
+          >登录即代表同意《用户协议》和《隐私政策》</text
+        >
       </view>
     </view>
   </view>
 </template>
 
 <script>
-import { useUserStore } from '../../stores/user'
+import { useUserStore } from "../../stores/user";
 
 export default {
   setup() {
-    const userStore = useUserStore()
-    return { userStore }
+    const userStore = useUserStore();
+    return { userStore };
   },
   data() {
-    return { loading: false }
+    return { loading: false };
   },
   methods: {
     async handleWxLogin() {
-      this.loading = true
+      this.loading = true;
       try {
-        await this.userStore.loginWithWx()
-        uni.switchTab({ url: '/pages/home/home' })
+        await this.userStore.loginWithWx();
+        uni.switchTab({ url: "/pages/home/home" });
       } catch (err) {
-        uni.showToast({ title: '登录失败：' + err.message, icon: 'none' })
+        uni.showToast({ title: "登录失败：" + err.message, icon: "none" });
       } finally {
-        this.loading = false
+        this.loading = false;
       }
     },
     async handleDevLogin() {
-      this.loading = true
+      this.loading = true;
       try {
-        await this.userStore.loginDev('体验用户')
-        uni.switchTab({ url: '/pages/home/home' })
+        await this.userStore.loginDev("体验用户");
+        uni.switchTab({ url: "/pages/home/home" });
       } catch (err) {
-        uni.showToast({ title: '登录失败：' + err.message, icon: 'none' })
+        uni.showToast({ title: "登录失败：" + err.message, icon: "none" });
       } finally {
-        this.loading = false
+        this.loading = false;
       }
-    }
-  }
-}
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
@@ -82,7 +90,7 @@ export default {
     left: 0;
     right: 0;
     height: 560rpx;
-    background: linear-gradient(160deg, #2D2D2D 0%, #3D3520 50%, #5A4A1E 100%);
+    background: linear-gradient(160deg, #2d2d2d 0%, #3d3520 50%, #5a4a1e 100%);
     border-radius: 0 0 48rpx 48rpx;
   }
 
@@ -94,7 +102,11 @@ export default {
     width: 400rpx;
     height: 400rpx;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(212, 175, 55, 0.08) 0%,
+      transparent 70%
+    );
     pointer-events: none;
   }
 
@@ -117,7 +129,7 @@ export default {
   &__title {
     font-size: 84rpx;
     font-weight: 700;
-    color: #FFFFFF;
+    color: #ffffff;
     letter-spacing: 10rpx;
     text-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.12);
   }
@@ -146,7 +158,8 @@ export default {
     height: 260rpx;
     border-radius: 50%;
     background: var(--color-surface);
-    box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.06), 0 4rpx 12rpx rgba(0, 0, 0, 0.03);
+    box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.06),
+      0 4rpx 12rpx rgba(0, 0, 0, 0.03);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -210,7 +223,7 @@ export default {
       box-shadow: var(--shadow-primary);
 
       .login__btn-text {
-        color: #2D2D2D;
+        color: #2d2d2d;
         font-size: var(--font-md);
         font-weight: var(--weight-semibold);
         letter-spacing: 2rpx;
@@ -228,7 +241,9 @@ export default {
       }
     }
 
-    &::after { border: none; }
+    &::after {
+      border: none;
+    }
   }
 
   &__terms {

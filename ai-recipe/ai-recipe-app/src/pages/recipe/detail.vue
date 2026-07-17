@@ -4,24 +4,46 @@
     <view class="skeleton-page" v-if="loading">
       <view class="skeleton skeleton-page__hero"></view>
       <view class="skeleton-page__body">
-        <view class="skeleton" style="width: 60%; height: 40rpx; margin-bottom: 20rpx;"></view>
-        <view class="skeleton" style="width: 100%; height: 200rpx; margin-bottom: 24rpx;"></view>
-        <view class="skeleton" style="width: 100%; height: 200rpx;"></view>
+        <view
+          class="skeleton"
+          style="width: 60%; height: 40rpx; margin-bottom: 20rpx"
+        ></view>
+        <view
+          class="skeleton"
+          style="width: 100%; height: 200rpx; margin-bottom: 24rpx"
+        ></view>
+        <view class="skeleton" style="width: 100%; height: 200rpx"></view>
       </view>
     </view>
 
     <template v-if="!loading && recipe">
       <!-- 头图区 -->
-      <view class="detail__hero" :style="{ background: heroImage ? '' : heroColor }">
-        <image v-if="heroImage" class="detail__hero-img" :src="heroImage" mode="aspectFill"></image>
+      <view
+        class="detail__hero"
+        :style="{ background: heroImage ? '' : heroColor }"
+      >
+        <image
+          v-if="heroImage"
+          class="detail__hero-img"
+          :src="heroImage"
+          mode="aspectFill"
+        ></image>
         <view class="detail__hero-overlay"></view>
-        <text class="detail__hero-name">{{ firstDish?.name || '未知菜谱' }}</text>
+        <text class="detail__hero-name">{{
+          firstDish?.name || "未知菜谱"
+        }}</text>
         <view class="detail__hero-meta">
-          <text class="detail__hero-meta-item">{{ firstDish?.cookTime || 0 }} 分钟</text>
+          <text class="detail__hero-meta-item"
+            >{{ firstDish?.cookTime || 0 }} 分钟</text
+          >
           <text class="detail__hero-meta-sep"></text>
-          <text class="detail__hero-meta-item">{{ firstDish?.difficulty || '简单' }}</text>
+          <text class="detail__hero-meta-item">{{
+            firstDish?.difficulty || "简单"
+          }}</text>
           <text class="detail__hero-meta-sep"></text>
-          <text class="detail__hero-meta-item">{{ firstDish?.nutrition?.calories || 0 }} kcal</text>
+          <text class="detail__hero-meta-item"
+            >{{ firstDish?.nutrition?.calories || 0 }} kcal</text
+          >
         </view>
       </view>
 
@@ -40,10 +62,18 @@
 
       <!-- 过敏原警告 -->
       <view class="allergy-warning" v-if="allergyWarnings.length > 0">
-        <view class="allergy-warning__icon"><image class="allergy-warning__icon-img" :src="icons.warning" mode="aspectFit"></image></view>
+        <view class="allergy-warning__icon"
+          ><image
+            class="allergy-warning__icon-img"
+            :src="icons.warning"
+            mode="aspectFit"
+          ></image
+        ></view>
         <view class="allergy-warning__content">
           <text class="allergy-warning__title">过敏原提醒</text>
-          <text class="allergy-warning__desc">本菜谱含有：{{ allergyWarnings.join('、') }}</text>
+          <text class="allergy-warning__desc"
+            >本菜谱含有：{{ allergyWarnings.join("、") }}</text
+          >
         </view>
       </view>
 
@@ -54,7 +84,11 @@
           <text class="section-title">食材清单</text>
         </view>
         <view class="ingredient-list">
-          <view class="ingredient-item" v-for="(ing, index) in currentDish.ingredients" :key="index">
+          <view
+            class="ingredient-item"
+            v-for="(ing, index) in currentDish.ingredients"
+            :key="index"
+          >
             <text class="ingredient-item__name">{{ ing.name }}</text>
             <text class="ingredient-item__amount">{{ ing.amount }}</text>
           </view>
@@ -68,7 +102,11 @@
           <text class="section-title">烹饪步骤</text>
         </view>
         <view class="step-list">
-          <view class="step-item" v-for="(step, index) in currentDish.steps" :key="index">
+          <view
+            class="step-item"
+            v-for="(step, index) in currentDish.steps"
+            :key="index"
+          >
             <view class="step-item__num">
               <text class="step-item__num-text">{{ index + 1 }}</text>
             </view>
@@ -87,30 +125,47 @@
         </view>
         <view class="nutrition-card">
           <view class="nutrition-card__main">
-            <text class="nutrition-card__cal-num">{{ currentDish.nutrition?.calories || 0 }}</text>
+            <text class="nutrition-card__cal-num">{{
+              currentDish.nutrition?.calories || 0
+            }}</text>
             <text class="nutrition-card__cal-unit">kcal</text>
           </view>
           <view class="nutrition-card__bars">
             <view class="nutrition-bar">
               <text class="nutrition-bar__label">蛋白质</text>
               <view class="nutrition-bar__track">
-                <view class="nutrition-bar__fill" style="background: var(--color-primary); width: 45%;"></view>
+                <view
+                  class="nutrition-bar__fill"
+                  style="background: var(--color-primary); width: 45%"
+                ></view>
               </view>
-              <text class="nutrition-bar__value">{{ currentDish.nutrition?.protein || 0 }}g</text>
+              <text class="nutrition-bar__value"
+                >{{ currentDish.nutrition?.protein || 0 }}g</text
+              >
             </view>
             <view class="nutrition-bar">
               <text class="nutrition-bar__label">脂肪</text>
               <view class="nutrition-bar__track">
-                <view class="nutrition-bar__fill" style="background: var(--color-accent); width: 30%;"></view>
+                <view
+                  class="nutrition-bar__fill"
+                  style="background: var(--color-accent); width: 30%"
+                ></view>
               </view>
-              <text class="nutrition-bar__value">{{ currentDish.nutrition?.fat || 0 }}g</text>
+              <text class="nutrition-bar__value"
+                >{{ currentDish.nutrition?.fat || 0 }}g</text
+              >
             </view>
             <view class="nutrition-bar">
               <text class="nutrition-bar__label">碳水</text>
               <view class="nutrition-bar__track">
-                <view class="nutrition-bar__fill" style="background: var(--color-primary-light); width: 55%;"></view>
+                <view
+                  class="nutrition-bar__fill"
+                  style="background: var(--color-primary-light); width: 55%"
+                ></view>
               </view>
-              <text class="nutrition-bar__value">{{ currentDish.nutrition?.carbs || 0 }}g</text>
+              <text class="nutrition-bar__value"
+                >{{ currentDish.nutrition?.carbs || 0 }}g</text
+              >
             </view>
           </view>
         </view>
@@ -126,14 +181,23 @@
 
       <!-- 免责声明 -->
       <view class="disclaimer">
-        <text class="disclaimer__text">本菜谱由 AI 生成，营养数据仅供参考。如有食物过敏，请务必咨询专业医生。</text>
+        <text class="disclaimer__text"
+          >本菜谱由 AI
+          生成，营养数据仅供参考。如有食物过敏，请务必咨询专业医生。</text
+        >
       </view>
 
       <!-- 底部操作栏 -->
       <view class="action-bar safe-bottom">
         <view class="action-bar__fav tap-scale" @tap="toggleFav">
-          <image class="action-bar__fav-icon" :src="isFavorited ? icons.heartRed : icons.heartGray" mode="aspectFit"></image>
-          <text class="action-bar__fav-text">{{ isFavorited ? '已收藏' : '收藏' }}</text>
+          <image
+            class="action-bar__fav-icon"
+            :src="isFavorited ? icons.heartRed : icons.heartGray"
+            mode="aspectFit"
+          ></image>
+          <text class="action-bar__fav-text">{{
+            isFavorited ? "已收藏" : "收藏"
+          }}</text>
         </view>
         <button class="action-bar__share" open-type="share">
           <text class="action-bar__share-text">分享菜谱</text>
@@ -144,13 +208,17 @@
 </template>
 
 <script>
-import { getRecipeDetail, toggleFavorite, checkFavorite } from '../../utils/request'
-import { useUserStore } from '../../stores/user'
+import {
+  getRecipeDetail,
+  toggleFavorite,
+  checkFavorite,
+} from "../../utils/request";
+import { useUserStore } from "../../stores/user";
 
 export default {
   setup() {
-    const userStore = useUserStore()
-    return { userStore }
+    const userStore = useUserStore();
+    return { userStore };
   },
   data() {
     return {
@@ -159,103 +227,110 @@ export default {
       activeDishIndex: 0,
       isFavorited: false,
       icons: {
-        warning: '/static/icons/icon-warning.svg',
-        heartRed: '/static/icons/icon-heart-red.svg',
-        heartGray: '/static/icons/icon-heart-gray.svg'
+        warning: "/static/icons/icon-warning.svg",
+        heartRed: "/static/icons/icon-heart-red.svg",
+        heartGray: "/static/icons/icon-heart-gray.svg",
       },
       recipeImages: {
-        '番茄炒蛋': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '番茄蛋汤': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '番茄汤': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '凉拌番茄': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '土豆炖排骨': '/static/images/more/Potato-stewed-pork-ribs.png',
-        '西兰花炒鸡胸肉': '/static/images/more/chicken-breast-with-broccoli.png',
-        '麻婆豆腐': '/static/images/more/Mapo-tofu.png',
-        '土豆炖牛肉': '/static/images/more/Beef-stew-with-potatoes.png'
-      }
-    }
+        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
+        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
+        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
+        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
+        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.png",
+        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.png",
+        麻婆豆腐: "/static/images/more/Mapo-tofu.png",
+        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.png",
+      },
+    };
   },
   computed: {
     firstDish() {
-      return this.recipe?.content?.dishes?.[0] || null
+      return this.recipe?.content?.dishes?.[0] || null;
     },
     currentDish() {
-      return this.recipe?.content?.dishes?.[this.activeDishIndex] || this.firstDish || {}
+      return (
+        this.recipe?.content?.dishes?.[this.activeDishIndex] ||
+        this.firstDish ||
+        {}
+      );
     },
     heroColor() {
       const colors = [
-        'linear-gradient(135deg, #2D2D2D 0%, #3D3520 50%, #5A4A1E 100%)',
-        'linear-gradient(135deg, #D4AF37 0%, #E8C84E 100%)',
-        'linear-gradient(135deg, #B8732E 0%, #D4924A 100%)',
-        'linear-gradient(135deg, #C44A3D 0%, #D46A5D 100%)'
-      ]
-      return colors[this.activeDishIndex % colors.length]
+        "linear-gradient(135deg, #2D2D2D 0%, #3D3520 50%, #5A4A1E 100%)",
+        "linear-gradient(135deg, #D4AF37 0%, #E8C84E 100%)",
+        "linear-gradient(135deg, #B8732E 0%, #D4924A 100%)",
+        "linear-gradient(135deg, #C44A3D 0%, #D46A5D 100%)",
+      ];
+      return colors[this.activeDishIndex % colors.length];
     },
     heroImage() {
       // 优先使用后台上传的封面图
-      if (this.recipe?.coverImage) return this.recipe.coverImage
+      if (this.recipe?.coverImage) return this.recipe.coverImage;
       // 其次使用本地硬编码映射（兼容旧数据）
-      const dishName = this.currentDish?.name || this.firstDish?.name || ''
-      return this.recipeImages[dishName] || ''
+      const dishName = this.currentDish?.name || this.firstDish?.name || "";
+      return this.recipeImages[dishName] || "";
     },
     allergyWarnings() {
-      if (!this.userStore.userInfo) return []
+      if (!this.userStore.userInfo) return [];
       // 从用户健康档案获取过敏原（简化版）
-      const userAllergies = uni.getStorageSync('allergies') || []
-      if (userAllergies.length === 0) return []
-      const dishIngredients = this.currentDish.ingredients?.map(i => i.name) || []
-      return userAllergies.filter(a => dishIngredients.some(ing => ing.includes(a) || a.includes(ing)))
-    }
+      const userAllergies = uni.getStorageSync("allergies") || [];
+      if (userAllergies.length === 0) return [];
+      const dishIngredients =
+        this.currentDish.ingredients?.map((i) => i.name) || [];
+      return userAllergies.filter((a) =>
+        dishIngredients.some((ing) => ing.includes(a) || a.includes(ing))
+      );
+    },
   },
   onLoad(options) {
     if (options.id) {
-      this.fetchDetail(options.id)
+      this.fetchDetail(options.id);
     }
   },
   methods: {
     async fetchDetail(id) {
-      this.loading = true
+      this.loading = true;
       try {
-        const res = await getRecipeDetail(id)
-        this.recipe = res.data
+        const res = await getRecipeDetail(id);
+        this.recipe = res.data;
 
         // 检查收藏状态
         if (this.userStore.isLoggedIn) {
           try {
-            const favRes = await checkFavorite(id)
-            this.isFavorited = favRes.data.favorited
+            const favRes = await checkFavorite(id);
+            this.isFavorited = favRes.data.favorited;
           } catch (e) {}
         }
       } catch (err) {
-        uni.showToast({ title: '加载失败', icon: 'none' })
+        uni.showToast({ title: "加载失败", icon: "none" });
       } finally {
-        this.loading = false
+        this.loading = false;
       }
     },
     async toggleFav() {
       if (!this.userStore.isLoggedIn) {
-        uni.navigateTo({ url: '/pages/login/login' })
-        return
+        uni.navigateTo({ url: "/pages/login/login" });
+        return;
       }
       try {
-        const res = await toggleFavorite(this.recipe._id)
-        this.isFavorited = res.data.favorited
+        const res = await toggleFavorite(this.recipe._id);
+        this.isFavorited = res.data.favorited;
         uni.showToast({
-          title: this.isFavorited ? '已收藏' : '已取消收藏',
-          icon: 'none'
-        })
+          title: this.isFavorited ? "已收藏" : "已取消收藏",
+          icon: "none",
+        });
       } catch (err) {
-        uni.showToast({ title: '操作失败', icon: 'none' })
+        uni.showToast({ title: "操作失败", icon: "none" });
       }
     },
     onShareAppMessage() {
       return {
-        title: `${this.firstDish?.name || '菜谱'} - 智味 AI 菜谱`,
-        path: `/pages/recipe/detail?id=${this.recipe?._id}`
-      }
-    }
-  }
-}
+        title: `${this.firstDish?.name || "菜谱"} - 智味 AI 菜谱`,
+        path: `/pages/recipe/detail?id=${this.recipe?._id}`,
+      };
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
@@ -266,8 +341,12 @@ export default {
 }
 
 .skeleton-page {
-  &__hero { height: 400rpx; }
-  &__body { padding: 32rpx; }
+  &__hero {
+    height: 400rpx;
+  }
+  &__body {
+    padding: 32rpx;
+  }
 }
 
 /* 头图区 */
@@ -296,12 +375,16 @@ export default {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, rgba(45, 45, 45, 0.45) 0%, rgba(45, 45, 45, 0.65) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(45, 45, 45, 0.45) 0%,
+      rgba(45, 45, 45, 0.65) 100%
+    );
     z-index: 1;
   }
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: -80rpx;
     right: -80rpx;
@@ -315,7 +398,7 @@ export default {
   &-name {
     font-size: var(--font-2xl);
     font-weight: 700;
-    color: #FFFFFF;
+    color: #ffffff;
     letter-spacing: 4rpx;
     z-index: 3;
   }
@@ -358,7 +441,9 @@ export default {
       background: var(--color-primary);
       border-color: var(--color-primary);
 
-      .dish-tabs__text { color: #FFFFFF; }
+      .dish-tabs__text {
+        color: #ffffff;
+      }
     }
   }
 
@@ -441,7 +526,9 @@ export default {
   padding: 24rpx 0;
   border-bottom: 1rpx solid var(--color-border-soft);
 
-  &:last-child { border-bottom: none; }
+  &:last-child {
+    border-bottom: none;
+  }
 
   &__name {
     font-size: var(--font-base);
@@ -479,7 +566,7 @@ export default {
     &-text {
       font-size: var(--font-sm);
       font-weight: var(--weight-bold);
-      color: #FFFFFF;
+      color: #ffffff;
     }
   }
 
@@ -647,12 +734,14 @@ export default {
     line-height: 80rpx;
 
     &-text {
-      color: #FFFFFF;
+      color: #ffffff;
       font-size: var(--font-md);
       font-weight: var(--weight-semibold);
     }
 
-    &::after { border: none; }
+    &::after {
+      border: none;
+    }
   }
 }
 </style>

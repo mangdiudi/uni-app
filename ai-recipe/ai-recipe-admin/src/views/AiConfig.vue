@@ -6,22 +6,21 @@
     </div>
 
     <!-- 说明 -->
-    <el-alert
-      type="info"
-      :closable="false"
-      show-icon
-      class="notice-alert"
-    >
+    <el-alert type="info" :closable="false" show-icon class="notice-alert">
       <template #title>
         <div class="notice-content">
           项目中有两类 AI 调用，建议分别配置不同模型：
           <ul class="notice-list">
             <li>
-              <el-tag class="status-tag preset" size="small" effect="light">文本模型</el-tag>
+              <el-tag class="status-tag preset" size="small" effect="light"
+                >文本模型</el-tag
+              >
               用于菜谱生成（需擅长中文 JSON 输出）
             </li>
             <li>
-              <el-tag class="status-tag ai" size="small" effect="light">多模态模型</el-tag>
+              <el-tag class="status-tag ai" size="small" effect="light"
+                >多模态模型</el-tag
+              >
               用于食材图片识别（需支持图像输入）
             </li>
           </ul>
@@ -55,16 +54,30 @@
             <div class="config-title">
               <span class="config-name">{{ cfg.name }}</span>
               <el-tag
-                :class="cfg.type === 'multimodal' ? 'status-tag ai' : 'status-tag preset'"
+                :class="
+                  cfg.type === 'multimodal'
+                    ? 'status-tag ai'
+                    : 'status-tag preset'
+                "
                 size="small"
                 effect="light"
               >
                 {{ cfg.type === "multimodal" ? "多模态" : "文本" }}
               </el-tag>
-              <el-tag v-if="cfg.isDefault" type="success" size="small" effect="dark">
+              <el-tag
+                v-if="cfg.isDefault"
+                type="success"
+                size="small"
+                effect="dark"
+              >
                 默认
               </el-tag>
-              <el-tag v-if="!cfg.enabled" type="info" size="small" effect="plain">
+              <el-tag
+                v-if="!cfg.enabled"
+                type="info"
+                size="small"
+                effect="plain"
+              >
                 已停用
               </el-tag>
             </div>
@@ -78,10 +91,20 @@
               >
                 <el-icon><Connection /></el-icon>测试
               </el-button>
-              <el-button type="primary" text size="small" @click="openEditDialog(cfg)">
+              <el-button
+                type="primary"
+                text
+                size="small"
+                @click="openEditDialog(cfg)"
+              >
                 <el-icon><Edit /></el-icon>编辑
               </el-button>
-              <el-button type="danger" text size="small" @click="handleDelete(cfg)">
+              <el-button
+                type="danger"
+                text
+                size="small"
+                @click="handleDelete(cfg)"
+              >
                 <el-icon><Delete /></el-icon>删除
               </el-button>
             </div>
@@ -100,7 +123,9 @@
           </div>
           <div class="config-row">
             <span class="config-label">API Key</span>
-            <span class="config-value font-mono">{{ maskKey(cfg.apiKey) }}</span>
+            <span class="config-value font-mono">{{
+              maskKey(cfg.apiKey)
+            }}</span>
           </div>
           <div class="config-row">
             <span class="config-label">参数</span>
@@ -118,7 +143,9 @@
         <div
           v-if="testResults[cfg._id]"
           class="config-test"
-          :class="testResults[cfg._id].ok ? 'config-test--ok' : 'config-test--fail'"
+          :class="
+            testResults[cfg._id].ok ? 'config-test--ok' : 'config-test--fail'
+          "
         >
           <el-icon>
             <CircleCheck v-if="testResults[cfg._id].ok" />
@@ -129,7 +156,8 @@
               {{ testResults[cfg._id].ok ? "连通成功" : "连通失败" }}
             </span>
             <span v-if="testResults[cfg._id].ok" class="test-meta">
-              回复: {{ testResults[cfg._id].reply }} · {{ testResults[cfg._id].latency }}ms
+              回复: {{ testResults[cfg._id].reply }} ·
+              {{ testResults[cfg._id].latency }}ms
             </span>
             <span v-else class="test-meta">
               错误: {{ testResults[cfg._id].error }}
@@ -173,37 +201,72 @@
           <el-input v-model="editing.model" placeholder="如：qwen3.6-35b" />
         </el-form-item>
         <el-form-item label="Base URL" required>
-          <el-input v-model="editing.baseUrl" placeholder="如：https://api.example.com/v1" />
+          <el-input
+            v-model="editing.baseUrl"
+            placeholder="如：https://api.example.com/v1"
+          />
           <div class="form-hint">OpenAI 兼容接口的根地址，结尾通常带 /v1</div>
         </el-form-item>
         <el-form-item label="API Key">
-          <el-input v-model="editing.apiKey" type="password" show-password placeholder="sk-xxx" />
+          <el-input
+            v-model="editing.apiKey"
+            type="password"
+            show-password
+            placeholder="sk-xxx"
+          />
         </el-form-item>
         <el-form-item label="参数">
           <div class="dual-input">
             <div class="dual-item">
               <div class="dual-label">Temperature</div>
-              <el-input-number v-model="editing.temperature" :min="0" :max="2" :step="0.1" :controls="false" style="width: 100%" />
+              <el-input-number
+                v-model="editing.temperature"
+                :min="0"
+                :max="2"
+                :step="0.1"
+                :controls="false"
+                style="width: 100%"
+              />
             </div>
             <div class="dual-item">
               <div class="dual-label">Max Tokens</div>
-              <el-input-number v-model="editing.maxTokens" :min="1" :max="32000" :step="100" :controls="false" style="width: 100%" />
+              <el-input-number
+                v-model="editing.maxTokens"
+                :min="1"
+                :max="32000"
+                :step="100"
+                :controls="false"
+                style="width: 100%"
+              />
             </div>
           </div>
         </el-form-item>
         <el-form-item label="说明">
-          <el-input v-model="editing.description" placeholder="可选，描述用途" />
+          <el-input
+            v-model="editing.description"
+            placeholder="可选，描述用途"
+          />
         </el-form-item>
         <el-form-item label="状态">
           <div class="switch-group">
-            <el-switch v-model="editing.enabled" active-text="启用" inline-prompt />
-            <el-switch v-model="editing.isDefault" active-text="设为该类型默认" inline-prompt />
+            <el-switch
+              v-model="editing.enabled"
+              active-text="启用"
+              inline-prompt
+            />
+            <el-switch
+              v-model="editing.isDefault"
+              active-text="设为该类型默认"
+              inline-prompt
+            />
           </div>
         </el-form-item>
       </el-form>
       <template #footer>
         <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="saveConfig">保存</el-button>
+        <el-button type="primary" :loading="saving" @click="saveConfig"
+          >保存</el-button
+        >
       </template>
     </el-dialog>
   </div>
@@ -288,11 +351,11 @@ const saveConfig = async () => {
 
 const handleDelete = async (cfg) => {
   try {
-    await ElMessageBox.confirm(
-      `确认删除配置「${cfg.name}」吗？`,
-      "删除确认",
-      { type: "warning", confirmButtonText: "确认删除", cancelButtonText: "取消" }
-    );
+    await ElMessageBox.confirm(`确认删除配置「${cfg.name}」吗？`, "删除确认", {
+      type: "warning",
+      confirmButtonText: "确认删除",
+      cancelButtonText: "取消",
+    });
     await deleteAiConfig(cfg._id);
     ElMessage.success("删除成功");
     fetchConfigs();

@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "name": "菜谱生成",
+    "description": "",
+    "type": "text",
+    "model": "qwen3.6-35b",
+    "baseUrl": "https://glai1.wuxidata.com.cn:9001/v1",
+    "apiKey": "wangshasha18221027209&fd906f0f157555fa5c6d884b6350cfd3",
+    "temperature": 0.7,
+    "maxTokens": 2000,
+    "enabled": true,
+    "isDefault": false,
+    "_id": "1",
+    "createdAt": "2026-07-17T08:34:17.582Z",
+    "updatedAt": "2026-07-17T08:36:24.886Z"
+  }
+]

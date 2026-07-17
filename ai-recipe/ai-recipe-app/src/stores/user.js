@@ -15,11 +15,36 @@ export const useUserStore = defineStore('user', () => {
   // ========== Actions ==========
 
   /**
-   * 微信登录
+   * 微信一键登录
+   * 尝试 uni.login() 获取 code（3秒超时），失败则静默降级为 dev-login
    */
   const loginWithWx = async () => {
-    const { code } = await uni.login({ provider: 'weixin' })
-    const res = await wxLogin(code)
+    let code = null
+
+    // 尝试获取微信 code，3 秒超时
+    try {
+      const loginRes = await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('timeout')), 3000)
+        uni.login({
+          provider: 'weixin',
+          success: (res) => { clearTimeout(timer); resolve(res) },
+          fail: (err) => { clearTimeout(timer); reject(err) }
+        })
+      })
+      code = loginRes.code
+    } catch (err) {
+      console.log('[登录] uni.login 未成功，静默降级为 dev-login')
+    }
+
+    let res
+    if (code) {
+      // 拿到微信 code，走 wx-login
+      res = await wxLogin(code)
+    } else {
+      // 降级：走 dev-login
+      res = await devLogin({ nickName: '微信用户' })
+    }
+
     setToken(res.data.token)
     setUserInfo(res.data.userInfo)
     return res.data

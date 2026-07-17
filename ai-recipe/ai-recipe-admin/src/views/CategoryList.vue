@@ -25,7 +25,12 @@
 
     <!-- 分类表格 -->
     <el-card shadow="never" class="table-card">
-      <el-table :data="categories" stripe v-loading="loading" style="width: 100%">
+      <el-table
+        :data="categories"
+        stripe
+        v-loading="loading"
+        style="width: 100%"
+      >
         <el-table-column label="排序" width="80">
           <template #default="{ row }">
             <span class="sort-num tabular-nums">{{ row.sort }}</span>
@@ -33,7 +38,7 @@
         </el-table-column>
         <el-table-column label="图标" width="80">
           <template #default="{ row }">
-            <span class="cat-icon">{{ row.icon || '📋' }}</span>
+            <span class="cat-icon">{{ row.icon || "📋" }}</span>
           </template>
         </el-table-column>
         <el-table-column label="展示图" width="90">
@@ -78,10 +83,20 @@
         </el-table-column>
         <el-table-column label="操作" width="260" fixed="right">
           <template #default="{ row }">
-            <el-button type="primary" text size="small" @click="openEditDialog(row)">
+            <el-button
+              type="primary"
+              text
+              size="small"
+              @click="openEditDialog(row)"
+            >
               <el-icon><Edit /></el-icon>编辑
             </el-button>
-            <el-button type="success" text size="small" @click="openImageDialog(row)">
+            <el-button
+              type="success"
+              text
+              size="small"
+              @click="openImageDialog(row)"
+            >
               <el-icon><Picture /></el-icon>图片
             </el-button>
             <el-button
@@ -93,7 +108,12 @@
               <el-icon><RefreshRight /></el-icon>
               {{ row.enabled ? "停用" : "启用" }}
             </el-button>
-            <el-button type="danger" text size="small" @click="handleDelete(row)">
+            <el-button
+              type="danger"
+              text
+              size="small"
+              @click="handleDelete(row)"
+            >
               <el-icon><Delete /></el-icon>删除
             </el-button>
           </template>
@@ -118,23 +138,44 @@
         label-position="right"
       >
         <el-form-item label="分类名称" required>
-          <el-input v-model="editing.name" placeholder="如：家常菜" maxlength="10" show-word-limit />
+          <el-input
+            v-model="editing.name"
+            placeholder="如：家常菜"
+            maxlength="10"
+            show-word-limit
+          />
         </el-form-item>
         <el-form-item label="图标">
-          <el-input v-model="editing.icon" placeholder="emoji 或图标 URL" maxlength="20" />
+          <el-input
+            v-model="editing.icon"
+            placeholder="emoji 或图标 URL"
+            maxlength="20"
+          />
           <div class="form-hint">支持 emoji（如 🍲）或图片 URL</div>
         </el-form-item>
         <el-form-item label="排序值">
-          <el-input-number v-model="editing.sort" :min="0" :max="999" :step="1" />
+          <el-input-number
+            v-model="editing.sort"
+            :min="0"
+            :max="999"
+            :step="1"
+          />
           <div class="form-hint">数值越小越靠前</div>
         </el-form-item>
         <el-form-item label="启用">
-          <el-switch v-model="editing.enabled" active-text="启用" inactive-text="停用" inline-prompt />
+          <el-switch
+            v-model="editing.enabled"
+            active-text="启用"
+            inactive-text="停用"
+            inline-prompt
+          />
         </el-form-item>
       </el-form>
       <template #footer>
         <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="saveCategory">保存</el-button>
+        <el-button type="primary" :loading="saving" @click="saveCategory"
+          >保存</el-button
+        >
       </template>
     </el-dialog>
 
@@ -147,12 +188,18 @@
     >
       <div class="image-upload">
         <div class="image-upload__preview" v-if="imageEditing?.image">
-          <el-image :src="imageEditing.image" fit="cover" class="image-preview-img" />
+          <el-image
+            :src="imageEditing.image"
+            fit="cover"
+            class="image-preview-img"
+          />
           <div class="image-upload__hint">当前展示图预览</div>
         </div>
         <div class="image-upload__empty" v-else>
           <el-icon class="image-upload__empty-icon"><Picture /></el-icon>
-          <div class="image-upload__hint">暂未设置展示图，将使用 emoji 图标</div>
+          <div class="image-upload__hint">
+            暂未设置展示图，将使用 emoji 图标
+          </div>
         </div>
         <el-upload
           class="image-upload__input"
@@ -169,7 +216,9 @@
           </div>
         </el-upload>
         <div class="image-upload__actions" v-if="imageEditing?.image">
-          <el-button text type="danger" @click="handleRemoveImage">移除图片</el-button>
+          <el-button text type="danger" @click="handleRemoveImage"
+            >移除图片</el-button
+          >
         </div>
       </div>
     </el-dialog>
@@ -292,7 +341,9 @@ const beforeImageUpload = (file) => {
   }
   const limit = 500 * 1024;
   if (file.size > limit) {
-    ElMessage.error(`图片大小不能超过 500KB（当前 ${Math.round(file.size / 1024)}KB）`);
+    ElMessage.error(
+      `图片大小不能超过 500KB（当前 ${Math.round(file.size / 1024)}KB）`
+    );
     return false;
   }
   return true;
@@ -304,7 +355,8 @@ const handleImageUpload = async (option) => {
   try {
     const upRes = await uploadImage(option.file);
     const url = upRes.data.url;
-    const fullUrl = (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : '') + url;
+    const fullUrl =
+      (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : "") + url;
     await updateCategory(imageEditing.value._id, { image: fullUrl });
     imageEditing.value.image = fullUrl;
     ElMessage.success("展示图上传成功");
@@ -343,7 +395,11 @@ const handleDelete = async (cat) => {
     await ElMessageBox.confirm(
       `确认删除分类「${cat.name}」吗？若有关联菜谱将无法删除。`,
       "删除确认",
-      { type: "warning", confirmButtonText: "确认删除", cancelButtonText: "取消" }
+      {
+        type: "warning",
+        confirmButtonText: "确认删除",
+        cancelButtonText: "取消",
+      }
     );
     await deleteCategory(cat._id);
     ElMessage.success("删除成功");

@@ -202,7 +202,12 @@
           />
         </el-form-item>
         <el-form-item label="所属分类">
-          <el-select v-model="createForm.categoryId" placeholder="请选择分类" clearable style="width: 100%">
+          <el-select
+            v-model="createForm.categoryId"
+            placeholder="请选择分类"
+            clearable
+            style="width: 100%"
+          >
             <el-option
               v-for="c in categories"
               :key="c._id"
@@ -229,7 +234,9 @@
       </el-form>
       <template #footer>
         <el-button @click="createVisible = false">取消</el-button>
-        <el-button type="primary" :loading="creating" @click="handleCreate">创建</el-button>
+        <el-button type="primary" :loading="creating" @click="handleCreate"
+          >创建</el-button
+        >
       </template>
     </el-dialog>
 
@@ -245,7 +252,12 @@
           <span class="edit-dish-name">{{ editing.firstName }}</span>
         </el-form-item>
         <el-form-item label="所属分类">
-          <el-select v-model="editing.categoryId" placeholder="请选择分类" clearable style="width: 100%">
+          <el-select
+            v-model="editing.categoryId"
+            placeholder="请选择分类"
+            clearable
+            style="width: 100%"
+          >
             <el-option
               v-for="c in categories"
               :key="c._id"
@@ -253,12 +265,16 @@
               :value="c._id"
             />
           </el-select>
-          <div class="form-hint">将此菜谱归入对应分类，小程序首页将按分类展示</div>
+          <div class="form-hint">
+            将此菜谱归入对应分类，小程序首页将按分类展示
+          </div>
         </el-form-item>
       </el-form>
       <template #footer>
         <el-button @click="editVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="saveEdit">保存</el-button>
+        <el-button type="primary" :loading="saving" @click="saveEdit"
+          >保存</el-button
+        >
       </template>
     </el-dialog>
 
@@ -271,7 +287,11 @@
     >
       <div class="cover-upload">
         <div class="cover-upload__preview" v-if="coverEditing?.coverImage">
-          <el-image :src="coverEditing.coverImage" fit="cover" class="cover-preview-img" />
+          <el-image
+            :src="coverEditing.coverImage"
+            fit="cover"
+            class="cover-preview-img"
+          />
           <div class="cover-upload__hint">当前封面预览</div>
         </div>
         <div class="cover-upload__empty" v-else>
@@ -293,7 +313,9 @@
           </div>
         </el-upload>
         <div class="cover-upload__actions" v-if="coverEditing?.coverImage">
-          <el-button text type="danger" @click="handleRemoveCover">移除封面</el-button>
+          <el-button text type="danger" @click="handleRemoveCover"
+            >移除封面</el-button
+          >
         </div>
       </div>
     </el-dialog>
@@ -331,7 +353,7 @@ const createForm = ref({
   ingredientsStr: "",
   categoryId: "",
   isFeatured: false,
-  contentStr: ""
+  contentStr: "",
 });
 
 const editVisible = ref(false);
@@ -382,14 +404,15 @@ const openCreateDialog = () => {
     ingredientsStr: "",
     categoryId: "",
     isFeatured: false,
-    contentStr: ""
+    contentStr: "",
   };
   createVisible.value = true;
 };
 
 // 创建菜谱
 const handleCreate = async () => {
-  const { name, ingredientsStr, categoryId, isFeatured, contentStr } = createForm.value;
+  const { name, ingredientsStr, categoryId, isFeatured, contentStr } =
+    createForm.value;
 
   if (!name.trim()) {
     ElMessage.error("请输入菜谱名称");
@@ -418,7 +441,10 @@ const handleCreate = async () => {
   }
 
   // 解析食材数组
-  const ingredients = ingredientsStr.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+  const ingredients = ingredientsStr
+    .split(/[,，]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   creating.value = true;
   try {
@@ -427,7 +453,7 @@ const handleCreate = async () => {
       ingredients,
       content,
       categoryId: categoryId || "",
-      isFeatured: !!isFeatured
+      isFeatured: !!isFeatured,
     });
     ElMessage.success("菜谱创建成功");
     createVisible.value = false;
@@ -495,7 +521,9 @@ const beforeCoverUpload = (file) => {
   }
   const limit = 500 * 1024;
   if (file.size > limit) {
-    ElMessage.error(`图片大小不能超过 500KB（当前 ${Math.round(file.size / 1024)}KB）`);
+    ElMessage.error(
+      `图片大小不能超过 500KB（当前 ${Math.round(file.size / 1024)}KB）`
+    );
     return false;
   }
   return true;
@@ -509,7 +537,8 @@ const handleCoverUpload = async (option) => {
     const url = upRes.data.url;
     // 后端返回的 url 是相对路径 /uploads/xxx.png，前端 baseURL 是 /api，
     // 但 uploads 是独立静态服务，不带 /api 前缀，这里保存全路径给小程序使用
-    const fullUrl = (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : '') + url;
+    const fullUrl =
+      (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : "") + url;
     await updateAdminRecipe(coverEditing.value._id, { coverImage: fullUrl });
     coverEditing.value.coverImage = fullUrl;
     ElMessage.success("封面图上传成功");

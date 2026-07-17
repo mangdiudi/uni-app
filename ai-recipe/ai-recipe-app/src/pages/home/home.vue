@@ -140,7 +140,9 @@
                 :src="cat.image"
                 mode="aspectFill"
               ></image>
-              <text class="category-item__emoji" v-else-if="cat.icon">{{ cat.icon }}</text>
+              <text class="category-item__emoji" v-else-if="cat.icon">{{
+                cat.icon
+              }}</text>
               <image
                 v-else
                 class="category-item__img"
@@ -272,9 +274,11 @@ export default {
     }
   },
   onPullDownRefresh() {
-    Promise.all([this.fetchHotRecipes(), this.fetchCategories()]).finally(() => {
-      uni.stopPullDownRefresh();
-    });
+    Promise.all([this.fetchHotRecipes(), this.fetchCategories()]).finally(
+      () => {
+        uni.stopPullDownRefresh();
+      }
+    );
   },
   methods: {
     async fetchHotRecipes() {
