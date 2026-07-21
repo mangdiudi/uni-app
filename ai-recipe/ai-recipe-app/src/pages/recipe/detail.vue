@@ -30,20 +30,40 @@
         ></image>
         <view class="detail__hero-overlay"></view>
         <text class="detail__hero-name">{{
-          firstDish?.name || "未知菜谱"
+          currentDish?.name || "未知菜谱"
         }}</text>
         <view class="detail__hero-meta">
           <text class="detail__hero-meta-item"
-            >{{ firstDish?.cookTime || 0 }} 分钟</text
+            >{{ currentDish?.cookTime || 0 }} 分钟</text
           >
           <text class="detail__hero-meta-sep"></text>
           <text class="detail__hero-meta-item">{{
-            firstDish?.difficulty || "简单"
+            currentDish?.difficulty || "简单"
           }}</text>
           <text class="detail__hero-meta-sep"></text>
           <text class="detail__hero-meta-item"
-            >{{ firstDish?.nutrition?.calories || 0 }} kcal</text
+            >{{
+              displayNutrition.calories || currentDish?.nutrition?.calories || 0
+            }}
+            kcal</text
           >
+        </view>
+      </view>
+
+      <!-- 菜系 + 适宜人群标签条 -->
+      <view class="dish-tags" v-if="recipeCuisine || recipeSuitableFor.length">
+        <view
+          class="dish-tags__item dish-tags__item--cuisine"
+          v-if="recipeCuisine"
+        >
+          <text class="dish-tags__text">{{ recipeCuisine }}系</text>
+        </view>
+        <view
+          class="dish-tags__item"
+          v-for="(s, i) in recipeSuitableFor"
+          :key="i"
+        >
+          <text class="dish-tags__text">{{ s }}</text>
         </view>
       </view>
 
@@ -77,25 +97,70 @@
         </view>
       </view>
 
-      <!-- 食材清单 -->
+      <!-- 食材清单（按主料/辅料分组） -->
       <view class="section">
         <view class="section__header">
           <text class="section-eyebrow">INGREDIENTS</text>
           <text class="section-title">食材清单</text>
         </view>
-        <view class="ingredient-list">
-          <view
-            class="ingredient-item"
-            v-for="(ing, index) in currentDish.ingredients"
-            :key="index"
-          >
-            <text class="ingredient-item__name">{{ ing.name }}</text>
-            <text class="ingredient-item__amount">{{ ing.amount }}</text>
+
+        <!-- 主料组 -->
+        <view class="ingredient-group" v-if="groupedIngredients.main.length">
+          <view class="ingredient-group__title">
+            <text class="ingredient-group__emoji">🥩</text>
+            <text class="ingredient-group__label">主料</text>
+            <text class="ingredient-group__count"
+              >{{ groupedIngredients.main.length }} 种</text
+            >
+          </view>
+          <view class="ingredient-list">
+            <view
+              class="ingredient-item"
+              v-for="(ing, index) in groupedIngredients.main"
+              :key="'m' + index"
+            >
+              <view class="ingredient-item__left">
+                <text class="ingredient-item__emoji">{{
+                  getEmoji(ing.name)
+                }}</text>
+                <text class="ingredient-item__name">{{ ing.name }}</text>
+              </view>
+              <text class="ingredient-item__amount">{{ ing.amount }}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 辅料组 -->
+        <view
+          class="ingredient-group"
+          v-if="groupedIngredients.auxiliary.length"
+        >
+          <view class="ingredient-group__title">
+            <text class="ingredient-group__emoji">🧂</text>
+            <text class="ingredient-group__label">调料</text>
+            <text class="ingredient-group__count"
+              >{{ groupedIngredients.auxiliary.length }} 种</text
+            >
+          </view>
+          <view class="ingredient-list">
+            <view
+              class="ingredient-item"
+              v-for="(ing, index) in groupedIngredients.auxiliary"
+              :key="'a' + index"
+            >
+              <view class="ingredient-item__left">
+                <text class="ingredient-item__emoji">{{
+                  getEmoji(ing.name)
+                }}</text>
+                <text class="ingredient-item__name">{{ ing.name }}</text>
+              </view>
+              <text class="ingredient-item__amount">{{ ing.amount }}</text>
+            </view>
           </view>
         </view>
       </view>
 
-      <!-- 烹饪步骤 -->
+      <!-- 烹饪步骤（带火候/时间/状态标签） -->
       <view class="section">
         <view class="section__header">
           <text class="section-eyebrow">STEPS</text>
@@ -111,13 +176,44 @@
               <text class="step-item__num-text">{{ index + 1 }}</text>
             </view>
             <view class="step-item__body">
+              <!-- 标签条：火候 + 时间 -->
+              <view
+                class="step-item__tags"
+                v-if="parseStep(step).heat || parseStep(step).time"
+              >
+                <view
+                  class="step-tag step-tag--heat"
+                  v-if="parseStep(step).heat"
+                  :style="{
+                    background: parseStep(step).heatColor + '22',
+                    color: parseStep(step).heatColor,
+                  }"
+                >
+                  <text class="step-tag__icon">🔥</text>
+                  <text class="step-tag__text">{{ parseStep(step).heat }}</text>
+                </view>
+                <view
+                  class="step-tag step-tag--time"
+                  v-if="parseStep(step).time"
+                >
+                  <text class="step-tag__icon">⏱</text>
+                  <text class="step-tag__text">{{ parseStep(step).time }}</text>
+                </view>
+              </view>
               <text class="step-item__text">{{ step }}</text>
+              <!-- 状态提示 -->
+              <view class="step-item__status" v-if="parseStep(step).status">
+                <text class="step-item__status-icon">✓</text>
+                <text class="step-item__status-text">{{
+                  parseStep(step).status
+                }}</text>
+              </view>
             </view>
           </view>
         </view>
       </view>
 
-      <!-- 营养成分 -->
+      <!-- 营养成分（基于食材库实时计算） -->
       <view class="section">
         <view class="section__header">
           <text class="section-eyebrow">NUTRITION</text>
@@ -126,7 +222,7 @@
         <view class="nutrition-card">
           <view class="nutrition-card__main">
             <text class="nutrition-card__cal-num">{{
-              currentDish.nutrition?.calories || 0
+              displayNutrition.calories || 0
             }}</text>
             <text class="nutrition-card__cal-unit">kcal</text>
           </view>
@@ -136,11 +232,14 @@
               <view class="nutrition-bar__track">
                 <view
                   class="nutrition-bar__fill"
-                  style="background: var(--color-primary); width: 45%"
+                  :style="{
+                    background: 'var(--color-primary)',
+                    width: nutritionRatios.protein + '%',
+                  }"
                 ></view>
               </view>
               <text class="nutrition-bar__value"
-                >{{ currentDish.nutrition?.protein || 0 }}g</text
+                >{{ displayNutrition.protein || 0 }}g</text
               >
             </view>
             <view class="nutrition-bar">
@@ -148,11 +247,14 @@
               <view class="nutrition-bar__track">
                 <view
                   class="nutrition-bar__fill"
-                  style="background: var(--color-accent); width: 30%"
+                  :style="{
+                    background: 'var(--color-accent)',
+                    width: nutritionRatios.fat + '%',
+                  }"
                 ></view>
               </view>
               <text class="nutrition-bar__value"
-                >{{ currentDish.nutrition?.fat || 0 }}g</text
+                >{{ displayNutrition.fat || 0 }}g</text
               >
             </view>
             <view class="nutrition-bar">
@@ -160,11 +262,14 @@
               <view class="nutrition-bar__track">
                 <view
                   class="nutrition-bar__fill"
-                  style="background: var(--color-primary-light); width: 55%"
+                  :style="{
+                    background: 'var(--color-primary-light)',
+                    width: nutritionRatios.carbs + '%',
+                  }"
                 ></view>
               </view>
               <text class="nutrition-bar__value"
-                >{{ currentDish.nutrition?.carbs || 0 }}g</text
+                >{{ displayNutrition.carbs || 0 }}g</text
               >
             </view>
           </view>
@@ -212,8 +317,14 @@ import {
   getRecipeDetail,
   toggleFavorite,
   checkFavorite,
+  calculateNutrition,
 } from "../../utils/request";
 import { useUserStore } from "../../stores/user";
+import {
+  getIngredientEmoji,
+  groupIngredients,
+  parseStepTags,
+} from "../../utils/recipe-helpers";
 
 export default {
   setup() {
@@ -226,6 +337,7 @@ export default {
       recipe: null,
       activeDishIndex: 0,
       isFavorited: false,
+      nutritionMap: {}, // key: dishIndex, value: 后端实时计算的营养对象
       icons: {
         warning: "/static/icons/icon-warning.svg",
         heartRed: "/static/icons/icon-heart-red.svg",
@@ -254,6 +366,37 @@ export default {
         {}
       );
     },
+    // 优先使用后端实时计算的营养值，回退到 AI 估算值
+    displayNutrition() {
+      const calc = this.nutritionMap[this.activeDishIndex];
+      if (calc && calc.calories > 0) return calc;
+      return this.currentDish?.nutrition || {};
+    },
+    // 按 P×4 + F×9 + C×4 计算三大营养素热量占比（用于进度条宽度）
+    nutritionRatios() {
+      const n = this.displayNutrition;
+      const p = Number(n.protein) || 0;
+      const f = Number(n.fat) || 0;
+      const c = Number(n.carbs) || 0;
+      const total = p * 4 + f * 9 + c * 4;
+      if (total <= 0) return { protein: 0, fat: 0, carbs: 0 };
+      return {
+        protein: Math.round(((p * 4) / total) * 100),
+        fat: Math.round(((f * 9) / total) * 100),
+        carbs: Math.round(((c * 4) / total) * 100),
+      };
+    },
+    // 菜系（如"家常"、"川菜"）- 跟随当前切换的菜
+    recipeCuisine() {
+      return this.currentDish?.cuisine || "";
+    },
+    // 适宜人群数组（如["减脂人群","高蛋白需求"]）- 跟随当前切换的菜
+    recipeSuitableFor() {
+      const v = this.currentDish?.suitableFor;
+      if (Array.isArray(v)) return v;
+      if (typeof v === "string" && v) return [v];
+      return [];
+    },
     heroColor() {
       const colors = [
         "linear-gradient(135deg, #2D2D2D 0%, #3D3520 50%, #5A4A1E 100%)",
@@ -263,9 +406,16 @@ export default {
       ];
       return colors[this.activeDishIndex % colors.length];
     },
+    getApiOrigin() {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://124.222.116.54';
+      try { return new URL(baseUrl).origin; } catch { return 'http://124.222.116.54'; }
+    },
     heroImage() {
       // 优先使用后台上传的封面图
-      if (this.recipe?.coverImage) return this.recipe.coverImage;
+      if (this.recipe?.coverImage) {
+        const url = this.recipe.coverImage;
+        return url.startsWith('http') ? url : this.getApiOrigin() + url;
+      }
       // 其次使用本地硬编码映射（兼容旧数据）
       const dishName = this.currentDish?.name || this.firstDish?.name || "";
       return this.recipeImages[dishName] || "";
@@ -281,6 +431,16 @@ export default {
         dishIngredients.some((ing) => ing.includes(a) || a.includes(ing))
       );
     },
+    // 食材按主料/辅料分组
+    groupedIngredients() {
+      return groupIngredients(this.currentDish?.ingredients || []);
+    },
+  },
+  watch: {
+    // 切换菜谱时滚动回顶部，避免停留在底部营养区
+    activeDishIndex() {
+      uni.pageScrollTo({ scrollTop: 0, duration: 300 });
+    },
   },
   onLoad(options) {
     if (options.id) {
@@ -288,6 +448,14 @@ export default {
     }
   },
   methods: {
+    // 食材 emoji 图标
+    getEmoji(name) {
+      return getIngredientEmoji(name);
+    },
+    // 解析步骤标签（火候/时间/状态）
+    parseStep(text) {
+      return parseStepTags(text);
+    },
     async fetchDetail(id) {
       this.loading = true;
       try {
@@ -301,10 +469,33 @@ export default {
             this.isFavorited = favRes.data.favorited;
           } catch (e) {}
         }
+
+        // 异步拉取后端实时计算的营养值（不阻塞页面渲染，覆盖 AI 估算值）
+        this.fetchNutrition();
       } catch (err) {
         uni.showToast({ title: "加载失败", icon: "none" });
       } finally {
         this.loading = false;
+      }
+    },
+    // 调用后端 /calculate-nutrition 接口，按食材库实时计算每道菜营养
+    async fetchNutrition() {
+      try {
+        const dishes = (this.recipe?.content?.dishes || []).map((d) => ({
+          ingredients: (d.ingredients || []).map((i) => ({
+            name: i.name,
+            amount: i.amount,
+          })),
+        }));
+        if (dishes.length === 0) return;
+        const res = await calculateNutrition({ dishes });
+        const map = {};
+        (res.data?.dishes || []).forEach((r, i) => {
+          if (r && r.nutrition) map[i] = r.nutrition;
+        });
+        this.nutritionMap = map;
+      } catch (e) {
+        console.warn("营养计算失败，使用 AI 估算值:", e.message);
       }
     },
     async toggleFav() {
@@ -325,7 +516,7 @@ export default {
     },
     onShareAppMessage() {
       return {
-        title: `${this.firstDish?.name || "菜谱"} - 智味 AI 菜谱`,
+        title: `${this.currentDish?.name || "菜谱"} - 智味 AI 菜谱`,
         path: `/pages/recipe/detail?id=${this.recipe?._id}`,
       };
     },
@@ -423,6 +614,36 @@ export default {
   }
 }
 
+/* 菜系 + 适宜人群标签条 */
+.dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 20rpx 32rpx 0;
+
+  &__item {
+    padding: 8rpx 24rpx;
+    border-radius: var(--radius-full);
+    background: var(--color-accent-soft);
+    border: 2rpx solid transparent;
+
+    &--cuisine {
+      background: var(--color-primary-soft);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+  }
+
+  &__text {
+    font-size: 22rpx;
+    color: var(--color-accent);
+    font-weight: var(--weight-medium);
+  }
+
+  &__item--cuisine &__text {
+    color: var(--color-primary);
+  }
+}
+
 /* 菜谱切换 */
 .dish-tabs {
   display: flex;
@@ -513,6 +734,39 @@ export default {
 }
 
 /* 食材清单 */
+.ingredient-group {
+  margin-bottom: 24rpx;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin-bottom: 16rpx;
+    padding: 0 4rpx;
+  }
+
+  &__emoji {
+    font-size: 28rpx;
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-ink);
+  }
+
+  &__count {
+    font-size: var(--font-xs);
+    color: var(--color-muted);
+    margin-left: auto;
+  }
+}
+
 .ingredient-list {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
@@ -530,15 +784,36 @@ export default {
     border-bottom: none;
   }
 
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__emoji {
+    font-size: 32rpx;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
   &__name {
     font-size: var(--font-base);
     color: var(--color-ink);
     font-weight: var(--weight-medium);
+    flex: 1;
+    min-width: 0;
   }
 
   &__amount {
     font-size: var(--font-sm);
-    color: var(--color-muted);
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    padding: 6rpx 18rpx;
+    border-radius: var(--radius-full);
+    font-weight: var(--weight-medium);
+    flex-shrink: 0;
   }
 }
 
@@ -558,10 +833,11 @@ export default {
     width: 56rpx;
     height: 56rpx;
     border-radius: 50%;
-    background: var(--color-primary);
+    background: linear-gradient(135deg, #d4af37 0%, #e8c84e 100%);
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 4rpx 16rpx rgba(212, 175, 55, 0.3);
 
     &-text {
       font-size: var(--font-sm);
@@ -572,13 +848,73 @@ export default {
 
   &__body {
     flex: 1;
-    padding-top: 8rpx;
+    padding-top: 4rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 12rpx;
+    flex-wrap: wrap;
   }
 
   &__text {
     font-size: var(--font-base);
     color: var(--color-ink-soft);
     line-height: 1.7;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8rpx;
+    align-self: flex-start;
+    padding: 6rpx 16rpx;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: var(--radius-full);
+    border: 1rpx solid rgba(76, 175, 80, 0.25);
+  }
+
+  &__status-icon {
+    font-size: 20rpx;
+    color: #4caf50;
+    font-weight: var(--weight-bold);
+  }
+
+  &__status-text {
+    font-size: var(--font-xs);
+    color: #4caf50;
+    font-weight: var(--weight-medium);
+  }
+}
+
+/* 步骤标签（火候/时间） */
+.step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-alt);
+
+  &__icon {
+    font-size: 22rpx;
+    line-height: 1;
+  }
+
+  &__text {
+    font-size: var(--font-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  &--time {
+    background: rgba(33, 150, 243, 0.12);
+
+    .step-tag__text {
+      color: #2196f3;
+    }
   }
 }
 

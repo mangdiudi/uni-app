@@ -355,8 +355,9 @@ const handleImageUpload = async (option) => {
   try {
     const upRes = await uploadImage(option.file);
     const url = upRes.data.url;
-    const fullUrl =
-      (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : "") + url;
+    const fullUrl = import.meta.env.DEV
+      ? import.meta.env.VITE_API_BASE_URL + url
+      : `${window.location.origin}/ai-admin${url}`;
     await updateCategory(imageEditing.value._id, { image: fullUrl });
     imageEditing.value.image = fullUrl;
     ElMessage.success("展示图上传成功");

@@ -311,9 +311,17 @@ export default {
       ];
       return colors[index % colors.length];
     },
+    getApiOrigin() {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://124.222.116.54';
+      try { return new URL(baseUrl).origin; } catch { return 'http://124.222.116.54'; }
+    },
     getRecipeImage(recipe) {
       // 优先使用后台上传的封面图
-      if (recipe.coverImage) return recipe.coverImage;
+      if (recipe.coverImage) {
+        return recipe.coverImage.startsWith('http')
+          ? recipe.coverImage
+          : this.getApiOrigin() + recipe.coverImage;
+      }
       // 其次使用本地硬编码映射（兼容旧数据）
       const dishName = this.getFirstName(recipe);
       return this.recipeImages[dishName] || "";

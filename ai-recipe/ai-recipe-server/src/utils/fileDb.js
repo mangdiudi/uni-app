@@ -489,6 +489,20 @@ function seedData() {
       console.log('[FileDB] 创建默认管理员账号: admin / admin123');
     }
   }
+
+  // 5. 食材营养库种子数据
+  // 显式 require 确保模型已注册到 fileModels
+  require('../models/Ingredient');
+  const Ingredient = fileModels['Ingredient'];
+  if (Ingredient && Ingredient.data.length === 0) {
+    try {
+      const { presetIngredients } = require('./seed-ingredients');
+      Ingredient.insertMany(presetIngredients);
+      console.log('[FileDB] 导入食材营养库:', presetIngredients.length, '条');
+    } catch (err) {
+      console.warn('[FileDB] 食材营养库导入失败:', err.message);
+    }
+  }
 }
 
 module.exports = { createModel, fileModels, seedData };

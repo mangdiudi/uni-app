@@ -19,14 +19,10 @@
         </view>
       </view>
 
-      <!-- 已登录：用户信息 -->
+      <!-- 已登录：用户信息（只读展示，授权在登录页完成） -->
       <view v-else class="user-card">
-        <!-- 头像区域 -->
-        <button
-          class="user-card__avatar-btn"
-          open-type="chooseAvatar"
-          @chooseavatar="onChooseAvatar"
-        >
+        <!-- 头像区域：只读展示 -->
+        <view class="user-card__avatar-wrap">
           <image
             v-if="userStore.userInfo?.avatarUrl"
             class="user-card__avatar-img"
@@ -42,17 +38,13 @@
               userStore.userInfo?.nickName?.charAt(0) || "U"
             }}</text>
           </view>
-        </button>
+        </view>
 
-        <!-- 昵称区域 -->
+        <!-- 昵称区域：只读展示 -->
         <view class="user-card__info">
-          <input
-            class="user-card__name-input"
-            type="nickname"
-            v-model="nickName"
-            placeholder="点击获取昵称"
-            @blur="onNicknameInput"
-          />
+          <text class="user-card__name">{{
+            userStore.userInfo?.nickName || "微信用户"
+          }}</text>
           <view class="user-card__tags">
             <view class="user-card__tag" v-if="userStore.isVip">
               <text class="user-card__tag-text">会员</text>
@@ -88,9 +80,7 @@
             ></image>
           </view>
           <text class="menu-item__text">健康档案</text>
-          <text class="menu-item__hint">{{
-            allergyCount > 0 ? `${allergyCount} 项过敏原` : "未设置"
-          }}</text>
+          <text class="menu-item__hint">{{ healthProfileStatus }}</text>
           <view class="chevron-right menu-item__arrow"></view>
         </view>
         <view class="menu-item tap-scale" @tap="goFavorite">
@@ -157,7 +147,7 @@ export default {
     return {
       statusBarHeight: 20,
       allergyCount: 0,
-      nickName: "",
+      healthProfileStatus: "未设置", // "已完善" | "未设置"
       icons: {
         heart: "/static/icons/icon-heart.svg",
         heartAmber: "/static/icons/icon-heart-amber.svg",
@@ -169,40 +159,22 @@ export default {
   onShow() {
     if (this.userStore.isLoggedIn) {
       this.fetchHealthProfile();
-      // 初始化昵称
-      this.nickName = this.userStore.userInfo?.nickName || "";
     }
   },
   methods: {
     async fetchHealthProfile() {
       try {
         const res = await getHealthProfile();
-        this.allergyCount = res.data?.allergies?.length || 0;
-        uni.setStorageSync("allergies", res.data?.allergies || []);
+        const data = res.data || {};
+        this.allergyCount = data.allergies?.length || 0;
+        // 判定是否"已完善"：身高/体重/年龄 至少有一项填写
+        const hasBasic = data.height || data.weight || data.age;
+        this.healthProfileStatus = hasBasic ? "已完善" : "未设置";
+        // 同步到本地存储，供 detail.vue/camera.vue 读取
+        uni.setStorageSync("allergies", data.allergies || []);
+        uni.setStorageSync("healthConditions", data.healthConditions || []);
       } catch (err) {
         console.error("获取健康档案失败:", err);
-      }
-    },
-    // 选择头像回调
-    async onChooseAvatar(e) {
-      const avatarUrl = e.detail.avatarUrl;
-      try {
-        await this.userStore.updateUserProfile({ avatarUrl });
-        uni.showToast({ title: "头像更新成功", icon: "success" });
-      } catch (err) {
-        uni.showToast({ title: "头像更新失败", icon: "none" });
-      }
-    },
-    // 昵称输入失焦回调
-    async onNicknameInput(e) {
-      const nickName = e.detail.value;
-      if (nickName && nickName !== this.userStore.userInfo?.nickName) {
-        try {
-          await this.userStore.updateUserProfile({ nickName });
-          uni.showToast({ title: "昵称更新成功", icon: "success" });
-        } catch (err) {
-          uni.showToast({ title: "昵称更新失败", icon: "none" });
-        }
       }
     },
     goLogin() {
@@ -362,23 +334,15 @@ export default {
       border: 4rpx solid var(--color-border);
     }
 
-    &-btn {
+    &-wrap {
       flex-shrink: 0;
       width: 96rpx;
       height: 96rpx;
-      padding: 0;
-      margin: 0;
-      background: transparent;
-      border: none;
       border-radius: 50%;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-
-      &::after {
-        display: none;
-      }
     }
   }
 
@@ -393,16 +357,6 @@ export default {
     font-size: var(--font-lg);
     font-weight: var(--weight-bold);
     color: var(--color-ink);
-  }
-
-  &__name-input {
-    font-size: var(--font-lg);
-    font-weight: var(--weight-bold);
-    color: var(--color-ink);
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
   }
 
   &__tags {

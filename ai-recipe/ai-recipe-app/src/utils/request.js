@@ -20,6 +20,7 @@ const request = (options) => {
       url: BASE_URL + options.url,
       method: options.method || 'GET',
       data: options.data,
+      timeout: options.timeout || 60000,
       header: {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -50,7 +51,7 @@ const request = (options) => {
 }
 
 // ========== 认证相关 ==========
-export const wxLogin = (code) => request({ url: '/api/auth/wx-login', method: 'POST', data: { code } })
+export const wxLogin = (code, profile = {}) => request({ url: '/api/auth/wx-login', method: 'POST', data: { code, ...profile } })
 export const devLogin = (data = {}) => request({ url: '/api/auth/dev-login', method: 'POST', data })
 export const updateProfile = (data) => request({ url: '/api/auth/profile', method: 'PUT', data })
 
@@ -61,7 +62,8 @@ export const updateHealthProfile = (data) => request({ url: '/api/user/health-pr
 export const dailyCheckin = () => request({ url: '/api/user/checkin', method: 'POST' })
 
 // ========== 菜谱相关 ==========
-export const generateRecipe = (data) => request({ url: '/api/recipe/generate', method: 'POST', data })
+export const generateRecipe = (data) => request({ url: '/api/recipe/generate', method: 'POST', data, timeout: 120000 })
+export const calculateNutrition = (data) => request({ url: '/api/recipe/calculate-nutrition', method: 'POST', data })
 
 // ========== 食材图片识别 ==========
 export const recognizeIngredients = (filePath) => {
@@ -71,6 +73,7 @@ export const recognizeIngredients = (filePath) => {
       url: BASE_URL + '/api/recipe/recognize',
       filePath,
       name: 'file',
+      timeout: 120000,
       header: {
         ...(token ? { Authorization: `Bearer ${token}` } : {})
       },

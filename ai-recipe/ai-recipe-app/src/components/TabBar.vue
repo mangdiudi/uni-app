@@ -84,7 +84,7 @@ export default {
   left: 0;
   right: 0;
   z-index: 999;
-  height: 108rpx;
+  height: 148rpx;
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   display: flex;

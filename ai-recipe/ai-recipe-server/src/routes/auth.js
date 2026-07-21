@@ -9,10 +9,11 @@ const router = express.Router();
 /**
  * 微信登录
  * POST /api/auth/wx-login
- * body: { code }
+ * body: { code, nickName?, avatarUrl? }
+ * nickName/avatarUrl 为选填，由登录页 chooseAvatar / nickname input 授权后传入
  */
 router.post('/wx-login', asyncHandler(async (req, res) => {
-  const { code } = req.body;
+  const { code, nickName, avatarUrl } = req.body;
   if (!code) {
     return res.status(400).json({ success: false, errMsg: '缺少 code 参数' });
   }
@@ -52,9 +53,18 @@ router.post('/wx-login', asyncHandler(async (req, res) => {
   if (!user) {
     user = await User.create({
       openid,
-      nickName: '微信用户',
+      nickName: nickName || '微信用户',
+      avatarUrl: avatarUrl || '',
       freeCount: 5
     });
+  } else {
+    // 已存在用户：若传了新值则更新（不覆盖空值）
+    const update = {};
+    if (nickName && nickName !== '微信用户') update.nickName = nickName;
+    if (avatarUrl) update.avatarUrl = avatarUrl;
+    if (Object.keys(update).length > 0) {
+      user = await User.findByIdAndUpdate(user._id, update, { new: true });
+    }
   }
 
   // 生成 JWT
@@ -92,7 +102,7 @@ router.post('/dev-login', asyncHandler(async (req, res) => {
 
   const user = await User.create({
     openid,
-    nickName: nickName || '开发者',
+    nickName: nickName || '微信用户',
     avatarUrl: avatarUrl || '',
     freeCount: 99
   });

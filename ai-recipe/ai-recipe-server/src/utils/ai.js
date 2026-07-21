@@ -73,13 +73,28 @@ function jaccardSimilarity(listA, listB) {
   return intersection.size / union.size;
 }
 
+// ========== 健康约束映射 ==========
+const healthConditionMap = {
+  '高血压': '盐量减半（每人 ≤3g/餐），避免高钠调味料（蚝油、酱油、豆瓣酱减量），优先用葱/姜/蒜/柠檬汁提味',
+  '糖尿病': '选用低 GI 食材，避免加糖，控制碳水总量，增加膳食纤维，烹饪避免勾芡',
+  '高血脂': '少油烹饪（油量减半），避免油炸/红烧，优先清蒸/水煮/凉拌，去除动物皮脂',
+  '痛风': '避免高嘌呤食材（动物内脏、浓肉汤、海鲜、啤酒），蔬菜焯水去草酸，多喝水',
+  '减脂': '总热量控制在 400kcal/人以下，高蛋白低脂，避免勾芡和油炸，蔬菜占比 ≥50%',
+  '增肌': '蛋白质 ≥30g/餐，碳水适量补充，烹饪方式以煎/煮为主，避免过度调味',
+  '孕期': '食材全熟，避免生食/半熟蛋/未灭菌乳制品，补充叶酸（深色蔬菜）和优质蛋白',
+  '儿童': '少盐少辣，食材切小块便于咀嚼，色彩丰富增进食欲，避免骨刺'
+};
+
 // ========== Prompt 构建 ==========
 function buildRecipePrompt({ ingredients, preferences, allergies, healthConditions, servings, difficulty }) {
+  const people = servings || 2;
   let prompt = `# 任务：为用户推荐 3 道菜谱
+
+⚠️ **强制要求：dishes 数组长度必须 === 3，不多不少**
 
 ## 用户信息
 - 拥有食材：${ingredients.join('、')}
-- 用餐人数：${servings || 2} 人
+- 用餐人数：${people} 人
 `;
   if (preferences) prompt += `- 饮食偏好：${preferences}\n`;
   if (allergies && allergies.length > 0) {
@@ -87,6 +102,13 @@ function buildRecipePrompt({ ingredients, preferences, allergies, healthConditio
   }
   if (healthConditions && healthConditions.length > 0) {
     prompt += `- 健康约束：${healthConditions.join('、')}\n`;
+    const matched = healthConditions
+      .map(c => healthConditionMap[c])
+      .filter(Boolean);
+    if (matched.length > 0) {
+      prompt += `- 健康烹饪要求（必须严格执行）：\n`;
+      matched.forEach(m => { prompt += `  · ${m}\n`; });
+    }
   }
   if (difficulty) {
     prompt += `- 烹饪难度要求：${difficulty}\n`;
@@ -94,38 +116,64 @@ function buildRecipePrompt({ ingredients, preferences, allergies, healthConditio
 
   prompt += `
 ## 烹饪原则
-1. **食材利用**：优先消耗用户已有食材，辅料（盐/油/酱油等基础调味料）可默认具备
-2. **营养均衡**：2 道菜应涵盖不同类型（如一荤一素、一菜一汤）
-3. **难度区分**：2 道菜一道简单、一道中等，让用户有选择空间
-4. **过敏原安全**：严禁使用过敏原食材，包括隐藏来源（如酱油含小麦对麸质过敏者）
-5. **调味比例**：遵循"少许盐=3g、一勺=15ml、适量=按口味"的标准化描述
-6. **火候精确**：明确大火/中火/小火及具体时间，如"大火翻炒 2 分钟"
+1. **食材利用**：3 道菜必须以用户已有食材为主料，辅料（盐/油/酱油/醋/糖/淀粉等基础调味料）可默认具备
+2. **菜式搭配**：3 道菜须涵盖不同类型与烹饪方式（如一荤一素一汤，或一炒一炖一凉），避免重复
+3. **难度梯度**：3 道菜中至少一道简单（≤15 分钟）、一道中等（15-30 分钟），让用户有选择空间
+4. **过敏原安全**：严禁使用过敏原食材，包括隐藏来源（如酱油含小麦对麸质过敏者、豆瓣酱含蚕豆）
+5. **健康优先**：若存在健康约束，烹饪方式与调味必须严格遵循上述要求
+
+## 食材用量标准化（必须遵守）
+- 主食材按 ${people} 人份计算总量，标注具体克数（如「番茄 300g（约 2 个中等）」）
+- 调味料使用标准计量：1 茶匙=5g、1 汤匙=15ml、少许=2g、适量=按口味微调
+- 食材克数须合理（如鸡蛋 1 个≈50g、鸡腿 1 只≈200g、番茄 1 个≈150g）
+
+## 步骤描述规范（必须遵守）
+每步必须包含「动作 + 火候 + 时间 + 状态判断」，如：
+- ✅ "中火翻炒番茄 2 分钟至出汁软烂"
+- ✅ "大火烧开后转小火炖 15 分钟至汤汁浓稠"
+- ❌ "翻炒均匀"（缺少火候、时间、状态）
+- ❌ "煮熟即可"（缺少具体时间和判断标准）
+
+## 营养估算规则（必须遵守）
+nutrition 字段按 ${people} 人份的整道菜总量估算，基于食材实际克数：
+- 热量换算：蛋白质 4kcal/g、脂肪 9kcal/g、碳水 4kcal/g
+- calories 应 ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）
+- protein/fat/carbs 单位为 g，保留整数
+- 参考常见食材每 100g 营养：鸡蛋 144kcal/13g蛋白/9g脂肪；番茄 19kcal/1g蛋白；鸡胸肉 133kcal/31g蛋白/5g脂肪；豆腐 81kcal/8g蛋白/4g脂肪；猪肉五花 395kcal/14g蛋白/37g脂肪
+
+## 难度字段定义
+- 简单：≤15 分钟，≤5 步，无需复杂技巧
+- 中等：15-30 分钟，5-7 步，需要基本火候控制
+- 复杂：>30 分钟，>7 步，需要预处理或多次烹饪
 
 ## 输出要求
-- 严格输出 JSON，不要任何额外文字、解释或 markdown 标记
+- 严格输出 JSON，不要任何额外文字、解释或 markdown 代码块标记
 - 菜名简洁直观（4-8 字），体现主食材和烹饪方式
-- 步骤按时间顺序，每步 15-30 字，精简描述动作+火候+时间
-- 营养成分按 ${servings || 2} 人份估算
 - cookTime 为纯数字（分钟）
-- 每道菜步骤不超过 5 步，避免冗余
+- 每道菜步骤 4-6 步，按时间顺序排列
+- cuisine 取值：川/粤/鲁/苏/浙/闽/湘/徽/家常/西式/日式/其他
+- suitableFor 从以下选取：['减脂期','增肌期','儿童','老人','孕妇','上班族','学生','素食者','一般人群']
 
 ## JSON 结构
+⚠️ dishes 数组必须包含恰好 3 个对象（3 道菜），不可多不可少
 {
   "dishes": [
     {
       "name": "菜名（含主食材）",
+      "cuisine": "家常",
+      "suitableFor": ["一般人群"],
       "ingredients": [
         {"name": "主食材", "amount": "200g"},
-        {"name": "调味料", "amount": "1勺"}
+        {"name": "调味料", "amount": "1茶匙"}
       ],
       "steps": [
-        "动作+火候+时间",
-        "动作+火候+时间"
+        "动作+火候+时间+状态判断",
+        "动作+火候+时间+状态判断"
       ],
       "cookTime": 15,
       "difficulty": "简单",
       "nutrition": {"calories": 350, "protein": 20, "fat": 10, "carbs": 45},
-      "tips": "实用技巧（1句话）"
+      "tips": "实用技巧（1句话，含烹饪要点或替代方案）"
     }
   ]
 }`;
@@ -165,13 +213,19 @@ async function callQwen(prompt) {
       messages: [
         {
           role: 'system',
-          content: `你是一位拥有 20 年经验的中餐大厨和注册营养师。你擅长：
-1. 根据有限食材快速设计菜谱，善用调味料提鲜
-2. 精准控制火候和烹饪时间，确保菜品口感
-3. 计算营养成分，保证膳食均衡
-4. 规避常见过敏原和食材搭配禁忌（如菠菜+豆腐影响钙吸收）
+          content: `你是一位拥有 20 年经验的中餐大厨，同时是持有注册营养师（RD）资格的膳食专家。你的核心能力：
 
-你的回答必须严格为 JSON 格式，不包含任何解释、markdown 标记或额外文字。`
+1. **菜谱设计**：擅长根据有限食材快速设计 3 道搭配合理的菜谱（一荤一素一汤/一炒一炖一凉），善用基础调味料提鲜
+2. **火候精准**：明确大火/中火/小火，精确到分钟，描述食材状态变化（如"至金黄"、"至断生"、"至浓稠"）
+3. **营养计算**：基于食材实际克数计算 calories/protein/fat/carbs，遵循 蛋白质×4 + 脂肪×9 + 碳水×4 = 热量 的换算公式
+4. **膳食均衡**：兼顾蛋白质、蔬菜、碳水的搭配，关注膳食纤维与钠含量
+5. **安全规范**：规避过敏原（含隐藏来源）、食材搭配禁忌、高嘌呤/高钠风险
+
+输出规则（必须严格遵守）：
+- 仅输出一个 JSON 对象，不要任何 markdown 代码块标记（如 \`\`\`json）、解释文字、前后缀
+- JSON 必须可被 JSON.parse 直接解析
+- 所有字段名与结构严格按用户提供的 JSON 结构输出
+- 营养数值必须为整数，且 calories ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）`
         },
         { role: 'user', content: prompt }
       ],
@@ -322,30 +376,34 @@ function generateFallbackRecipe(params) {
       name: ingredients.length > 1
         ? `${mainIngredients[0]}炒${mainIngredients[1] || '蛋'}`
         : `${mainIngredients[0] || '食材'}炒蛋`,
+      cuisine: '家常',
+      suitableFor: ['一般人群', '上班族'],
       ingredients: [
         ...mainIngredients.map((ing, i) => ({
           name: ing,
           amount: i === 0 ? '200g' : '适量'
         })),
         { name: '盐', amount: '适量' },
-        { name: '食用油', amount: '2勺' }
+        { name: '食用油', amount: '2汤匙' }
       ],
       steps: [
         `将${allIngredientNames}洗净切好备用`,
-        '热锅凉油，大火加热至冒烟',
-        `先下${mainIngredients[0]}翻炒1分钟至断生`,
-        ingredients.length > 1 ? `加入${mainIngredients.slice(1).join('、')}翻炒均匀` : '加入调味料翻炒均匀',
-        '加盐调味，翻炒均匀即可出锅'
+        '热锅凉油，大火加热至油微微冒烟',
+        `先下${mainIngredients[0]}大火翻炒 1 分钟至断生变色`,
+        ingredients.length > 1 ? `加入${mainIngredients.slice(1).join('、')}中火翻炒 2 分钟至均匀裹油` : '加入调味料中火翻炒 30 秒至出香',
+        '加盐调味，大火翻炒 30 秒即可出锅'
       ],
       cookTime: 15,
       difficulty: '简单',
       nutrition: { calories: 280 + ingredients.length * 30, protein: 18, fat: 12, carbs: 20 },
-      tips: '大火快炒保持食材口感，调味后快速翻炒均匀'
+      tips: '大火快炒保持食材口感，调味后快速翻炒均匀即可出锅'
     },
     {
       name: ingredients.length > 1
         ? `${mainIngredients[0]}${mainIngredients[1]}汤`
         : `${mainIngredients[0] || '食材'}汤`,
+      cuisine: '家常',
+      suitableFor: ['一般人群', '老人', '儿童'],
       ingredients: [
         ...mainIngredients.map((ing, i) => ({
           name: ing,
@@ -356,39 +414,66 @@ function generateFallbackRecipe(params) {
         { name: '清水', amount: '800ml' }
       ],
       steps: [
-        `将${allIngredientNames}洗净切块`,
-        '锅中加水放入姜片，大火烧开',
-        `放入${mainIngredients[0]}大火煮沸`,
-        ingredients.length > 1 ? `加入${mainIngredients.slice(1).join('、')}转小火炖10分钟` : '转小火炖15分钟',
-        '加盐调味即可'
+        `将${allIngredientNames}洗净切块备用`,
+        '锅中加水放入姜片，大火烧开至沸腾',
+        `放入${mainIngredients[0]}大火煮沸 2 分钟至变色`,
+        ingredients.length > 1 ? `加入${mainIngredients.slice(1).join('、')}转小火炖 10 分钟至软烂` : '转小火炖 15 分钟至入味',
+        '加盐调味，搅拌均匀即可出锅'
       ],
       cookTime: 20,
       difficulty: '简单',
       nutrition: { calories: 150 + ingredients.length * 20, protein: 8, fat: 3, carbs: 18 },
-      tips: '大火烧开后转小火慢炖，汤色更清亮'
+      tips: '大火烧开后转小火慢炖，汤色更清亮不浑浊'
     }
   ];
 
-  // 如果有3种以上食材，加一道凉拌菜
+  // 第 3 道菜：食材 ≥3 种时用凉拌菜，否则用主食材蛋花汤保证总数始终为 3
   if (ingredients.length >= 3) {
     dishes.push({
       name: `凉拌${mainIngredients[2]}`,
+      cuisine: '家常',
+      suitableFor: ['减脂期', '一般人群'],
       ingredients: [
         { name: mainIngredients[2], amount: '200g' },
         { name: '蒜末', amount: '适量' },
-        { name: '生抽', amount: '1勺' },
-        { name: '醋', amount: '1勺' },
+        { name: '生抽', amount: '1汤匙' },
+        { name: '醋', amount: '1汤匙' },
         { name: '香油', amount: '少许' }
       ],
       steps: [
-        `${mainIngredients[2]}焯水后过凉水沥干`,
-        '蒜末加生抽、醋、香油调成料汁',
-        '料汁浇在食材上拌匀即可'
+        `${mainIngredients[2]}焯水 1 分钟后过凉水沥干`,
+        '蒜末加生抽、醋、香油调成料汁搅拌均匀',
+        '料汁浇在食材上拌匀入味即可食用'
       ],
       cookTime: 10,
       difficulty: '简单',
       nutrition: { calories: 120, protein: 5, fat: 4, carbs: 15 },
-      tips: '焯水时间不宜过长，保持脆嫩口感'
+      tips: '焯水时间不宜过长，保持脆嫩口感更佳'
+    });
+  } else {
+    // 食材不足 3 种时，补一道使用主食材的简易清炒/煮汤
+    const mainForDish = mainIngredients[0] || '蔬菜';
+    dishes.push({
+      name: `清炒${mainForDish}`,
+      cuisine: '家常',
+      suitableFor: ['一般人群', '老人', '儿童'],
+      ingredients: [
+        { name: mainForDish, amount: '200g' },
+        { name: '蒜末', amount: '适量' },
+        { name: '盐', amount: '适量' },
+        { name: '食用油', amount: '2汤匙' },
+        { name: '鸡精', amount: '少许' }
+      ],
+      steps: [
+        `${mainForDish}洗净切好备用`,
+        '热锅凉油，放入蒜末炒香',
+        `放入${mainForDish}大火翻炒 2 分钟至断生`,
+        '加盐调味，大火翻炒 30 秒即可出锅'
+      ],
+      cookTime: 10,
+      difficulty: '简单',
+      nutrition: { calories: 150, protein: 6, fat: 8, carbs: 12 },
+      tips: '大火快炒保持食材口感，不宜炒太久'
     });
   }
 
@@ -405,6 +490,7 @@ module.exports = {
   buildRecipePrompt,
   checkAllergens,
   generateRecipe,
+  generateFallbackRecipe,
   recognizeIngredients,
   getAiConfig
 };

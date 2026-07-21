@@ -18,6 +18,32 @@
         <view class="login__plate-shadow"></view>
       </view>
 
+      <!-- 选填：登录时授权头像/昵称（可跳过） -->
+      <view class="login__profile animate-fade-in-up delay-1">
+        <button
+          class="login__avatar-btn"
+          open-type="chooseAvatar"
+          @chooseavatar="onChooseAvatar"
+        >
+          <image
+            v-if="avatarUrl"
+            class="login__avatar-img"
+            :src="avatarUrl"
+            mode="aspectFill"
+          ></image>
+          <view v-else class="login__avatar-placeholder">
+            <text class="login__avatar-placeholder-text">头像</text>
+            <text class="login__avatar-placeholder-hint">选填</text>
+          </view>
+        </button>
+        <input
+          class="login__nickname-input"
+          type="nickname"
+          v-model="nickName"
+          placeholder="点击授权昵称（选填）"
+        />
+      </view>
+
       <view class="login__actions animate-fade-in-up delay-2">
         <button
           class="login__btn login__btn--primary tap-scale"
@@ -41,6 +67,7 @@
 
 <script>
 import { useUserStore } from "../../stores/user";
+import { uploadFile } from "../../utils/request";
 
 export default {
   setup() {
@@ -48,24 +75,35 @@ export default {
     return { userStore };
   },
   data() {
-    return { loading: false };
+    return {
+      loading: false,
+      nickName: "",
+      avatarUrl: "", // chooseAvatar 返回的临时路径
+    };
   },
   methods: {
+    // 选择头像回调（微信原生组件）
+    onChooseAvatar(e) {
+      this.avatarUrl = e.detail.avatarUrl;
+    },
     async handleWxLogin() {
       this.loading = true;
       try {
-        await this.userStore.loginWithWx();
-        uni.switchTab({ url: "/pages/home/home" });
-      } catch (err) {
-        uni.showToast({ title: "登录失败：" + err.message, icon: "none" });
-      } finally {
-        this.loading = false;
-      }
-    },
-    async handleDevLogin() {
-      this.loading = true;
-      try {
-        await this.userStore.loginDev("体验用户");
+        const profile = {};
+        // 昵称（选填）
+        if (this.nickName && this.nickName.trim()) {
+          profile.nickName = this.nickName.trim();
+        }
+        // 头像（选填）——临时路径需先上传到服务器
+        if (this.avatarUrl) {
+          try {
+            const upRes = await uploadFile(this.avatarUrl);
+            profile.avatarUrl = upRes.data?.url || "";
+          } catch (e) {
+            console.warn("头像上传失败，跳过头像:", e.message);
+          }
+        }
+        await this.userStore.loginWithWx(profile);
         uni.switchTab({ url: "/pages/home/home" });
       } catch (err) {
         uni.showToast({ title: "登录失败：" + err.message, icon: "none" });
@@ -207,6 +245,77 @@ export default {
     display: flex;
     flex-direction: column;
     gap: 20rpx;
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    margin-bottom: 40rpx;
+    padding: 24rpx 48rpx;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2rpx dashed rgba(212, 175, 55, 0.3);
+    border-radius: var(--radius-lg);
+  }
+
+  &__avatar-btn {
+    flex-shrink: 0;
+    width: 96rpx;
+    height: 96rpx;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  &__avatar-img {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    border: 2rpx solid rgba(212, 175, 55, 0.5);
+  }
+
+  &__avatar-placeholder {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2rpx dashed rgba(212, 175, 55, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rpx;
+
+    &-text {
+      font-size: 22rpx;
+      color: rgba(212, 175, 55, 0.7);
+    }
+
+    &-hint {
+      font-size: 18rpx;
+      color: rgba(212, 175, 55, 0.45);
+    }
+  }
+
+  &__nickname-input {
+    flex: 1;
+    height: 72rpx;
+    padding: 0 24rpx;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    font-size: var(--font-sm);
+    color: #ffffff;
+    border: 2rpx solid rgba(212, 175, 55, 0.2);
   }
 
   &__btn {

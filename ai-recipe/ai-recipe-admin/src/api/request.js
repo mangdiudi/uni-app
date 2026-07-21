@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: '/ai-admin/api',
   timeout: 15000
 })
 
@@ -83,5 +83,11 @@ export const createAiConfig = (data) => api.post('/admin/ai-configs', data)
 export const updateAiConfig = (id, data) => api.put(`/admin/ai-configs/${id}`, data)
 export const deleteAiConfig = (id) => api.delete(`/admin/ai-configs/${id}`)
 export const testAiConfig = (id) => api.post(`/admin/ai-configs/${id}/test`)
+
+// ========== Admin: 食材营养库 ==========
+export const getAdminIngredients = (params) => api.get('/admin/ingredients', { params })
+export const createAdminIngredient = (data) => api.post('/admin/ingredients', data)
+export const updateAdminIngredient = (id, data) => api.put(`/admin/ingredients/${id}`, data)
+export const deleteAdminIngredient = (id) => api.delete(`/admin/ingredients/${id}`)
 
 export default api

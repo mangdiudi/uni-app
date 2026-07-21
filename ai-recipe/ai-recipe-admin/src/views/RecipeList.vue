@@ -535,10 +535,11 @@ const handleCoverUpload = async (option) => {
   try {
     const upRes = await uploadImage(option.file);
     const url = upRes.data.url;
-    // 后端返回的 url 是相对路径 /uploads/xxx.png，前端 baseURL 是 /api，
-    // 但 uploads 是独立静态服务，不带 /api 前缀，这里保存全路径给小程序使用
-    const fullUrl =
-      (import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL : "") + url;
+    // 后端返回 /uploads/xxx.png，生产环境拼接为 /ai-admin/uploads/xxx.png
+    // 走 nginx location /ai-admin/uploads/ 代理到后端
+    const fullUrl = import.meta.env.DEV
+      ? import.meta.env.VITE_API_BASE_URL + url
+      : `${window.location.origin}/ai-admin${url}`;
     await updateAdminRecipe(coverEditing.value._id, { coverImage: fullUrl });
     coverEditing.value.coverImage = fullUrl;
     ElMessage.success("封面图上传成功");

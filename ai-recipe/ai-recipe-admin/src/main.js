@@ -13,6 +13,7 @@ const routes = [
   { path: '/dashboard', name: 'Dashboard', component: () => import('./views/Dashboard.vue') },
   { path: '/recipes', name: 'Recipes', component: () => import('./views/RecipeList.vue') },
   { path: '/categories', name: 'Categories', component: () => import('./views/CategoryList.vue') },
+  { path: '/ingredients', name: 'Ingredients', component: () => import('./views/IngredientList.vue') },
   { path: '/users', name: 'Users', component: () => import('./views/UserList.vue') },
   { path: '/logs', name: 'Logs', component: () => import('./views/ApiLog.vue') },
   { path: '/ai-configs', name: 'AiConfigs', component: () => import('./views/AiConfig.vue') }

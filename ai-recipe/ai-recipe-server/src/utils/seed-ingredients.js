@@ -1,0 +1,195 @@
+/**
+ * seed-ingredients.js — 食材营养库种子数据
+ * 数据参考《中国食物成分表》标准版第6版 / USDA / 薄荷健康
+ * 营养值均为「每 100g 可食部分」的含量
+ *
+ * 字段说明：
+ *   name         食材标准名
+ *   aliases      别名数组（用于菜谱食材名匹配）
+ *   category     分类：vegetable/meat/egg/bean/dairy/grain/seasoning/seafood/other
+ *   ediblePart   可食部分占比 %
+ *   defaultWeight 默认单次用量（g），用于「适量」「少许」估算
+ *   unitWeight   单个/单只默认重量（g），用于「1个」「1只」估算；null 表示无
+ *   nutrition    { calories(kcal), protein(g), fat(g), carbs(g), fiber(g), sodium(mg) }
+ */
+const presetIngredients = [
+  // ========== 蔬菜类 ==========
+  { name: '番茄', aliases: ['西红柿'], category: 'vegetable', ediblePart: 97, defaultWeight: 150, unitWeight: 150,
+    nutrition: { calories: 19, protein: 0.9, fat: 0.2, carbs: 4.0, fiber: 1.2, sodium: 5.0 } },
+  { name: '鸡蛋', aliases: ['鸡子'], category: 'egg', ediblePart: 88, defaultWeight: 60, unitWeight: 50,
+    nutrition: { calories: 144, protein: 13.3, fat: 8.8, carbs: 2.8, fiber: 0, sodium: 131.5 } },
+  { name: '土豆', aliases: ['马铃薯', '洋芋', '土豆块'], category: 'vegetable', ediblePart: 94, defaultWeight: 200, unitWeight: 150,
+    nutrition: { calories: 77, protein: 2.0, fat: 0.2, carbs: 17.2, fiber: 2.2, sodium: 2.7 } },
+  { name: '洋葱', aliases: ['圆葱', '球葱'], category: 'vegetable', ediblePart: 90, defaultWeight: 100, unitWeight: 100,
+    nutrition: { calories: 40, protein: 1.1, fat: 0.2, carbs: 9.0, fiber: 0.9, sodium: 4.4 } },
+  { name: '胡萝卜', aliases: ['红萝卜'], category: 'vegetable', ediblePart: 96, defaultWeight: 100, unitWeight: 100,
+    nutrition: { calories: 39, protein: 1.0, fat: 0.2, carbs: 8.8, fiber: 2.8, sodium: 25.1 } },
+  { name: '白萝卜', aliases: ['萝卜', '莱菔'], category: 'vegetable', ediblePart: 95, defaultWeight: 150, unitWeight: 200,
+    nutrition: { calories: 23, protein: 0.9, fat: 0.1, carbs: 5.0, fiber: 1.0, sodium: 61.8 } },
+  { name: '黄瓜', aliases: ['青瓜', '胡瓜'], category: 'vegetable', ediblePart: 92, defaultWeight: 150, unitWeight: 200,
+    nutrition: { calories: 16, protein: 0.8, fat: 0.2, carbs: 2.9, fiber: 0.5, sodium: 4.9 } },
+  { name: '茄子', aliases: ['矮瓜', '落苏'], category: 'vegetable', ediblePart: 93, defaultWeight: 200, unitWeight: 150,
+    nutrition: { calories: 23, protein: 1.1, fat: 0.2, carbs: 4.9, fiber: 1.3, sodium: 5.4 } },
+  { name: '青椒', aliases: ['柿子椒', '甜椒', '灯笼椒'], category: 'vegetable', ediblePart: 82, defaultWeight: 100, unitWeight: 100,
+    nutrition: { calories: 22, protein: 1.0, fat: 0.2, carbs: 5.4, fiber: 1.4, sodium: 2.2 } },
+  { name: '西兰花', aliases: ['花椰菜', '绿菜花', '青花菜'], category: 'vegetable', ediblePart: 69, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 36, protein: 4.1, fat: 0.6, carbs: 4.3, fiber: 1.6, sodium: 18.8 } },
+  { name: '白菜', aliases: ['大白菜', '小白菜', '青菜', '上海青'], category: 'vegetable', ediblePart: 92, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 17, protein: 1.5, fat: 0.1, carbs: 3.2, fiber: 0.8, sodium: 73.5 } },
+  { name: '菠菜', aliases: ['菠菜草', '波斯菜'], category: 'vegetable', ediblePart: 89, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 28, protein: 2.6, fat: 0.3, carbs: 4.5, fiber: 1.7, sodium: 85.2 } },
+  { name: '生菜', aliases: ['莴苣', '油麦菜'], category: 'vegetable', ediblePart: 94, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 16, protein: 1.4, fat: 0.2, carbs: 2.8, fiber: 0.6, sodium: 32.8 } },
+  { name: '芹菜', aliases: ['旱芹', '药芹'], category: 'vegetable', ediblePart: 66, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 20, protein: 1.2, fat: 0.2, carbs: 4.5, fiber: 1.2, sodium: 159.0 } },
+  { name: '韭菜', aliases: ['韭黄', '扁菜'], category: 'vegetable', ediblePart: 90, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 26, protein: 2.4, fat: 0.4, carbs: 4.6, fiber: 1.4, sodium: 8.1 } },
+  { name: '豆芽', aliases: ['黄豆芽', '绿豆芽'], category: 'vegetable', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 18, protein: 2.6, fat: 0.2, carbs: 2.9, fiber: 0.8, sodium: 6.2 } },
+  { name: '冬瓜', aliases: ['东瓜', '白瓜'], category: 'vegetable', ediblePart: 80, defaultWeight: 250, unitWeight: null,
+    nutrition: { calories: 12, protein: 0.4, fat: 0.2, carbs: 2.6, fiber: 0.7, sodium: 1.8 } },
+  { name: '南瓜', aliases: ['倭瓜', '金瓜'], category: 'vegetable', ediblePart: 85, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 23, protein: 0.7, fat: 0.1, carbs: 5.3, fiber: 0.8, sodium: 0.8 } },
+  { name: '苦瓜', aliases: ['凉瓜', '癞瓜'], category: 'vegetable', ediblePart: 81, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 22, protein: 1.0, fat: 0.1, carbs: 4.9, fiber: 1.4, sodium: 2.5 } },
+  { name: '丝瓜', aliases: ['水瓜', '天罗'], category: 'vegetable', ediblePart: 83, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 20, protein: 1.0, fat: 0.2, carbs: 4.2, fiber: 0.6, sodium: 2.6 } },
+  { name: '莲藕', aliases: ['藕', '莲根'], category: 'vegetable', ediblePart: 88, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 79, protein: 1.9, fat: 0.2, carbs: 17.2, fiber: 4.9, sodium: 40.0 } },
+  { name: '蘑菇', aliases: ['口蘑', '白蘑菇'], category: 'vegetable', ediblePart: 99, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 24, protein: 2.7, fat: 0.1, carbs: 4.1, fiber: 2.1, sodium: 8.3 } },
+  { name: '香菇', aliases: ['冬菇', '花菇'], category: 'vegetable', ediblePart: 100, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 26, protein: 2.2, fat: 0.3, carbs: 5.2, fiber: 3.3, sodium: 1.4 } },
+  { name: '金针菇', aliases: ['金菇', '智力菇'], category: 'vegetable', ediblePart: 100, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 32, protein: 2.4, fat: 0.4, carbs: 6.0, fiber: 2.7, sodium: 4.3 } },
+  { name: '黑木耳', aliases: ['木耳', '云耳'], category: 'vegetable', ediblePart: 100, defaultWeight: 50, unitWeight: null,
+    nutrition: { calories: 27, protein: 1.5, fat: 0.2, carbs: 6.0, fiber: 7.0, sodium: 9.1 } },
+
+  // ========== 肉类 ==========
+  { name: '猪肉', aliases: ['五花肉', '瘦肉', '猪五花', '猪肉块'], category: 'meat', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 395, protein: 13.2, fat: 37.0, carbs: 2.4, fiber: 0, sodium: 59.4 } },
+  { name: '猪里脊', aliases: ['里脊肉', '里脊'], category: 'meat', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 155, protein: 20.2, fat: 7.9, carbs: 0.7, fiber: 0, sodium: 56.0 } },
+  { name: '排骨', aliases: ['猪排骨', '肋排', '小排'], category: 'meat', ediblePart: 68, defaultWeight: 300, unitWeight: null,
+    nutrition: { calories: 278, protein: 18.3, fat: 22.5, carbs: 1.7, fiber: 0, sodium: 62.0 } },
+  { name: '牛肉', aliases: ['牛腩', '牛肉块', '黄牛肉'], category: 'meat', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 125, protein: 20.0, fat: 4.2, carbs: 1.2, fiber: 0, sodium: 53.6 } },
+  { name: '羊肉', aliases: ['羊腿肉', '羊排'], category: 'meat', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 203, protein: 19.0, fat: 14.1, carbs: 0, fiber: 0, sodium: 80.6 } },
+  { name: '鸡肉', aliases: ['鸡块', '整鸡', '土鸡'], category: 'meat', ediblePart: 66, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 167, protein: 19.3, fat: 9.4, carbs: 1.3, fiber: 0, sodium: 63.0 } },
+  { name: '鸡胸肉', aliases: ['鸡胸', '鸡里脊'], category: 'meat', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 133, protein: 19.4, fat: 5.0, carbs: 2.5, fiber: 0, sodium: 34.4 } },
+  { name: '鸡翅', aliases: ['鸡中翅', '翅中'], category: 'meat', ediblePart: 69, defaultWeight: 200, unitWeight: 60,
+    nutrition: { calories: 194, protein: 17.4, fat: 14.1, carbs: 1.3, fiber: 0, sodium: 67.0 } },
+  { name: '鸭肉', aliases: ['鸭块', '老鸭'], category: 'meat', ediblePart: 68, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 240, protein: 15.5, fat: 19.7, carbs: 0.2, fiber: 0, sodium: 69.0 } },
+
+  // ========== 水产类 ==========
+  { name: '虾', aliases: ['大虾', '基围虾', '明虾', '青虾', '虾仁'], category: 'seafood', ediblePart: 60, defaultWeight: 150, unitWeight: 20,
+    nutrition: { calories: 87, protein: 16.4, fat: 2.0, carbs: 0.2, fiber: 0, sodium: 165.2 } },
+  { name: '鱼', aliases: ['草鱼', '鲤鱼', '鲫鱼', '鲈鱼', '黑鱼', '鳕鱼'], category: 'seafood', ediblePart: 60, defaultWeight: 300, unitWeight: null,
+    nutrition: { calories: 113, protein: 16.6, fat: 5.2, carbs: 0, fiber: 0, sodium: 53.0 } },
+  { name: '带鱼', aliases: ['刀鱼', '白带鱼'], category: 'seafood', ediblePart: 75, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 127, protein: 17.7, fat: 4.9, carbs: 3.1, fiber: 0, sodium: 150.1 } },
+  { name: '鱿鱼', aliases: ['枪乌贼', '柔鱼'], category: 'seafood', ediblePart: 98, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 75, protein: 17.0, fat: 0.8, carbs: 0.1, fiber: 0, sodium: 110.0 } },
+  { name: '螃蟹', aliases: ['蟹', '大闸蟹', '梭子蟹', '毛蟹'], category: 'seafood', ediblePart: 45, defaultWeight: 200, unitWeight: 200,
+    nutrition: { calories: 95, protein: 13.8, fat: 2.3, carbs: 4.7, fiber: 0, sodium: 270.0 } },
+  { name: '蛤蜊', aliases: ['花蛤', '文蛤', '蚬子'], category: 'seafood', ediblePart: 40, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 62, protein: 10.1, fat: 1.1, carbs: 2.8, fiber: 0, sodium: 425.7 } },
+
+  // ========== 豆制品 ==========
+  { name: '豆腐', aliases: ['北豆腐', '老豆腐', '板豆腐'], category: 'bean', ediblePart: 100, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 81, protein: 8.1, fat: 3.7, carbs: 4.2, fiber: 0.4, sodium: 7.0 } },
+  { name: '嫩豆腐', aliases: ['南豆腐', '内酯豆腐', '水豆腐'], category: 'bean', ediblePart: 100, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 50, protein: 5.7, fat: 1.9, carbs: 3.1, fiber: 0.3, sodium: 7.0 } },
+  { name: '豆腐皮', aliases: ['豆皮', '千张', '百叶'], category: 'bean', ediblePart: 100, defaultWeight: 50, unitWeight: null,
+    nutrition: { calories: 409, protein: 44.6, fat: 17.4, carbs: 18.8, fiber: 0.2, sodium: 26.0 } },
+  { name: '腐竹', aliases: ['豆腐筋', '豆棒'], category: 'bean', ediblePart: 100, defaultWeight: 30, unitWeight: null,
+    nutrition: { calories: 459, protein: 44.6, fat: 21.7, carbs: 22.3, fiber: 1.0, sodium: 26.5 } },
+  { name: '黄豆', aliases: ['大豆', '毛豆(干)'], category: 'bean', ediblePart: 100, defaultWeight: 50, unitWeight: null,
+    nutrition: { calories: 359, protein: 35.0, fat: 16.0, carbs: 34.2, fiber: 15.5, sodium: 2.2 } },
+  { name: '绿豆', aliases: ['青小豆'], category: 'bean', ediblePart: 100, defaultWeight: 50, unitWeight: null,
+    nutrition: { calories: 316, protein: 21.6, fat: 0.8, carbs: 62.0, fiber: 6.4, sodium: 3.2 } },
+
+  // ========== 蛋类 ==========
+  { name: '鸭蛋', aliases: ['鸭卵'], category: 'egg', ediblePart: 87, defaultWeight: 70, unitWeight: 70,
+    nutrition: { calories: 180, protein: 12.6, fat: 13.0, carbs: 3.1, fiber: 0, sodium: 106.0 } },
+  { name: '鹌鹑蛋', aliases: ['鹌鹑卵'], category: 'egg', ediblePart: 83, defaultWeight: 50, unitWeight: 10,
+    nutrition: { calories: 160, protein: 12.8, fat: 11.1, carbs: 2.1, fiber: 0, sodium: 106.6 } },
+
+  // ========== 奶制品 ==========
+  { name: '牛奶', aliases: ['鲜牛奶', '纯牛奶'], category: 'dairy', ediblePart: 100, defaultWeight: 250, unitWeight: null,
+    nutrition: { calories: 54, protein: 3.0, fat: 3.2, carbs: 3.4, fiber: 0, sodium: 37.2 } },
+  { name: '奶酪', aliases: ['芝士', '起司', '干酪'], category: 'dairy', ediblePart: 100, defaultWeight: 30, unitWeight: null,
+    nutrition: { calories: 328, protein: 25.7, fat: 23.5, carbs: 3.5, fiber: 0, sodium: 584.6 } },
+  { name: '酸奶', aliases: ['酸牛奶'], category: 'dairy', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 72, protein: 2.5, fat: 2.7, carbs: 9.3, fiber: 0, sodium: 39.8 } },
+
+  // ========== 谷物 ==========
+  { name: '大米', aliases: ['粳米', '稻米', '大米(生)'], category: 'grain', ediblePart: 100, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 346, protein: 7.4, fat: 0.8, carbs: 77.9, fiber: 0.7, sodium: 2.4 } },
+  { name: '米饭', aliases: ['白饭', '白米饭', '熟米饭'], category: 'grain', ediblePart: 100, defaultWeight: 200, unitWeight: null,
+    nutrition: { calories: 116, protein: 2.6, fat: 0.3, carbs: 25.9, fiber: 0.3, sodium: 2.0 } },
+  { name: '面粉', aliases: ['小麦粉', '中筋面粉', '高筋面粉'], category: 'grain', ediblePart: 100, defaultWeight: 100, unitWeight: null,
+    nutrition: { calories: 354, protein: 11.9, fat: 1.3, carbs: 74.4, fiber: 2.1, sodium: 3.1 } },
+  { name: '面条', aliases: ['生面条', '挂面', '手工面'], category: 'grain', ediblePart: 100, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 281, protein: 8.3, fat: 0.7, carbs: 61.0, fiber: 0.7, sodium: 4.5 } },
+  { name: '玉米', aliases: ['玉米粒', '甜玉米', '苞谷'], category: 'grain', ediblePart: 100, defaultWeight: 150, unitWeight: 200,
+    nutrition: { calories: 112, protein: 4.0, fat: 1.2, carbs: 22.8, fiber: 2.9, sodium: 1.1 } },
+  { name: '红薯', aliases: ['地瓜', '番薯', '甘薯', '红苕'], category: 'grain', ediblePart: 91, defaultWeight: 200, unitWeight: 200,
+    nutrition: { calories: 99, protein: 1.1, fat: 0.2, carbs: 24.7, fiber: 1.6, sodium: 28.6 } },
+  { name: '紫薯', aliases: ['黑薯'], category: 'grain', ediblePart: 90, defaultWeight: 200, unitWeight: 100,
+    nutrition: { calories: 106, protein: 1.2, fat: 0.2, carbs: 25.5, fiber: 2.0, sodium: 28.0 } },
+  { name: '燕麦', aliases: ['燕麦片', '麦片'], category: 'grain', ediblePart: 100, defaultWeight: 50, unitWeight: null,
+    nutrition: { calories: 367, protein: 15.0, fat: 6.7, carbs: 66.9, fiber: 5.3, sodium: 3.7 } },
+
+  // ========== 调味料 ==========
+  { name: '食用油', aliases: ['油', '植物油', '菜籽油', '花生油', '色拉油', '大豆油'], category: 'seasoning', ediblePart: 100, defaultWeight: 15, unitWeight: null,
+    nutrition: { calories: 899, protein: 0, fat: 99.9, carbs: 0, fiber: 0, sodium: 0 } },
+  { name: '猪油', aliases: ['荤油', '板油'], category: 'seasoning', ediblePart: 100, defaultWeight: 10, unitWeight: null,
+    nutrition: { calories: 827, protein: 0, fat: 88.7, carbs: 7.2, fiber: 0, sodium: 0 } },
+  { name: '盐', aliases: ['食盐', '细盐', '精盐'], category: 'seasoning', ediblePart: 100, defaultWeight: 3, unitWeight: null,
+    nutrition: { calories: 0, protein: 0, fat: 0, carbs: 0, fiber: 0, sodium: 39300.0 } },
+  { name: '白糖', aliases: ['白砂糖', '细砂糖', '糖'], category: 'seasoning', ediblePart: 100, defaultWeight: 10, unitWeight: null,
+    nutrition: { calories: 400, protein: 0, fat: 0, carbs: 99.9, fiber: 0, sodium: 1.0 } },
+  { name: '生抽', aliases: ['酱油', '老抽', '鲜酱油'], category: 'seasoning', ediblePart: 100, defaultWeight: 15, unitWeight: null,
+    nutrition: { calories: 63, protein: 5.6, fat: 0.1, carbs: 10.1, fiber: 0.2, sodium: 5757.0 } },
+  { name: '醋', aliases: ['米醋', '陈醋', '香醋', '白醋'], category: 'seasoning', ediblePart: 100, defaultWeight: 15, unitWeight: null,
+    nutrition: { calories: 31, protein: 2.1, fat: 0.3, carbs: 4.9, fiber: 0, sodium: 262.1 } },
+  { name: '料酒', aliases: ['黄酒', '绍兴酒', '老酒'], category: 'seasoning', ediblePart: 100, defaultWeight: 15, unitWeight: null,
+    nutrition: { calories: 66, protein: 1.7, fat: 0.2, carbs: 13.5, fiber: 0, sodium: 80.0 } },
+  { name: '蚝油', aliases: ['牡蛎油'], category: 'seasoning', ediblePart: 100, defaultWeight: 10, unitWeight: null,
+    nutrition: { calories: 51, protein: 2.8, fat: 0.3, carbs: 9.7, fiber: 0, sodium: 4361.0 } },
+  { name: '豆瓣酱', aliases: ['辣豆瓣酱', '郫县豆瓣'], category: 'seasoning', ediblePart: 100, defaultWeight: 15, unitWeight: null,
+    nutrition: { calories: 178, protein: 8.5, fat: 6.8, carbs: 17.1, fiber: 1.5, sodium: 4040.0 } },
+  { name: '番茄酱', aliases: ['番茄沙司', '茄汁'], category: 'seasoning', ediblePart: 100, defaultWeight: 20, unitWeight: null,
+    nutrition: { calories: 81, protein: 4.9, fat: 0.2, carbs: 16.9, fiber: 1.7, sodium: 980.0 } },
+  { name: '淀粉', aliases: ['生粉', '玉米淀粉', '土豆淀粉'], category: 'seasoning', ediblePart: 100, defaultWeight: 10, unitWeight: null,
+    nutrition: { calories: 381, protein: 0.7, fat: 0.2, carbs: 91.3, fiber: 0.1, sodium: 18.0 } },
+
+  // ========== 葱姜蒜 ==========
+  { name: '葱', aliases: ['小葱', '大葱', '香葱', '葱花', '青葱'], category: 'vegetable', ediblePart: 82, defaultWeight: 15, unitWeight: 10,
+    nutrition: { calories: 31, protein: 1.7, fat: 0.3, carbs: 6.5, fiber: 1.3, sodium: 4.8 } },
+  { name: '姜', aliases: ['生姜', '老姜', '姜片', '姜丝', '姜末'], category: 'vegetable', ediblePart: 95, defaultWeight: 10, unitWeight: 5,
+    nutrition: { calories: 41, protein: 1.3, fat: 0.6, carbs: 7.6, fiber: 2.7, sodium: 14.9 } },
+  { name: '蒜', aliases: ['大蒜', '蒜瓣', '蒜末', '蒜蓉', '蒜头'], category: 'vegetable', ediblePart: 85, defaultWeight: 10, unitWeight: 5,
+    nutrition: { calories: 149, protein: 4.5, fat: 0.2, carbs: 33.6, fiber: 1.1, sodium: 9.0 } },
+  { name: '辣椒', aliases: ['小米椒', '红尖椒', '青尖椒', '朝天椒'], category: 'vegetable', ediblePart: 84, defaultWeight: 10, unitWeight: 5,
+    nutrition: { calories: 32, protein: 1.3, fat: 0.4, carbs: 7.4, fiber: 3.2, sodium: 2.2 } },
+
+  // ========== 其他常用 ==========
+  { name: '花生', aliases: ['花生米', '落花生'], category: 'other', ediblePart: 100, defaultWeight: 50, unitWeight: 1,
+    nutrition: { calories: 567, protein: 25.8, fat: 49.2, carbs: 16.1, fiber: 8.5, sodium: 18.0 } },
+  { name: '芝麻', aliases: ['白芝麻', '黑芝麻', '芝麻粒'], category: 'other', ediblePart: 100, defaultWeight: 10, unitWeight: null,
+    nutrition: { calories: 573, protein: 21.9, fat: 50.0, carbs: 21.7, fiber: 11.8, sodium: 11.0 } },
+  { name: '粉条', aliases: ['粉丝', '红薯粉', '宽粉'], category: 'grain', ediblePart: 100, defaultWeight: 50, unitWeight: null,
+    nutrition: { calories: 337, protein: 0.5, fat: 0.1, carbs: 83.7, fiber: 0.2, sodium: 28.0 } },
+  { name: '木耳菜', aliases: ['落葵', '潺菜'], category: 'vegetable', ediblePart: 98, defaultWeight: 150, unitWeight: null,
+    nutrition: { calories: 20, protein: 1.6, fat: 0.3, carbs: 4.3, fiber: 0.7, sodium: 36.0 } },
+  { name: '香菜', aliases: ['芫荽', '香荽'], category: 'vegetable', ediblePart: 84, defaultWeight: 10, unitWeight: null,
+    nutrition: { calories: 23, protein: 1.8, fat: 0.4, carbs: 3.7, fiber: 1.2, sodium: 48.5 } }
+];
+
+module.exports = { presetIngredients };

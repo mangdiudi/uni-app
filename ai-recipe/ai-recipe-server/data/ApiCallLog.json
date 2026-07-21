@@ -730,5 +730,113 @@
     "_id": "61",
     "createdAt": "2026-07-17T08:58:52.218Z",
     "updatedAt": "2026-07-17T08:58:52.218Z"
+  },
+  {
+    "userId": "11",
+    "callType": "image_recognize",
+    "modelName": "qwen3.6-35b",
+    "inputTokens": 526,
+    "outputTokens": 2574,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "62",
+    "createdAt": "2026-07-20T00:53:22.513Z",
+    "updatedAt": "2026-07-20T00:53:22.513Z"
+  },
+  {
+    "userId": "11",
+    "callType": "recipe_generate",
+    "modelName": "fallback",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "63",
+    "createdAt": "2026-07-20T00:53:29.777Z",
+    "updatedAt": "2026-07-20T00:53:29.777Z"
+  },
+  {
+    "userId": "11",
+    "callType": "image_recognize",
+    "modelName": "qwen3.6-35b",
+    "inputTokens": 526,
+    "outputTokens": 467,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "64",
+    "createdAt": "2026-07-20T02:31:04.918Z",
+    "updatedAt": "2026-07-20T02:31:04.918Z"
+  },
+  {
+    "userId": "11",
+    "callType": "recipe_generate",
+    "modelName": "fallback",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "65",
+    "createdAt": "2026-07-20T02:31:10.651Z",
+    "updatedAt": "2026-07-20T02:31:10.651Z"
+  },
+  {
+    "userId": "11",
+    "callType": "image_recognize",
+    "modelName": "qwen3.6-35b",
+    "inputTokens": 1326,
+    "outputTokens": 476,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "66",
+    "createdAt": "2026-07-20T02:35:48.659Z",
+    "updatedAt": "2026-07-20T02:35:48.659Z"
+  },
+  {
+    "userId": "11",
+    "callType": "recipe_generate",
+    "modelName": "fallback",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "67",
+    "createdAt": "2026-07-20T02:35:52.858Z",
+    "updatedAt": "2026-07-20T02:35:52.858Z"
+  },
+  {
+    "userId": "11",
+    "callType": "recipe_generate",
+    "modelName": "fallback",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "68",
+    "createdAt": "2026-07-20T02:37:37.683Z",
+    "updatedAt": "2026-07-20T02:37:37.683Z"
+  },
+  {
+    "userId": "11",
+    "callType": "image_recognize",
+    "modelName": "qwen3.6-35b",
+    "inputTokens": 2166,
+    "outputTokens": 855,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "69",
+    "createdAt": "2026-07-20T02:38:50.550Z",
+    "updatedAt": "2026-07-20T02:38:50.550Z"
+  },
+  {
+    "userId": "11",
+    "callType": "recipe_generate",
+    "modelName": "fallback",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cost": 0,
+    "cacheHit": false,
+    "_id": "70",
+    "createdAt": "2026-07-20T02:38:57.876Z",
+    "updatedAt": "2026-07-20T02:38:57.876Z"
   }
 ]

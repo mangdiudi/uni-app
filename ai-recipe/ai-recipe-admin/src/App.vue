@@ -34,6 +34,11 @@
           <template #title>分类管理</template>
         </el-menu-item>
 
+        <el-menu-item index="/ingredients">
+          <el-icon><Apple /></el-icon>
+          <template #title>食材营养库</template>
+        </el-menu-item>
+
         <el-menu-item index="/users">
           <el-icon><User /></el-icon>
           <template #title>用户管理</template>
@@ -124,6 +129,7 @@ const titleMap = {
   "/dashboard": "数据概览",
   "/recipes": "菜谱管理",
   "/categories": "分类管理",
+  "/ingredients": "食材营养库",
   "/users": "用户管理",
   "/logs": "API 日志",
   "/ai-configs": "AI 模型配置",

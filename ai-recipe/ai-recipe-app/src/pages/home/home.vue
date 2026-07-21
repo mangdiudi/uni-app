@@ -290,9 +290,27 @@ export default {
       }
     },
     async fetchCategories() {
+      // 本地分类图片映射（真机不支持 HTTP 时用本地图片）
+      const localCategoryImages = {
+        '家常菜': '/static/images/Classification/Homemade-and-simple.png',
+        '快手菜': '/static/images/Classification/quick-meal.png',
+        '减脂餐': '/static/images/Classification/fat-loss-meal.png',
+        '儿童餐': '/static/images/Classification/Kids-Meal.png',
+      };
       try {
         const res = await getCategoryList();
-        this.categories = res.data || [];
+        const origin = this.getApiOrigin();
+        this.categories = (res.data || []).map(cat => {
+          let img = cat.image;
+          if (img && !img.startsWith('http')) {
+            img = origin + img;
+          }
+          // 如果图片是 http 或为空，且本地有映射，则用本地图片
+          if ((!img || !img.startsWith('https')) && localCategoryImages[cat.name]) {
+            img = localCategoryImages[cat.name];
+          }
+          return { ...cat, image: img };
+        });
       } catch (err) {
         console.error("获取分类失败:", err);
         this.categories = [];
@@ -315,9 +333,17 @@ export default {
       ];
       return colors[index % colors.length];
     },
+    getApiOrigin() {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://124.222.116.54';
+      try { return new URL(baseUrl).origin; } catch { return 'http://124.222.116.54'; }
+    },
     getRecipeImage(recipe) {
       // 优先使用后台上传的封面图
-      if (recipe.coverImage) return recipe.coverImage;
+      if (recipe.coverImage) {
+        return recipe.coverImage.startsWith('http')
+          ? recipe.coverImage
+          : this.getApiOrigin() + recipe.coverImage;
+      }
       // 其次使用本地硬编码映射（兼容旧数据）
       const dishName = this.getFirstDishName(recipe);
       return this.recipeImages[dishName] || "";

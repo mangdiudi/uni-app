@@ -76,6 +76,25 @@
         </view>
       </view>
 
+      <!-- 健康状况 -->
+      <view class="section">
+        <text class="section-eyebrow">HEALTH</text>
+        <text class="section-title">健康状况</text>
+        <text class="section-desc">选择你的健康状况，AI 将据此调整烹饪方式与调味（如减盐、低嘌呤、控糖等）</text>
+
+        <view class="allergy-grid">
+          <view
+            class="allergy-chip allergy-chip--health"
+            v-for="cond in healthConditions"
+            :key="cond"
+            :class="{ 'allergy-chip--health-active': form.healthConditions.includes(cond) }"
+            @tap="toggleHealthCondition(cond)"
+          >
+            <text class="allergy-chip__text">{{ cond }}</text>
+          </view>
+        </view>
+      </view>
+
       <!-- 保存按钮 -->
       <view class="save-bar safe-bottom">
         <button class="save-bar__btn" @tap="handleSave" :disabled="saving">
@@ -100,7 +119,8 @@ export default {
         age: '',
         gender: 0,
         targetGoal: '无',
-        allergies: []
+        allergies: [],
+        healthConditions: []
       },
       goals: [
         { label: '无特殊目标', value: '无' },
@@ -108,7 +128,18 @@ export default {
         { label: '增肌', value: '增肌' },
         { label: '维持', value: '维持' }
       ],
-      commonAllergens: ['花生', '海鲜', '牛奶', '鸡蛋', '大豆', '小麦', '坚果', '芒果']
+      commonAllergens: ['花生', '海鲜', '牛奶', '鸡蛋', '大豆', '小麦', '坚果', '芒果'],
+      healthConditions: ['高血压', '糖尿病', '高血脂', '痛风', '减脂', '增肌', '孕期', '儿童']
+    }
+  },
+  watch: {
+    // 目标与健康状况联动：选"减脂"自动勾选"减脂"，选"增肌"自动勾选"增肌"
+    'form.targetGoal'(newVal) {
+      if (newVal === '减脂' && !this.form.healthConditions.includes('减脂')) {
+        this.form.healthConditions.push('减脂')
+      } else if (newVal === '增肌' && !this.form.healthConditions.includes('增肌')) {
+        this.form.healthConditions.push('增肌')
+      }
     }
   },
   onLoad() {
@@ -126,6 +157,7 @@ export default {
           this.form.gender = data.gender ?? 0
           this.form.targetGoal = data.targetGoal || '无'
           this.form.allergies = data.allergies || []
+          this.form.healthConditions = data.healthConditions || []
         }
       } catch (err) {
         console.error('获取健康档案失败:', err)
@@ -137,6 +169,14 @@ export default {
         this.form.allergies.splice(idx, 1)
       } else {
         this.form.allergies.push(allergen)
+      }
+    },
+    toggleHealthCondition(cond) {
+      const idx = this.form.healthConditions.indexOf(cond)
+      if (idx > -1) {
+        this.form.healthConditions.splice(idx, 1)
+      } else {
+        this.form.healthConditions.push(cond)
       }
     },
     addAllergy() {
@@ -155,11 +195,13 @@ export default {
           age: Number(this.form.age) || undefined,
           gender: this.form.gender,
           targetGoal: this.form.targetGoal,
-          allergies: this.form.allergies
+          allergies: this.form.allergies,
+          healthConditions: this.form.healthConditions
         })
 
-        // 同步到本地存储（供菜谱详情页读取过敏原）
+        // 同步到本地存储（供菜谱详情页读取过敏原 + 健康状况）
         uni.setStorageSync('allergies', this.form.allergies)
+        uni.setStorageSync('healthConditions', this.form.healthConditions)
 
         uni.showToast({ title: '保存成功', icon: 'success' })
         setTimeout(() => uni.navigateBack(), 1500)
@@ -320,6 +362,14 @@ export default {
     border-color: var(--color-danger);
 
     .allergy-chip__text { color: var(--color-danger); }
+  }
+
+  /* 健康状况 chip：未选中样式与过敏原一致，选中时用主色（金） */
+  &--health-active {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+
+    .allergy-chip__text { color: var(--color-primary); }
   }
 
   &__text {

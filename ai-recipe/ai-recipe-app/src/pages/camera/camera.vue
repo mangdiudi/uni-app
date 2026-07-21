@@ -2,7 +2,7 @@
   <view class="camera-page">
     <view class="camera-page__header" :style="{ paddingTop: statusBarHeight + 'px' }">
       <view class="camera-page__back" @tap="goBack">
-        <view class="chevron-right" style="transform: rotate(180deg);"></view>
+        <image class="camera-page__back-icon" src="/static/icons/icon-back.svg" mode="aspectFit"></image>
       </view>
       <text class="camera-page__title">识别食材</text>
     </view>
@@ -123,6 +123,19 @@
           <text class="result-zone__count">{{ recipeDishes.length }} 道菜</text>
         </view>
 
+        <!-- 状态徽章条：缓存命中 / 健康定制 -->
+        <view class="result-badges" v-if="cacheHit || hasHealthCustomization">
+          <view class="result-badge" :class="cacheHit ? 'result-badge--cache' : 'result-badge--fresh'" v-if="cacheHit">
+            <text class="result-badge__text">⚡ 秒出（缓存命中）</text>
+          </view>
+          <view class="result-badge result-badge--fresh" v-else>
+            <text class="result-badge__text">✨ AI 新鲜生成</text>
+          </view>
+          <view class="result-badge result-badge--health" v-if="hasHealthCustomization">
+            <text class="result-badge__text">🩺 已根据健康档案定制</text>
+          </view>
+        </view>
+
         <view class="result-dish tap-scale animate-fade-in-up" :class="'delay-' + (index + 1)" v-for="(dish, index) in recipeDishes" :key="index" @tap="goRecipeDetail">
           <view class="result-dish__visual" :style="{ background: getDishImage(dish) ? '' : getDishColor(index) }">
             <image v-if="getDishImage(dish)" class="result-dish__visual-img" :src="getDishImage(dish)" mode="aspectFill"></image>
@@ -130,6 +143,9 @@
           </view>
           <view class="result-dish__body">
             <text class="result-dish__name">{{ dish.name }}</text>
+            <view class="result-dish__cuisine" v-if="dish.cuisine">
+              <text class="result-dish__cuisine-text">{{ dish.cuisine }}系</text>
+            </view>
             <view class="result-dish__meta">
               <text class="result-dish__time">{{ dish.cookTime }} 分钟</text>
               <text class="result-dish__dot"></text>
@@ -146,12 +162,21 @@
         </button>
       </view>
     </view>
+
+    <!-- 生成菜谱全屏遮罩 -->
+    <view class="generating-overlay" v-if="generating">
+      <view class="generating-overlay__content">
+        <view class="generating-overlay__spinner"></view>
+        <text class="generating-overlay__title">AI 正在生成菜谱</text>
+        <text class="generating-overlay__desc">请稍候，正在为你定制专属菜谱...</text>
+      </view>
+    </view>
   </view>
 </template>
 
 <script>
 import { useUserStore } from '../../stores/user'
-import { generateRecipe, recognizeIngredients } from '../../utils/request'
+import { generateRecipe, recognizeIngredients, getHealthProfile } from '../../utils/request'
 
 export default {
   setup() {
@@ -179,12 +204,21 @@ export default {
       ingredients: [],
       newIngredient: '',
       generating: false,
-      recipeData: null
+      recipeData: null,
+      cacheHit: false,
+      healthProfile: null  // { allergies, healthConditions } 用于结果显示徽章
     }
   },
   computed: {
     recipeDishes() {
       return this.recipeData?.content?.dishes || []
+    },
+    // 是否展示"健康定制"徽章
+    hasHealthCustomization() {
+      const p = this.healthProfile
+      if (!p) return false
+      return (p.healthConditions && p.healthConditions.length > 0) ||
+             (p.allergies && p.allergies.length > 0)
     }
   },
   onLoad() {
@@ -240,10 +274,57 @@ export default {
         uni.showToast({ title: '请至少添加一种食材', icon: 'none' })
         return
       }
+
+      // 健康档案检查：未填写则引导用户先填写（首次提示，可跳过；之后不再强制）
+      const checked = uni.getStorageSync('healthProfileChecked')
+      if (!checked) {
+        try {
+          const profileRes = await getHealthProfile()
+          const p = profileRes.data || {}
+          const isBlank = !p.height && !p.weight && !p.age &&
+                          (!p.allergies || p.allergies.length === 0) &&
+                          (!p.healthConditions || p.healthConditions.length === 0)
+          if (isBlank) {
+            // 弹窗引导
+            const { confirm } = await new Promise(resolve => {
+              uni.showModal({
+                title: '完善健康档案',
+                content: '填写健康档案后，菜谱将根据你的过敏原、健康状况（如高血压/糖尿病/减脂等）个性化定制。是否现在填写？',
+                confirmText: '去填写',
+                cancelText: '跳过',
+                success: (res) => resolve(res)
+              })
+            })
+            if (confirm) {
+              uni.navigateTo({ url: '/pages/profile/health-profile' })
+              return
+            }
+            // 用户选择跳过，记忆不再强制提示
+            uni.setStorageSync('healthProfileChecked', true)
+          } else {
+            // 已填写，记忆并缓存用于结果显示徽章
+            uni.setStorageSync('healthProfileChecked', true)
+            this.healthProfile = {
+              allergies: p.allergies || [],
+              healthConditions: p.healthConditions || []
+            }
+          }
+        } catch (err) {
+          console.warn('获取健康档案失败，跳过检查:', err.message)
+        }
+      } else if (!this.healthProfile) {
+        // 已检查过但本会话未缓存，从本地存储恢复
+        this.healthProfile = {
+          allergies: uni.getStorageSync('allergies') || [],
+          healthConditions: uni.getStorageSync('healthConditions') || []
+        }
+      }
+
       this.generating = true
       try {
         const res = await generateRecipe({ ingredients: this.ingredients })
         this.recipeData = res.data.recipe
+        this.cacheHit = !!res.data.cacheHit
         this.step = 'result'
 
         // 更新剩余次数
@@ -262,7 +343,7 @@ export default {
           })
         }
       } catch (err) {
-        uni.showToast({ title: '生成失败：' + err.message, icon: 'none' })
+        uni.showToast({ title: '生成失败，请重试：' + err.message, icon: 'none' })
       } finally {
         this.generating = false
       }
@@ -348,6 +429,11 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    &-icon {
+      width: 40rpx;
+      height: 40rpx;
+    }
   }
 
   &__title {
@@ -807,7 +893,7 @@ export default {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 32rpx;
+    margin-bottom: 16rpx;
   }
 
   &__title {
@@ -835,6 +921,44 @@ export default {
     }
 
     &::after { border: none; }
+  }
+}
+
+/* 状态徽章 */
+.result-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.result-badge {
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1rpx solid var(--color-border-soft);
+
+  &__text {
+    font-size: var(--font-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-ink-soft);
+  }
+
+  &--fresh {
+    background: var(--color-primary-soft);
+    border-color: rgba(212, 175, 55, 0.3);
+    .result-badge__text { color: var(--color-primary); }
+  }
+
+  &--cache {
+    background: var(--color-surface-alt);
+    .result-badge__text { color: var(--color-muted); }
+  }
+
+  &--health {
+    background: rgba(76, 175, 80, 0.12);
+    border-color: rgba(76, 175, 80, 0.3);
+    .result-badge__text { color: #4caf50; }
   }
 }
 
@@ -882,6 +1006,20 @@ export default {
     color: var(--color-ink);
   }
 
+  &__cuisine {
+    align-self: flex-start;
+    padding: 4rpx 16rpx;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-full);
+    margin-top: 4rpx;
+
+    &-text {
+      font-size: 20rpx;
+      color: var(--color-primary);
+      font-weight: var(--weight-medium);
+    }
+  }
+
   &__meta {
     display: flex;
     align-items: center;
@@ -901,5 +1039,56 @@ export default {
   }
 
   &__arrow { flex-shrink: 0; }
+}
+
+/* 生成菜谱全屏遮罩 */
+.generating-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+
+  &__content {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: 60rpx 80rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20rpx;
+    box-shadow: var(--shadow-lg);
+  }
+
+  &__spinner {
+    width: 64rpx;
+    height: 64rpx;
+    border: 5rpx solid var(--color-border-soft);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__title {
+    font-size: var(--font-md);
+    font-weight: var(--weight-semibold);
+    color: var(--color-ink);
+    margin-top: 12rpx;
+  }
+
+  &__desc {
+    font-size: var(--font-sm);
+    color: var(--color-muted);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 </style>

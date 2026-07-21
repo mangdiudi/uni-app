@@ -10,8 +10,10 @@ const {
   jaccardSimilarity,
   checkAllergens,
   generateRecipe,
+  generateFallbackRecipe,
   recognizeIngredients
 } = require('../utils/ai');
+const { calcDishNutrition, calcMultiDishNutrition } = require('../utils/nutritionCalc');
 
 // ========== Multer 配置（内存存储，用于图片识别） ==========
 const upload = multer({
@@ -100,6 +102,22 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
       servings,
       difficulty
     });
+
+    // 兜底校验：若 AI 返回菜数 < 3，从兜底数据补足到 3 道（避免 AI 偶发返回不足）
+    if (!aiResult.result.dishes || aiResult.result.dishes.length < 3) {
+      console.warn(`[Recipe] AI 返回 ${aiResult.result.dishes?.length || 0} 道菜，不足 3 道，启用兜底补足`);
+      const fallback = generateFallbackRecipe({ ingredients });
+      const existingDishes = aiResult.result.dishes || [];
+      // 保留 AI 已返回的菜，从兜底数据中挑不重名的补足
+      const existingNames = new Set(existingDishes.map(d => d.name));
+      for (const d of fallback.result.dishes) {
+        if (existingDishes.length >= 3) break;
+        if (!existingNames.has(d.name)) {
+          existingDishes.push(d);
+        }
+      }
+      aiResult.result.dishes = existingDishes;
+    }
 
     // 过敏原二次校验
     const allergenCheck = checkAllergens(aiResult.result.dishes, allergies);
@@ -290,6 +308,31 @@ router.get('/hot/list', asyncHandler(async (req, res) => {
   }
 
   res.json({ success: true, data: result });
+}));
+
+/**
+ * 计算菜谱营养（基于食材库实时计算）
+ * POST /api/recipe/calculate-nutrition
+ * body: { dishes: [{ ingredients: [{ name, amount }] }] }
+ *   或 { ingredients: [{ name, amount }] }（单道菜）
+ * 返回每道菜的累计 nutrition + 命中/未命中食材列表
+ */
+router.post('/calculate-nutrition', optionalAuth, asyncHandler(async (req, res) => {
+  const { dishes, ingredients } = req.body || {};
+
+  // 模式1: 单道菜（直接传 ingredients）
+  if (ingredients && Array.isArray(ingredients)) {
+    const result = await calcDishNutrition(ingredients);
+    return res.json({ success: true, data: result });
+  }
+
+  // 模式2: 多道菜（传 dishes 数组）
+  if (dishes && Array.isArray(dishes)) {
+    const results = await calcMultiDishNutrition(dishes);
+    return res.json({ success: true, data: { dishes: results } });
+  }
+
+  res.status(400).json({ success: false, errMsg: '请提供 dishes 或 ingredients 参数' });
 }));
 
 module.exports = router;

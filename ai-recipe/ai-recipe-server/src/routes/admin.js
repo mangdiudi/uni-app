@@ -1,8 +1,10 @@
 const express = require('express');
 const User = require('../models/User');
 const Recipe = require('../models/Recipe');
+const Favorite = require('../models/Favorite');
 const ApiCallLog = require('../models/ApiCallLog');
 const AiConfig = require('../models/AiConfig');
+const Ingredient = require('../models/Ingredient');
 const { auth, asyncHandler } = require('../middleware/auth');
 
 const router = express.Router();
@@ -449,6 +451,116 @@ router.post('/ai-configs/:id/test', asyncHandler(async (req, res) => {
       }
     });
   }
+}));
+
+// ========== 食材营养库管理 ==========
+
+/**
+ * 食材列表（分页，支持 keyword + category 筛选）
+ * GET /api/admin/ingredients?page=1&pageSize=20&keyword=&category=
+ */
+router.get('/ingredients', asyncHandler(async (req, res) => {
+  const { page = 1, pageSize = 20, keyword, category } = req.query;
+  const skip = (Number(page) - 1) * Number(pageSize);
+
+  let ingredients = await Ingredient.find({ deletedAt: null }).sort({ category: 1, createdAt: 1 });
+
+  if (keyword) {
+    const kw = keyword.toLowerCase();
+    ingredients = ingredients.filter(i =>
+      (i.name || '').toLowerCase().includes(kw) ||
+      (Array.isArray(i.aliases) && i.aliases.some(a => (a || '').toLowerCase().includes(kw)))
+    );
+  }
+  if (category) {
+    ingredients = ingredients.filter(i => i.category === category);
+  }
+
+  const list = ingredients.slice(skip, skip + Number(pageSize));
+  res.json({
+    success: true,
+    data: { list, total: ingredients.length, page: Number(page), pageSize: Number(pageSize) }
+  });
+}));
+
+/**
+ * 新增食材
+ * POST /api/admin/ingredients
+ */
+router.post('/ingredients', asyncHandler(async (req, res) => {
+  const { name, aliases, category, ediblePart, defaultWeight, unitWeight, nutrition } = req.body;
+  if (!name) {
+    return res.status(400).json({ success: false, errMsg: '食材名称为必填' });
+  }
+
+  // 重名检查
+  const exists = await Ingredient.findOne({ name, deletedAt: null });
+  if (exists) {
+    return res.status(400).json({ success: false, errMsg: `食材「${name}」已存在` });
+  }
+
+  const ingredient = await Ingredient.create({
+    name,
+    aliases: Array.isArray(aliases) ? aliases : [],
+    category: category || 'other',
+    ediblePart: ediblePart != null ? Number(ediblePart) : 100,
+    defaultWeight: defaultWeight != null ? Number(defaultWeight) : 100,
+    unitWeight: unitWeight != null ? Number(unitWeight) : null,
+    nutrition: {
+      calories: Number(nutrition?.calories) || 0,
+      protein: Number(nutrition?.protein) || 0,
+      fat: Number(nutrition?.fat) || 0,
+      carbs: Number(nutrition?.carbs) || 0,
+      fiber: Number(nutrition?.fiber) || 0,
+      sodium: Number(nutrition?.sodium) || 0
+    }
+  });
+
+  res.json({ success: true, data: ingredient });
+}));
+
+/**
+ * 更新食材
+ * PUT /api/admin/ingredients/:id
+ */
+router.put('/ingredients/:id', asyncHandler(async (req, res) => {
+  const { name, aliases, category, ediblePart, defaultWeight, unitWeight, nutrition } = req.body;
+  const update = {};
+  if (name !== undefined) update.name = name;
+  if (aliases !== undefined) update.aliases = Array.isArray(aliases) ? aliases : [];
+  if (category !== undefined) update.category = category;
+  if (ediblePart !== undefined) update.ediblePart = Number(ediblePart);
+  if (defaultWeight !== undefined) update.defaultWeight = Number(defaultWeight);
+  if (unitWeight !== undefined) update.unitWeight = unitWeight == null ? null : Number(unitWeight);
+  if (nutrition !== undefined) {
+    update.nutrition = {
+      calories: Number(nutrition.calories) || 0,
+      protein: Number(nutrition.protein) || 0,
+      fat: Number(nutrition.fat) || 0,
+      carbs: Number(nutrition.carbs) || 0,
+      fiber: Number(nutrition.fiber) || 0,
+      sodium: Number(nutrition.sodium) || 0
+    };
+  }
+
+  const ingredient = await Ingredient.findByIdAndUpdate(req.params.id, update, { new: true });
+  if (!ingredient) return res.status(404).json({ success: false, errMsg: '食材不存在' });
+
+  res.json({ success: true, data: ingredient });
+}));
+
+/**
+ * 删除食材（软删除）
+ * DELETE /api/admin/ingredients/:id
+ */
+router.delete('/ingredients/:id', asyncHandler(async (req, res) => {
+  const ingredient = await Ingredient.findByIdAndUpdate(
+    req.params.id,
+    { deletedAt: new Date().toISOString() },
+    { new: true }
+  );
+  if (!ingredient) return res.status(404).json({ success: false, errMsg: '食材不存在' });
+  res.json({ success: true, data: { _id: ingredient._id, deletedAt: ingredient.deletedAt } });
 }));
 
 module.exports = router;

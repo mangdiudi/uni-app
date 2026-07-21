@@ -17,8 +17,9 @@ export const useUserStore = defineStore('user', () => {
   /**
    * 微信一键登录
    * 尝试 uni.login() 获取 code（3秒超时），失败则静默降级为 dev-login
+   * @param {object} profile 可选 { nickName, avatarUrl }，登录页授权时传入
    */
-  const loginWithWx = async () => {
+  const loginWithWx = async (profile = {}) => {
     let code = null
 
     // 尝试获取微信 code，3 秒超时
@@ -38,11 +39,11 @@ export const useUserStore = defineStore('user', () => {
 
     let res
     if (code) {
-      // 拿到微信 code，走 wx-login
-      res = await wxLogin(code)
+      // 拿到微信 code，走 wx-login（携带登录页授权的头像/昵称）
+      res = await wxLogin(code, profile)
     } else {
-      // 降级：走 dev-login
-      res = await devLogin({ nickName: '微信用户' })
+      // 降级：走 dev-login（保留昵称）
+      res = await devLogin({ nickName: profile.nickName || '微信用户', avatarUrl: profile.avatarUrl || '' })
     }
 
     setToken(res.data.token)

@@ -161,11 +161,11 @@
       ]
     },
     "source": 1,
-    "viewCount": 670,
+    "viewCount": 675,
     "likeCount": 55,
     "_id": "2",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-17T07:41:35.604Z",
+    "updatedAt": "2026-07-20T05:08:46.849Z",
     "categoryId": "5",
     "isFeatured": true
   },
@@ -230,11 +230,11 @@
       ]
     },
     "source": 1,
-    "viewCount": 891,
+    "viewCount": 894,
     "likeCount": 120,
     "_id": "3",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-17T05:10:02.561Z",
+    "updatedAt": "2026-07-20T05:15:25.652Z",
     "categoryId": "3",
     "isFeatured": true
   },
@@ -303,11 +303,11 @@
       ]
     },
     "source": 1,
-    "viewCount": 779,
+    "viewCount": 781,
     "likeCount": 66,
     "_id": "4",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-15T01:15:10.194Z",
+    "updatedAt": "2026-07-20T05:16:01.972Z",
     "categoryId": "1",
     "isFeatured": true
   },
@@ -473,8 +473,8 @@
     "source": 0,
     "_id": "7",
     "createdAt": "2026-07-14T05:55:49.325Z",
-    "updatedAt": "2026-07-17T05:16:24.615Z",
-    "viewCount": 4,
+    "updatedAt": "2026-07-20T05:18:16.038Z",
+    "viewCount": 5,
     "likeCount": 0,
     "deletedAt": null,
     "categoryId": "5",
@@ -3803,7 +3803,7 @@
     "_id": "31",
     "createdAt": "2026-07-17T08:56:03.434Z",
     "updatedAt": "2026-07-17T08:56:38.330Z",
-    "categoryId": "",
+    "categoryId": "3",
     "coverImage": "",
     "isFeatured": false,
     "viewCount": 1,
@@ -3931,11 +3931,595 @@
     "source": 0,
     "_id": "32",
     "createdAt": "2026-07-17T08:58:52.215Z",
-    "updatedAt": "2026-07-17T08:58:52.219Z",
+    "updatedAt": "2026-07-20T02:30:10.990Z",
+    "categoryId": "5",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": "2026-07-20T02:30:10.990Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒番茄",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "番茄",
+              "amount": "适量"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2勺"
+            }
+          ],
+          "steps": [
+            "将鸡蛋、番茄洗净切好备用",
+            "热锅凉油，大火加热至冒烟",
+            "先下鸡蛋翻炒1分钟至断生",
+            "加入番茄翻炒均匀",
+            "加盐调味，翻炒均匀即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 340,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀"
+        },
+        {
+          "name": "鸡蛋番茄汤",
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "番茄",
+              "amount": "100g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "800ml"
+            }
+          ],
+          "steps": [
+            "将鸡蛋、番茄洗净切块",
+            "锅中加水放入姜片，大火烧开",
+            "放入鸡蛋大火煮沸",
+            "加入番茄转小火炖10分钟",
+            "加盐调味即可"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 190,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "大火烧开后转小火慢炖，汤色更清亮"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "33",
+    "createdAt": "2026-07-20T00:53:29.774Z",
+    "updatedAt": "2026-07-20T02:30:08.189Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
     "viewCount": 1,
+    "likeCount": 0,
+    "deletedAt": "2026-07-20T02:30:08.189Z"
+  },
+  {
+    "ingredientsHash": "3a325e5766432af2d65b23dad6e46ca5",
+    "ingredients": [
+      "鸡蛋",
+      "番茄"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鸡蛋炒番茄",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "上班族"
+          ],
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "番茄",
+              "amount": "适量"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2汤匙"
+            }
+          ],
+          "steps": [
+            "将鸡蛋、番茄洗净切好备用",
+            "热锅凉油，大火加热至油微微冒烟",
+            "先下鸡蛋大火翻炒 1 分钟至断生变色",
+            "加入番茄中火翻炒 2 分钟至均匀裹油",
+            "加盐调味，大火翻炒 30 秒即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 340,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
+        },
+        {
+          "name": "鸡蛋番茄汤",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "老人",
+            "儿童"
+          ],
+          "ingredients": [
+            {
+              "name": "鸡蛋",
+              "amount": "200g"
+            },
+            {
+              "name": "番茄",
+              "amount": "100g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "800ml"
+            }
+          ],
+          "steps": [
+            "将鸡蛋、番茄洗净切块备用",
+            "锅中加水放入姜片，大火烧开至沸腾",
+            "放入鸡蛋大火煮沸 2 分钟至变色",
+            "加入番茄转小火炖 10 分钟至软烂",
+            "加盐调味，搅拌均匀即可出锅"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 190,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "34",
+    "createdAt": "2026-07-20T02:31:10.648Z",
+    "updatedAt": "2026-07-20T02:45:12.442Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": null
+  },
+  {
+    "ingredientsHash": "f241cf46d0c6d82d0fe393f811f0669b",
+    "ingredients": [
+      "西兰花",
+      "虾仁",
+      "红椒",
+      "酱油"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "西兰花炒虾仁",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "上班族"
+          ],
+          "ingredients": [
+            {
+              "name": "西兰花",
+              "amount": "200g"
+            },
+            {
+              "name": "虾仁",
+              "amount": "适量"
+            },
+            {
+              "name": "红椒",
+              "amount": "适量"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2汤匙"
+            }
+          ],
+          "steps": [
+            "将西兰花、虾仁、红椒、酱油洗净切好备用",
+            "热锅凉油，大火加热至油微微冒烟",
+            "先下西兰花大火翻炒 1 分钟至断生变色",
+            "加入虾仁、红椒中火翻炒 2 分钟至均匀裹油",
+            "加盐调味，大火翻炒 30 秒即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 400,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
+        },
+        {
+          "name": "西兰花虾仁汤",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "老人",
+            "儿童"
+          ],
+          "ingredients": [
+            {
+              "name": "西兰花",
+              "amount": "200g"
+            },
+            {
+              "name": "虾仁",
+              "amount": "100g"
+            },
+            {
+              "name": "红椒",
+              "amount": "100g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "800ml"
+            }
+          ],
+          "steps": [
+            "将西兰花、虾仁、红椒、酱油洗净切块备用",
+            "锅中加水放入姜片，大火烧开至沸腾",
+            "放入西兰花大火煮沸 2 分钟至变色",
+            "加入虾仁、红椒转小火炖 10 分钟至软烂",
+            "加盐调味，搅拌均匀即可出锅"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 230,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
+        },
+        {
+          "name": "凉拌红椒",
+          "cuisine": "家常",
+          "suitableFor": [
+            "减脂期",
+            "一般人群"
+          ],
+          "ingredients": [
+            {
+              "name": "红椒",
+              "amount": "200g"
+            },
+            {
+              "name": "蒜末",
+              "amount": "适量"
+            },
+            {
+              "name": "生抽",
+              "amount": "1汤匙"
+            },
+            {
+              "name": "醋",
+              "amount": "1汤匙"
+            },
+            {
+              "name": "香油",
+              "amount": "少许"
+            }
+          ],
+          "steps": [
+            "红椒焯水 1 分钟后过凉水沥干",
+            "蒜末加生抽、醋、香油调成料汁搅拌均匀",
+            "料汁浇在食材上拌匀入味即可食用"
+          ],
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 120,
+            "protein": 5,
+            "fat": 4,
+            "carbs": 15
+          },
+          "tips": "焯水时间不宜过长，保持脆嫩口感更佳"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "35",
+    "createdAt": "2026-07-20T02:35:52.856Z",
+    "updatedAt": "2026-07-20T05:11:06.720Z",
+    "categoryId": "3",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": null
+  },
+  {
+    "ingredientsHash": "8c79f73867a4fb538e8f9a9080cd4503",
+    "ingredients": [
+      "鲍鱼"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "鲍鱼炒蛋",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "上班族"
+          ],
+          "ingredients": [
+            {
+              "name": "鲍鱼",
+              "amount": "200g"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2汤匙"
+            }
+          ],
+          "steps": [
+            "将鲍鱼洗净切好备用",
+            "热锅凉油，大火加热至油微微冒烟",
+            "先下鲍鱼大火翻炒 1 分钟至断生变色",
+            "加入调味料中火翻炒 30 秒至出香",
+            "加盐调味，大火翻炒 30 秒即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 310,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
+        },
+        {
+          "name": "鲍鱼汤",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "老人",
+            "儿童"
+          ],
+          "ingredients": [
+            {
+              "name": "鲍鱼",
+              "amount": "200g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "800ml"
+            }
+          ],
+          "steps": [
+            "将鲍鱼洗净切块备用",
+            "锅中加水放入姜片，大火烧开至沸腾",
+            "放入鲍鱼大火煮沸 2 分钟至变色",
+            "转小火炖 15 分钟至入味",
+            "加盐调味，搅拌均匀即可出锅"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 170,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "36",
+    "createdAt": "2026-07-20T02:37:37.678Z",
+    "updatedAt": "2026-07-20T02:48:08.015Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 3,
+    "likeCount": 0,
+    "deletedAt": null
+  },
+  {
+    "ingredientsHash": "a520810d8cd3695a7d61c36d12a7fa98",
+    "ingredients": [
+      "牛肉",
+      "香菜"
+    ],
+    "content": {
+      "dishes": [
+        {
+          "name": "牛肉炒香菜",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "上班族"
+          ],
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "200g"
+            },
+            {
+              "name": "香菜",
+              "amount": "适量"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "食用油",
+              "amount": "2汤匙"
+            }
+          ],
+          "steps": [
+            "将牛肉、香菜洗净切好备用",
+            "热锅凉油，大火加热至油微微冒烟",
+            "先下牛肉大火翻炒 1 分钟至断生变色",
+            "加入香菜中火翻炒 2 分钟至均匀裹油",
+            "加盐调味，大火翻炒 30 秒即可出锅"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 340,
+            "protein": 18,
+            "fat": 12,
+            "carbs": 20
+          },
+          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
+        },
+        {
+          "name": "牛肉香菜汤",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "老人",
+            "儿童"
+          ],
+          "ingredients": [
+            {
+              "name": "牛肉",
+              "amount": "200g"
+            },
+            {
+              "name": "香菜",
+              "amount": "100g"
+            },
+            {
+              "name": "姜片",
+              "amount": "3片"
+            },
+            {
+              "name": "盐",
+              "amount": "适量"
+            },
+            {
+              "name": "清水",
+              "amount": "800ml"
+            }
+          ],
+          "steps": [
+            "将牛肉、香菜洗净切块备用",
+            "锅中加水放入姜片，大火烧开至沸腾",
+            "放入牛肉大火煮沸 2 分钟至变色",
+            "加入香菜转小火炖 10 分钟至软烂",
+            "加盐调味，搅拌均匀即可出锅"
+          ],
+          "cookTime": 20,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 190,
+            "protein": 8,
+            "fat": 3,
+            "carbs": 18
+          },
+          "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "37",
+    "createdAt": "2026-07-20T02:38:57.873Z",
+    "updatedAt": "2026-07-20T02:47:41.578Z",
+    "categoryId": "5",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 3,
     "likeCount": 0,
     "deletedAt": null
   }
