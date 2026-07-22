@@ -152,3 +152,33 @@ export function parseStepTags(text) {
 
   return { heat, heatColor, time, status }
 }
+
+// ========== 菜谱扁平化 ==========
+/**
+ * 将包含多道菜的 Recipe 列表展开为独立的 dish 条目
+ * 每个 dish 条目携带 _recipeId + _dishIndex，用于导航到详情页指定菜品
+ * @param {Array} recipes - Recipe 文档数组
+ * @returns {Array<{_recipeId, _dishIndex, dish, name, ingredients, cookTime, difficulty, nutrition, coverImage}>}
+ */
+export function flattenDishes(recipes) {
+  if (!Array.isArray(recipes)) return []
+  const result = []
+  recipes.forEach(recipe => {
+    const dishes = recipe?.content?.dishes || []
+    dishes.forEach((dish, dishIndex) => {
+      result.push({
+        _recipeId: recipe._id,
+        _dishIndex: dishIndex,
+        _recipe: recipe,
+        dish,
+        name: dish.name || '未知菜谱',
+        ingredients: dish.ingredients || [],
+        cookTime: dish.cookTime || 0,
+        difficulty: dish.difficulty || '简单',
+        nutrition: dish.nutrition || {},
+        coverImage: recipe.coverImage || ''
+      })
+    })
+  })
+  return result
+}

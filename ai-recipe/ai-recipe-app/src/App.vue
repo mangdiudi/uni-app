@@ -14,7 +14,7 @@ export default {
 
 <style lang="scss">
 /* ============================================
-   智味 - Design System v2
+   厨意AI - Design System v2
    设计方向：Gourmet Golden Kitchen
    灵感：高端美食杂志 × 暖色调金色调色板
    主色：金色（温润、食欲感、高级感）

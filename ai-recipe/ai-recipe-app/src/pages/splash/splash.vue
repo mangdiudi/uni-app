@@ -3,9 +3,9 @@
     <view class="splash__glow"></view>
     <view class="splash__content">
       <view class="splash__logo">
-        <text class="splash__brand">智味</text>
+        <text class="splash__brand">厨意</text>
         <view class="splash__divider"></view>
-        <text class="splash__tagline">AI 智能菜谱</text>
+        <text class="splash__tagline">AI 为你出厨意</text>
       </view>
     </view>
     <view class="splash__loading">

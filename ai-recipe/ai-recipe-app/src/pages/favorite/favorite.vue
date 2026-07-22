@@ -17,48 +17,66 @@
       </view>
 
       <!-- 收藏列表 -->
-      <view v-else-if="favorites.length > 0" class="fav-list">
+      <view v-else-if="flatFavorites.length > 0" class="fav-list">
         <view
           class="fav-item tap-scale animate-fade-in-up"
           :class="'delay-' + ((index % 5) + 1)"
-          v-for="(recipe, index) in favorites"
-          :key="recipe._id"
-          @tap="goDetail(recipe._id)"
+          v-for="(item, index) in flatFavorites"
+          :key="item._recipeId + '-' + item._dishIndex"
+          @tap="goDetail(item._recipeId, item._dishIndex)"
         >
           <view
             class="fav-item__visual"
             :style="{
-              background: getRecipeImage(recipe) ? '' : getColor(index),
+              background: getDishImage(item) ? '' : getColor(index),
             }"
           >
             <image
-              v-if="getRecipeImage(recipe)"
+              v-if="getDishImage(item)"
               class="fav-item__visual-img"
-              :src="getRecipeImage(recipe)"
+              :src="getDishImage(item)"
               mode="aspectFill"
             ></image>
             <text
               class="fav-item__visual-text"
-              v-if="!getRecipeImage(recipe)"
-              >{{ getFirstName(recipe).charAt(0) }}</text
+              v-if="!getDishImage(item)"
+              >{{ item.name.charAt(0) }}</text
             >
           </view>
           <view class="fav-item__body">
-            <text class="fav-item__name">{{ getFirstName(recipe) }}</text>
+            <text class="fav-item__name">{{ item.name }}</text>
             <text class="fav-item__ingredients">{{
-              recipe.ingredients?.join(" · ")
+              (item.ingredients || []).map(i => i.name).join(" · ")
             }}</text>
             <view class="fav-item__meta">
               <text class="fav-item__time"
-                >{{ getFirstDish(recipe)?.cookTime || 15 }} 分钟</text
+                >{{ item.cookTime || 15 }} 分钟</text
               >
               <text class="fav-item__dot"></text>
               <text class="fav-item__cal"
-                >{{ getFirstDish(recipe)?.nutrition?.calories || 0 }} kcal</text
+                >{{ item.nutrition?.calories || 0 }} kcal</text
               >
             </view>
           </view>
           <view class="chevron-right fav-item__arrow"></view>
+        </view>
+      </view>
+
+      <!-- 未登录引导 -->
+      <view v-else-if="!userStore.isLoggedIn" class="empty-state">
+        <view class="empty-state__icon">
+          <image
+            class="empty-state__heart"
+            :src="icons.heart"
+            mode="aspectFit"
+          ></image>
+        </view>
+        <text class="empty-state__title">登录后查看收藏</text>
+        <text class="empty-state__desc"
+          >登录后，收藏的菜谱都会在这里</text
+        >
+        <view class="empty-state__btn tap-scale" @tap="goLogin">
+          <text class="empty-state__btn-text">去登录</text>
         </view>
       </view>
 
@@ -86,6 +104,7 @@
 
 <script>
 import { getFavoriteList } from "../../utils/request";
+import { flattenDishes } from "../../utils/recipe-helpers";
 import { useUserStore } from "../../stores/user";
 import TabBar from "../../components/TabBar.vue";
 
@@ -114,6 +133,11 @@ export default {
       },
     };
   },
+  computed: {
+    flatFavorites() {
+      return flattenDishes(this.favorites);
+    }
+  },
   onShow() {
     if (this.userStore.isLoggedIn) {
       this.fetchFavorites();
@@ -134,11 +158,14 @@ export default {
         this.loading = false;
       }
     },
-    goDetail(id) {
-      uni.navigateTo({ url: `/pages/recipe/detail?id=${id}` });
+    goDetail(id, dishIndex = 0) {
+      uni.navigateTo({ url: `/pages/recipe/detail?id=${id}&dishIndex=${dishIndex}` });
     },
     goHome() {
       uni.switchTab({ url: "/pages/home/home" });
+    },
+    goLogin() {
+      uni.navigateTo({ url: "/pages/login/login" });
     },
     getFirstName(recipe) {
       return recipe?.content?.dishes?.[0]?.name || "未知菜谱";
@@ -157,8 +184,14 @@ export default {
       return colors[index % colors.length];
     },
     getRecipeImage(recipe) {
+      // 优先使用后端上传的封面图
+      if (recipe.coverImage) return recipe.coverImage;
       const dishName = this.getFirstName(recipe);
       return this.recipeImages[dishName] || "";
+    },
+    getDishImage(item) {
+      if (item.coverImage) return item.coverImage;
+      return this.recipeImages[item.name] || "";
     },
   },
 };

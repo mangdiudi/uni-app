@@ -4,7 +4,7 @@
       <view class="camera-page__back" @tap="goBack">
         <image class="camera-page__back-icon" src="/static/icons/icon-back.svg" mode="aspectFit"></image>
       </view>
-      <text class="camera-page__title">识别食材</text>
+      <text class="camera-page__title">{{ stepTitle }}</text>
     </view>
 
     <!-- 步骤 1: 拍照/选择 -->
@@ -136,7 +136,7 @@
           </view>
         </view>
 
-        <view class="result-dish tap-scale animate-fade-in-up" :class="'delay-' + (index + 1)" v-for="(dish, index) in recipeDishes" :key="index" @tap="goRecipeDetail">
+        <view class="result-dish tap-scale animate-fade-in-up" :class="'delay-' + (index + 1)" v-for="(dish, index) in recipeDishes" :key="index" @tap="goRecipeDetail(index)">
           <view class="result-dish__visual" :style="{ background: getDishImage(dish) ? '' : getDishColor(index) }">
             <image v-if="getDishImage(dish)" class="result-dish__visual-img" :src="getDishImage(dish)" mode="aspectFill"></image>
             <text class="result-dish__num" v-if="!getDishImage(dish)">{{ index + 1 }}</text>
@@ -157,9 +157,14 @@
           <view class="chevron-right result-dish__arrow"></view>
         </view>
 
-        <button class="result-zone__regenerate" @tap="step = 'confirm'">
-          <text class="result-zone__regenerate-text">换一批食材</text>
-        </button>
+        <view class="result-zone__actions">
+          <button class="result-zone__home-btn" @tap="goHome">
+            <text class="result-zone__home-text">返回首页</text>
+          </button>
+          <button class="result-zone__regenerate" @tap="step = 'confirm'">
+            <text class="result-zone__regenerate-text">换食材重新生成</text>
+          </button>
+        </view>
       </view>
     </view>
 
@@ -210,6 +215,10 @@ export default {
     }
   },
   computed: {
+    stepTitle() {
+      const map = { capture: '识别食材', loading: 'AI 识别中', confirm: '确认食材', result: '为你定制的菜谱' }
+      return map[this.step] || '识别食材'
+    },
     recipeDishes() {
       return this.recipeData?.content?.dishes || []
     },
@@ -229,6 +238,9 @@ export default {
     goBack() {
       if (this.step === 'capture') {
         uni.navigateBack()
+      } else if (this.step === 'result') {
+        // 结果页返回直接回首页，减少导航层级
+        uni.switchTab({ url: '/pages/home/home' })
       } else {
         this.step = 'capture'
       }
@@ -285,21 +297,8 @@ export default {
                           (!p.allergies || p.allergies.length === 0) &&
                           (!p.healthConditions || p.healthConditions.length === 0)
           if (isBlank) {
-            // 弹窗引导
-            const { confirm } = await new Promise(resolve => {
-              uni.showModal({
-                title: '完善健康档案',
-                content: '填写健康档案后，菜谱将根据你的过敏原、健康状况（如高血压/糖尿病/减脂等）个性化定制。是否现在填写？',
-                confirmText: '去填写',
-                cancelText: '跳过',
-                success: (res) => resolve(res)
-              })
-            })
-            if (confirm) {
-              uni.navigateTo({ url: '/pages/profile/health-profile' })
-              return
-            }
-            // 用户选择跳过，记忆不再强制提示
+            // 非阻断 toast 提示
+            uni.showToast({ title: '完善健康档案可获定制菜谱', icon: 'none', duration: 2000 })
             uni.setStorageSync('healthProfileChecked', true)
           } else {
             // 已填写，记忆并缓存用于结果显示徽章
@@ -353,14 +352,18 @@ export default {
       this.ingredients = []
       this.imagePath = ''
     },
+    goHome() {
+      uni.switchTab({ url: '/pages/home/home' })
+    },
     retakePhoto() {
       this.step = 'capture'
       this.imagePath = ''
       this.ingredients = []
     },
-    goRecipeDetail() {
+    goRecipeDetail(dishIndex = 0) {
       if (this.recipeData?._id) {
-        uni.navigateTo({ url: `/pages/recipe/detail?id=${this.recipeData._id}` })
+        // 用 redirectTo 替换当前 camera 页，避免返回时还要多按一次
+        uni.redirectTo({ url: `/pages/recipe/detail?id=${this.recipeData._id}&dishIndex=${dishIndex}` })
       }
     },
     getDishColor(index) {
@@ -909,7 +912,7 @@ export default {
   }
 
   &__regenerate {
-    margin-top: 48rpx;
+    flex: 1;
     height: 88rpx;
     background: transparent;
     border: 2rpx solid var(--color-border);
@@ -921,6 +924,29 @@ export default {
     }
 
     &::after { border: none; }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 20rpx;
+    margin-top: 48rpx;
+  }
+
+  &__home-btn {
+    flex: 1;
+    height: 88rpx;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    border: none;
+    box-shadow: var(--shadow-primary);
+
+    &::after { border: none; }
+  }
+
+  &__home-text {
+    font-size: var(--font-base);
+    color: #FFFFFF;
+    font-weight: var(--weight-semibold);
   }
 }
 

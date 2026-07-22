@@ -62,7 +62,10 @@
       <el-table :data="recipes" stripe v-loading="loading" style="width: 100%">
         <el-table-column label="菜名" min-width="160">
           <template #default="{ row }">
-            <span class="dish-name">{{ getFirstName(row) }}</span>
+            <div v-for="(dish, di) in (row.content?.dishes || [null])" :key="di" class="dish-name-row">
+              <span class="dish-name">{{ dish?.name || '未知' }}</span>
+              <el-tag v-if="(row.content?.dishes?.length || 0) > 1" size="small" effect="plain" type="info" style="margin-left: 4px">{{ di + 1 }}</el-tag>
+            </div>
           </template>
         </el-table-column>
         <el-table-column label="分类" width="120">
@@ -80,7 +83,7 @@
         </el-table-column>
         <el-table-column label="食材" min-width="220">
           <template #default="{ row }">
-            <span class="text-muted">{{ row.ingredients?.join("、") }}</span>
+            <span class="text-muted">{{ getDishIngredients(row) }}</span>
           </template>
         </el-table-column>
         <el-table-column label="烹饪时间" width="100">
@@ -585,6 +588,14 @@ const handleDelete = async (recipe) => {
 
 const getFirstName = (recipe) => recipe?.content?.dishes?.[0]?.name || "未知";
 const getFirstDish = (recipe) => recipe?.content?.dishes?.[0] || null;
+const getDishIngredients = (recipe) => {
+  const dish = recipe?.content?.dishes?.[0];
+  if (dish?.ingredients) {
+    return dish.ingredients.map(i => typeof i === 'string' ? i : i.name).filter(Boolean).join("、");
+  }
+  // 回退到顶层 ingredients
+  return recipe?.ingredients?.join("、") || "";
+};
 const formatDate = (iso) =>
   iso ? new Date(iso).toLocaleDateString("zh-CN") : "--";
 
@@ -626,6 +637,12 @@ onMounted(async () => {
 .dish-name {
   font-weight: 600;
   color: #2d2d2d;
+}
+
+.dish-name-row {
+  display: flex;
+  align-items: center;
+  line-height: 1.6;
 }
 
 .edit-dish-name {

@@ -36,47 +36,47 @@
       </view>
 
       <!-- 搜索结果 -->
-      <view v-if="searchResults.length > 0" class="results">
-        <text class="results__count">找到 {{ total }} 个菜谱</text>
+      <view v-if="flatResults.length > 0" class="results">
+        <text class="results__count">找到 {{ flatResults.length }} 个菜谱</text>
         <view class="results__list">
           <view
             class="recipe-row tap-scale animate-fade-in-up"
             :class="'delay-' + ((index % 5) + 1)"
-            v-for="(recipe, index) in searchResults"
-            :key="recipe._id"
-            @tap="goDetail(recipe._id)"
+            v-for="(item, index) in flatResults"
+            :key="item._recipeId + '-' + item._dishIndex"
+            @tap="goDetail(item._recipeId, item._dishIndex)"
           >
             <view
               class="recipe-row__visual"
               :style="{
-                background: getRecipeImage(recipe) ? '' : getColor(index),
+                background: getDishImage(item) ? '' : getColor(index),
               }"
             >
               <image
-                v-if="getRecipeImage(recipe)"
+                v-if="getDishImage(item)"
                 class="recipe-row__visual-img"
-                :src="getRecipeImage(recipe)"
+                :src="getDishImage(item)"
                 mode="aspectFill"
               ></image>
               <text
                 class="recipe-row__visual-text"
-                v-if="!getRecipeImage(recipe)"
-                >{{ getFirstName(recipe).charAt(0) }}</text
+                v-if="!getDishImage(item)"
+                >{{ item.name.charAt(0) }}</text
               >
             </view>
             <view class="recipe-row__body">
-              <text class="recipe-row__name">{{ getFirstName(recipe) }}</text>
+              <text class="recipe-row__name">{{ item.name }}</text>
               <text class="recipe-row__ingredients">{{
-                recipe.ingredients?.join(" · ")
+                (item.ingredients || []).map(i => i.name).join(" · ")
               }}</text>
               <view class="recipe-row__meta">
                 <text class="recipe-row__time"
-                  >{{ getFirstDish(recipe)?.cookTime || 15 }} 分钟</text
+                  >{{ item.cookTime || 15 }} 分钟</text
                 >
                 <text class="recipe-row__dot"></text>
                 <text class="recipe-row__cal"
                   >{{
-                    getFirstDish(recipe)?.nutrition?.calories || 0
+                    item.nutrition?.calories || 0
                   }}
                   kcal</text
                 >
@@ -172,6 +172,7 @@
 
 <script>
 import { searchRecipes } from "../../utils/request";
+import { flattenDishes } from "../../utils/recipe-helpers";
 import TabBar from "../../components/TabBar.vue";
 
 export default {
@@ -213,9 +214,18 @@ export default {
       },
     };
   },
+  computed: {
+    flatResults() {
+      return flattenDishes(this.searchResults);
+    }
+  },
   onLoad() {
     const sysInfo = uni.getSystemInfoSync();
     this.statusBarHeight = sysInfo.statusBarHeight || 20;
+
+    // 先清除旧监听，避免重复注册导致多次触发
+    uni.$off("search-keyword");
+    uni.$off("search-category");
 
     uni.$on("search-keyword", (keyword) => {
       this.keyword = keyword;
@@ -227,6 +237,11 @@ export default {
       this.keyword = "";
       this.searchByCategory();
     });
+  },
+  onHide() {
+    // tabBar 页不会触发 onUnload，用 onHide 清理
+    uni.$off("search-keyword");
+    uni.$off("search-category");
   },
   onUnload() {
     uni.$off("search-keyword");
@@ -292,8 +307,8 @@ export default {
       this.keyword = this.selectedIngredients.join(" ");
       this.handleSearch();
     },
-    goDetail(id) {
-      uni.navigateTo({ url: `/pages/recipe/detail?id=${id}` });
+    goDetail(id, dishIndex = 0) {
+      uni.navigateTo({ url: `/pages/recipe/detail?id=${id}&dishIndex=${dishIndex}` });
     },
     getFirstName(recipe) {
       return recipe?.content?.dishes?.[0]?.name || "未知菜谱";
@@ -325,6 +340,14 @@ export default {
       // 其次使用本地硬编码映射（兼容旧数据）
       const dishName = this.getFirstName(recipe);
       return this.recipeImages[dishName] || "";
+    },
+    getDishImage(item) {
+      if (item.coverImage) {
+        return item.coverImage.startsWith('http')
+          ? item.coverImage
+          : this.getApiOrigin() + item.coverImage;
+      }
+      return this.recipeImages[item.name] || "";
     },
   },
 };

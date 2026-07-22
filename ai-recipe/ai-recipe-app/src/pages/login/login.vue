@@ -4,9 +4,9 @@
     <view class="login__glow"></view>
     <view class="login__content">
       <view class="login__brand animate-scale-in">
-        <text class="login__title">智味</text>
+        <text class="login__title">厨意</text>
         <view class="login__divider"></view>
-        <text class="login__subtitle">拍下食材，AI 为你生成菜谱</text>
+        <text class="login__subtitle">拍下食材，AI 为你出厨意</text>
       </view>
 
       <view class="login__illustration animate-float">

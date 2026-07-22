@@ -106,7 +106,7 @@
               mode="aspectFit"
             ></image>
           </view>
-          <text class="menu-item__text">关于智味</text>
+          <text class="menu-item__text">关于厨意</text>
           <view class="chevron-right menu-item__arrow"></view>
         </view>
         <view class="menu-item tap-scale" @tap="handleLogout">
@@ -124,7 +124,7 @@
 
       <view class="profile-page__footer">
         <text class="profile-page__footer-text"
-          >智味 v1.0.0 · 让每一餐都有灵感</text
+          >厨意AI v1.0.0 · 今天吃什么，AI 帮你出厨意</text
         >
       </view>
     </scroll-view>
@@ -196,9 +196,9 @@ export default {
     },
     showAbout() {
       uni.showModal({
-        title: "关于智味",
+        title: "关于厨意AI",
         content:
-          "智味是一款 AI 智能菜谱小程序，拍下食材即可生成个性化菜谱。\n\n如有问题，请反馈至：support@zhiwei.app",
+          "厨意AI是一款 AI 智能菜谱小程序，拍下食材即可生成个性化菜谱。\n\n如有问题，请反馈至：support@chuyi.app",
         showCancel: false,
       });
     },

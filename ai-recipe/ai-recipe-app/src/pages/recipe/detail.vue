@@ -20,6 +20,7 @@
       <!-- 头图区 -->
       <view
         class="detail__hero"
+        :class="{ 'detail__hero--compact': !heroImage }"
         :style="{ background: heroImage ? '' : heroColor }"
       >
         <image
@@ -67,19 +68,6 @@
         </view>
       </view>
 
-      <!-- 菜谱切换 -->
-      <view class="dish-tabs" v-if="recipe.content.dishes.length > 1">
-        <view
-          class="dish-tabs__item"
-          v-for="(dish, index) in recipe.content.dishes"
-          :key="index"
-          :class="{ 'dish-tabs__item--active': activeDishIndex === index }"
-          @tap="activeDishIndex = index"
-        >
-          <text class="dish-tabs__text">{{ dish.name }}</text>
-        </view>
-      </view>
-
       <!-- 过敏原警告 -->
       <view class="allergy-warning" v-if="allergyWarnings.length > 0">
         <view class="allergy-warning__icon"
@@ -100,8 +88,19 @@
       <!-- 食材清单（按主料/辅料分组） -->
       <view class="section">
         <view class="section__header">
-          <text class="section-eyebrow">INGREDIENTS</text>
-          <text class="section-title">食材清单</text>
+          <view class="section__header-row">
+            <view>
+              <text class="section-eyebrow">INGREDIENTS</text>
+              <text class="section-title">食材清单</text>
+            </view>
+            <!-- 份数选择器（下拉） -->
+            <picker :range="servingOptions" :range-key="'label'" :value="servingIndex" @change="onServingChange">
+              <view class="serving-dropdown">
+                <text class="serving-dropdown__text">{{ servings }}人份</text>
+                <view class="serving-dropdown__arrow"></view>
+              </view>
+            </picker>
+          </view>
         </view>
 
         <!-- 主料组 -->
@@ -125,7 +124,7 @@
                 }}</text>
                 <text class="ingredient-item__name">{{ ing.name }}</text>
               </view>
-              <text class="ingredient-item__amount">{{ ing.amount }}</text>
+              <text class="ingredient-item__amount">{{ scaleAmount(ing.amount) }}</text>
             </view>
           </view>
         </view>
@@ -154,7 +153,7 @@
                 }}</text>
                 <text class="ingredient-item__name">{{ ing.name }}</text>
               </view>
-              <text class="ingredient-item__amount">{{ ing.amount }}</text>
+              <text class="ingredient-item__amount">{{ scaleAmount(ing.amount) }}</text>
             </view>
           </view>
         </view>
@@ -211,6 +210,15 @@
             </view>
           </view>
         </view>
+      </view>
+
+      <!-- 开始做饭按钮 -->
+      <view class="cook-start-section">
+        <view class="cook-start-btn tap-scale" @tap="startCookingMode">
+          <text class="cook-start-btn__icon">🍳</text>
+          <text class="cook-start-btn__text">开始做饭</text>
+        </view>
+        <text class="cook-start-hint">进入烹饪模式，屏幕常亮 + 大字体步骤</text>
       </view>
 
       <!-- 营养成分（基于食材库实时计算） -->
@@ -309,6 +317,68 @@
         </button>
       </view>
     </template>
+
+    <!-- 烹饪模式全屏遮罩 -->
+    <view class="cook-overlay" v-if="cookingMode">
+      <view class="cook-overlay__top">
+        <view class="cook-overlay__close" @tap="exitCookingMode">
+          <text class="cook-overlay__close-icon">✕</text>
+        </view>
+        <text class="cook-overlay__dish-name">{{ currentDish?.name }}</text>
+        <view class="cook-overlay__progress">
+          <text class="cook-overlay__progress-text">{{ cookingStepIndex + 1 }} / {{ currentDish.steps.length }}</text>
+          <view class="cook-overlay__progress-bar">
+            <view class="cook-overlay__progress-fill" :style="{ width: stepProgress + '%' }"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="cook-overlay__body">
+        <!-- 火候 + 时间标签 -->
+        <view class="cook-overlay__tags" v-if="parseStep(currentCookingStepText).heat || parseStep(currentCookingStepText).time">
+          <view class="cook-overlay__tag cook-overlay__tag--heat" v-if="parseStep(currentCookingStepText).heat">
+            <text class="cook-overlay__tag-text">🔥 {{ parseStep(currentCookingStepText).heat }}</text>
+          </view>
+          <view class="cook-overlay__tag cook-overlay__tag--time" v-if="parseStep(currentCookingStepText).time">
+            <text class="cook-overlay__tag-text">⏱ {{ parseStep(currentCookingStepText).time }}</text>
+          </view>
+        </view>
+
+        <!-- 步骤文字 -->
+        <text class="cook-overlay__step-text">{{ currentCookingStepText }}</text>
+
+        <!-- 状态提示 -->
+        <view class="cook-overlay__status" v-if="parseStep(currentCookingStepText).status">
+          <text class="cook-overlay__status-text">✓ {{ parseStep(currentCookingStepText).status }}</text>
+        </view>
+
+        <!-- 计时器 -->
+        <view class="cook-overlay__timer" v-if="currentStepTimerTotal > 0">
+          <text class="cook-overlay__timer-label">倒计时</text>
+          <text class="cook-overlay__timer-value" :class="{ 'cook-overlay__timer-value--warn': timerSeconds <= 30 && timerSeconds > 0, 'cook-overlay__timer-value--done': timerSeconds === 0 }">{{ formatTimer(timerSeconds) }}</text>
+          <view class="cook-overlay__timer-controls">
+            <view class="cook-overlay__timer-btn" @tap="toggleTimer">
+              <text class="cook-overlay__timer-btn-text">{{ timerRunning ? '暂停' : (timerSeconds === 0 ? '开始' : '继续') }}</text>
+            </view>
+            <view class="cook-overlay__timer-btn cook-overlay__timer-btn--reset" @tap="resetTimer" v-if="timerRunning || timerSeconds < currentStepTimerTotal">
+              <text class="cook-overlay__timer-btn-text">重置</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="cook-overlay__bottom">
+        <view class="cook-overlay__nav" :class="{ 'cook-overlay__nav--disabled': cookingStepIndex === 0 }" @tap="prevCookingStep">
+          <text class="cook-overlay__nav-text">上一步</text>
+        </view>
+        <view class="cook-overlay__check" :class="{ 'cook-overlay__check--done': isCurrentStepCompleted }" @tap="toggleStepComplete">
+          <text class="cook-overlay__check-text">{{ isCurrentStepCompleted ? '✓ 已完成' : '完成此步' }}</text>
+        </view>
+        <view class="cook-overlay__nav" :class="{ 'cook-overlay__nav--disabled': cookingStepIndex === currentDish.steps.length - 1 }" @tap="nextCookingStep">
+          <text class="cook-overlay__nav-text">{{ cookingStepIndex === currentDish.steps.length - 1 ? '完成' : '下一步' }}</text>
+        </view>
+      </view>
+    </view>
   </view>
 </template>
 
@@ -337,6 +407,13 @@ export default {
       recipe: null,
       activeDishIndex: 0,
       isFavorited: false,
+      servings: 2, // 默认 2 人份
+      servingOptions: [
+        { label: '1人份', value: 1 },
+        { label: '2人份', value: 2 },
+        { label: '3人份', value: 3 },
+        { label: '4人份', value: 4 }
+      ],
       nutritionMap: {}, // key: dishIndex, value: 后端实时计算的营养对象
       icons: {
         warning: "/static/icons/icon-warning.svg",
@@ -353,9 +430,21 @@ export default {
         麻婆豆腐: "/static/images/more/Mapo-tofu.png",
         土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.png",
       },
+      // 烹饪模式
+      cookingMode: false,
+      cookingStepIndex: 0,
+      completedSteps: {}, // { stepIndex: true }
+      timerSeconds: 0,
+      timerInterval: null,
+      timerRunning: false,
+      currentStepTimerTotal: 0,
     };
   },
   computed: {
+    // servings 对应的 picker index
+    servingIndex() {
+      return this.servings - 1;
+    },
     firstDish() {
       return this.recipe?.content?.dishes?.[0] || null;
     },
@@ -435,16 +524,30 @@ export default {
     groupedIngredients() {
       return groupIngredients(this.currentDish?.ingredients || []);
     },
-  },
-  watch: {
-    // 切换菜谱时滚动回顶部，避免停留在底部营养区
-    activeDishIndex() {
-      uni.pageScrollTo({ scrollTop: 0, duration: 300 });
+    // 烹饪模式相关
+    currentCookingStepText() {
+      return this.currentDish?.steps?.[this.cookingStepIndex] || '';
+    },
+    stepProgress() {
+      const total = this.currentDish?.steps?.length || 1;
+      return Math.round(((this.cookingStepIndex + 1) / total) * 100);
+    },
+    isCurrentStepCompleted() {
+      return !!this.completedSteps[this.cookingStepIndex];
     },
   },
+  watch: {},
   onLoad(options) {
     if (options.id) {
+      // 支持 dishIndex 参数，直达指定菜品
+      this._pendingDishIndex = parseInt(options.dishIndex) || 0;
       this.fetchDetail(options.id);
+    }
+  },
+  onUnload() {
+    this.stopTimer();
+    if (this.cookingMode) {
+      uni.setKeepScreenOn({ keepScreenOn: false });
     }
   },
   methods: {
@@ -456,11 +559,22 @@ export default {
     parseStep(text) {
       return parseStepTags(text);
     },
+    // 份量下拉选择
+    onServingChange(e) {
+      this.servings = this.servingOptions[e.detail.value].value;
+    },
     async fetchDetail(id) {
       this.loading = true;
       try {
         const res = await getRecipeDetail(id);
         this.recipe = res.data;
+
+        // 设置指定的 dishIndex
+        if (this._pendingDishIndex > 0) {
+          const maxIndex = (this.recipe?.content?.dishes?.length || 1) - 1;
+          this.activeDishIndex = Math.min(this._pendingDishIndex, maxIndex);
+          this._pendingDishIndex = 0;
+        }
 
         // 检查收藏状态
         if (this.userStore.isLoggedIn) {
@@ -514,11 +628,134 @@ export default {
         uni.showToast({ title: "操作失败", icon: "none" });
       }
     },
+    // 食材用量按份数缩放
+    scaleAmount(amount) {
+      if (!amount || this.servings === 2) return amount;
+      const ratio = this.servings / 2;
+      const match = amount.match(/(\d+\.?\d*)\s*(g|ml|个|根|片|块|条|勺|汤匙|粒|瓣|颗)?/);
+      if (match) {
+        const num = parseFloat(match[1]);
+        const unit = match[2] || '';
+        const scaled = Math.round(num * ratio * 10) / 10;
+        return scaled + (unit ? unit : '');
+      }
+      return amount;
+    },
     onShareAppMessage() {
       return {
-        title: `${this.currentDish?.name || "菜谱"} - 智味 AI 菜谱`,
+        title: `${this.currentDish?.name || "菜谱"} - 厨意AI菜谱`,
         path: `/pages/recipe/detail?id=${this.recipe?._id}`,
       };
+    },
+    // ========== 烹饪模式 ==========
+    startCookingMode() {
+      this.cookingMode = true;
+      this.cookingStepIndex = 0;
+      this.completedSteps = {};
+      // 保持屏幕常亮
+      uni.setKeepScreenOn({ keepScreenOn: true });
+      // 检测第一步是否含时间，自动启动计时器
+      this.checkAndStartTimer();
+    },
+    exitCookingMode() {
+      this.cookingMode = false;
+      this.stopTimer();
+      // 恢复正常屏幕亮度
+      uni.setKeepScreenOn({ keepScreenOn: false });
+    },
+    nextCookingStep() {
+      const total = this.currentDish?.steps?.length || 0;
+      if (this.cookingStepIndex < total - 1) {
+        this.cookingStepIndex++;
+        this.checkAndStartTimer();
+      } else {
+        // 最后一步，退出烹饪模式
+        this.exitCookingMode();
+        uni.showToast({ title: '烹饪完成！', icon: 'none' });
+      }
+    },
+    prevCookingStep() {
+      if (this.cookingStepIndex > 0) {
+        this.stopTimer();
+        this.cookingStepIndex--;
+        this.checkAndStartTimer();
+      }
+    },
+    toggleStepComplete() {
+      const idx = this.cookingStepIndex;
+      if (this.completedSteps[idx]) {
+        delete this.completedSteps[idx];
+      } else {
+        this.completedSteps[idx] = true;
+        // 自动进入下一步
+        const total = this.currentDish?.steps?.length || 0;
+        if (idx < total - 1) {
+          setTimeout(() => this.nextCookingStep(), 500);
+        }
+      }
+    },
+    // 从步骤文本中提取时间（秒）
+    extractTimerSeconds(text) {
+      if (!text) return 0;
+      const match = text.match(/(\d+)\s*分钟/);
+      if (match) return parseInt(match[1]) * 60;
+      const secMatch = text.match(/(\d+)\s*秒/);
+      if (secMatch) return parseInt(secMatch[1]);
+      return 0;
+    },
+    checkAndStartTimer() {
+      this.stopTimer();
+      const text = this.currentCookingStepText;
+      const seconds = this.extractTimerSeconds(text);
+      if (seconds > 0) {
+        this.currentStepTimerTotal = seconds;
+        this.timerSeconds = seconds;
+        this.timerRunning = false;
+      } else {
+        this.currentStepTimerTotal = 0;
+        this.timerSeconds = 0;
+      }
+    },
+    toggleTimer() {
+      if (this.timerSeconds === 0 && !this.timerRunning) {
+        // 重置状态，重新开始
+        this.timerSeconds = this.currentStepTimerTotal;
+      }
+      if (this.timerRunning) {
+        this.stopTimer();
+      } else {
+        this.startTimer();
+      }
+    },
+    startTimer() {
+      this.timerRunning = true;
+      this.timerInterval = setInterval(() => {
+        if (this.timerSeconds > 0) {
+          this.timerSeconds--;
+          if (this.timerSeconds === 0) {
+            this.stopTimer();
+            // 震动提醒
+            uni.vibrateShort({ type: 'heavy' });
+            uni.showToast({ title: '时间到！', icon: 'none' });
+          }
+        }
+      }, 1000);
+    },
+    stopTimer() {
+      this.timerRunning = false;
+      if (this.timerInterval) {
+        clearInterval(this.timerInterval);
+        this.timerInterval = null;
+      }
+    },
+    resetTimer() {
+      this.stopTimer();
+      this.timerSeconds = this.currentStepTimerTotal;
+    },
+    formatTimer(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
     },
   },
 };
@@ -612,6 +849,11 @@ export default {
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.4);
   }
+
+  &--compact {
+    height: 260rpx;
+    border-radius: 0 0 32rpx 32rpx;
+  }
 }
 
 /* 菜系 + 适宜人群标签条 */
@@ -641,38 +883,6 @@ export default {
 
   &__item--cuisine &__text {
     color: var(--color-primary);
-  }
-}
-
-/* 菜谱切换 */
-.dish-tabs {
-  display: flex;
-  gap: 16rpx;
-  padding: 24rpx 32rpx;
-  overflow-x: auto;
-
-  &__item {
-    flex-shrink: 0;
-    padding: 16rpx 32rpx;
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
-    border: 2rpx solid var(--color-border);
-
-    &--active {
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-
-      .dish-tabs__text {
-        color: #ffffff;
-      }
-    }
-  }
-
-  &__text {
-    font-size: var(--font-sm);
-    color: var(--color-ink-soft);
-    font-weight: var(--weight-medium);
-    white-space: nowrap;
   }
 }
 
@@ -724,12 +934,46 @@ export default {
 .section {
   padding: 0 32rpx;
   margin-bottom: 48rpx;
+  margin-top: 32rpx;
 
   &__header {
     margin-bottom: 24rpx;
     display: flex;
     flex-direction: column;
     gap: 4rpx;
+
+    &-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}
+
+/* 份数下拉选择器 */
+.serving-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 24rpx;
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  border: 2rpx solid var(--color-border);
+
+  &__text {
+    font-size: var(--font-sm);
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  &__arrow {
+    width: 0;
+    height: 0;
+    border-left: 8rpx solid transparent;
+    border-right: 8rpx solid transparent;
+    border-top: 10rpx solid var(--color-ink-soft);
+    margin-top: 4rpx;
   }
 }
 
@@ -1079,5 +1323,280 @@ export default {
       border: none;
     }
   }
+}
+
+/* ========== 开始做饭按钮 ========== */
+.cook-start-section {
+  padding: 0 32rpx;
+  margin-bottom: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.cook-start-btn {
+  width: 100%;
+  height: 104rpx;
+  background: linear-gradient(135deg, #2d2d2d 0%, #3d3520 50%, #5a4a1e 100%);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(45, 42, 32, 0.2);
+
+  &__icon {
+    font-size: 36rpx;
+  }
+
+  &__text {
+    font-size: var(--font-lg);
+    font-weight: var(--weight-bold);
+    color: #FFFFFF;
+    letter-spacing: 4rpx;
+  }
+}
+
+.cook-start-hint {
+  font-size: var(--font-xs);
+  color: var(--color-muted);
+}
+
+/* ========== 烹饪模式全屏遮罩 ========== */
+.cook-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: #1a1a17;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+
+  &__top {
+    padding: 24rpx 32rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 16rpx;
+    border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
+  }
+
+  &__close {
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__close-icon {
+    font-size: 36rpx;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  &__dish-name {
+    font-size: var(--font-lg);
+    font-weight: var(--weight-bold);
+    color: #FFFFFF;
+    letter-spacing: 2rpx;
+  }
+
+  &__progress {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+
+  &__progress-text {
+    font-size: var(--font-sm);
+    color: rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+  }
+
+  &__progress-bar {
+    flex: 1;
+    height: 6rpx;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48rpx 48rpx;
+    gap: 32rpx;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 16rpx;
+    margin-bottom: 8rpx;
+  }
+
+  &__tag {
+    padding: 8rpx 24rpx;
+    border-radius: var(--radius-full);
+
+    &--heat {
+      background: rgba(229, 77, 60, 0.15);
+    }
+
+    &--time {
+      background: rgba(33, 150, 243, 0.15);
+    }
+
+    .cook-overlay__tag-text {
+      font-size: var(--font-sm);
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: var(--weight-medium);
+    }
+  }
+
+  &__step-text {
+    font-size: 44rpx;
+    font-weight: var(--weight-semibold);
+    color: #FFFFFF;
+    line-height: 1.6;
+    text-align: center;
+    letter-spacing: 2rpx;
+  }
+
+  &__status {
+    padding: 12rpx 28rpx;
+    background: rgba(76, 175, 80, 0.15);
+    border-radius: var(--radius-full);
+    border: 1rpx solid rgba(76, 175, 80, 0.3);
+  }
+
+  &__status-text {
+    font-size: var(--font-base);
+    color: #4caf50;
+    font-weight: var(--weight-medium);
+  }
+
+  &__timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16rpx;
+    margin-top: 16rpx;
+  }
+
+  &__timer-label {
+    font-size: var(--font-sm);
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2rpx;
+  }
+
+  &__timer-value {
+    font-size: 96rpx;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 8rpx;
+    font-variant-numeric: tabular-nums;
+
+    &--warn {
+      color: #F08A24;
+    }
+
+    &--done {
+      color: #E54D3C;
+      animation: timerPulse 0.6s ease-in-out infinite;
+    }
+  }
+
+  &__timer-controls {
+    display: flex;
+    gap: 20rpx;
+  }
+
+  &__timer-btn {
+    padding: 16rpx 48rpx;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+
+    &--reset {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .cook-overlay__timer-btn-text {
+      font-size: var(--font-base);
+      color: #FFFFFF;
+      font-weight: var(--weight-semibold);
+    }
+
+    &--reset .cook-overlay__timer-btn-text {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &__bottom {
+    padding: 24rpx 32rpx;
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    border-top: 1rpx solid rgba(255, 255, 255, 0.08);
+  }
+
+  &__nav {
+    flex: 1;
+    height: 96rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+
+    &--disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .cook-overlay__nav-text {
+      font-size: var(--font-base);
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: var(--weight-medium);
+    }
+  }
+
+  &__check {
+    flex: 1.2;
+    height: 96rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: all 0.3s ease;
+
+    &--done {
+      background: #4caf50;
+    }
+
+    .cook-overlay__check-text {
+      font-size: var(--font-base);
+      color: #FFFFFF;
+      font-weight: var(--weight-semibold);
+    }
+  }
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
 </style>

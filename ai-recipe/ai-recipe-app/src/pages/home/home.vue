@@ -4,7 +4,7 @@
     <view class="nav-bar" :style="{ paddingTop: statusBarHeight + 'px' }">
       <view class="nav-bar__content">
         <view class="nav-bar__brand">
-          <text class="nav-bar__title">智味</text>
+          <text class="nav-bar__title">厨意</text>
           <text class="nav-bar__subtitle">AI 菜谱</text>
         </view>
         <view class="nav-bar__badge" v-if="userStore.freeCount > 0">
@@ -53,8 +53,22 @@
         </view>
       </view>
 
+      <!-- 加载骨架屏 -->
+      <view class="home-skeleton" v-if="loading">
+        <view class="home-skeleton__section">
+          <view class="skeleton" style="width: 40%; height: 28rpx; margin-bottom: 24rpx;"></view>
+          <scroll-view scroll-x class="home-skeleton__scroll" :show-scrollbar="false">
+            <view class="skeleton" style="width: 280rpx; height: 320rpx; border-radius: 24rpx; flex-shrink: 0; margin-right: 20rpx;" v-for="i in 4" :key="i"></view>
+          </scroll-view>
+        </view>
+        <view class="home-skeleton__section">
+          <view class="skeleton" style="width: 30%; height: 28rpx; margin-bottom: 24rpx;"></view>
+          <view class="skeleton" style="width: 100%; height: 120rpx; border-radius: 20rpx; margin-bottom: 16rpx;" v-for="i in 3" :key="i"></view>
+        </view>
+      </view>
+
       <!-- 今日推荐 -->
-      <view class="section" v-if="hotRecipes.length > 0">
+      <view class="section" v-if="flatDishes.length > 0">
         <view class="section__header">
           <view>
             <text class="section-eyebrow">TODAY'S PICK</text>
@@ -68,47 +82,47 @@
         <scroll-view scroll-x class="section__scroll" :show-scrollbar="false">
           <view
             class="recipe-card"
-            v-for="(recipe, index) in hotRecipes"
-            :key="recipe._id"
-            @tap="goDetail(recipe._id)"
+            v-for="(item, index) in flatDishes.slice(0, 8)"
+            :key="item._recipeId + '-' + item._dishIndex"
+            @tap="goDetail(item._recipeId, item._dishIndex)"
             :style="{ animationDelay: index * 0.08 + 's' }"
             :class="'animate-fade-in-up'"
           >
             <view
               class="recipe-card__visual"
               :style="{
-                background: getRecipeImage(recipe) ? '' : getCardColor(index),
+                background: getDishImage(item) ? '' : getCardColor(index),
               }"
             >
               <image
-                v-if="getRecipeImage(recipe)"
+                v-if="getDishImage(item)"
                 class="recipe-card__visual-img"
-                :src="getRecipeImage(recipe)"
+                :src="getDishImage(item)"
                 mode="aspectFill"
               ></image>
               <text
                 class="recipe-card__visual-text"
-                v-if="!getRecipeImage(recipe)"
-                >{{ getFirstDishName(recipe) }}</text
+                v-if="!getDishImage(item)"
+                >{{ item.name.charAt(0) }}</text
               >
             </view>
             <view class="recipe-card__body">
               <text class="recipe-card__name">{{
-                getFirstDishName(recipe)
+                item.name
               }}</text>
               <view class="recipe-card__meta">
                 <text class="recipe-card__time"
-                  >{{ getFirstDish(recipe)?.cookTime || 15 }} 分钟</text
+                  >{{ item.cookTime || 15 }} 分钟</text
                 >
                 <text class="recipe-card__dot"></text>
                 <text class="recipe-card__difficulty">{{
-                  getFirstDish(recipe)?.difficulty || "简单"
+                  item.difficulty || "简单"
                 }}</text>
               </view>
               <view class="recipe-card__tags">
                 <text class="recipe-card__tag"
                   >{{
-                    getFirstDish(recipe)?.nutrition?.calories || 0
+                    item.nutrition?.calories || 0
                   }}
                   kcal</text
                 >
@@ -159,7 +173,7 @@
       </view>
 
       <!-- 热门菜谱列表 -->
-      <view class="section" v-if="hotRecipes.length > 0">
+      <view class="section" v-if="flatDishes.length > 8">
         <view class="section__header">
           <view>
             <text class="section-eyebrow">POPULAR</text>
@@ -170,47 +184,47 @@
           <view
             class="recipe-row tap-scale animate-fade-in-up"
             :class="'delay-' + (index + 1)"
-            v-for="(recipe, index) in hotRecipes.slice(0, 5)"
-            :key="recipe._id"
-            @tap="goDetail(recipe._id)"
+            v-for="(item, index) in flatDishes.slice(8)"
+            :key="item._recipeId + '-' + item._dishIndex"
+            @tap="goDetail(item._recipeId, item._dishIndex)"
           >
             <view
               class="recipe-row__visual"
               :style="{
-                background: getRecipeImage(recipe) ? '' : getCardColor(index),
+                background: getDishImage(item) ? '' : getCardColor(index),
               }"
             >
               <image
-                v-if="getRecipeImage(recipe)"
+                v-if="getDishImage(item)"
                 class="recipe-row__visual-img"
-                :src="getRecipeImage(recipe)"
+                :src="getDishImage(item)"
                 mode="aspectFill"
               ></image>
               <text
                 class="recipe-row__visual-text"
-                v-if="!getRecipeImage(recipe)"
-                >{{ index + 1 }}</text
+                v-if="!getDishImage(item)"
+                >{{ item.name.charAt(0) }}</text
               >
             </view>
             <view class="recipe-row__body">
               <text class="recipe-row__name">{{
-                getFirstDishName(recipe)
+                item.name
               }}</text>
               <text class="recipe-row__ingredients">{{
-                recipe.ingredients?.join(" · ")
+                (item.ingredients || []).map(i => i.name).join(" · ")
               }}</text>
               <view class="recipe-row__meta">
                 <text class="recipe-row__time"
-                  >{{ getFirstDish(recipe)?.cookTime || 15 }} 分钟</text
+                  >{{ item.cookTime || 15 }} 分钟</text
                 >
                 <text class="recipe-row__dot"></text>
                 <text class="recipe-row__difficulty">{{
-                  getFirstDish(recipe)?.difficulty || "简单"
+                  item.difficulty || "简单"
                 }}</text>
                 <text class="recipe-row__dot"></text>
                 <text class="recipe-row__cal"
                   >{{
-                    getFirstDish(recipe)?.nutrition?.calories || 0
+                    item.nutrition?.calories || 0
                   }}
                   kcal</text
                 >
@@ -223,7 +237,7 @@
 
       <!-- 底部留白 -->
       <view class="home__footer">
-        <text class="home__footer-text">智味 · 让每一餐都有灵感</text>
+        <text class="home__footer-text">厨意 · 今天吃什么，AI 帮你出厨意</text>
       </view>
     </scroll-view>
     <TabBar active="home" />
@@ -233,6 +247,7 @@
 <script>
 import { useUserStore } from "../../stores/user";
 import { getHotRecipes, getCategoryList } from "../../utils/request";
+import { flattenDishes } from "../../utils/recipe-helpers";
 import TabBar from "../../components/TabBar.vue";
 
 export default {
@@ -244,6 +259,7 @@ export default {
   data() {
     return {
       statusBarHeight: 20,
+      loading: true,
       hotRecipes: [],
       icons: {
         camera: "/static/icons/icon-camera.svg",
@@ -261,6 +277,11 @@ export default {
         土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.png",
       },
     };
+  },
+  computed: {
+    flatDishes() {
+      return flattenDishes(this.hotRecipes);
+    }
   },
   onLoad() {
     const sysInfo = uni.getSystemInfoSync();
@@ -283,10 +304,12 @@ export default {
   methods: {
     async fetchHotRecipes() {
       try {
-        const res = await getHotRecipes(10);
+        const res = await getHotRecipes(12);
         this.hotRecipes = res.data || [];
       } catch (err) {
         console.error("获取热门菜谱失败:", err);
+      } finally {
+        this.loading = false;
       }
     },
     async fetchCategories() {
@@ -348,6 +371,15 @@ export default {
       const dishName = this.getFirstDishName(recipe);
       return this.recipeImages[dishName] || "";
     },
+    getDishImage(item) {
+      // 扁平化后的 dish 条目
+      if (item.coverImage) {
+        return item.coverImage.startsWith('http')
+          ? item.coverImage
+          : this.getApiOrigin() + item.coverImage;
+      }
+      return this.recipeImages[item.name] || "";
+    },
     goCamera() {
       if (!this.userStore.isLoggedIn) {
         uni.navigateTo({ url: "/pages/login/login" });
@@ -363,8 +395,8 @@ export default {
       // 通过全局事件传递分类信息
       uni.$emit("search-category", { id: cat._id, name: cat.name });
     },
-    goDetail(id) {
-      uni.navigateTo({ url: `/pages/recipe/detail?id=${id}` });
+    goDetail(id, dishIndex = 0) {
+      uni.navigateTo({ url: `/pages/recipe/detail?id=${id}&dishIndex=${dishIndex}` });
     },
     loadMore() {
       // TODO: 加载更多
@@ -877,6 +909,20 @@ export default {
 
   &__arrow {
     flex-shrink: 0;
+  }
+}
+
+/* 加载骨架屏 */
+.home-skeleton {
+  padding: 0 32rpx;
+
+  &__section {
+    margin-bottom: 48rpx;
+  }
+
+  &__scroll {
+    display: flex;
+    white-space: nowrap;
   }
 }
 </style>
