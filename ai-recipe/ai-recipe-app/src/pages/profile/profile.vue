@@ -24,9 +24,9 @@
         <!-- 头像区域：只读展示 -->
         <view class="user-card__avatar-wrap">
           <image
-            v-if="userStore.userInfo?.avatarUrl"
+            v-if="fullAvatarUrl"
             class="user-card__avatar-img"
-            :src="userStore.userInfo.avatarUrl"
+            :src="fullAvatarUrl"
             mode="aspectFill"
           ></image>
           <view
@@ -156,12 +156,27 @@ export default {
       },
     };
   },
+  computed: {
+    fullAvatarUrl() {
+      const url = this.userStore.userInfo?.avatarUrl;
+      if (!url) return '';
+      if (url.startsWith('http')) return url;
+      return this.getApiOrigin() + url;
+    }
+  },
   onShow() {
     if (this.userStore.isLoggedIn) {
       this.fetchHealthProfile();
     }
   },
   methods: {
+    getApiOrigin() {
+      try {
+        return new URL("http://124.222.116.54/ai-api").origin;
+      } catch {
+        return "http://124.222.116.54";
+      }
+    },
     async fetchHealthProfile() {
       try {
         const res = await getHealthProfile();

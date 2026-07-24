@@ -2,6 +2,8 @@
   <view class="login">
     <view class="login__bg"></view>
     <view class="login__glow"></view>
+    <!-- 胶囊按钮安全区占位 -->
+    <view :style="{ height: (statusBarHeight + navBarHeight) + 'px' }"></view>
     <view class="login__content">
       <view class="login__brand animate-scale-in">
         <text class="login__title">厨意</text>
@@ -33,14 +35,14 @@
           ></image>
           <view v-else class="login__avatar-placeholder">
             <text class="login__avatar-placeholder-text">头像</text>
-            <text class="login__avatar-placeholder-hint">选填</text>
+            <text class="login__avatar-placeholder-hint">必选</text>
           </view>
         </button>
         <input
           class="login__nickname-input"
           type="nickname"
           v-model="nickName"
-          placeholder="点击授权昵称（选填）"
+          placeholder="点击获取昵称"
         />
       </view>
 
@@ -76,10 +78,18 @@ export default {
   },
   data() {
     return {
+      statusBarHeight: 20,
+      navBarHeight: 44,
       loading: false,
       nickName: "",
       avatarUrl: "", // chooseAvatar 返回的临时路径
     };
+  },
+  onLoad() {
+    const sysInfo = uni.getSystemInfoSync();
+    this.statusBarHeight = sysInfo.statusBarHeight || 20;
+    const menuBtn = uni.getMenuButtonBoundingClientRect();
+    this.navBarHeight = (menuBtn.top - this.statusBarHeight) * 2 + menuBtn.height;
   },
   methods: {
     // 选择头像回调（微信原生组件）
@@ -87,6 +97,15 @@ export default {
       this.avatarUrl = e.detail.avatarUrl;
     },
     async handleWxLogin() {
+      // 必填校验
+      if (!this.avatarUrl) {
+        uni.showToast({ title: "请选择头像", icon: "none" });
+        return;
+      }
+      if (!this.nickName || !this.nickName.trim()) {
+        uni.showToast({ title: "请输入昵称", icon: "none" });
+        return;
+      }
       this.loading = true;
       try {
         const profile = {};

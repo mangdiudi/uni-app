@@ -387,7 +387,6 @@ import {
   getRecipeDetail,
   toggleFavorite,
   checkFavorite,
-  calculateNutrition,
 } from "../../utils/request";
 import { useUserStore } from "../../stores/user";
 import {
@@ -414,21 +413,20 @@ export default {
         { label: '3人份', value: 3 },
         { label: '4人份', value: 4 }
       ],
-      nutritionMap: {}, // key: dishIndex, value: 后端实时计算的营养对象
       icons: {
         warning: "/static/icons/icon-warning.svg",
         heartRed: "/static/icons/icon-heart-red.svg",
         heartGray: "/static/icons/icon-heart-gray.svg",
       },
       recipeImages: {
-        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.png",
-        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.png",
-        麻婆豆腐: "/static/images/more/Mapo-tofu.png",
-        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.png",
+        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.jpg",
+        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.jpg",
+        麻婆豆腐: "/static/images/more/Mapo-tofu.jpg",
+        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.jpg",
       },
       // 烹饪模式
       cookingMode: false,
@@ -455,10 +453,8 @@ export default {
         {}
       );
     },
-    // 优先使用后端实时计算的营养值，回退到 AI 估算值
+    // 直接使用存储的营养值（生成时已预计算）
     displayNutrition() {
-      const calc = this.nutritionMap[this.activeDishIndex];
-      if (calc && calc.calories > 0) return calc;
       return this.currentDish?.nutrition || {};
     },
     // 按 P×4 + F×9 + C×4 计算三大营养素热量占比（用于进度条宽度）
@@ -583,33 +579,10 @@ export default {
             this.isFavorited = favRes.data.favorited;
           } catch (e) {}
         }
-
-        // 异步拉取后端实时计算的营养值（不阻塞页面渲染，覆盖 AI 估算值）
-        this.fetchNutrition();
       } catch (err) {
         uni.showToast({ title: "加载失败", icon: "none" });
       } finally {
         this.loading = false;
-      }
-    },
-    // 调用后端 /calculate-nutrition 接口，按食材库实时计算每道菜营养
-    async fetchNutrition() {
-      try {
-        const dishes = (this.recipe?.content?.dishes || []).map((d) => ({
-          ingredients: (d.ingredients || []).map((i) => ({
-            name: i.name,
-            amount: i.amount,
-          })),
-        }));
-        if (dishes.length === 0) return;
-        const res = await calculateNutrition({ dishes });
-        const map = {};
-        (res.data?.dishes || []).forEach((r, i) => {
-          if (r && r.nutrition) map[i] = r.nutrition;
-        });
-        this.nutritionMap = map;
-      } catch (e) {
-        console.warn("营养计算失败，使用 AI 估算值:", e.message);
       }
     },
     async toggleFav() {

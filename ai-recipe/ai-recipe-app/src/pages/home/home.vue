@@ -1,8 +1,8 @@
 <template>
   <view class="home">
     <!-- 自定义导航栏 -->
-    <view class="nav-bar" :style="{ paddingTop: statusBarHeight + 'px' }">
-      <view class="nav-bar__content">
+    <view class="nav-bar" :style="{ paddingTop: statusBarHeight + 'px', height: (statusBarHeight + navBarHeight) + 'px' }">
+      <view class="nav-bar__content" :style="{ height: navBarHeight + 'px' }">
         <view class="nav-bar__brand">
           <text class="nav-bar__title">厨意</text>
           <text class="nav-bar__subtitle">AI 菜谱</text>
@@ -16,10 +16,10 @@
     </view>
 
     <!-- 占位（导航栏高度） -->
-    <view :style="{ height: statusBarHeight + 44 + 'px' }"></view>
+    <view :style="{ height: (statusBarHeight + navBarHeight) + 'px' }"></view>
 
     <!-- 滚动内容 -->
-    <scroll-view scroll-y class="home__scroll" @scrolltolower="loadMore">
+    <scroll-view scroll-y class="home__scroll" :style="{ height: 'calc(100vh - ' + (statusBarHeight + navBarHeight) + 'px)' }" @scrolltolower="loadMore">
       <!-- Hero: 拍食材入口（签名元素） -->
       <view class="hero" @tap="goCamera">
         <view class="hero__card animate-breathe tap-scale">
@@ -160,7 +160,7 @@
               <image
                 v-else
                 class="category-item__img"
-                src="/static/images/ingredients.png"
+                src="/static/images/ingredients.jpg"
                 mode="aspectFill"
               ></image>
             </view>
@@ -184,7 +184,7 @@
           <view
             class="recipe-row tap-scale animate-fade-in-up"
             :class="'delay-' + (index + 1)"
-            v-for="(item, index) in flatDishes.slice(8)"
+            v-for="(item, index) in flatDishes.slice(8, 18)"
             :key="item._recipeId + '-' + item._dishIndex"
             @tap="goDetail(item._recipeId, item._dishIndex)"
           >
@@ -259,6 +259,7 @@ export default {
   data() {
     return {
       statusBarHeight: 20,
+      navBarHeight: 44,
       loading: true,
       hotRecipes: [],
       icons: {
@@ -267,14 +268,14 @@ export default {
       },
       categories: [],
       recipeImages: {
-        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.png",
-        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.png",
-        麻婆豆腐: "/static/images/more/Mapo-tofu.png",
-        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.png",
+        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.jpg",
+        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.jpg",
+        麻婆豆腐: "/static/images/more/Mapo-tofu.jpg",
+        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.jpg",
       },
     };
   },
@@ -286,6 +287,9 @@ export default {
   onLoad() {
     const sysInfo = uni.getSystemInfoSync();
     this.statusBarHeight = sysInfo.statusBarHeight || 20;
+    // 获取胶囊按钮位置，计算导航栏内容高度
+    const menuBtn = uni.getMenuButtonBoundingClientRect();
+    this.navBarHeight = (menuBtn.top - this.statusBarHeight) * 2 + menuBtn.height;
   },
   onShow() {
     this.fetchHotRecipes();
@@ -315,10 +319,10 @@ export default {
     async fetchCategories() {
       // 本地分类图片映射（真机不支持 HTTP 时用本地图片）
       const localCategoryImages = {
-        '家常菜': '/static/images/Classification/Homemade-and-simple.png',
-        '快手菜': '/static/images/Classification/quick-meal.png',
-        '减脂餐': '/static/images/Classification/fat-loss-meal.png',
-        '儿童餐': '/static/images/Classification/Kids-Meal.png',
+        '家常菜': '/static/images/Classification/Homemade-and-simple.jpg',
+        '快手菜': '/static/images/Classification/quick-meal.jpg',
+        '减脂餐': '/static/images/Classification/fat-loss-meal.jpg',
+        '儿童餐': '/static/images/Classification/Kids-Meal.jpg',
       };
       try {
         const res = await getCategoryList();
@@ -411,7 +415,7 @@ export default {
   background: var(--color-base);
 
   &__scroll {
-    height: calc(100vh - 0rpx);
+    /* 高度通过 inline style 动态设置，减去导航栏高度 */
   }
 
   &__footer {

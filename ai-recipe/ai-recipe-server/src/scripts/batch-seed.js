@@ -287,8 +287,25 @@ async function main() {
         continue;
       }
 
-      // 去重检查
-      const newDishes = result.dishes.filter(d => !existingDishNames.has(d.name));
+      // 去重检查（精确匹配 + 菜名相似度）
+      const nameSimilarity = (a, b) => {
+        const setA = new Set(a.replace(/[的着了一个两三口]/g, '').split(''));
+        const setB = new Set(b.replace(/[的着了一个两三口]/g, '').split(''));
+        if (setA.size === 0 || setB.size === 0) return 0;
+        let overlap = 0;
+        for (const c of setA) if (setB.has(c)) overlap++;
+        return overlap / Math.max(setA.size, setB.size);
+      };
+      const newDishes = result.dishes.filter(d => {
+        if (existingDishNames.has(d.name)) return false;
+        // 检查菜名相似度（≥0.7 视为重复，如 "番茄炒蛋" vs "鸡蛋炒番茄"）
+        const isSimilar = [...existingDishNames].some(existing => nameSimilarity(d.name, existing) >= 0.7);
+        if (isSimilar) {
+          console.log(`  ⚠️ 菜名相似，过滤: "${d.name}"`);
+          return false;
+        }
+        return true;
+      });
       if (newDishes.length === 0) {
         console.log(`  ⏭️ 全部重复，跳过`);
         skipped++;

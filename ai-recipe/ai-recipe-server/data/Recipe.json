@@ -151,10 +151,12 @@
           "cookTime": 50,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 520,
-            "protein": 35,
-            "fat": 28,
-            "carbs": 32
+            "calories": 1225,
+            "protein": 71.8,
+            "fat": 77.3,
+            "carbs": 65.5,
+            "fiber": 6.7,
+            "sodium": 4878
           },
           "tips": "土豆不要太早放，否则容易炖烂"
         }
@@ -165,7 +167,7 @@
     "likeCount": 55,
     "_id": "2",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-20T05:08:46.849Z",
+    "updatedAt": "2026-07-23T02:12:41.590Z",
     "categoryId": "5",
     "isFeatured": true
   },
@@ -220,10 +222,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 42,
-            "fat": 8,
-            "carbs": 18
+            "calories": 331,
+            "protein": 44.1,
+            "fat": 10.4,
+            "carbs": 15.4,
+            "fiber": 1.3,
+            "sodium": 3643
           },
           "tips": "鸡胸肉腌制后口感更嫩，减脂首选"
         }
@@ -234,7 +238,7 @@
     "likeCount": 120,
     "_id": "3",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-20T05:15:25.652Z",
+    "updatedAt": "2026-07-23T02:12:41.595Z",
     "categoryId": "3",
     "isFeatured": true
   },
@@ -293,10 +297,12 @@
           "cookTime": 15,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 250,
-            "protein": 18,
-            "fat": 15,
-            "carbs": 12
+            "calories": 562,
+            "protein": 23,
+            "fat": 40.9,
+            "carbs": 24.9,
+            "fiber": 1,
+            "sodium": 2145
           },
           "tips": "豆腐焯水后不容易碎，勾芡分两次更均匀"
         }
@@ -307,7 +313,7 @@
     "likeCount": 66,
     "_id": "4",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-20T05:16:01.972Z",
+    "updatedAt": "2026-07-23T02:12:41.599Z",
     "categoryId": "1",
     "isFeatured": true
   },
@@ -363,10 +369,12 @@
           "cookTime": 40,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 35
+            "calories": 441,
+            "protein": 45.6,
+            "fat": 9,
+            "carbs": 44.5,
+            "fiber": 6.5,
+            "sodium": 2189
           },
           "tips": "牛肉选牛腩部位更软糯，炖煮时保持微沸状态不易柴。"
         },
@@ -412,10 +420,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 24,
-            "fat": 10,
-            "carbs": 30
+            "calories": 372,
+            "protein": 34.6,
+            "fat": 6.9,
+            "carbs": 43.3,
+            "fiber": 6,
+            "sodium": 549
           },
           "tips": "牛肉腌制时加少许蛋清更嫩，炒制时间需短保口感。"
         },
@@ -461,10 +471,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 220,
-            "protein": 18,
-            "fat": 6,
-            "carbs": 22
+            "calories": 241,
+            "protein": 23.1,
+            "fat": 4.8,
+            "carbs": 26.9,
+            "fiber": 4.7,
+            "sodium": 1651
           },
           "tips": "汤底清甜可加少许红枣，牛肉不宜久炖保持鲜嫩。"
         }
@@ -473,7 +485,7 @@
     "source": 0,
     "_id": "7",
     "createdAt": "2026-07-14T05:55:49.325Z",
-    "updatedAt": "2026-07-20T05:18:16.038Z",
+    "updatedAt": "2026-07-23T02:12:41.602Z",
     "viewCount": 5,
     "likeCount": 0,
     "deletedAt": null,
@@ -1746,10 +1758,12 @@
           "cookTime": 25,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 18,
-            "fat": 28,
-            "carbs": 12
+            "calories": 239,
+            "protein": 2.7,
+            "fat": 21,
+            "carbs": 9.1,
+            "fiber": 0.6,
+            "sodium": 1195
           },
           "tips": "大肠需彻底清洗，焯水时加姜片料酒可去腥"
         },
@@ -1795,10 +1809,12 @@
           "cookTime": 30,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 290,
-            "protein": 15,
-            "fat": 22,
-            "carbs": 8
+            "calories": 55,
+            "protein": 1.4,
+            "fat": 1.5,
+            "carbs": 9.3,
+            "fiber": 0.7,
+            "sodium": 40
           },
           "tips": "线椒用平底锅干煸出虎皮纹更香，醋量可按口味调整"
         },
@@ -1845,10 +1861,12 @@
           "cookTime": 40,
           "difficulty": "较难",
           "nutrition": {
-            "calories": 420,
-            "protein": 22,
-            "fat": 30,
-            "carbs": 15
+            "calories": 437,
+            "protein": 14.6,
+            "fat": 37.2,
+            "carbs": 11.7,
+            "fiber": 1.7,
+            "sodium": 715
           },
           "tips": "塞馅时勿过满，焖煮时加盖保持水分"
         }
@@ -1857,7 +1875,7 @@
     "source": 0,
     "_id": "16",
     "createdAt": "2026-07-17T05:14:12.621Z",
-    "updatedAt": "2026-07-17T05:44:09.619Z",
+    "updatedAt": "2026-07-23T02:12:41.605Z",
     "categoryId": "1",
     "coverImage": "",
     "isFeatured": false,
@@ -4047,48 +4065,6 @@
     "content": {
       "dishes": [
         {
-          "name": "鸡蛋炒番茄",
-          "cuisine": "家常",
-          "suitableFor": [
-            "一般人群",
-            "上班族"
-          ],
-          "ingredients": [
-            {
-              "name": "鸡蛋",
-              "amount": "200g"
-            },
-            {
-              "name": "番茄",
-              "amount": "适量"
-            },
-            {
-              "name": "盐",
-              "amount": "适量"
-            },
-            {
-              "name": "食用油",
-              "amount": "2汤匙"
-            }
-          ],
-          "steps": [
-            "将鸡蛋、番茄洗净切好备用",
-            "热锅凉油，大火加热至油微微冒烟",
-            "先下鸡蛋大火翻炒 1 分钟至断生变色",
-            "加入番茄中火翻炒 2 分钟至均匀裹油",
-            "加盐调味，大火翻炒 30 秒即可出锅"
-          ],
-          "cookTime": 15,
-          "difficulty": "简单",
-          "nutrition": {
-            "calories": 340,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 20
-          },
-          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
-        },
-        {
           "name": "鸡蛋番茄汤",
           "cuisine": "家常",
           "suitableFor": [
@@ -4128,10 +4104,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 190,
-            "protein": 8,
-            "fat": 3,
-            "carbs": 18
+            "calories": 277,
+            "protein": 24.5,
+            "fat": 15.8,
+            "carbs": 9.9,
+            "fiber": 1.5,
+            "sodium": 1417
           },
           "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
         }
@@ -4140,7 +4118,7 @@
     "source": 0,
     "_id": "34",
     "createdAt": "2026-07-20T02:31:10.648Z",
-    "updatedAt": "2026-07-20T02:45:12.442Z",
+    "updatedAt": "2026-07-23T02:12:41.607Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -4197,10 +4175,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 400,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 20
+            "calories": 398,
+            "protein": 20.5,
+            "fat": 32.6,
+            "carbs": 6.1,
+            "fiber": 2.2,
+            "sodium": 1354
           },
           "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
         },
@@ -4248,10 +4228,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 230,
-            "protein": 8,
-            "fat": 3,
-            "carbs": 18
+            "calories": 108,
+            "protein": 15.7,
+            "fat": 2.1,
+            "carbs": 7.1,
+            "fiber": 2.6,
+            "sodium": 1306
           },
           "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
         },
@@ -4292,10 +4274,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 120,
-            "protein": 5,
-            "fat": 4,
-            "carbs": 15
+            "calories": 27,
+            "protein": 1.5,
+            "fat": 0,
+            "carbs": 5.1,
+            "fiber": 0.1,
+            "sodium": 904
           },
           "tips": "焯水时间不宜过长，保持脆嫩口感更佳"
         }
@@ -4304,7 +4288,7 @@
     "source": 0,
     "_id": "35",
     "createdAt": "2026-07-20T02:35:52.856Z",
-    "updatedAt": "2026-07-20T05:11:06.720Z",
+    "updatedAt": "2026-07-23T02:12:41.610Z",
     "categoryId": "3",
     "coverImage": "",
     "isFeatured": false,
@@ -4320,92 +4304,115 @@
     "content": {
       "dishes": [
         {
-          "name": "鲍鱼炒蛋",
+          "name": "清蒸鲍鱼配时蔬",
           "cuisine": "家常",
           "suitableFor": [
             "一般人群",
-            "上班族"
+            "老人"
           ],
           "ingredients": [
             {
               "name": "鲍鱼",
+              "amount": "4只"
+            },
+            {
+              "name": "西兰花",
               "amount": "200g"
             },
             {
-              "name": "盐",
-              "amount": "适量"
+              "name": "胡萝卜",
+              "amount": "50g"
             },
             {
-              "name": "食用油",
-              "amount": "2汤匙"
+              "name": "姜丝",
+              "amount": "10g"
+            },
+            {
+              "name": "蒸鱼豉油",
+              "amount": "30ml"
+            },
+            {
+              "name": "香油",
+              "amount": "5ml"
             }
           ],
           "steps": [
-            "将鲍鱼洗净切好备用",
-            "热锅凉油，大火加热至油微微冒烟",
-            "先下鲍鱼大火翻炒 1 分钟至断生变色",
-            "加入调味料中火翻炒 30 秒至出香",
-            "加盐调味，大火翻炒 30 秒即可出锅"
+            "鲍鱼去壳洗净，中火蒸8分钟至肉质紧实",
+            "西兰花与胡萝卜切块，沸水焯烫3分钟至断生",
+            "调酱汁混合豉油与香油，小火煮2分钟至微沸",
+            "鲍鱼摆盘铺蔬菜，淋热酱汁大火激香1分钟",
+            "撒姜丝焖2分钟至香气释放"
           ],
-          "cookTime": 15,
+          "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 310,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 20
+            "calories": 73,
+            "protein": 6.3,
+            "fat": 1,
+            "carbs": 10.8,
+            "fiber": 3.8,
+            "sodium": 39
           },
-          "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
+          "tips": "蒸制时间勿超10分钟，避免鲍鱼收缩变硬"
         },
         {
-          "name": "鲍鱼汤",
+          "name": "鲍鱼炒双蔬",
           "cuisine": "家常",
           "suitableFor": [
-            "一般人群",
-            "老人",
-            "儿童"
+            "上班族",
+            "一般人群"
           ],
           "ingredients": [
             {
               "name": "鲍鱼",
-              "amount": "200g"
+              "amount": "3只"
             },
             {
-              "name": "姜片",
-              "amount": "3片"
+              "name": "青椒",
+              "amount": "100g"
             },
             {
-              "name": "盐",
-              "amount": "适量"
+              "name": "香菇",
+              "amount": "80g"
             },
             {
-              "name": "清水",
-              "amount": "800ml"
+              "name": "蒜末",
+              "amount": "8g"
+            },
+            {
+              "name": "生抽",
+              "amount": "15ml"
+            },
+            {
+              "name": "淀粉",
+              "amount": "5g"
             }
           ],
           "steps": [
-            "将鲍鱼洗净切块备用",
-            "锅中加水放入姜片，大火烧开至沸腾",
-            "放入鲍鱼大火煮沸 2 分钟至变色",
-            "转小火炖 15 分钟至入味",
-            "加盐调味，搅拌均匀即可出锅"
+            "鲍鱼划花刀，热油快炒1分钟至边缘卷曲",
+            "青菇切片，中火煸炒4分钟至出香气",
+            "加蒜末爆香30秒，转大火翻炒2分钟",
+            "调生抽淀粉水，小火煮1分钟至汤汁浓稠",
+            "鲍鱼回锅拌炒30秒至均匀裹汁"
           ],
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 170,
-            "protein": 8,
-            "fat": 3,
-            "carbs": 18
+            "calories": 77,
+            "protein": 3.7,
+            "fat": 0.4,
+            "carbs": 17,
+            "fiber": 3.9,
+            "sodium": 868
           },
-          "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
+          "tips": "鲍鱼提前用柠檬汁腌制可去腥增嫩"
         }
       ]
     },
     "source": 0,
     "_id": "36",
     "createdAt": "2026-07-20T02:37:37.678Z",
-    "updatedAt": "2026-07-20T02:48:08.015Z",
+    "updatedAt": "2026-07-23T02:12:41.614Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -4456,10 +4463,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 340,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 20
+            "calories": 522,
+            "protein": 40.2,
+            "fat": 38.4,
+            "carbs": 2.7,
+            "fiber": 0.1,
+            "sodium": 1290
           },
           "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅"
         },
@@ -4503,10 +4512,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 190,
-            "protein": 8,
-            "fat": 3,
-            "carbs": 18
+            "calories": 275,
+            "protein": 41.7,
+            "fat": 8.8,
+            "carbs": 6.6,
+            "fiber": 1.4,
+            "sodium": 1329
           },
           "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊"
         }
@@ -4515,7 +4526,7 @@
     "source": 0,
     "_id": "37",
     "createdAt": "2026-07-20T02:38:57.873Z",
-    "updatedAt": "2026-07-20T02:47:41.578Z",
+    "updatedAt": "2026-07-23T02:12:41.618Z",
     "categoryId": "5",
     "coverImage": "",
     "isFeatured": false,
@@ -4591,10 +4602,12 @@
           "cookTime": 60,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 895,
-            "protein": 25,
-            "fat": 55,
-            "carbs": 75
+            "calories": 1213,
+            "protein": 33.3,
+            "fat": 74.5,
+            "carbs": 104.1,
+            "fiber": 3.1,
+            "sodium": 3271
           },
           "tips": "五花肉焯水可去腥，炖煮时加热水肉质更软烂。"
         },
@@ -4652,10 +4665,12 @@
           "cookTime": 30,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 725,
-            "protein": 20,
-            "fat": 45,
-            "carbs": 60
+            "calories": 941,
+            "protein": 25.6,
+            "fat": 55.9,
+            "carbs": 86,
+            "fiber": 2.8,
+            "sodium": 3113
           },
           "tips": "粉条提前泡软可缩短烹饪时间，烩制时保持汤汁适中。"
         },
@@ -4702,10 +4717,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 490,
-            "protein": 15,
-            "fat": 30,
-            "carbs": 40
+            "calories": 601,
+            "protein": 16.5,
+            "fat": 37.4,
+            "carbs": 51.3,
+            "fiber": 2,
+            "sodium": 1783
           },
           "tips": "肉片切薄易熟，汤煮开后转小火保持清澈。"
         }
@@ -4719,7 +4736,7 @@
     "likeCount": 56,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:52:33.391Z",
-    "updatedAt": "2026-07-22T07:52:33.393Z"
+    "updatedAt": "2026-07-23T02:12:41.622Z"
   },
   {
     "_id": "preset_1784706832276_2",
@@ -4781,10 +4798,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 375,
-            "protein": 20,
-            "fat": 15,
-            "carbs": 40
+            "calories": 242,
+            "protein": 5.7,
+            "fat": 1.7,
+            "carbs": 51.8,
+            "fiber": 4,
+            "sodium": 1504
           },
           "tips": "茄子提前撒盐腌制10分钟可去涩且吸油少。"
         },
@@ -4829,10 +4848,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 210,
-            "protein": 5,
-            "fat": 10,
-            "carbs": 25
+            "calories": 111,
+            "protein": 3.6,
+            "fat": 0.5,
+            "carbs": 26.4,
+            "fiber": 3.5,
+            "sodium": 2062
           },
           "tips": "青椒选粗直品种更易煎出虎皮，煎时盖锅盖焖1分钟更软。"
         },
@@ -4886,10 +4907,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 348,
-            "protein": 25,
-            "fat": 12,
-            "carbs": 35
+            "calories": 227,
+            "protein": 5.6,
+            "fat": 0.8,
+            "carbs": 50.8,
+            "fiber": 5.2,
+            "sodium": 981
           },
           "tips": "茄子切滚刀块后撒盐腌10分钟挤干水分，减少吸油。"
         }
@@ -4903,7 +4926,7 @@
     "likeCount": 19,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:53:52.276Z",
-    "updatedAt": "2026-07-22T07:53:52.276Z"
+    "updatedAt": "2026-07-23T02:12:41.624Z"
   },
   {
     "_id": "preset_1784706901117_4",
@@ -4958,10 +4981,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 285,
-            "protein": 5,
-            "fat": 10,
-            "carbs": 42
+            "calories": 292,
+            "protein": 5.7,
+            "fat": 10.7,
+            "carbs": 45.6,
+            "fiber": 7.8,
+            "sodium": 1210
           },
           "tips": "土豆丝泡水可防氧化变黑，干煸步骤能减少吸油量"
         },
@@ -5007,10 +5032,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 310,
-            "protein": 4,
-            "fat": 12,
-            "carbs": 48
+            "calories": 360,
+            "protein": 6.3,
+            "fat": 15.8,
+            "carbs": 50.4,
+            "fiber": 8,
+            "sodium": 1101
           },
           "tips": "胡萝卜切细丝更易熟，最后大火收汁能锁住营养"
         },
@@ -5056,10 +5083,12 @@
           "cookTime": 18,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 265,
-            "protein": 3,
-            "fat": 9,
-            "carbs": 40
+            "calories": 260,
+            "protein": 5.2,
+            "fat": 8.6,
+            "carbs": 42.3,
+            "fiber": 7.8,
+            "sodium": 1214
           },
           "tips": "高汤替代水增加鲜味，焖煮时间根据食材大小调整"
         }
@@ -5073,7 +5102,7 @@
     "likeCount": 29,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:55:01.117Z",
-    "updatedAt": "2026-07-22T07:55:01.117Z"
+    "updatedAt": "2026-07-23T02:12:41.626Z"
   },
   {
     "_id": "preset_1784706925373_5",
@@ -5131,10 +5160,12 @@
           "cookTime": 45,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 385,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 38
+            "calories": 307,
+            "protein": 42.1,
+            "fat": 10.3,
+            "carbs": 12.2,
+            "fiber": 2.1,
+            "sodium": 2087
           },
           "tips": "香菇泡发水可替代部分烹饪用水提鲜"
         },
@@ -5184,10 +5215,12 @@
           "cookTime": 35,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 340,
-            "protein": 25,
-            "fat": 14,
-            "carbs": 32
+            "calories": 61,
+            "protein": 2.7,
+            "fat": 0.3,
+            "carbs": 13,
+            "fiber": 2.6,
+            "sodium": 995
           },
           "tips": "砂锅提前温热可防止鸡肉收缩变柴"
         },
@@ -5238,10 +5271,12 @@
           "cookTime": 40,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 410,
-            "protein": 26,
-            "fat": 18,
-            "carbs": 35
+            "calories": 357,
+            "protein": 29,
+            "fat": 22.8,
+            "carbs": 12.9,
+            "fiber": 4,
+            "sodium": 1004
           },
           "tips": "鸡翅划刀深度至骨可加速入味"
         }
@@ -5255,7 +5290,7 @@
     "likeCount": 43,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:55:25.374Z",
-    "updatedAt": "2026-07-22T07:55:25.374Z"
+    "updatedAt": "2026-07-23T02:12:41.630Z"
   },
   {
     "_id": "preset_1784707042314_8",
@@ -5313,10 +5348,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 420,
-            "protein": 24,
-            "fat": 18,
-            "carbs": 38
+            "calories": 318,
+            "protein": 1.4,
+            "fat": 30,
+            "carbs": 10.8,
+            "fiber": 0.2,
+            "sodium": 2830
           },
           "tips": "豆角需彻底煸干水分再炒制，避免生硬"
         },
@@ -5363,10 +5400,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 28,
-            "fat": 15,
-            "carbs": 32
+            "calories": 1017,
+            "protein": 27.7,
+            "fat": 96.5,
+            "carbs": 9.7,
+            "fiber": 0.1,
+            "sodium": 1201
           },
           "tips": "焯水时加少许盐可保持豆角翠绿"
         },
@@ -5410,10 +5449,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 180,
-            "protein": 8,
-            "fat": 9,
-            "carbs": 22
+            "calories": 161,
+            "protein": 0.9,
+            "fat": 15,
+            "carbs": 6,
+            "fiber": 0.2,
+            "sodium": 2
           },
           "tips": "蒸制时间不宜过长以免豆角失去脆嫩口感"
         }
@@ -5427,7 +5468,7 @@
     "likeCount": 31,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:57:22.314Z",
-    "updatedAt": "2026-07-22T07:57:22.314Z"
+    "updatedAt": "2026-07-23T02:12:41.633Z"
   },
   {
     "_id": "preset_1784707056455_9",
@@ -5478,10 +5519,12 @@
           "cookTime": 65,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 35
+            "calories": 712,
+            "protein": 40.8,
+            "fat": 46.4,
+            "carbs": 34.9,
+            "fiber": 9,
+            "sodium": 2164
           },
           "tips": "莲藕选粉藕更绵软，炖煮时不加冷水防肉质收缩"
         },
@@ -5528,10 +5571,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 180,
-            "protein": 3,
-            "fat": 8,
-            "carbs": 25
+            "calories": 241,
+            "protein": 7.4,
+            "fat": 3,
+            "carbs": 46.5,
+            "fiber": 11.7,
+            "sodium": 1032
           },
           "tips": "焯水时间勿超3分钟，保持脆嫩口感"
         },
@@ -5578,10 +5623,12 @@
           "cookTime": 55,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 290,
-            "protein": 24,
-            "fat": 10,
-            "carbs": 30
+            "calories": 968,
+            "protein": 48.4,
+            "fat": 43.3,
+            "carbs": 104.5,
+            "fiber": 14.3,
+            "sodium": 146
           },
           "tips": "玉米需选嫩品种，炖煮时不加盖保留清甜"
         }
@@ -5595,7 +5642,7 @@
     "likeCount": 48,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:57:36.455Z",
-    "updatedAt": "2026-07-22T07:57:36.455Z"
+    "updatedAt": "2026-07-23T02:12:41.635Z"
   },
   {
     "_id": "preset_1784707130270_12",
@@ -5646,10 +5693,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 285,
-            "protein": 24,
-            "fat": 12,
-            "carbs": 18
+            "calories": 608,
+            "protein": 41.2,
+            "fat": 45.8,
+            "carbs": 7.5,
+            "fiber": 0,
+            "sodium": 976
           },
           "tips": "牛肉腌制时加半勺小苏打可提升嫩度"
         },
@@ -5692,10 +5741,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 120,
-            "protein": 4,
-            "fat": 3,
-            "carbs": 20
+            "calories": 6,
+            "protein": 0.2,
+            "fat": 0,
+            "carbs": 1.4,
+            "fiber": 0,
+            "sodium": 1179
           },
           "tips": "百合焯水时间勿超30秒防软烂"
         },
@@ -5738,10 +5789,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 165,
-            "protein": 5,
-            "fat": 9,
-            "carbs": 15
+            "calories": 207,
+            "protein": 9.4,
+            "fat": 17.4,
+            "carbs": 7.3,
+            "fiber": 3.3,
+            "sodium": 65
           },
           "tips": "焯水后冰镇可锁住芹菜脆爽口感"
         }
@@ -5755,7 +5808,7 @@
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:58:50.270Z",
-    "updatedAt": "2026-07-22T07:58:50.270Z"
+    "updatedAt": "2026-07-23T02:12:41.638Z"
   },
   {
     "_id": "preset_1784707282930_17",
@@ -5805,10 +5858,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 38,
-            "fat": 18,
-            "carbs": 12
+            "calories": 304,
+            "protein": 37.6,
+            "fat": 14,
+            "carbs": 5.9,
+            "fiber": 0,
+            "sodium": 2349
           },
           "tips": "虾仁腌制时加少许淀粉可锁住水分"
         },
@@ -5851,10 +5906,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 28
+            "calories": 185,
+            "protein": 24.4,
+            "fat": 6.1,
+            "carbs": 7.5,
+            "fiber": 0,
+            "sodium": 1101
           },
           "tips": "豌豆焯水时加少许油保持色泽"
         },
@@ -5897,10 +5954,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 240,
-            "protein": 24,
-            "fat": 8,
-            "carbs": 16
+            "calories": 211,
+            "protein": 26.7,
+            "fat": 9.6,
+            "carbs": 3.8,
+            "fiber": 0.4,
+            "sodium": 267
           },
           "tips": "蛋花倒入后勿搅动保持絮状口感"
         }
@@ -5914,7 +5973,7 @@
     "likeCount": 20,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:01:22.930Z",
-    "updatedAt": "2026-07-22T08:01:22.930Z"
+    "updatedAt": "2026-07-23T02:12:41.640Z"
   },
   {
     "_id": "preset_1784707391125_0",
@@ -5977,10 +6036,12 @@
           "cookTime": 60,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 420,
-            "protein": 22,
-            "fat": 18,
-            "carbs": 42
+            "calories": 1007,
+            "protein": 30.7,
+            "fat": 74.3,
+            "carbs": 55.2,
+            "fiber": 1.6,
+            "sodium": 3142
           },
           "tips": "炖煮时保持小火使肉质酥烂，白菜最后放避免过软。"
         },
@@ -6036,10 +6097,12 @@
           "cookTime": 30,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 18,
-            "fat": 15,
-            "carbs": 48
+            "calories": 941,
+            "protein": 26.1,
+            "fat": 55.8,
+            "carbs": 85.3,
+            "fiber": 1.9,
+            "sodium": 4018
           },
           "tips": "粉条勿久煮防糊烂，白菜分两次加入保持口感。"
         },
@@ -6094,10 +6157,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 210,
-            "protein": 5,
-            "fat": 8,
-            "carbs": 30
+            "calories": 154,
+            "protein": 3.9,
+            "fat": 0.1,
+            "carbs": 35.2,
+            "fiber": 1.6,
+            "sodium": 2193
           },
           "tips": "白菜腌制后挤水提升爽脆度，调料可依口味调整辣度。"
         }
@@ -6111,7 +6176,7 @@
     "likeCount": 88,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:03:11.125Z",
-    "updatedAt": "2026-07-22T08:03:11.126Z"
+    "updatedAt": "2026-07-23T02:12:41.643Z"
   },
   {
     "_id": "preset_1784707442537_1",
@@ -6161,10 +6226,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 285,
-            "protein": 18,
-            "fat": 22,
-            "carbs": 6
+            "calories": 300,
+            "protein": 15.2,
+            "fat": 23.2,
+            "carbs": 9.2,
+            "fiber": 1.9,
+            "sodium": 1201
           },
           "tips": "韭菜切段后撒少许盐腌制5分钟可保持脆嫩"
         },
@@ -6206,10 +6273,12 @@
           "cookTime": 8,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 120,
-            "protein": 4,
-            "fat": 6,
-            "carbs": 14
+            "calories": 70,
+            "protein": 8,
+            "fat": 0.6,
+            "carbs": 12.4,
+            "fiber": 2.5,
+            "sodium": 45
           },
           "tips": "醋需沿热锅边淋入激发出酸香"
         },
@@ -6251,10 +6320,12 @@
           "cookTime": 7,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 95,
+            "calories": 75,
             "protein": 7,
-            "fat": 5,
-            "carbs": 5
+            "fat": 4.1,
+            "carbs": 3.3,
+            "fiber": 0.6,
+            "sodium": 62
           },
           "tips": "蛋液需细流慢淋才能形成完整蛋花"
         }
@@ -6268,7 +6339,7 @@
     "likeCount": 85,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:04:02.537Z",
-    "updatedAt": "2026-07-22T08:04:02.537Z"
+    "updatedAt": "2026-07-23T02:12:41.646Z"
   },
   {
     "_id": "preset_1784707523816_2",
@@ -6327,10 +6398,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 22,
-            "fat": 10,
-            "carbs": 30
+            "calories": 71,
+            "protein": 3.5,
+            "fat": 0.4,
+            "carbs": 14.8,
+            "fiber": 3,
+            "sodium": 886
           },
           "tips": "杀水后的茄子不易吸油，烧制更入味"
         }
@@ -6344,7 +6417,7 @@
     "likeCount": 65,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:05:23.816Z",
-    "updatedAt": "2026-07-22T08:05:23.816Z"
+    "updatedAt": "2026-07-23T02:12:41.649Z"
   },
   {
     "_id": "preset_1784707591282_3",
@@ -6394,10 +6467,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 22
+            "calories": 249,
+            "protein": 24.6,
+            "fat": 11.6,
+            "carbs": 12.9,
+            "fiber": 1.2,
+            "sodium": 2174
           },
           "tips": "豆腐煎制前用厨房纸吸干水分可防溅油"
         },
@@ -6439,10 +6514,12 @@
           "cookTime": 15,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 310,
-            "protein": 22,
-            "fat": 14,
-            "carbs": 28
+            "calories": 292,
+            "protein": 27.6,
+            "fat": 13.4,
+            "carbs": 17.1,
+            "fiber": 1.6,
+            "sodium": 1059
           },
           "tips": "勾芡前保持大火可防止豆腐碎散"
         },
@@ -6484,10 +6561,12 @@
           "cookTime": 18,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 340,
-            "protein": 24,
-            "fat": 16,
-            "carbs": 32
+            "calories": 420,
+            "protein": 38.8,
+            "fat": 19.1,
+            "carbs": 25.9,
+            "fiber": 2.6,
+            "sodium": 434
           },
           "tips": "炸豆腐前可撒少许淀粉提升酥脆度"
         }
@@ -6501,7 +6580,7 @@
     "likeCount": 57,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:06:31.282Z",
-    "updatedAt": "2026-07-22T08:06:31.282Z"
+    "updatedAt": "2026-07-23T02:12:41.651Z"
   },
   {
     "_id": "preset_1784707609739_4",
@@ -6555,10 +6634,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 6,
-            "fat": 8,
-            "carbs": 48
+            "calories": 341,
+            "protein": 6.2,
+            "fat": 15.8,
+            "carbs": 46.1,
+            "fiber": 8,
+            "sodium": 1786
           },
           "tips": "土豆切块后浸泡去淀粉可减少油腻感"
         },
@@ -6600,10 +6681,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 220,
-            "protein": 4,
-            "fat": 5,
-            "carbs": 40
+            "calories": 282,
+            "protein": 5.2,
+            "fat": 10.6,
+            "carbs": 42.8,
+            "fiber": 5.7,
+            "sodium": 806
           },
           "tips": "白醋可保持土豆丝脆爽口感"
         },
@@ -6645,10 +6728,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 240,
-            "protein": 5,
-            "fat": 7,
-            "carbs": 38
+            "calories": 182,
+            "protein": 2.3,
+            "fat": 12.4,
+            "carbs": 17,
+            "fiber": 5,
+            "sodium": 1172
           },
           "tips": "胡萝卜油脂溶性营养需搭配食用油释放"
         }
@@ -6662,7 +6747,7 @@
     "likeCount": 31,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:06:49.739Z",
-    "updatedAt": "2026-07-22T08:06:49.739Z"
+    "updatedAt": "2026-07-23T02:12:41.654Z"
   },
   {
     "_id": "preset_1784707692862_5",
@@ -6719,10 +6804,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 42
+            "calories": 302,
+            "protein": 41.7,
+            "fat": 10.2,
+            "carbs": 11.2,
+            "fiber": 1.4,
+            "sodium": 2086
           },
           "tips": "栗子提前蒸熟可缩短焖煮时间"
         },
@@ -6769,10 +6856,12 @@
           "cookTime": 18,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 290,
-            "protein": 24,
-            "fat": 8,
-            "carbs": 26
+            "calories": 58,
+            "protein": 2.5,
+            "fat": 0.2,
+            "carbs": 12.3,
+            "fiber": 2.6,
+            "sodium": 668
           },
           "tips": "淀粉腌制可使鸡肉保持滑嫩口感"
         },
@@ -6819,10 +6908,12 @@
           "cookTime": 30,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 410,
-            "protein": 30,
-            "fat": 16,
-            "carbs": 38
+            "calories": 292,
+            "protein": 26,
+            "fat": 19.5,
+            "carbs": 5.5,
+            "fiber": 0.1,
+            "sodium": 1859
           },
           "tips": "栗子划口防炸裂且更易入味"
         }
@@ -6836,7 +6927,7 @@
     "likeCount": 78,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:08:12.862Z",
-    "updatedAt": "2026-07-22T08:08:12.862Z"
+    "updatedAt": "2026-07-23T02:12:41.656Z"
   },
   {
     "_id": "preset_1784707965138_8",
@@ -6882,10 +6973,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 250,
-            "protein": 8,
-            "fat": 6,
-            "carbs": 45
+            "calories": 47,
+            "protein": 1.9,
+            "fat": 0.1,
+            "carbs": 10.1,
+            "fiber": 0.3,
+            "sodium": 866
           },
           "tips": "焯水时加少许盐可保持豆角鲜亮色泽。"
         }
@@ -6899,7 +6992,7 @@
     "likeCount": 53,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:12:45.138Z",
-    "updatedAt": "2026-07-22T08:12:45.138Z"
+    "updatedAt": "2026-07-23T02:12:41.658Z"
   },
   {
     "_id": "preset_1784707998881_9",
@@ -6948,10 +7041,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 180,
-            "protein": 4,
-            "fat": 3,
-            "carbs": 35
+            "calories": 247,
+            "protein": 7.5,
+            "fat": 0.5,
+            "carbs": 52.3,
+            "fiber": 13.2,
+            "sodium": 1873
           },
           "tips": "焯水时间控制在不软烂，保持脆爽口感"
         }
@@ -6965,7 +7060,7 @@
     "likeCount": 65,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:13:18.881Z",
-    "updatedAt": "2026-07-22T08:13:18.881Z"
+    "updatedAt": "2026-07-23T02:12:41.660Z"
   },
   {
     "_id": "preset_1784708292599_11",
@@ -7018,10 +7113,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 150,
-            "protein": 10,
-            "fat": 3,
-            "carbs": 20
+            "calories": 21,
+            "protein": 0.7,
+            "fat": 0.3,
+            "carbs": 4.6,
+            "fiber": 1.2,
+            "sodium": 1183
           },
           "tips": "虾皮提前用温水浸泡可去咸增鲜"
         },
@@ -7066,10 +7163,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 120,
-            "protein": 8,
-            "fat": 5,
-            "carbs": 10
+            "calories": 67,
+            "protein": 6.1,
+            "fat": 3.9,
+            "carbs": 2,
+            "fiber": 0.2,
+            "sodium": 1237
           },
           "tips": "蛋液倒入时火调小，蛋花更嫩滑"
         },
@@ -7111,10 +7210,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 100,
-            "protein": 2,
-            "fat": 3,
-            "carbs": 15
+            "calories": 42,
+            "protein": 1.4,
+            "fat": 0.5,
+            "carbs": 9.1,
+            "fiber": 1.8,
+            "sodium": 1970
           },
           "tips": "焖煮时加盖可保留冬瓜清甜"
         }
@@ -7128,7 +7229,7 @@
     "likeCount": 35,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:18:12.599Z",
-    "updatedAt": "2026-07-22T08:18:12.599Z"
+    "updatedAt": "2026-07-23T02:12:41.664Z"
   },
   {
     "_id": "preset_1784708367688_13",
@@ -7177,10 +7278,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 220,
-            "protein": 14,
-            "fat": 12,
-            "carbs": 8
+            "calories": 292,
+            "protein": 13.2,
+            "fat": 22.8,
+            "carbs": 9,
+            "fiber": 1.7,
+            "sodium": 2372
           },
           "tips": "苦瓜焯水可减轻苦味，炒蛋时火候需控制避免老硬"
         },
@@ -7221,10 +7324,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 150,
-            "protein": 18,
-            "fat": 4,
-            "carbs": 6
+            "calories": 438,
+            "protein": 14.9,
+            "fat": 37.2,
+            "carbs": 11.5,
+            "fiber": 2.1,
+            "sodium": 2042
           },
           "tips": "瘦肉先腌制更嫩滑，汤沸后转中火避免浑浊"
         },
@@ -7266,10 +7371,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 80,
-            "protein": 2,
-            "fat": 5,
-            "carbs": 8
+            "calories": 66,
+            "protein": 3.1,
+            "fat": 0.2,
+            "carbs": 13.9,
+            "fiber": 2.4,
+            "sodium": 882
           },
           "tips": "盐腌后冲洗可保留脆感，香油后放保香气"
         }
@@ -7283,7 +7390,7 @@
     "likeCount": 87,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:19:27.688Z",
-    "updatedAt": "2026-07-22T08:19:27.688Z"
+    "updatedAt": "2026-07-23T02:12:41.666Z"
   },
   {
     "_id": "preset_1784708394689_14",
@@ -7334,10 +7441,12 @@
           "cookTime": 57,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 28,
-            "fat": 14,
-            "carbs": 35
+            "calories": 573,
+            "protein": 37.5,
+            "fat": 46,
+            "carbs": 4.6,
+            "fiber": 0.4,
+            "sodium": 2094
           },
           "tips": "焯水时加料酒可彻底去除排骨腥气"
         },
@@ -7379,10 +7488,12 @@
           "cookTime": 8,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 210,
-            "protein": 4,
-            "fat": 9,
-            "carbs": 32
+            "calories": 15,
+            "protein": 0.5,
+            "fat": 0,
+            "carbs": 3.1,
+            "fiber": 0.1,
+            "sodium": 1193
           },
           "tips": "切后泡醋水可保持山药脆爽不氧化"
         },
@@ -7421,10 +7532,12 @@
           "cookTime": 40,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 260,
-            "protein": 5,
-            "fat": 2,
-            "carbs": 58
+            "calories": 346,
+            "protein": 7.4,
+            "fat": 0.8,
+            "carbs": 77.9,
+            "fiber": 0.7,
+            "sodium": 2
           },
           "tips": "熬粥时滴两滴香油可防溢锅"
         }
@@ -7438,7 +7551,7 @@
     "likeCount": 43,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:19:54.689Z",
-    "updatedAt": "2026-07-22T08:19:54.689Z"
+    "updatedAt": "2026-07-23T02:12:41.669Z"
   },
   {
     "_id": "preset_1784708414969_15",
@@ -7487,10 +7600,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 348,
-            "protein": 22,
-            "fat": 12,
-            "carbs": 42
+            "calories": 365,
+            "protein": 19.4,
+            "fat": 27,
+            "carbs": 12,
+            "fiber": 2.4,
+            "sodium": 1363
           },
           "tips": "番茄去皮更顺滑，可先用开水烫10秒"
         },
@@ -7531,10 +7646,12 @@
           "cookTime": 8,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 312,
-            "protein": 18,
-            "fat": 14,
-            "carbs": 36
+            "calories": 334,
+            "protein": 20.3,
+            "fat": 10,
+            "carbs": 41.3,
+            "fiber": 1.3,
+            "sodium": 927
           },
           "tips": "面糊稠度以流动缓慢为宜，可加少许牛奶更松软"
         },
@@ -7579,10 +7696,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 286,
-            "protein": 20,
-            "fat": 16,
-            "carbs": 18
+            "calories": 162,
+            "protein": 13.4,
+            "fat": 8,
+            "carbs": 9.9,
+            "fiber": 2.2,
+            "sodium": 911
           },
           "tips": "蛋液倒入后勿搅拌，自然成型更美观"
         }
@@ -7596,7 +7715,7 @@
     "likeCount": 50,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:20:14.969Z",
-    "updatedAt": "2026-07-22T08:20:14.969Z"
+    "updatedAt": "2026-07-23T02:12:41.671Z"
   },
   {
     "_id": "preset_1784708424622_16",
@@ -7650,10 +7769,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 210,
-            "protein": 28,
-            "fat": 6,
-            "carbs": 12
+            "calories": 332,
+            "protein": 41.3,
+            "fat": 10.6,
+            "carbs": 18.7,
+            "fiber": 3.6,
+            "sodium": 102
           },
           "tips": "鸡胸肉煎制时勿频繁翻动，避免散碎"
         },
@@ -7699,10 +7820,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 245,
-            "protein": 26,
-            "fat": 7,
-            "carbs": 18
+            "calories": 339,
+            "protein": 38.4,
+            "fat": 9.6,
+            "carbs": 25.7,
+            "fiber": 3.7,
+            "sodium": 960
           },
           "tips": "鸡丁上浆可保持嫩滑，炒制时间不宜过长"
         },
@@ -7748,10 +7871,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 195,
-            "protein": 24,
-            "fat": 5,
-            "carbs": 15
+            "calories": 355,
+            "protein": 41.1,
+            "fat": 10.5,
+            "carbs": 24.6,
+            "fiber": 5.6,
+            "sodium": 1309
           },
           "tips": "煮鸡胸肉时保持微沸状态，肉质更紧实"
         }
@@ -7765,7 +7890,7 @@
     "likeCount": 42,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:20:24.622Z",
-    "updatedAt": "2026-07-22T08:20:24.622Z"
+    "updatedAt": "2026-07-23T02:12:41.673Z"
   },
   {
     "_id": "preset_1784708448980_17",
@@ -7824,10 +7949,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 48,
-            "fat": 12,
-            "carbs": 20
+            "calories": 291,
+            "protein": 15.7,
+            "fat": 16.8,
+            "carbs": 18.3,
+            "fiber": 0.1,
+            "sodium": 1985
           },
           "tips": "豌豆焯水保持脆嫩，虾仁不宜久炒防柴"
         }
@@ -7841,7 +7968,7 @@
     "likeCount": 77,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:20:48.980Z",
-    "updatedAt": "2026-07-22T08:20:48.980Z"
+    "updatedAt": "2026-07-23T02:12:41.675Z"
   },
   {
     "_id": "preset_1784708546128_19",
@@ -7894,10 +8021,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 18,
-            "fat": 14,
-            "carbs": 12
+            "calories": 340,
+            "protein": 17.6,
+            "fat": 23.5,
+            "carbs": 17.1,
+            "fiber": 5.6,
+            "sodium": 2954
           },
           "tips": "金针菇去根部可提升口感，鸡蛋液加少许水更嫩滑"
         },
@@ -7942,10 +8071,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 150,
-            "protein": 6,
-            "fat": 8,
-            "carbs": 14
+            "calories": 360,
+            "protein": 8.7,
+            "fat": 23.8,
+            "carbs": 32.2,
+            "fiber": 8.7,
+            "sodium": 2058
           },
           "tips": "葱油小火慢炸避免焦苦，焯水时间勿过长保持脆嫩"
         },
@@ -7990,10 +8121,12 @@
           "cookTime": 8,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 120,
-            "protein": 14,
-            "fat": 6,
-            "carbs": 5
+            "calories": 194,
+            "protein": 16.6,
+            "fat": 8.5,
+            "carbs": 15,
+            "fiber": 5.5,
+            "sodium": 2090
           },
           "tips": "蛋液缓慢倒入可形成完整蛋花，汤沸后转小火防蛋花散碎"
         }
@@ -8007,7 +8140,7 @@
     "likeCount": 13,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:22:26.128Z",
-    "updatedAt": "2026-07-22T08:22:26.128Z"
+    "updatedAt": "2026-07-23T02:12:41.679Z"
   },
   {
     "_id": "preset_1784708564749_20",
@@ -8060,10 +8193,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 210,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 8
+            "calories": 114,
+            "protein": 12.5,
+            "fat": 3.8,
+            "carbs": 8.8,
+            "fiber": 0.8,
+            "sodium": 878
           },
           "tips": "焯水时加少许盐可去除豆腥味且保持豆腐完整"
         },
@@ -8108,10 +8243,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 245,
-            "protein": 22,
-            "fat": 14,
-            "carbs": 6
+            "calories": 220,
+            "protein": 21,
+            "fat": 9.4,
+            "carbs": 14.1,
+            "fiber": 1.6,
+            "sodium": 19
           },
           "tips": "压豆腐时保留部分颗粒感可提升咀嚼体验"
         },
@@ -8156,10 +8293,12 @@
           "cookTime": 15,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 195,
-            "protein": 16,
-            "fat": 10,
-            "carbs": 12
+            "calories": 217,
+            "protein": 11.7,
+            "fat": 3.9,
+            "carbs": 34.1,
+            "fiber": 0.7,
+            "sodium": 20
           },
           "tips": "勾芡时沿锅边淋水淀粉可避免结块"
         }
@@ -8173,7 +8312,7 @@
     "likeCount": 45,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:22:44.749Z",
-    "updatedAt": "2026-07-22T08:22:44.749Z"
+    "updatedAt": "2026-07-23T02:12:41.683Z"
   },
   {
     "_id": "preset_1784708715851_22",
@@ -8232,10 +8371,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 20,
-            "fat": 10,
-            "carbs": 45
+            "calories": 722,
+            "protein": 31.2,
+            "fat": 9.2,
+            "carbs": 130.7,
+            "fiber": 2.7,
+            "sodium": 1588
           },
           "tips": "煮面时加少许盐可防止粘连"
         },
@@ -8282,10 +8423,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 396,
-            "protein": 22,
-            "fat": 12,
-            "carbs": 50
+            "calories": 721,
+            "protein": 30.9,
+            "fat": 9.2,
+            "carbs": 130.8,
+            "fiber": 2.6,
+            "sodium": 1693
           },
           "tips": "炒面时面条需提前过水防止粘锅"
         },
@@ -8331,10 +8474,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 292,
-            "protein": 15,
-            "fat": 8,
-            "carbs": 40
+            "calories": 516,
+            "protein": 21.2,
+            "fat": 5.1,
+            "carbs": 98.6,
+            "fiber": 2.5,
+            "sodium": 986
           },
           "tips": "高汤代替清水煮面更鲜美"
         }
@@ -8348,7 +8493,7 @@
     "likeCount": 38,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:25:15.851Z",
-    "updatedAt": "2026-07-22T08:25:15.851Z"
+    "updatedAt": "2026-07-23T02:12:41.686Z"
   },
   {
     "_id": "preset_1784708741645_23",
@@ -8402,10 +8547,12 @@
           "cookTime": 9,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 15,
-            "fat": 8,
-            "carbs": 48
+            "calories": 302,
+            "protein": 2.9,
+            "fat": 30.1,
+            "carbs": 5.9,
+            "fiber": 1.1,
+            "sodium": 2144
           },
           "tips": "年糕煎前可蘸清水防粘锅"
         },
@@ -8450,10 +8597,12 @@
           "cookTime": 11,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 240,
-            "protein": 12,
-            "fat": 6,
-            "carbs": 36
+            "calories": 31,
+            "protein": 2.8,
+            "fat": 0.2,
+            "carbs": 5.9,
+            "fiber": 1.5,
+            "sodium": 2100
           },
           "tips": "白菜帮先煮可缩短整体烹饪时间"
         },
@@ -8495,10 +8644,12 @@
           "cookTime": 9,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 14,
-            "fat": 9,
-            "carbs": 38
+            "calories": 231,
+            "protein": 1.1,
+            "fat": 25,
+            "carbs": 1.1,
+            "fiber": 0.6,
+            "sodium": 1
           },
           "tips": "蜂蜜最后淋可保留焦糖香气"
         }
@@ -8512,7 +8663,7 @@
     "likeCount": 86,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:25:41.645Z",
-    "updatedAt": "2026-07-22T08:25:41.645Z"
+    "updatedAt": "2026-07-23T02:12:41.688Z"
   },
   {
     "_id": "preset_1784708758930_24",
@@ -8569,10 +8720,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 20,
-            "fat": 10,
-            "carbs": 45
+            "calories": 13,
+            "protein": 1,
+            "fat": 0,
+            "carbs": 2.3,
+            "fiber": 0.2,
+            "sodium": 2829
           },
           "tips": "煮制时加少许盐可防止馄饨皮破裂"
         },
@@ -8617,10 +8770,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 370,
-            "protein": 18,
-            "fat": 15,
-            "carbs": 40
+            "calories": 308,
+            "protein": 1.9,
+            "fat": 32.5,
+            "carbs": 2.6,
+            "fiber": 0.6,
+            "sodium": 864
           },
           "tips": "煎制时保持中小火避免底部焦糊"
         },
@@ -8669,10 +8824,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 270,
-            "protein": 15,
-            "fat": 8,
-            "carbs": 35
+            "calories": 2,
+            "protein": 0.1,
+            "fat": 0,
+            "carbs": 0.4,
+            "fiber": 0.1,
+            "sodium": 1180
           },
           "tips": "使用骨头汤替代清水可提升汤底鲜味"
         }
@@ -8686,7 +8843,7 @@
     "likeCount": 86,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:25:58.930Z",
-    "updatedAt": "2026-07-22T08:25:58.930Z"
+    "updatedAt": "2026-07-23T02:12:41.691Z"
   },
   {
     "_id": "preset_1784708834912_25",
@@ -8735,10 +8892,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 42,
-            "fat": 8,
-            "carbs": 28
+            "calories": 359,
+            "protein": 45,
+            "fat": 11.2,
+            "carbs": 20.9,
+            "fiber": 3.1,
+            "sodium": 1268
           },
           "tips": "鸡胸肉煮后浸泡原汤可保持嫩滑"
         },
@@ -8781,10 +8940,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 38,
-            "fat": 6,
-            "carbs": 25
+            "calories": 376,
+            "protein": 41.7,
+            "fat": 11.2,
+            "carbs": 28.5,
+            "fiber": 3.4,
+            "sodium": 88
           },
           "tips": "酸奶酱汁冷藏后口感更浓郁"
         },
@@ -8826,10 +8987,12 @@
           "cookTime": 18,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 290,
-            "protein": 35,
-            "fat": 5,
-            "carbs": 20
+            "calories": 381,
+            "protein": 44.3,
+            "fat": 11,
+            "carbs": 27.2,
+            "fiber": 2.7,
+            "sodium": 944
           },
           "tips": "鸡片卷紧可防止蒸煮时散开"
         }
@@ -8843,7 +9006,7 @@
     "likeCount": 42,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:27:14.912Z",
-    "updatedAt": "2026-07-22T08:27:14.912Z"
+    "updatedAt": "2026-07-23T02:12:41.693Z"
   },
   {
     "_id": "preset_1784708877132_26",
@@ -8944,10 +9107,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 10,
-            "fat": 20,
-            "carbs": 15
+            "calories": 221,
+            "protein": 10.5,
+            "fat": 2.3,
+            "carbs": 46.6,
+            "fiber": 14,
+            "sodium": 58
           },
           "tips": "焯水时间不宜过长以免失去脆感"
         },
@@ -8994,10 +9159,12 @@
           "cookTime": 20,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 420,
-            "protein": 25,
-            "fat": 18,
-            "carbs": 35
+            "calories": 161,
+            "protein": 4.9,
+            "fat": 2.9,
+            "carbs": 29.8,
+            "fiber": 1.2,
+            "sodium": 868
           },
           "tips": "三文鱼煎制时保持中高火锁住鲜味"
         }
@@ -9011,7 +9178,7 @@
     "likeCount": 71,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:27:57.132Z",
-    "updatedAt": "2026-07-22T08:27:57.132Z"
+    "updatedAt": "2026-07-23T02:12:41.697Z"
   },
   {
     "_id": "preset_1784708926437_27",
@@ -9057,10 +9224,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 152,
-            "protein": 20,
-            "fat": 2,
-            "carbs": 4
+            "calories": 106,
+            "protein": 19.8,
+            "fat": 2.4,
+            "carbs": 0.6,
+            "fiber": 0.1,
+            "sodium": 199
           },
           "tips": "冰水步骤锁住虾肉弹性"
         },
@@ -9103,10 +9272,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 185,
-            "protein": 18,
-            "fat": 9,
-            "carbs": 8
+            "calories": 107,
+            "protein": 16.3,
+            "fat": 2.2,
+            "carbs": 5.5,
+            "fiber": 0.9,
+            "sodium": 158
           },
           "tips": "黄瓜先腌可去除多余水分"
         },
@@ -9149,10 +9320,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 142,
-            "protein": 16,
-            "fat": 3,
-            "carbs": 12
+            "calories": 77,
+            "protein": 11,
+            "fat": 1.2,
+            "carbs": 5.1,
+            "fiber": 1.2,
+            "sodium": 428
           },
           "tips": "木耳勿用冷水泡发影响口感"
         }
@@ -9166,7 +9339,7 @@
     "likeCount": 38,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:28:46.437Z",
-    "updatedAt": "2026-07-22T08:28:46.437Z"
+    "updatedAt": "2026-07-23T02:12:41.700Z"
   },
   {
     "_id": "preset_1784709038661_29",
@@ -9215,10 +9388,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 142,
-            "protein": 18,
-            "fat": 3,
-            "carbs": 12
+            "calories": 171,
+            "protein": 16.7,
+            "fat": 7.5,
+            "carbs": 10,
+            "fiber": 1.2,
+            "sodium": 1483
           },
           "tips": "海带提前冷水泡发10分钟更易煮出鲜味"
         },
@@ -9255,10 +9430,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 118,
-            "protein": 14,
-            "fat": 5,
-            "carbs": 4
+            "calories": 128,
+            "protein": 14.4,
+            "fat": 4.8,
+            "carbs": 8.3,
+            "fiber": 0.9,
+            "sodium": 18
           },
           "tips": "蒸制时在盘底垫竹筷避免豆腐粘底"
         },
@@ -9299,10 +9476,12 @@
           "cookTime": 18,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 186,
-            "protein": 16,
-            "fat": 7,
-            "carbs": 22
+            "calories": 164,
+            "protein": 14.2,
+            "fat": 6.3,
+            "carbs": 15.1,
+            "fiber": 3.9,
+            "sodium": 16
           },
           "tips": "冬瓜切厚片可保持口感不易煮烂"
         }
@@ -9316,7 +9495,7 @@
     "likeCount": 21,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:30:38.661Z",
-    "updatedAt": "2026-07-22T08:30:38.661Z"
+    "updatedAt": "2026-07-23T02:12:41.703Z"
   },
   {
     "_id": "preset_1784709181897_31",
@@ -9379,10 +9558,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 232,
-            "protein": 30,
-            "fat": 8,
-            "carbs": 10
+            "calories": 305,
+            "protein": 40.4,
+            "fat": 10.1,
+            "carbs": 13.1,
+            "fiber": 0.3,
+            "sodium": 2132
           },
           "tips": "鸡胸肉切丁后加淀粉抓匀可保持嫩滑"
         },
@@ -9433,10 +9614,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 210,
-            "protein": 25,
-            "fat": 10,
-            "carbs": 5
+            "calories": 260,
+            "protein": 34.4,
+            "fat": 8.3,
+            "carbs": 14.3,
+            "fiber": 2.3,
+            "sodium": 1354
           },
           "tips": "生菜叶可提前用冰水浸泡保持脆度"
         },
@@ -9491,10 +9674,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 268,
-            "protein": 32,
-            "fat": 12,
-            "carbs": 8
+            "calories": 280,
+            "protein": 39.7,
+            "fat": 10.1,
+            "carbs": 7.7,
+            "fiber": 0.3,
+            "sodium": 1264
           },
           "tips": "烤制时覆盖锡纸可防止表面过焦"
         }
@@ -9508,7 +9693,7 @@
     "likeCount": 25,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:33:01.897Z",
-    "updatedAt": "2026-07-22T08:33:01.897Z"
+    "updatedAt": "2026-07-23T02:12:41.705Z"
   },
   {
     "_id": "preset_1784709270372_33",
@@ -9559,58 +9744,14 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 12,
-            "fat": 8,
-            "carbs": 52
+            "calories": 351,
+            "protein": 13.9,
+            "fat": 4.8,
+            "carbs": 64.6,
+            "fiber": 6.6,
+            "sodium": 1245
           },
           "tips": "土豆泥加少量牛奶更绵密，煎制时火候需稳定防粘锅"
-        },
-        {
-          "name": "番茄蛋花汤",
-          "cuisine": "家常",
-          "suitableFor": [
-            "老人",
-            "上班族"
-          ],
-          "ingredients": [
-            {
-              "name": "番茄",
-              "amount": "150g"
-            },
-            {
-              "name": "鸡蛋",
-              "amount": "2个"
-            },
-            {
-              "name": "葱花",
-              "amount": "5g"
-            },
-            {
-              "name": "盐",
-              "amount": "2g"
-            },
-            {
-              "name": "香油",
-              "amount": "3g"
-            }
-          ],
-          "steps": [
-            "番茄切小块，大火炒至出汁，约3分钟，颜色变深红透亮",
-            "加500ml水煮沸，转中火煮5分钟，至汤色浓郁",
-            "鸡蛋打散，沿锅边缓缓倒入，静置10秒至蛋液半凝固",
-            "用勺轻推形成蛋花，加盐调味，小火煮1分钟",
-            "关火淋香油撒葱花，汤沸即盛"
-          ],
-          "cookTime": 10,
-          "difficulty": "简单",
-          "nutrition": {
-            "calories": 180,
-            "protein": 14,
-            "fat": 6,
-            "carbs": 18
-          },
-          "tips": "蛋液倒入后勿搅动，自然成型更美观，番茄去皮口感更佳"
         }
       ]
     },
@@ -9622,7 +9763,7 @@
     "likeCount": 82,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:34:30.372Z",
-    "updatedAt": "2026-07-22T08:34:30.372Z"
+    "updatedAt": "2026-07-23T02:12:41.708Z"
   },
   {
     "_id": "preset_1784709413593_35",
@@ -9680,10 +9821,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 432,
-            "protein": 30,
-            "fat": 8,
-            "carbs": 60
+            "calories": 602,
+            "protein": 40.5,
+            "fat": 11,
+            "carbs": 84.7,
+            "fiber": 1.1,
+            "sodium": 3161
           },
           "tips": "隔夜米饭水分少更易炒出粒粒分明口感"
         },
@@ -9730,10 +9873,12 @@
           "cookTime": 20,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 274,
-            "protein": 25,
-            "fat": 6,
-            "carbs": 30
+            "calories": 378,
+            "protein": 29.2,
+            "fat": 9.8,
+            "carbs": 42.3,
+            "fiber": 0.3,
+            "sodium": 1448
           },
           "tips": "蒸制时盘上盖保鲜膜防滴水影响表面平整"
         },
@@ -9776,10 +9921,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 240,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 5
+            "calories": 249,
+            "protein": 27.7,
+            "fat": 12.8,
+            "carbs": 5.3,
+            "fiber": 0.2,
+            "sodium": 1456
           },
           "tips": "蒸蛋时火候要小避免产生蜂窝状气孔"
         }
@@ -9793,7 +9940,7 @@
     "likeCount": 11,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:36:53.593Z",
-    "updatedAt": "2026-07-22T08:36:53.593Z"
+    "updatedAt": "2026-07-23T02:12:41.711Z"
   },
   {
     "_id": "preset_1784709425690_36",
@@ -9843,10 +9990,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 330,
-            "protein": 15,
-            "fat": 12,
-            "carbs": 40
+            "calories": 672,
+            "protein": 25,
+            "fat": 24.3,
+            "carbs": 89.6,
+            "fiber": 6.1,
+            "sodium": 941
           },
           "tips": "面团硬度以不粘手为宜，煎制时保持中小火防焦糊"
         },
@@ -9893,10 +10042,12 @@
           "cookTime": 25,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 320,
-            "protein": 12,
-            "fat": 8,
-            "carbs": 50
+            "calories": 694,
+            "protein": 29.2,
+            "fat": 13.8,
+            "carbs": 114.3,
+            "fiber": 4.9,
+            "sodium": 217
           },
           "tips": "面糊过筛可使蛋糕组织更细腻，蒸制后焖3分钟防塌陷"
         },
@@ -9940,10 +10091,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 18,
-            "fat": 14,
-            "carbs": 25
+            "calories": 259,
+            "protein": 13.7,
+            "fat": 8.1,
+            "carbs": 33.1,
+            "fiber": 5.4,
+            "sodium": 953
           },
           "tips": "腌制后挤干水分可提升脆度，煎制时勿频繁翻动"
         }
@@ -9957,7 +10110,7 @@
     "likeCount": 48,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:37:05.690Z",
-    "updatedAt": "2026-07-22T08:37:05.690Z"
+    "updatedAt": "2026-07-23T02:12:41.717Z"
   },
   {
     "_id": "preset_1784709463451_37",
@@ -10004,10 +10157,12 @@
           "cookTime": 35,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 38
+            "calories": 267,
+            "protein": 17.4,
+            "fat": 12.7,
+            "carbs": 21.6,
+            "fiber": 1.4,
+            "sodium": 173
           },
           "tips": "蛋奶过筛可提升口感，蒸制时避免水滴入碗内"
         },
@@ -10046,10 +10201,12 @@
           "cookTime": 25,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 14,
-            "fat": 16,
-            "carbs": 48
+            "calories": 338,
+            "protein": 22.2,
+            "fat": 17.5,
+            "carbs": 24,
+            "fiber": 1.7,
+            "sodium": 229
           },
           "tips": "加入蛋黄后需控制火候防止蛋花结块"
         },
@@ -10088,10 +10245,12 @@
           "cookTime": 50,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 290,
-            "protein": 15,
-            "fat": 8,
-            "carbs": 42
+            "calories": 437,
+            "protein": 25.8,
+            "fat": 12.6,
+            "carbs": 56.4,
+            "fiber": 2.5,
+            "sodium": 177
           },
           "tips": "面糊翻拌需轻柔避免消泡，烤制后倒扣冷却防塌陷"
         }
@@ -10105,7 +10264,7 @@
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:37:43.451Z",
-    "updatedAt": "2026-07-22T08:37:43.451Z"
+    "updatedAt": "2026-07-23T02:12:41.719Z"
   },
   {
     "_id": "preset_1784709474313_38",
@@ -10155,10 +10314,12 @@
           "cookTime": 28,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 340,
-            "protein": 22,
-            "fat": 14,
-            "carbs": 38
+            "calories": 551,
+            "protein": 37.3,
+            "fat": 44.2,
+            "carbs": 5,
+            "fiber": 0,
+            "sodium": 1434
           },
           "tips": "可乐需选无糖型降低热量"
         },
@@ -10201,10 +10362,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 25,
-            "fat": 12,
-            "carbs": 36
+            "calories": 476,
+            "protein": 30.2,
+            "fat": 21.6,
+            "carbs": 43.9,
+            "fiber": 5.2,
+            "sodium": 117
           },
           "tips": "土豆泥可提前冷藏方便即食"
         },
@@ -10247,10 +10410,12 @@
           "cookTime": 30,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 370,
-            "protein": 24,
-            "fat": 16,
-            "carbs": 42
+            "calories": 486,
+            "protein": 29.6,
+            "fat": 20.1,
+            "carbs": 50.4,
+            "fiber": 6.3,
+            "sodium": 1279
           },
           "tips": "土豆条需沥干水分更酥脆"
         }
@@ -10264,7 +10429,7 @@
     "likeCount": 22,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:37:54.313Z",
-    "updatedAt": "2026-07-22T08:37:54.313Z"
+    "updatedAt": "2026-07-23T02:12:41.722Z"
   },
   {
     "_id": "preset_1784709489575_39",
@@ -10316,10 +10481,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 28,
-            "fat": 14,
-            "carbs": 42
+            "calories": 295,
+            "protein": 9.9,
+            "fat": 3.5,
+            "carbs": 57.4,
+            "fiber": 2.3,
+            "sodium": 881
           },
           "tips": "饭团可提前制作冷藏，食用前微波加热1分钟"
         },
@@ -10362,10 +10529,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 290,
-            "protein": 22,
-            "fat": 8,
-            "carbs": 38
+            "calories": 307,
+            "protein": 9.3,
+            "fat": 1.1,
+            "carbs": 65.9,
+            "fiber": 1.9,
+            "sodium": 1196
           },
           "tips": "粥底可提前用电饭煲预约功能准备"
         },
@@ -10408,10 +10577,12 @@
           "cookTime": 15,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 420,
-            "protein": 32,
-            "fat": 18,
-            "carbs": 36
+            "calories": 211,
+            "protein": 8.1,
+            "fat": 1.1,
+            "carbs": 43.3,
+            "fiber": 2.1,
+            "sodium": 22
           },
           "tips": "煎三文鱼时勿频繁翻动以保持外皮酥脆"
         }
@@ -10425,7 +10596,7 @@
     "likeCount": 83,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:38:09.575Z",
-    "updatedAt": "2026-07-22T08:38:09.575Z"
+    "updatedAt": "2026-07-23T02:12:41.724Z"
   },
   {
     "_id": "preset_1784709559404_40",
@@ -10475,10 +10646,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 420,
-            "protein": 40,
-            "fat": 25,
-            "carbs": 10
+            "calories": 721,
+            "protein": 39.8,
+            "fat": 58.4,
+            "carbs": 9.6,
+            "fiber": 0.8,
+            "sodium": 1029
           },
           "tips": "羊肉提前用料酒抓洗可去膻味"
         },
@@ -10520,10 +10693,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 440,
-            "protein": 43,
-            "fat": 25,
-            "carbs": 15
+            "calories": 738,
+            "protein": 39.9,
+            "fat": 58.5,
+            "carbs": 13.7,
+            "fiber": 1.2,
+            "sodium": 821
           },
           "tips": "洋葱切块后冰水浸泡可减辛辣"
         },
@@ -10565,10 +10740,12 @@
           "cookTime": 65,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 38,
-            "fat": 22,
-            "carbs": 8
+            "calories": 66,
+            "protein": 1.8,
+            "fat": 0.4,
+            "carbs": 14,
+            "fiber": 1.5,
+            "sodium": 1996
           },
           "tips": "羊肉焯水时加姜片可去腥增鲜"
         }
@@ -10582,7 +10759,7 @@
     "likeCount": 56,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:39:19.404Z",
-    "updatedAt": "2026-07-22T08:39:19.404Z"
+    "updatedAt": "2026-07-23T02:12:41.728Z"
   },
   {
     "_id": "preset_1784709601256_41",
@@ -10637,10 +10814,12 @@
           "cookTime": 120,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 360,
-            "protein": 22,
-            "fat": 16,
-            "carbs": 32
+            "calories": 583,
+            "protein": 26.3,
+            "fat": 49.3,
+            "carbs": 19.2,
+            "fiber": 8.9,
+            "sodium": 1997
           },
           "tips": "猪蹄焯水时加姜片可更好去腥"
         },
@@ -10683,10 +10862,12 @@
           "cookTime": 90,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 300,
-            "protein": 18,
-            "fat": 14,
-            "carbs": 26
+            "calories": 287,
+            "protein": 28,
+            "fat": 12.8,
+            "carbs": 27.4,
+            "fiber": 12.4,
+            "sodium": 1967
           },
           "tips": "黄豆提前浸泡可减少炖煮时间且更易消化"
         },
@@ -10733,10 +10914,12 @@
           "cookTime": 60,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 340,
-            "protein": 20,
-            "fat": 15,
-            "carbs": 30
+            "calories": 42,
+            "protein": 3,
+            "fat": 0.1,
+            "carbs": 7.4,
+            "fiber": 0.5,
+            "sodium": 2603
           },
           "tips": "炒糖色时注意火候避免发苦"
         }
@@ -10750,7 +10933,7 @@
     "likeCount": 81,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:40:01.256Z",
-    "updatedAt": "2026-07-22T08:40:01.256Z"
+    "updatedAt": "2026-07-23T02:12:41.731Z"
   },
   {
     "_id": "preset_1784709644119_42",
@@ -10805,10 +10988,12 @@
           "cookTime": 40,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 28,
-            "fat": 12,
-            "carbs": 42
+            "calories": 369,
+            "protein": 44.9,
+            "fat": 8.9,
+            "carbs": 27.4,
+            "fiber": 3.9,
+            "sodium": 3023
           },
           "tips": "牛腩焯水可去腥，番茄帮助软化肉质并增加酸甜风味"
         },
@@ -10855,10 +11040,12 @@
           "cookTime": 35,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 410,
-            "protein": 32,
-            "fat": 14,
-            "carbs": 48
+            "calories": 397,
+            "protein": 36.7,
+            "fat": 7.8,
+            "carbs": 44.3,
+            "fiber": 4.8,
+            "sodium": 1569
           },
           "tips": "土豆切块后泡水防氧化，炖煮时注意火候避免糊底"
         },
@@ -10905,10 +11092,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 220,
-            "protein": 18,
-            "fat": 6,
-            "carbs": 28
+            "calories": 194,
+            "protein": 22.8,
+            "fat": 4.7,
+            "carbs": 16,
+            "fiber": 2.9,
+            "sodium": 1297
           },
           "tips": "牛肉逆纹切片更嫩，番茄去皮后口感更细腻"
         }
@@ -10922,7 +11111,7 @@
     "likeCount": 74,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:40:44.119Z",
-    "updatedAt": "2026-07-22T08:40:44.119Z"
+    "updatedAt": "2026-07-23T02:12:41.735Z"
   },
   {
     "_id": "preset_1784709682780_43",
@@ -10988,10 +11177,12 @@
           "cookTime": 20,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 350,
-            "protein": 22,
-            "fat": 12,
-            "carbs": 40
+            "calories": 623,
+            "protein": 39.1,
+            "fat": 41.3,
+            "carbs": 24.9,
+            "fiber": 2.1,
+            "sodium": 2075
           },
           "tips": "煎带鱼前用厨房纸吸干水分，可防止油溅且更易定型"
         },
@@ -11042,10 +11233,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 260,
-            "protein": 18,
-            "fat": 8,
-            "carbs": 30
+            "calories": 325,
+            "protein": 37.6,
+            "fat": 13.1,
+            "carbs": 15.5,
+            "fiber": 1.8,
+            "sodium": 2217
           },
           "tips": "豆腐提前焯水可去除豆腥味，汤味更清鲜"
         },
@@ -11095,10 +11288,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 20,
-            "fat": 15,
-            "carbs": 35
+            "calories": 582,
+            "protein": 42.6,
+            "fat": 35,
+            "carbs": 26.7,
+            "fiber": 3,
+            "sodium": 2798
           },
           "tips": "炖煮时加盖保持水分，白菜能更好释放清甜味"
         }
@@ -11112,7 +11307,7 @@
     "likeCount": 24,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:41:22.780Z",
-    "updatedAt": "2026-07-22T08:41:22.780Z"
+    "updatedAt": "2026-07-23T02:12:41.737Z"
   },
   {
     "_id": "preset_1784709720962_44",
@@ -11179,10 +11374,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 24,
-            "fat": 14,
-            "carbs": 12
+            "calories": 883,
+            "protein": 53,
+            "fat": 64.6,
+            "carbs": 27,
+            "fiber": 4.6,
+            "sodium": 968
           },
           "tips": "鸡肉提前冷藏更易切丁，花生米最后下锅保持酥脆"
         },
@@ -11237,10 +11434,12 @@
           "cookTime": 20,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 22,
-            "fat": 24,
-            "carbs": 8
+            "calories": 618,
+            "protein": 9,
+            "fat": 59.9,
+            "carbs": 14.1,
+            "fiber": 3.1,
+            "sodium": 882
           },
           "tips": "炸鸡油温控制在160℃避免外焦里生，辣椒剪段更易出味"
         },
@@ -11295,10 +11494,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 260,
-            "protein": 26,
-            "fat": 10,
-            "carbs": 6
+            "calories": 173,
+            "protein": 8.6,
+            "fat": 12.3,
+            "carbs": 9.7,
+            "fiber": 2.5,
+            "sodium": 1771
           },
           "tips": "冰水浸泡使鸡肉紧实，酱汁现调现淋保持风味"
         }
@@ -11312,7 +11513,7 @@
     "likeCount": 35,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:42:00.962Z",
-    "updatedAt": "2026-07-22T08:42:00.962Z"
+    "updatedAt": "2026-07-23T02:12:41.740Z"
   },
   {
     "_id": "preset_1784709738131_45",
@@ -11370,10 +11571,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 620,
-            "protein": 28,
-            "fat": 42,
-            "carbs": 22
+            "calories": 846,
+            "protein": 28.8,
+            "fat": 74.2,
+            "carbs": 17.2,
+            "fiber": 1.2,
+            "sodium": 1848
           },
           "tips": "煸炒五花肉时火候需控制，避免油脂过多影响口感"
         },
@@ -11419,10 +11622,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 480,
-            "protein": 22,
-            "fat": 32,
-            "carbs": 28
+            "calories": 754,
+            "protein": 25.3,
+            "fat": 66.7,
+            "carbs": 14.3,
+            "fiber": 0.9,
+            "sodium": 2151
           },
           "tips": "蒜苔炒至翠绿色即可，避免过度烹饪损失营养"
         },
@@ -11472,10 +11677,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 450,
-            "protein": 25,
-            "fat": 28,
-            "carbs": 20
+            "calories": 668,
+            "protein": 22.9,
+            "fat": 55.7,
+            "carbs": 20.2,
+            "fiber": 1.8,
+            "sodium": 1831
           },
           "tips": "肉丝腌制后滑炒更嫩，青椒保持脆感提升口感"
         }
@@ -11489,7 +11696,7 @@
     "likeCount": 83,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:42:18.131Z",
-    "updatedAt": "2026-07-22T08:42:18.131Z"
+    "updatedAt": "2026-07-23T02:12:41.743Z"
   },
   {
     "_id": "preset_1784709965237_47",
@@ -11540,10 +11747,12 @@
           "cookTime": 50,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 280,
-            "protein": 20,
-            "fat": 12,
-            "carbs": 22
+            "calories": 476,
+            "protein": 31.4,
+            "fat": 38.3,
+            "carbs": 3.4,
+            "fiber": 0,
+            "sodium": 393
           },
           "tips": "山药处理时戴手套防过敏，煲制后期加盐更保营养"
         },
@@ -11586,10 +11795,12 @@
           "cookTime": 55,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 300,
-            "protein": 18,
-            "fat": 13,
-            "carbs": 32
+            "calories": 697,
+            "protein": 40.8,
+            "fat": 44.6,
+            "carbs": 37.4,
+            "fiber": 4.4,
+            "sodium": 120
           },
           "tips": "冰糖分两次加更融匀，红枣去核防燥热"
         }
@@ -11603,7 +11814,7 @@
     "likeCount": 81,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:46:05.237Z",
-    "updatedAt": "2026-07-22T08:46:05.237Z"
+    "updatedAt": "2026-07-23T02:12:41.745Z"
   },
   {
     "_id": "preset_1784710069608_49",
@@ -11653,10 +11864,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 366,
-            "protein": 13,
-            "fat": 30,
-            "carbs": 11
+            "calories": 9,
+            "protein": 0.8,
+            "fat": 0,
+            "carbs": 1.5,
+            "fiber": 0,
+            "sodium": 2043
           },
           "tips": "腊肉提前焯水可减少咸涩味，煸炒时火候需控制避免焦糊"
         },
@@ -11735,10 +11948,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 497,
-            "protein": 17,
-            "fat": 45,
-            "carbs": 6
+            "calories": 11,
+            "protein": 0.9,
+            "fat": 0,
+            "carbs": 1.9,
+            "fiber": 0.2,
+            "sodium": 864
           },
           "tips": "腊肉煸炒至透明再下蒜苗可避免蒜苗过软，生抽提鲜不抢味"
         }
@@ -11752,7 +11967,7 @@
     "likeCount": 15,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:47:49.608Z",
-    "updatedAt": "2026-07-22T08:47:49.608Z"
+    "updatedAt": "2026-07-23T02:12:41.748Z"
   },
   {
     "_id": "preset_1784710232595_51",
@@ -11801,10 +12016,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 185,
-            "protein": 28,
-            "fat": 6,
-            "carbs": 4
+            "calories": 153,
+            "protein": 33.9,
+            "fat": 1.6,
+            "carbs": 1.2,
+            "fiber": 0,
+            "sodium": 791
           },
           "tips": "鱿鱼须提前划刀更易入味，烤制时避免频繁翻动保持完整性"
         },
@@ -11846,10 +12063,12 @@
           "cookTime": 10,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 220,
-            "protein": 24,
-            "fat": 8,
-            "carbs": 12
+            "calories": 194,
+            "protein": 32.6,
+            "fat": 2.6,
+            "carbs": 10.9,
+            "fiber": 1.4,
+            "sodium": 810
           },
           "tips": "焯水时加少许白醋可保持鱿鱼脆嫩，豆瓣酱需提前剁碎更出味"
         },
@@ -11891,10 +12110,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 195,
-            "protein": 18,
-            "fat": 7,
-            "carbs": 16
+            "calories": 270,
+            "protein": 31.7,
+            "fat": 3.2,
+            "carbs": 29.4,
+            "fiber": 1.3,
+            "sodium": 189
           },
           "tips": "洋葱煎制时加盖可加速软化，鱿鱼圈煎制时间不宜过长防变韧"
         }
@@ -11908,7 +12129,7 @@
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:50:32.595Z",
-    "updatedAt": "2026-07-22T08:50:32.595Z"
+    "updatedAt": "2026-07-23T02:12:41.751Z"
   },
   {
     "_id": "preset_1784710245377_52",
@@ -11961,10 +12182,12 @@
           "cookTime": 55,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 320,
-            "protein": 22,
-            "fat": 12,
-            "carbs": 28
+            "calories": 524,
+            "protein": 34.3,
+            "fat": 40.3,
+            "carbs": 6,
+            "fiber": 0.5,
+            "sodium": 2734
           },
           "tips": "啤酒需没过鸭肉，收汁时注意防粘锅"
         },
@@ -12007,10 +12230,12 @@
           "cookTime": 70,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 24,
-            "fat": 10,
-            "carbs": 18
+            "calories": 469,
+            "protein": 29.9,
+            "fat": 37.7,
+            "carbs": 2.6,
+            "fiber": 0.8,
+            "sodium": 2101
           },
           "tips": "老姜需足量才能激发温补功效"
         },
@@ -12057,10 +12282,12 @@
           "cookTime": 50,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 340,
-            "protein": 20,
-            "fat": 14,
-            "carbs": 32
+            "calories": 603,
+            "protein": 39.5,
+            "fat": 47,
+            "carbs": 5.7,
+            "fiber": 0.3,
+            "sodium": 2756
           },
           "tips": "煎鸭块时勿频繁翻动，避免破皮"
         }
@@ -12074,7 +12301,7 @@
     "likeCount": 39,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:50:45.377Z",
-    "updatedAt": "2026-07-22T08:50:45.377Z"
+    "updatedAt": "2026-07-23T02:12:41.754Z"
   },
   {
     "_id": "preset_1784710451627_55",
@@ -12129,10 +12356,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 370,
-            "protein": 20,
-            "fat": 12,
-            "carbs": 45
+            "calories": 497,
+            "protein": 17.2,
+            "fat": 23.3,
+            "carbs": 54.8,
+            "fiber": 0.6,
+            "sodium": 1587
           },
           "tips": "使用隔夜饭更易炒散，鸡蛋液加少许水更蓬松。"
         },
@@ -12179,10 +12408,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 375,
-            "protein": 22,
-            "fat": 14,
-            "carbs": 40
+            "calories": 507,
+            "protein": 16.9,
+            "fat": 20.3,
+            "carbs": 64.3,
+            "fiber": 0.6,
+            "sodium": 120
           },
           "tips": "火腿本身有咸味，盐需酌情减少。"
         },
@@ -12229,10 +12460,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 18,
-            "fat": 10,
-            "carbs": 48
+            "calories": 408,
+            "protein": 17.8,
+            "fat": 8.3,
+            "carbs": 65.8,
+            "fiber": 0.6,
+            "sodium": 983
           },
           "tips": "酱油分次加入更入味，老抽仅调色勿多。"
         }
@@ -12246,7 +12479,7 @@
     "likeCount": 76,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:54:11.627Z",
-    "updatedAt": "2026-07-22T08:54:11.627Z"
+    "updatedAt": "2026-07-23T02:12:41.756Z"
   },
   {
     "_id": "preset_1784710522535_56",
@@ -12297,10 +12530,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 420,
-            "protein": 22,
-            "fat": 14,
-            "carbs": 58
+            "calories": 162,
+            "protein": 14.9,
+            "fat": 8.2,
+            "carbs": 8.7,
+            "fiber": 1.9,
+            "sodium": 1306
           },
           "tips": "韭菜加盐静置可释放水分，拌馅前务必挤干防破皮"
         },
@@ -12343,10 +12578,12 @@
           "cookTime": 15,
           "difficulty": "中等",
           "nutrition": {
-            "calories": 380,
-            "protein": 18,
-            "fat": 16,
-            "carbs": 48
+            "calories": 248,
+            "protein": 14.6,
+            "fat": 18.1,
+            "carbs": 8,
+            "fiber": 1.5,
+            "sodium": 412
           },
           "tips": "面粉水比例1:4可形成脆壳，煎制过程保持中火防焦糊"
         },
@@ -12389,10 +12626,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 450,
-            "protein": 20,
-            "fat": 18,
-            "carbs": 52
+            "calories": 217,
+            "protein": 14,
+            "fat": 8.1,
+            "carbs": 23.3,
+            "fiber": 1.3,
+            "sodium": 129
           },
           "tips": "油炸前确保封口严密，中途翻面可受热均匀"
         }
@@ -12406,7 +12645,7 @@
     "likeCount": 44,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:55:22.535Z",
-    "updatedAt": "2026-07-22T08:55:22.535Z"
+    "updatedAt": "2026-07-23T02:12:41.760Z"
   },
   {
     "_id": "preset_1784710589159_57",
@@ -12459,10 +12698,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 330,
-            "protein": 15,
-            "fat": 12,
-            "carbs": 40
+            "calories": 934,
+            "protein": 31.1,
+            "fat": 21.8,
+            "carbs": 155.8,
+            "fiber": 5.1,
+            "sodium": 1247
           },
           "tips": "面团醒发充分可使饼体更松软"
         },
@@ -12508,10 +12749,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 300,
-            "protein": 18,
-            "fat": 10,
-            "carbs": 35
+            "calories": 815,
+            "protein": 30.7,
+            "fat": 24.9,
+            "carbs": 118.7,
+            "fiber": 3.9,
+            "sodium": 909
           },
           "tips": "鼓包时快速灌蛋液避免饼皮破裂"
         },
@@ -12556,10 +12799,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 310,
-            "protein": 16,
-            "fat": 14,
-            "carbs": 30
+            "calories": 651,
+            "protein": 25.4,
+            "fat": 24.3,
+            "carbs": 84.2,
+            "fiber": 3.3,
+            "sodium": 910
           },
           "tips": "面糊稠度适中易摊开且不易破损"
         }
@@ -12573,7 +12818,7 @@
     "likeCount": 79,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:56:29.159Z",
-    "updatedAt": "2026-07-22T08:56:29.159Z"
+    "updatedAt": "2026-07-23T02:12:41.764Z"
   },
   {
     "_id": "preset_1784710602651_58",
@@ -12627,10 +12872,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 20,
-            "fat": 10,
-            "carbs": 45
+            "calories": 282,
+            "protein": 0.9,
+            "fat": 30,
+            "carbs": 2,
+            "fiber": 0,
+            "sodium": 1082
           },
           "tips": "米粉提前冷水浸泡30分钟更易炒散"
         },
@@ -12677,10 +12924,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 40
+            "calories": 6,
+            "protein": 0.2,
+            "fat": 0,
+            "carbs": 1.4,
+            "fiber": 0,
+            "sodium": 983
           },
           "tips": "拌粉时趁热加入调味料更易吸收"
         },
@@ -12727,10 +12976,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 22,
-            "fat": 14,
-            "carbs": 42
+            "calories": 338,
+            "protein": 0.1,
+            "fat": 37.5,
+            "carbs": 0.3,
+            "fiber": 0.1,
+            "sodium": 0
           },
           "tips": "干辣椒剪段后温水泡5分钟可防炒糊"
         }
@@ -12744,7 +12995,7 @@
     "likeCount": 87,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:56:42.651Z",
-    "updatedAt": "2026-07-22T08:56:42.651Z"
+    "updatedAt": "2026-07-23T02:12:41.771Z"
   },
   {
     "_id": "preset_1784710614813_59",
@@ -12797,10 +13048,12 @@
           "cookTime": 15,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 380,
-            "protein": 22,
-            "fat": 18,
-            "carbs": 35
+            "calories": 783,
+            "protein": 63.1,
+            "fat": 54.7,
+            "carbs": 9.5,
+            "fiber": 0,
+            "sodium": 1678
           },
           "tips": "芝士选马苏里拉更易融化拉丝"
         },
@@ -12845,10 +13098,12 @@
           "cookTime": 10,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 320,
-            "protein": 14,
-            "fat": 12,
-            "carbs": 42
+            "calories": 241,
+            "protein": 14.7,
+            "fat": 10.9,
+            "carbs": 20.9,
+            "fiber": 0,
+            "sodium": 153
           },
           "tips": "蛋液浸泡时间勿超1分钟防吐司过软"
         },
@@ -12889,10 +13144,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 350,
-            "protein": 18,
-            "fat": 15,
-            "carbs": 38
+            "calories": 315,
+            "protein": 19.4,
+            "fat": 24.8,
+            "carbs": 3.6,
+            "fiber": 0,
+            "sodium": 684
           },
           "tips": "小火慢煎保持蛋液嫩滑口感"
         }
@@ -12906,7 +13163,7 @@
     "likeCount": 58,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:56:54.813Z",
-    "updatedAt": "2026-07-22T08:56:54.813Z"
+    "updatedAt": "2026-07-23T02:12:41.776Z"
   },
   {
     "_id": "preset_1784710651096_60",
@@ -12956,10 +13213,12 @@
           "cookTime": 28,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 340,
-            "protein": 18,
-            "fat": 16,
-            "carbs": 32
+            "calories": 309,
+            "protein": 16.7,
+            "fat": 12.2,
+            "carbs": 34.1,
+            "fiber": 4.1,
+            "sodium": 297
           },
           "tips": "芝士需铺匀避免局部烤焦，蒸土豆前可浸泡10分钟去除多余淀粉"
         },
@@ -13001,10 +13260,12 @@
           "cookTime": 20,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 310,
-            "protein": 15,
-            "fat": 14,
-            "carbs": 35
+            "calories": 210,
+            "protein": 8.6,
+            "fat": 4.9,
+            "carbs": 33.8,
+            "fiber": 4.1,
+            "sodium": 1283
           },
           "tips": "牛奶需温热的避免土豆泥结块，培根煎出油脂可增加风味层次"
         },
@@ -13046,10 +13307,12 @@
           "cookTime": 25,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 280,
-            "protein": 12,
-            "fat": 11,
-            "carbs": 34
+            "calories": 227,
+            "protein": 10.2,
+            "fat": 6.3,
+            "carbs": 33.2,
+            "fiber": 4.1,
+            "sodium": 151
           },
           "tips": "土豆片需完全干燥再烤，避免水汽影响酥脆度，烤箱需提前预热"
         }
@@ -13063,7 +13326,7 @@
     "likeCount": 55,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:57:31.096Z",
-    "updatedAt": "2026-07-22T08:57:31.096Z"
+    "updatedAt": "2026-07-23T02:12:41.782Z"
   },
   {
     "_id": "preset_1784710663497_61",
@@ -13115,10 +13378,12 @@
           "cookTime": 18,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 285,
-            "protein": 18,
-            "fat": 12,
-            "carbs": 28
+            "calories": 212,
+            "protein": 18.7,
+            "fat": 7.7,
+            "carbs": 18.6,
+            "fiber": 2.7,
+            "sodium": 1672
           },
           "tips": "番茄需充分炒出沙汁增加天然鲜味"
         },
@@ -13162,10 +13427,12 @@
           "cookTime": 12,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 310,
-            "protein": 22,
-            "fat": 15,
-            "carbs": 25
+            "calories": 151,
+            "protein": 14.8,
+            "fat": 6.7,
+            "carbs": 8.5,
+            "fiber": 0.8,
+            "sodium": 231
           },
           "tips": "西葫芦勿炒太久保持脆嫩口感"
         },
@@ -13209,10 +13476,12 @@
           "cookTime": 8,
           "difficulty": "简单",
           "nutrition": {
-            "calories": 240,
-            "protein": 15,
-            "fat": 18,
-            "carbs": 12
+            "calories": 233,
+            "protein": 18.8,
+            "fat": 12.6,
+            "carbs": 15.8,
+            "fiber": 4,
+            "sodium": 30
           },
           "tips": "豆腐撕条比切条更易吸附酱汁"
         }
@@ -13226,6 +13495,6 @@
     "likeCount": 38,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:57:43.497Z",
-    "updatedAt": "2026-07-22T08:57:43.497Z"
+    "updatedAt": "2026-07-23T02:12:41.788Z"
   }
 ]

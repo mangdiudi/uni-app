@@ -4,7 +4,7 @@
       class="search-page__header"
       :style="{ paddingTop: statusBarHeight + 'px' }"
     >
-      <view class="search-bar">
+      <view class="search-bar" :style="{ height: navBarHeight + 'px' }">
         <image
           class="search-bar__icon"
           :src="icons.search"
@@ -24,7 +24,7 @@
       </view>
     </view>
 
-    <scroll-view scroll-y class="search-page__body">
+    <scroll-view scroll-y class="search-page__body" :style="{ height: 'calc(100vh - ' + (statusBarHeight + navBarHeight) + 'px - 110rpx)' }">
       <!-- 分类筛选标识 -->
       <view class="category-filter" v-if="currentCategory">
         <view class="category-filter__tag">
@@ -180,6 +180,7 @@ export default {
   data() {
     return {
       statusBarHeight: 20,
+      navBarHeight: 44,
       keyword: "",
       currentCategory: null, // { id, name } 当前筛选的分类
       icons: {
@@ -203,14 +204,14 @@ export default {
       ],
       selectedIngredients: [],
       recipeImages: {
-        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.png",
-        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.png",
-        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.png",
-        麻婆豆腐: "/static/images/more/Mapo-tofu.png",
-        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.png",
+        番茄炒蛋: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        番茄蛋汤: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        番茄汤: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        凉拌番茄: "/static/images/more/Scrambled-eggs-with-tomatoes.jpg",
+        土豆炖排骨: "/static/images/more/Potato-stewed-pork-ribs.jpg",
+        西兰花炒鸡胸肉: "/static/images/more/chicken-breast-with-broccoli.jpg",
+        麻婆豆腐: "/static/images/more/Mapo-tofu.jpg",
+        土豆炖牛肉: "/static/images/more/Beef-stew-with-potatoes.jpg",
       },
     };
   },
@@ -222,8 +223,12 @@ export default {
   onLoad() {
     const sysInfo = uni.getSystemInfoSync();
     this.statusBarHeight = sysInfo.statusBarHeight || 20;
-
-    // 先清除旧监听，避免重复注册导致多次触发
+    // 获取胶囊按钮位置，计算导航栏高度
+    const menuBtn = uni.getMenuButtonBoundingClientRect();
+    this.navBarHeight = (menuBtn.top - this.statusBarHeight) * 2 + menuBtn.height;
+  },
+  onShow() {
+    // tabBar 页每次显示时重新注册事件监听
     uni.$off("search-keyword");
     uni.$off("search-category");
 
@@ -237,11 +242,6 @@ export default {
       this.keyword = "";
       this.searchByCategory();
     });
-  },
-  onHide() {
-    // tabBar 页不会触发 onUnload，用 onHide 清理
-    uni.$off("search-keyword");
-    uni.$off("search-category");
   },
   onUnload() {
     uni.$off("search-keyword");
@@ -364,7 +364,6 @@ export default {
   }
 
   &__body {
-    height: calc(100vh - 160rpx - 110rpx);
     padding-bottom: 20rpx;
   }
 }
@@ -612,17 +611,17 @@ export default {
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 16rpx;
+  gap: 12rpx;
 }
 
 .tag {
-  padding: 14rpx 32rpx;
+  padding: 10rpx 24rpx;
   background: var(--color-surface-alt);
   border-radius: var(--radius-full);
   border: 1rpx solid var(--color-border);
 
   &__text {
-    font-size: var(--font-sm);
+    font-size: var(--font-xs);
     color: var(--color-ink-soft);
   }
 }
@@ -630,17 +629,17 @@ export default {
 .ingredient-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 16rpx;
+  gap: 12rpx;
 
   &__item {
-    padding: 14rpx 32rpx;
+    padding: 10rpx 24rpx;
     background: var(--color-surface);
     border-radius: var(--radius-full);
     border: 2rpx solid var(--color-border);
   }
 
   &__text {
-    font-size: var(--font-sm);
+    font-size: var(--font-xs);
     color: var(--color-ink-soft);
 
     &--active {

@@ -37,7 +37,7 @@ const router = express.Router();
  * body: { ingredients, preferences?, servings?, difficulty? }
  */
 router.post('/generate', auth, asyncHandler(async (req, res) => {
-  const { ingredients, preferences, servings, difficulty } = req.body;
+  const { ingredients, preferences, servings, difficulty, forceRefresh } = req.body;
 
   if (!ingredients || !Array.isArray(ingredients) || ingredients.length === 0) {
     return res.status(400).json({ success: false, errMsg: '请提供食材列表' });
@@ -68,25 +68,30 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
   // 计算食材 hash
   const ingredientsHash = await computeIngredientsHash(ingredients);
 
-  // 第 1 级缓存：精确匹配
-  let recipe = await Recipe.findOne({ ingredientsHash, deletedAt: null });
+  // 缓存查找（forceRefresh 时跳过缓存）
+  let recipe = null;
   let cacheHit = false;
 
-  if (recipe) {
-    cacheHit = true;
-    recipe.viewCount += 1;
-    await recipe.save();
-  } else {
-    // 第 2 级缓存：模糊匹配（Jaccard >= 0.8）
-    const allRecipes = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } }).limit(100);
-    for (const r of allRecipes) {
-      const sim = jaccardSimilarity(ingredients, r.ingredients);
-      if (sim >= 0.8) {
-        recipe = r;
-        cacheHit = true;
-        recipe.viewCount += 1;
-        await recipe.save();
-        break;
+  if (!forceRefresh) {
+    // 第 1 级缓存：精确匹配
+    recipe = await Recipe.findOne({ ingredientsHash, deletedAt: null });
+
+    if (recipe) {
+      cacheHit = true;
+      recipe.viewCount += 1;
+      await recipe.save();
+    } else {
+      // 第 2 级缓存：模糊匹配（Jaccard >= 0.8）
+      const allRecipes = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } }).limit(100);
+      for (const r of allRecipes) {
+        const sim = jaccardSimilarity(ingredients, r.ingredients);
+        if (sim >= 0.8) {
+          recipe = r;
+          cacheHit = true;
+          recipe.viewCount += 1;
+          await recipe.save();
+          break;
+        }
       }
     }
   }
@@ -119,19 +124,66 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
       aiResult.result.dishes = existingDishes;
     }
 
+    // 菜名归一化去重：检查是否和已有菜谱存在语义重复（如 "番茄炒蛋" vs "鸡蛋炒番茄"）
+    const allRecipes = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } }).limit(200);
+    const existingDishNames = allRecipes.flatMap(r => (r.content?.dishes || []).map(d => d.name));
+    const nameSimilarity = (a, b) => {
+      const setA = new Set(a.replace(/[的着了一个两三口]/g, '').split(''));
+      const setB = new Set(b.replace(/[的着了一个两三口]/g, '').split(''));
+      if (setA.size === 0 || setB.size === 0) return 0;
+      let overlap = 0;
+      for (const c of setA) if (setB.has(c)) overlap++;
+      return overlap / Math.max(setA.size, setB.size);
+    };
+
+    aiResult.result.dishes = aiResult.result.dishes.filter(dish => {
+      const isDup = existingDishNames.some(existing => nameSimilarity(dish.name, existing) >= 0.7);
+      if (isDup) console.warn(`[Recipe] 菜名重复，已过滤: "${dish.name}" (与已有 "${existingDishNames.find(e => nameSimilarity(dish.name, e) >= 0.7)}" 相似)`);
+      return !isDup;
+    });
+
     // 过敏原二次校验
     const allergenCheck = checkAllergens(aiResult.result.dishes, allergies);
     if (!allergenCheck.safe) {
       console.warn('[Allergy] AI 生成的菜谱含有过敏原:', allergenCheck.warnings);
     }
 
-    // 保存到数据库
-    recipe = await Recipe.create({
-      ingredientsHash,
-      ingredients,
-      content: aiResult.result,
-      source: 0
-    });
+    // 保存前：用食材库计算每道菜的营养值，覆盖 AI 估算值
+    for (const dish of aiResult.result.dishes) {
+      try {
+        const nutritionResult = await calcDishNutrition(dish.ingredients || []);
+        if (nutritionResult.nutrition && nutritionResult.nutrition.calories > 0) {
+          dish.nutrition = nutritionResult.nutrition;
+        }
+      } catch (e) {
+        console.warn(`[Recipe] 计算 ${dish.name} 营养值失败:`, e.message);
+      }
+    }
+
+    // 保存到数据库（forceRefresh 时更新已有记录，避免重复）
+    if (forceRefresh) {
+      const existingRecipe = await Recipe.findOne({ ingredientsHash, deletedAt: null });
+      if (existingRecipe) {
+        existingRecipe.content = aiResult.result;
+        existingRecipe.ingredients = ingredients;
+        await existingRecipe.save();
+        recipe = existingRecipe;
+      } else {
+        recipe = await Recipe.create({
+          ingredientsHash,
+          ingredients,
+          content: aiResult.result,
+          source: 0
+        });
+      }
+    } else {
+      recipe = await Recipe.create({
+        ingredientsHash,
+        ingredients,
+        content: aiResult.result,
+        source: 0
+      });
+    }
 
     // 记录 API 调用日志
     await ApiCallLog.create({
@@ -248,7 +300,10 @@ router.get('/search/list', asyncHandler(async (req, res) => {
 
   let query = { deletedAt: null };
   if (keyword) {
-    query['content.dishes.name'] = { $regex: keyword, $options: 'i' };
+    query.$or = [
+      { 'content.dishes.name': { $regex: keyword, $options: 'i' } },
+      { 'content.dishes.ingredients.name': { $regex: keyword, $options: 'i' } }
+    ];
   }
   if (categoryId) {
     query.categoryId = categoryId;

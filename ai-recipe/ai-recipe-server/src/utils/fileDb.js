@@ -82,7 +82,12 @@ function matchValue(docVal, condition) {
 function matchDoc(doc, query) {
   if (!query) return true;
   for (const key in query) {
-    if (key.includes('.')) {
+    if (key === '$or') {
+      // $or: 任意一个条件匹配即可
+      if (!Array.isArray(query.$or)) return false;
+      const orMatched = query.$or.some(subQuery => matchDoc(doc, subQuery));
+      if (!orMatched) return false;
+    } else if (key.includes('.')) {
       // 支持数组字段遍历（如 content.dishes.name）
       const values = getNestedValues(doc, key);
       const matched = values.length > 0 && values.some(v => matchValue(v, query[key]));

@@ -10,7 +10,7 @@
     <!-- 步骤 1: 拍照/选择 -->
     <view class="camera-page__body" v-if="step === 'capture'">
       <view class="capture-zone tap-scale" @tap="chooseImage">
-        <image class="capture-zone__bg" src="/static/images/ingredients.png" mode="aspectFill"></image>
+        <image class="capture-zone__bg" src="/static/images/ingredients.jpg" mode="aspectFill"></image>
         <view class="capture-zone__overlay"></view>
         <view class="capture-zone__inner">
           <view class="capture-zone__icon-wrap">
@@ -161,8 +161,13 @@
           <button class="result-zone__home-btn" @tap="goHome">
             <text class="result-zone__home-text">返回首页</text>
           </button>
-          <button class="result-zone__regenerate" @tap="step = 'confirm'">
-            <text class="result-zone__regenerate-text">换食材重新生成</text>
+        </view>
+        <view class="result-zone__secondary-actions">
+          <button class="result-zone__regenerate" @tap="regenerateRecipe" :disabled="generating">
+            <text class="result-zone__regenerate-text">{{ generating ? '重新生成中...' : '🔄 换一批菜谱' }}</text>
+          </button>
+          <button class="result-zone__change-ingredients" @tap="step = 'confirm'">
+            <text class="result-zone__change-text">修改食材重新生成</text>
           </button>
         </view>
       </view>
@@ -196,14 +201,14 @@ export default {
         cameraGreen: '/static/icons/icon-camera-green.svg'
       },
       recipeImages: {
-        '番茄炒蛋': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '番茄蛋汤': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '番茄汤': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '凉拌番茄': '/static/images/more/Scrambled-eggs-with-tomatoes.png',
-        '土豆炖排骨': '/static/images/more/Potato-stewed-pork-ribs.png',
-        '西兰花炒鸡胸肉': '/static/images/more/chicken-breast-with-broccoli.png',
-        '麻婆豆腐': '/static/images/more/Mapo-tofu.png',
-        '土豆炖牛肉': '/static/images/more/Beef-stew-with-potatoes.png'
+        '番茄炒蛋': '/static/images/more/Scrambled-eggs-with-tomatoes.jpg',
+        '番茄蛋汤': '/static/images/more/Scrambled-eggs-with-tomatoes.jpg',
+        '番茄汤': '/static/images/more/Scrambled-eggs-with-tomatoes.jpg',
+        '凉拌番茄': '/static/images/more/Scrambled-eggs-with-tomatoes.jpg',
+        '土豆炖排骨': '/static/images/more/Potato-stewed-pork-ribs.jpg',
+        '西兰花炒鸡胸肉': '/static/images/more/chicken-breast-with-broccoli.jpg',
+        '麻婆豆腐': '/static/images/more/Mapo-tofu.jpg',
+        '土豆炖牛肉': '/static/images/more/Beef-stew-with-potatoes.jpg'
       },
       imagePath: '',
       ingredients: [],
@@ -351,6 +356,24 @@ export default {
       this.step = 'confirm'
       this.ingredients = []
       this.imagePath = ''
+    },
+    async regenerateRecipe() {
+      if (this.ingredients.length === 0) return
+      this.generating = true
+      try {
+        const res = await generateRecipe({ ingredients: this.ingredients, forceRefresh: true })
+        this.recipeData = res.data.recipe
+        this.cacheHit = !!res.data.cacheHit
+        // 更新剩余次数
+        if (res.data.freeCount !== undefined) {
+          this.userStore.userInfo.freeCount = res.data.freeCount
+          uni.setStorageSync('userInfo', JSON.stringify(this.userStore.userInfo))
+        }
+      } catch (err) {
+        uni.showToast({ title: '重新生成失败：' + err.message, icon: 'none' })
+      } finally {
+        this.generating = false
+      }
     },
     goHome() {
       uni.switchTab({ url: '/pages/home/home' })
@@ -912,24 +935,48 @@ export default {
   }
 
   &__regenerate {
-    flex: 1;
+    width: 100%;
     height: 88rpx;
-    background: transparent;
-    border: 2rpx solid var(--color-border);
+    background: var(--color-surface);
+    border: 2rpx solid var(--color-primary);
     border-radius: var(--radius-full);
 
     &-text {
       font-size: var(--font-base);
-      color: var(--color-ink-soft);
+      color: var(--color-primary);
+      font-weight: var(--weight-semibold);
     }
 
     &::after { border: none; }
+
+    &[disabled] { opacity: 0.5; }
   }
 
   &__actions {
     display: flex;
     gap: 20rpx;
     margin-top: 48rpx;
+  }
+
+  &__secondary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16rpx;
+    margin-top: 20rpx;
+  }
+
+  &__change-ingredients {
+    width: 100%;
+    height: 80rpx;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-full);
+    &::after { border: none; }
+  }
+
+  &__change-text {
+    font-size: var(--font-sm);
+    color: var(--color-muted);
   }
 
   &__home-btn {
