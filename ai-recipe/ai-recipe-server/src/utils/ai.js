@@ -199,6 +199,53 @@ function checkAllergens(dishes, allergies) {
   return { safe: warnings.length === 0, warnings };
 }
 
+/**
+ * Turn an imperfect model response into the small, predictable contract used
+ * by the client. This is deliberately kept server-side: callers should never
+ * need to defend against a missing ingredients/steps array from the model.
+ */
+function normalizeRecipeResult(result) {
+  const dishes = Array.isArray(result?.dishes) ? result.dishes : [];
+  const names = new Set();
+  const validDishes = dishes
+    .filter(dish => dish && typeof dish === 'object')
+    .map(dish => {
+      const name = String(dish.name || '').trim();
+      const ingredients = Array.isArray(dish.ingredients)
+        ? dish.ingredients
+          .filter(item => item && item.name)
+          .map(item => ({ name: String(item.name).trim(), amount: String(item.amount || '适量').trim() }))
+        : [];
+      const steps = Array.isArray(dish.steps)
+        ? dish.steps.map(step => String(step || '').trim()).filter(Boolean)
+        : [];
+      const nutrition = dish.nutrition || {};
+      return {
+        name,
+        cuisine: String(dish.cuisine || '家常').trim(),
+        suitableFor: Array.isArray(dish.suitableFor) ? dish.suitableFor.filter(Boolean).map(String) : ['一般人群'],
+        ingredients,
+        steps,
+        cookTime: Math.max(1, Number.parseInt(dish.cookTime, 10) || 15),
+        difficulty: ['简单', '中等', '复杂'].includes(dish.difficulty) ? dish.difficulty : '简单',
+        nutrition: {
+          calories: Math.max(0, Math.round(Number(nutrition.calories) || 0)),
+          protein: Math.max(0, Math.round(Number(nutrition.protein) || 0)),
+          fat: Math.max(0, Math.round(Number(nutrition.fat) || 0)),
+          carbs: Math.max(0, Math.round(Number(nutrition.carbs) || 0))
+        },
+        tips: String(dish.tips || '').trim()
+      };
+    })
+    .filter(dish => {
+      if (!dish.name || dish.ingredients.length === 0 || dish.steps.length < 2 || names.has(dish.name)) return false;
+      names.add(dish.name);
+      return true;
+    });
+
+  return { dishes: validDishes.slice(0, 3) };
+}
+
 // ========== 调用 Qwen 大模型 (OpenAI 兼容接口) ==========
 async function callQwen(prompt) {
   const cfg = await getAiConfig('text');
@@ -489,6 +536,7 @@ module.exports = {
   jaccardSimilarity,
   buildRecipePrompt,
   checkAllergens,
+  normalizeRecipeResult,
   generateRecipe,
   generateFallbackRecipe,
   recognizeIngredients,

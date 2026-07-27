@@ -104,6 +104,32 @@
         </view>
       </view>
 
+      <!-- 生成偏好：让 AI 的结果可控，而不是只根据食材猜测 -->
+      <view class="generation-options">
+        <view class="generation-options__header">
+          <text class="generation-options__title">本次偏好</text>
+          <text class="generation-options__hint">可选，会影响菜谱搭配</text>
+        </view>
+        <view class="generation-options__row">
+          <text class="generation-options__label">人数</text>
+          <picker :range="servingOptions" :range-key="'label'" :value="servingIndex" @change="onServingChange">
+            <view class="generation-options__picker">{{ servings }} 人份 ›</view>
+          </picker>
+        </view>
+        <view class="generation-options__row generation-options__row--stack">
+          <text class="generation-options__label">口味</text>
+          <view class="generation-options__chips">
+            <view v-for="option in preferenceOptions" :key="option" class="generation-options__chip" :class="{ 'generation-options__chip--active': preferences === option }" @tap="togglePreference(option)">{{ option }}</view>
+          </view>
+        </view>
+        <view class="generation-options__row generation-options__row--stack">
+          <text class="generation-options__label">难度</text>
+          <view class="generation-options__chips">
+            <view v-for="option in difficultyOptions" :key="option" class="generation-options__chip" :class="{ 'generation-options__chip--active': difficulty === option }" @tap="difficulty = option">{{ option }}</view>
+          </view>
+        </view>
+      </view>
+
       <!-- 底部操作栏 -->
       <view class="confirm-bar">
         <view class="confirm-bar__secondary tap-scale" @tap="retakePhoto" v-if="imagePath">
@@ -217,6 +243,12 @@ export default {
       recipeData: null,
       cacheHit: false,
       healthProfile: null  // { allergies, healthConditions } 用于结果显示徽章
+      ,servings: 2,
+      servingOptions: [{ label: '1人份', value: 1 }, { label: '2人份', value: 2 }, { label: '3人份', value: 3 }, { label: '4人份', value: 4 }],
+      preferences: '',
+      preferenceOptions: ['清淡少油', '下饭浓香', '高蛋白', '低碳水'],
+      difficulty: '',
+      difficultyOptions: ['简单', '中等', '复杂']
     }
   },
   computed: {
@@ -233,6 +265,9 @@ export default {
       if (!p) return false
       return (p.healthConditions && p.healthConditions.length > 0) ||
              (p.allergies && p.allergies.length > 0)
+    }
+    ,servingIndex() {
+      return this.servings - 1
     }
   },
   onLoad() {
@@ -278,6 +313,12 @@ export default {
     },
     removeIngredient(index) {
       this.ingredients.splice(index, 1)
+    },
+    onServingChange(e) {
+      this.servings = this.servingOptions[e.detail.value].value
+    },
+    togglePreference(option) {
+      this.preferences = this.preferences === option ? '' : option
     },
     addIngredient() {
       const text = this.newIngredient.trim()
@@ -326,7 +367,12 @@ export default {
 
       this.generating = true
       try {
-        const res = await generateRecipe({ ingredients: this.ingredients })
+        const res = await generateRecipe({
+          ingredients: this.ingredients,
+          servings: this.servings,
+          preferences: this.preferences,
+          difficulty: this.difficulty
+        })
         this.recipeData = res.data.recipe
         this.cacheHit = !!res.data.cacheHit
         this.step = 'result'
@@ -361,7 +407,13 @@ export default {
       if (this.ingredients.length === 0) return
       this.generating = true
       try {
-        const res = await generateRecipe({ ingredients: this.ingredients, forceRefresh: true })
+        const res = await generateRecipe({
+          ingredients: this.ingredients,
+          servings: this.servings,
+          preferences: this.preferences,
+          difficulty: this.difficulty,
+          forceRefresh: true
+        })
         this.recipeData = res.data.recipe
         this.cacheHit = !!res.data.cacheHit
         // 更新剩余次数
@@ -1163,5 +1215,24 @@ export default {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+.generation-options {
+  margin: 24rpx 0 184rpx;
+  padding: 28rpx 32rpx;
+  background: var(--color-surface);
+  border: 1rpx solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+
+  &__header, &__row { display: flex; align-items: center; justify-content: space-between; }
+  &__header { margin-bottom: 22rpx; }
+  &__title { font-size: var(--font-base); font-weight: var(--weight-bold); color: var(--color-ink); }
+  &__hint { font-size: var(--font-xs); color: var(--color-muted); }
+  &__row { padding: 16rpx 0; border-top: 1rpx solid var(--color-border-soft); }
+  &__row--stack { align-items: flex-start; gap: 22rpx; }
+  &__label { flex-shrink: 0; font-size: var(--font-sm); color: var(--color-muted); }
+  &__picker { color: var(--color-primary); font-size: var(--font-sm); font-weight: var(--weight-medium); }
+  &__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12rpx; }
+  &__chip { padding: 10rpx 18rpx; border-radius: var(--radius-full); background: var(--color-base); color: var(--color-muted); font-size: var(--font-xs); }
+  &__chip--active { background: var(--color-primary); color: #fff; }
 }
 </style>

@@ -1,5 +1,6 @@
 const express = require('express');
 const multer = require('multer');
+const crypto = require('crypto');
 const Recipe = require('../models/Recipe');
 const UserProfile = require('../models/UserProfile');
 const ApiCallLog = require('../models/ApiCallLog');
@@ -11,6 +12,7 @@ const {
   checkAllergens,
   generateRecipe,
   generateFallbackRecipe,
+  normalizeRecipeResult,
   recognizeIngredients
 } = require('../utils/ai');
 const { calcDishNutrition, calcMultiDishNutrition } = require('../utils/nutritionCalc');
@@ -43,6 +45,16 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
     return res.status(400).json({ success: false, errMsg: '请提供食材列表' });
   }
 
+  const normalizedIngredients = [...new Set(ingredients
+    .filter(item => typeof item === 'string')
+    .map(item => item.trim())
+    .filter(Boolean))].slice(0, 12);
+  if (normalizedIngredients.length === 0) {
+    return res.status(400).json({ success: false, errMsg: '请提供有效的食材名称' });
+  }
+  const normalizedServings = [1, 2, 3, 4].includes(Number(servings)) ? Number(servings) : 2;
+  const normalizedDifficulty = ['简单', '中等', '复杂'].includes(difficulty) ? difficulty : '';
+
   const user = req.user;
 
   // 检查免费次数
@@ -65,8 +77,29 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
     dietaryRestrictions = profile.dietaryRestrictions || [];
   }
 
+  const conflictingIngredients = normalizedIngredients.filter(ingredient =>
+    allergies.some(allergen => ingredient.includes(allergen) || allergen.includes(ingredient))
+  );
+  if (conflictingIngredients.length > 0) {
+    return res.status(400).json({
+      success: false,
+      errMsg: `食材中包含已登记的过敏原：${conflictingIngredients.join('、')}，请移除后再生成`
+    });
+  }
+
   // 计算食材 hash
-  const ingredientsHash = await computeIngredientsHash(ingredients);
+  const ingredientsHash = await computeIngredientsHash(normalizedIngredients);
+  // Cache must include every input that can change a recipe, especially
+  // health constraints. Reusing an ingredient-only cache here is unsafe.
+  const generationKey = crypto.createHash('sha256').update(JSON.stringify({
+    ingredientsHash,
+    preferences: String(preferences || '').trim(),
+    servings: normalizedServings,
+    difficulty: normalizedDifficulty,
+    allergies: [...allergies].sort(),
+    healthConditions: [...healthConditions].sort(),
+    dietaryRestrictions: [...dietaryRestrictions].sort()
+  })).digest('hex');
 
   // 缓存查找（forceRefresh 时跳过缓存）
   let recipe = null;
@@ -74,44 +107,33 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
 
   if (!forceRefresh) {
     // 第 1 级缓存：精确匹配
-    recipe = await Recipe.findOne({ ingredientsHash, deletedAt: null });
+    recipe = await Recipe.findOne({ generationKey, deletedAt: null });
 
     if (recipe) {
       cacheHit = true;
       recipe.viewCount += 1;
       await recipe.save();
-    } else {
-      // 第 2 级缓存：模糊匹配（Jaccard >= 0.8）
-      const allRecipes = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } }).limit(100);
-      for (const r of allRecipes) {
-        const sim = jaccardSimilarity(ingredients, r.ingredients);
-        if (sim >= 0.8) {
-          recipe = r;
-          cacheHit = true;
-          recipe.viewCount += 1;
-          await recipe.save();
-          break;
-        }
-      }
     }
   }
 
   if (!recipe) {
     // 未命中缓存，调用 AI 生成
     const aiResult = await generateRecipe({
-      ingredients,
+      ingredients: normalizedIngredients,
       preferences,
       allergies,
       healthConditions,
       dietaryRestrictions,
-      servings,
-      difficulty
+      servings: normalizedServings,
+      difficulty: normalizedDifficulty
     });
+
+    aiResult.result = normalizeRecipeResult(aiResult.result);
 
     // 兜底校验：若 AI 返回菜数 < 3，从兜底数据补足到 3 道（避免 AI 偶发返回不足）
     if (!aiResult.result.dishes || aiResult.result.dishes.length < 3) {
       console.warn(`[Recipe] AI 返回 ${aiResult.result.dishes?.length || 0} 道菜，不足 3 道，启用兜底补足`);
-      const fallback = generateFallbackRecipe({ ingredients });
+      const fallback = generateFallbackRecipe({ ingredients: normalizedIngredients });
       const existingDishes = aiResult.result.dishes || [];
       // 保留 AI 已返回的菜，从兜底数据中挑不重名的补足
       const existingNames = new Set(existingDishes.map(d => d.name));
@@ -124,28 +146,11 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
       aiResult.result.dishes = existingDishes;
     }
 
-    // 菜名归一化去重：检查是否和已有菜谱存在语义重复（如 "番茄炒蛋" vs "鸡蛋炒番茄"）
-    const allRecipes = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } }).limit(200);
-    const existingDishNames = allRecipes.flatMap(r => (r.content?.dishes || []).map(d => d.name));
-    const nameSimilarity = (a, b) => {
-      const setA = new Set(a.replace(/[的着了一个两三口]/g, '').split(''));
-      const setB = new Set(b.replace(/[的着了一个两三口]/g, '').split(''));
-      if (setA.size === 0 || setB.size === 0) return 0;
-      let overlap = 0;
-      for (const c of setA) if (setB.has(c)) overlap++;
-      return overlap / Math.max(setA.size, setB.size);
-    };
-
-    aiResult.result.dishes = aiResult.result.dishes.filter(dish => {
-      const isDup = existingDishNames.some(existing => nameSimilarity(dish.name, existing) >= 0.7);
-      if (isDup) console.warn(`[Recipe] 菜名重复，已过滤: "${dish.name}" (与已有 "${existingDishNames.find(e => nameSimilarity(dish.name, e) >= 0.7)}" 相似)`);
-      return !isDup;
-    });
-
     // 过敏原二次校验
     const allergenCheck = checkAllergens(aiResult.result.dishes, allergies);
     if (!allergenCheck.safe) {
       console.warn('[Allergy] AI 生成的菜谱含有过敏原:', allergenCheck.warnings);
+      return res.status(422).json({ success: false, errMsg: '生成结果未通过过敏原安全校验，请调整食材后重试' });
     }
 
     // 保存前：用食材库计算每道菜的营养值，覆盖 AI 估算值
@@ -162,16 +167,19 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
 
     // 保存到数据库（forceRefresh 时更新已有记录，避免重复）
     if (forceRefresh) {
-      const existingRecipe = await Recipe.findOne({ ingredientsHash, deletedAt: null });
+      const existingRecipe = await Recipe.findOne({ generationKey, deletedAt: null });
       if (existingRecipe) {
         existingRecipe.content = aiResult.result;
-        existingRecipe.ingredients = ingredients;
+        existingRecipe.ingredients = normalizedIngredients;
+        existingRecipe.generationMeta = { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty };
         await existingRecipe.save();
         recipe = existingRecipe;
       } else {
         recipe = await Recipe.create({
           ingredientsHash,
-          ingredients,
+          generationKey,
+          ingredients: normalizedIngredients,
+          generationMeta: { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty },
           content: aiResult.result,
           source: 0
         });
@@ -179,7 +187,9 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
     } else {
       recipe = await Recipe.create({
         ingredientsHash,
-        ingredients,
+        generationKey,
+        ingredients: normalizedIngredients,
+        generationMeta: { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty },
         content: aiResult.result,
         source: 0
       });

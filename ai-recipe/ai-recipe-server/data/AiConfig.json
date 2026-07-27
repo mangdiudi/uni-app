@@ -8,10 +8,40 @@
     "apiKey": "wangshasha18221027209&fd906f0f157555fa5c6d884b6350cfd3",
     "temperature": 0.7,
     "maxTokens": 2000,
-    "enabled": true,
+    "enabled": false,
     "isDefault": false,
     "_id": "1",
     "createdAt": "2026-07-17T08:34:17.582Z",
-    "updatedAt": "2026-07-17T08:36:24.886Z"
+    "updatedAt": "2026-07-24T13:58:40.318Z"
+  },
+  {
+    "name": "新（wss-dev）-菜谱生成",
+    "description": "",
+    "type": "text",
+    "model": "qwen-plus",
+    "baseUrl": "https://ws-bot2x7s9k7a5j4ce.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+    "apiKey": "sk-ws-H.EHLYHXY.T9ch.MEUCIB5hNjQkAyelUfj8SAsw5EQWnAoI9Sb_crn59oOyLZelAiEAr1Go5SLD_lf_n_gRQSwkugtrHBBE7JzVExOLPG8FMeQ",
+    "temperature": 0.7,
+    "maxTokens": 2000,
+    "enabled": true,
+    "isDefault": false,
+    "_id": "2",
+    "createdAt": "2026-07-24T13:59:22.455Z",
+    "updatedAt": "2026-07-24T13:59:22.455Z"
+  },
+  {
+    "name": "新（wss-dev）-识别图片",
+    "description": "",
+    "type": "multimodal",
+    "model": "qwen-vl-plus",
+    "baseUrl": "https://ws-bot2x7s9k7a5j4ce.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+    "apiKey": "sk-ws-H.EHLYHXY.T9ch.MEUCIB5hNjQkAyelUfj8SAsw5EQWnAoI9Sb_crn59oOyLZelAiEAr1Go5SLD_lf_n_gRQSwkugtrHBBE7JzVExOLPG8FMeQ",
+    "temperature": 0.3,
+    "maxTokens": 500,
+    "enabled": true,
+    "isDefault": false,
+    "_id": "3",
+    "createdAt": "2026-07-24T13:59:57.320Z",
+    "updatedAt": "2026-07-24T13:59:57.320Z"
   }
 ]

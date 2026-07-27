@@ -11,9 +11,10 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5175,
       proxy: {
-        '/api': {
+        '/ai-admin/api': {
           target: apiBaseUrl,
-          changeOrigin: true
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/ai-admin\/api/, '/api')
         },
         '/uploads': {
           target: apiBaseUrl,

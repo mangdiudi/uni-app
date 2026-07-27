@@ -564,6 +564,13 @@ export default {
       try {
         const res = await getRecipeDetail(id);
         this.recipe = res.data;
+        // Ingredient quantities are generated for this serving count. Start
+        // here so the detail page does not silently rescale a 3-person menu
+        // as though it were a 2-person menu.
+        const generatedServings = Number(this.recipe?.generationMeta?.servings);
+        if ([1, 2, 3, 4].includes(generatedServings)) {
+          this.servings = generatedServings;
+        }
 
         // 设置指定的 dishIndex
         if (this._pendingDishIndex > 0) {

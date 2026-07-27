@@ -163,11 +163,11 @@
       ]
     },
     "source": 1,
-    "viewCount": 675,
+    "viewCount": 676,
     "likeCount": 55,
     "_id": "2",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-07-23T02:12:41.590Z",
+    "updatedAt": "2026-07-27T13:42:04.597Z",
     "categoryId": "5",
     "isFeatured": true
   },
@@ -4288,11 +4288,11 @@
     "source": 0,
     "_id": "35",
     "createdAt": "2026-07-20T02:35:52.856Z",
-    "updatedAt": "2026-07-23T02:12:41.610Z",
+    "updatedAt": "2026-07-24T14:01:05.309Z",
     "categoryId": "3",
     "coverImage": "",
     "isFeatured": false,
-    "viewCount": 3,
+    "viewCount": 4,
     "likeCount": 0,
     "deletedAt": null
   },
@@ -4526,11 +4526,11 @@
     "source": 0,
     "_id": "37",
     "createdAt": "2026-07-20T02:38:57.873Z",
-    "updatedAt": "2026-07-23T02:12:41.618Z",
+    "updatedAt": "2026-07-27T12:57:25.364Z",
     "categoryId": "5",
     "coverImage": "",
     "isFeatured": false,
-    "viewCount": 3,
+    "viewCount": 4,
     "likeCount": 0,
     "deletedAt": null
   },
@@ -5804,11 +5804,11 @@
     "categoryId": "1",
     "coverImage": "",
     "isFeatured": false,
-    "viewCount": 316,
+    "viewCount": 317,
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:58:50.270Z",
-    "updatedAt": "2026-07-23T02:12:41.638Z"
+    "updatedAt": "2026-07-27T13:53:48.419Z"
   },
   {
     "_id": "preset_1784707282930_17",
@@ -13496,5 +13496,198 @@
     "deletedAt": null,
     "createdAt": "2026-07-22T08:57:43.497Z",
     "updatedAt": "2026-07-23T02:12:41.788Z"
+  },
+  {
+    "ingredientsHash": "20422a8035954806567c72c7373ce003",
+    "generationKey": "ba28bb2338551198e89561662426667ce7dc977b6d76ee22fb07bfc7742b0d92",
+    "ingredients": [
+      "鸡爪",
+      "辣椒"
+    ],
+    "generationMeta": {
+      "servings": 2,
+      "preferences": "",
+      "difficulty": ""
+    },
+    "content": {
+      "dishes": [
+        {
+          "name": "泡椒鸡爪",
+          "cuisine": "川",
+          "suitableFor": [
+            "一般人群",
+            "上班族"
+          ],
+          "ingredients": [
+            {
+              "name": "鸡爪",
+              "amount": "400g（约12只）"
+            },
+            {
+              "name": "辣椒",
+              "amount": "泡椒 100g（含汁）"
+            },
+            {
+              "name": "盐",
+              "amount": "2g"
+            },
+            {
+              "name": "白醋",
+              "amount": "2汤匙（30ml）"
+            },
+            {
+              "name": "糖",
+              "amount": "1茶匙（5g）"
+            },
+            {
+              "name": "蒜末",
+              "amount": "15g"
+            },
+            {
+              "name": "姜片",
+              "amount": "10g"
+            }
+          ],
+          "steps": [
+            "大火煮沸清水800ml，加入鸡爪、姜片、2g盐，焯水5分钟至浮沫尽除、鸡爪变灰白",
+            "捞出鸡爪用凉开水冲洗3次，沥干后浸入冰水10分钟至表皮紧致有弹性",
+            "中火将泡椒汁、白醋、糖、蒜末煮沸30秒至糖完全溶解、香气逸出",
+            "关火晾至室温，倒入鸡爪与泡椒，冷藏腌制2小时以上至酸辣入味、色泽微透"
+          ],
+          "cookTime": 25,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 55,
+            "protein": 1.4,
+            "fat": 0.2,
+            "carbs": 12.1,
+            "fiber": 0.7,
+            "sodium": 867
+          },
+          "tips": "鸡爪务必彻底去甲、剪开两段并充分焯洗，避免腥味；无泡椒可用小米辣+白醋+少量醪糟汁替代"
+        },
+        {
+          "name": "辣炒鸡爪",
+          "cuisine": "家常",
+          "suitableFor": [
+            "一般人群",
+            "学生"
+          ],
+          "ingredients": [
+            {
+              "name": "鸡爪",
+              "amount": "300g（约9只）"
+            },
+            {
+              "name": "辣椒",
+              "amount": "青红椒共150g（约3个）"
+            },
+            {
+              "name": "酱油",
+              "amount": "1汤匙（15ml）"
+            },
+            {
+              "name": "料酒",
+              "amount": "1汤匙（15ml）"
+            },
+            {
+              "name": "淀粉",
+              "amount": "1茶匙（5g）"
+            },
+            {
+              "name": "盐",
+              "amount": "2g"
+            },
+            {
+              "name": "食用油",
+              "amount": "1汤匙（15ml）"
+            }
+          ],
+          "steps": [
+            "鸡爪焯水5分钟（同上法），捞出沥干，加料酒、酱油、淀粉、1g盐拌匀腌10分钟至表面微黏",
+            "中火加热油至五成热（约120℃），下鸡爪煸炒3分钟至边缘微黄、略带焦香",
+            "转大火加入青红椒块翻炒2分钟至椒皮起皱、香气扑鼻",
+            "加剩余盐调味，继续大火翻炒1分钟至鸡爪熟透、辣椒断生、锅气升腾"
+          ],
+          "cookTime": 15,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 176,
+            "protein": 1.2,
+            "fat": 15,
+            "carbs": 8.7,
+            "fiber": 0.3,
+            "sodium": 1663
+          },
+          "tips": "鸡爪提前焯水并擦干再腌，可锁住水分、提升焦香；若怕辣可去椒籽，保留椒肉增色提味"
+        },
+        {
+          "name": "鸡爪冬瓜汤",
+          "cuisine": "粤",
+          "suitableFor": [
+            "老人",
+            "孕妇",
+            "减脂期"
+          ],
+          "ingredients": [
+            {
+              "name": "鸡爪",
+              "amount": "200g（约6只）"
+            },
+            {
+              "name": "辣椒",
+              "amount": "鲜红椒 30g（1小个，仅作点缀提味）"
+            },
+            {
+              "name": "冬瓜",
+              "amount": "400g（去皮去籽）"
+            },
+            {
+              "name": "姜片",
+              "amount": "10g"
+            },
+            {
+              "name": "盐",
+              "amount": "2g"
+            },
+            {
+              "name": "白胡椒粉",
+              "amount": "少许（2g）"
+            },
+            {
+              "name": "香葱",
+              "amount": "10g"
+            }
+          ],
+          "steps": [
+            "鸡爪冷水入锅，加姜片、料酒（默认备有）大火烧开，撇净浮沫后转小火炖30分钟至胶质析出、汤色微白",
+            "冬瓜切2cm厚片，放入汤中，大火烧开后转中火煮8分钟至冬瓜半透明、边缘微软",
+            "加入红椒丁、盐、白胡椒粉，中火煮2分钟至红椒断生、香气融合",
+            "撒葱花，关火静置2分钟让余温激香，汤色清亮、冬瓜软而不烂即成"
+          ],
+          "cookTime": 40,
+          "difficulty": "中等",
+          "nutrition": {
+            "calories": 48,
+            "protein": 1.6,
+            "fat": 0.7,
+            "carbs": 10.1,
+            "fiber": 2.9,
+            "sodium": 794
+          },
+          "tips": "冬瓜不需久煮，最后2分钟下锅可最大限度保留钾和维生素C；鸡爪选前段更易炖出胶质，且嘌呤低于鸡翅尖"
+        }
+      ]
+    },
+    "source": 0,
+    "_id": "178471066349762",
+    "createdAt": "2026-07-24T14:02:16.212Z",
+    "updatedAt": "2026-07-24T14:02:24.453Z",
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "viewCount": 2,
+    "likeCount": 0,
+    "deletedAt": null
   }
 ]
