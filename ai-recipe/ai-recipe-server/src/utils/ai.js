@@ -153,15 +153,20 @@ nutrition 字段按 ${people} 人份的整道菜总量估算，基于食材实�
 - 每道菜步骤 4-6 步，按时间顺序排列
 - cuisine 取值：川/粤/鲁/苏/浙/闽/湘/徽/家常/西式/日式/其他
 - suitableFor 从以下选取：['减脂期','增肌期','儿童','老人','孕妇','上班族','学生','素食者','一般人群']
+- reason：每道菜一句话推荐理由（≤25 字，口语化，结合用户食材/偏好/健康约束说明为什么推这道，禁止以"这道菜"开头，如"用掉你剩的半个洋葱，下饭又快手"）
+- missingIngredients：完成这道菜可能需要额外采购的食材（仅限用户未提供且非基础调味料的，如特殊酱料/配料；基础调味料盐/油/酱/醋/糖/淀粉不算；没有则返回空数组）
+- menuSummary：顶层字段，一句话总结 3 道菜的整体搭配思路（≤30 字，如"一荤一素一汤，约 50 分钟搞定"）
 
 ## JSON 结构
 ⚠️ dishes 数组必须包含恰好 3 个对象（3 道菜），不可多不可少
 {
+  "menuSummary": "整体搭配一句话解读",
   "dishes": [
     {
       "name": "菜名（含主食材）",
       "cuisine": "家常",
       "suitableFor": ["一般人群"],
+      "reason": "一句话推荐理由（≤25字）",
       "ingredients": [
         {"name": "主食材", "amount": "200g"},
         {"name": "调味料", "amount": "1茶匙"}
@@ -173,7 +178,8 @@ nutrition 字段按 ${people} 人份的整道菜总量估算，基于食材实�
       "cookTime": 15,
       "difficulty": "简单",
       "nutrition": {"calories": 350, "protein": 20, "fat": 10, "carbs": 45},
-      "tips": "实用技巧（1句话，含烹饪要点或替代方案）"
+      "tips": "实用技巧（1句话，含烹饪要点或替代方案）",
+      "missingIngredients": ["可能需额外采购的食材"]
     }
   ]
 }`;
@@ -206,6 +212,8 @@ function checkAllergens(dishes, allergies) {
  */
 function normalizeRecipeResult(result) {
   const dishes = Array.isArray(result?.dishes) ? result.dishes : [];
+  // v3 新增顶层字段：AI 未返回时给空串，前端走隐藏逻辑（旧缓存无此字段同样安全）
+  const menuSummary = String(result?.menuSummary || '').trim();
   const names = new Set();
   const validDishes = dishes
     .filter(dish => dish && typeof dish === 'object')
@@ -234,7 +242,12 @@ function normalizeRecipeResult(result) {
           fat: Math.max(0, Math.round(Number(nutrition.fat) || 0)),
           carbs: Math.max(0, Math.round(Number(nutrition.carbs) || 0))
         },
-        tips: String(dish.tips || '').trim()
+        tips: String(dish.tips || '').trim(),
+        // v3 新增字段：缺失时给空串/空数组，绝不让前端防御
+        reason: String(dish.reason || '').trim(),
+        missingIngredients: Array.isArray(dish.missingIngredients)
+          ? dish.missingIngredients.filter(Boolean).map(String).map(s => s.trim()).filter(Boolean).slice(0, 6)
+          : []
       };
     })
     .filter(dish => {
@@ -243,7 +256,7 @@ function normalizeRecipeResult(result) {
       return true;
     });
 
-  return { dishes: validDishes.slice(0, 3) };
+  return { dishes: validDishes.slice(0, 3), menuSummary };
 }
 
 // ========== 调用 Qwen 大模型 (OpenAI 兼容接口) ==========

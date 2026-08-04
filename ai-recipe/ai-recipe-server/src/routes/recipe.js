@@ -172,10 +172,12 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
         existingRecipe.content = aiResult.result;
         existingRecipe.ingredients = normalizedIngredients;
         existingRecipe.generationMeta = { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty };
+        existingRecipe.userId = req.userId; // v3：归属生成者，供 my-history 查询
         await existingRecipe.save();
         recipe = existingRecipe;
       } else {
         recipe = await Recipe.create({
+          userId: req.userId,
           ingredientsHash,
           generationKey,
           ingredients: normalizedIngredients,
@@ -186,6 +188,7 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
       }
     } else {
       recipe = await Recipe.create({
+        userId: req.userId,
         ingredientsHash,
         generationKey,
         ingredients: normalizedIngredients,
@@ -282,6 +285,29 @@ router.post('/recognize', auth, upload.single('file'), asyncHandler(async (req, 
       }
     });
   }
+}));
+
+/**
+ * 我的生成历史（v3 新增，纯增量接口，旧版小程序不调用）
+ * GET /api/recipe/my-history?page=1&pageSize=20
+ * 按 userId 过滤当前用户生成过的菜谱，按生成时间倒序
+ * 注意：本路由必须注册在 /:id 之前，否则会被参数路由吞掉
+ */
+router.get('/my-history', auth, asyncHandler(async (req, res) => {
+  const { page = 1, pageSize = 20 } = req.query;
+  const skip = (Number(page) - 1) * Number(pageSize);
+
+  const query = { userId: req.userId, deletedAt: null };
+  const recipes = await Recipe.find(query)
+    .sort({ createdAt: -1 })
+    .skip(skip)
+    .limit(Number(pageSize));
+  const total = await Recipe.countDocuments(query);
+
+  res.json({
+    success: true,
+    data: { list: recipes, total, page: Number(page), pageSize: Number(pageSize) }
+  });
 }));
 
 /**
