@@ -54,6 +54,40 @@
         </view>
       </view>
 
+      <!-- 悬浮收藏钮（半压 hero 下缘，借鉴 pixso 的浮动爱心钮） -->
+      <view class="detail-fav tap-scale" @tap="toggleFav">
+        <image
+          class="detail-fav__icon"
+          :src="isFavorited ? icons.heartRed : icons.heartGray"
+          mode="aspectFit"
+        ></image>
+      </view>
+
+      <!-- 三舱分段：食材 / 步骤 / 烹饪 -->
+      <view class="detail-tabs">
+        <view
+          class="detail-tabs__item"
+          :class="{ 'detail-tabs__item--active': detailTab === 'ingredients' }"
+          @tap="setTab('ingredients')"
+        >
+          <text class="detail-tabs__text">食材</text>
+        </view>
+        <view
+          class="detail-tabs__item"
+          :class="{ 'detail-tabs__item--active': detailTab === 'steps' }"
+          @tap="setTab('steps')"
+        >
+          <text class="detail-tabs__text">步骤</text>
+        </view>
+        <view
+          class="detail-tabs__item"
+          :class="{ 'detail-tabs__item--active': detailTab === 'cook' }"
+          @tap="setTab('cook')"
+        >
+          <text class="detail-tabs__text">烹饪</text>
+        </view>
+      </view>
+
       <!-- 菜系 + 适宜人群标签条 -->
       <view class="dish-tags" v-if="recipeCuisine || recipeSuitableFor.length">
         <view
@@ -71,8 +105,47 @@
         </view>
       </view>
 
+      <!-- AI 推荐理由（新字段，旧数据无此字段时隐藏） -->
+      <view
+        class="reason-card animate-fade-in-up"
+        v-show="detailTab === 'ingredients'"
+        v-if="currentDish?.reason"
+      >
+        <view class="reason-card__mark">
+          <image
+            class="reason-card__mark-icon"
+            src="/static/icons/icon-sparkle-gold.svg"
+            mode="aspectFit"
+          ></image>
+          <text class="reason-card__mark-text">厨意荐</text>
+        </view>
+        <text class="reason-card__text">{{ currentDish.reason }}</text>
+      </view>
+
+      <!-- 缺的食材提示（新字段，可直接去采购） -->
+      <view
+        class="missing-tip"
+        v-show="detailTab === 'ingredients'"
+        v-if="(currentDish?.missingIngredients || []).length > 0"
+      >
+        <image
+          class="missing-tip__icon"
+          src="/static/icons/icon-warning.svg"
+          mode="aspectFit"
+        ></image>
+        <text class="missing-tip__text"
+          >做这道菜，家里可能还缺：{{
+            currentDish.missingIngredients.join("、")
+          }}</text
+        >
+      </view>
+
       <!-- 过敏原警告 -->
-      <view class="allergy-warning" v-if="allergyWarnings.length > 0">
+      <view
+        class="allergy-warning"
+        v-show="detailTab === 'ingredients'"
+        v-if="allergyWarnings.length > 0"
+      >
         <view class="allergy-warning__icon"
           ><image
             class="allergy-warning__icon-img"
@@ -89,7 +162,7 @@
       </view>
 
       <!-- 食材清单（按主料/辅料分组） -->
-      <view class="section">
+      <view class="section" v-show="detailTab === 'ingredients'">
         <view class="section__header">
           <view class="section__header-row">
             <view>
@@ -159,7 +232,7 @@
       </view>
 
       <!-- 烹饪步骤（带火候/时间/状态标签） -->
-      <view class="section">
+      <view class="section" v-show="detailTab === 'steps'">
         <view class="section__header">
           <text class="section-eyebrow">STEPS</text>
           <text class="section-title">烹饪步骤</text>
@@ -171,7 +244,7 @@
             :key="index"
           >
             <view class="step-item__num">
-              <text class="step-item__num-text">{{ index + 1 }}</text>
+              <text class="step-item__num-text font-num">{{ index + 1 }}</text>
             </view>
             <view class="step-item__body">
               <!-- 标签条：火候 + 时间 -->
@@ -223,21 +296,45 @@
         </view>
       </view>
 
-      <!-- 开始做饭按钮 -->
-      <view class="cook-start-section">
-        <view class="cook-start-btn tap-scale" @tap="startCookingMode">
-          <image
-            class="cook-start-btn__icon"
-            src="/static/icons/icon-pot-white.svg"
-            mode="aspectFit"
-          ></image>
-          <text class="cook-start-btn__text">开始做饭</text>
+      <!-- 烹饪舱：准备概览 + 开始做饭 -->
+      <view class="cook-cabin" v-show="detailTab === 'cook'">
+        <view class="cook-prep">
+          <view class="cook-prep__row">
+            <text class="cook-prep__label">共几步</text>
+            <text class="cook-prep__value font-num"
+              >{{ cookSummary.stepCount }} 步</text
+            >
+          </view>
+          <view class="cook-prep__row">
+            <text class="cook-prep__label">大约耗时</text>
+            <text class="cook-prep__value font-num"
+              >{{ cookSummary.time }} 分钟</text
+            >
+          </view>
+          <view class="cook-prep__row" v-if="cookSummary.heats.length">
+            <text class="cook-prep__label">涉及火候</text>
+            <text class="cook-prep__value">{{
+              cookSummary.heats.join("、")
+            }}</text>
+          </view>
         </view>
-        <text class="cook-start-hint">进入烹饪模式，屏幕常亮 + 大字体步骤</text>
+        <view class="cook-start-section">
+          <view class="cook-start-btn tap-scale" @tap="startCookingMode">
+            <image
+              class="cook-start-btn__icon"
+              src="/static/icons/icon-pot-white.svg"
+              mode="aspectFit"
+            ></image>
+            <text class="cook-start-btn__text">开始做饭</text>
+          </view>
+          <text class="cook-start-hint"
+            >进入烹饪模式，屏幕常亮 + 大字体步骤</text
+          >
+        </view>
       </view>
 
       <!-- 营养成分（基于食材库实时计算） -->
-      <view class="section">
+      <view class="section" v-show="detailTab === 'ingredients'">
         <view class="section__header">
           <text class="section-eyebrow">NUTRITION</text>
           <text class="section-title">营养成分</text>
@@ -300,7 +397,11 @@
       </view>
 
       <!-- 小贴士 -->
-      <view class="section" v-if="currentDish.tips">
+      <view
+        class="section"
+        v-show="detailTab === 'ingredients'"
+        v-if="currentDish.tips"
+      >
         <view class="tips-card">
           <text class="tips-card__label">小贴士</text>
           <text class="tips-card__text">{{ currentDish.tips }}</text>
@@ -308,25 +409,15 @@
       </view>
 
       <!-- 免责声明 -->
-      <view class="disclaimer">
+      <view class="disclaimer" v-show="detailTab === 'ingredients'">
         <text class="disclaimer__text"
           >本菜谱由 AI
           生成，营养数据仅供参考。如有食物过敏，请务必咨询专业医生。</text
         >
       </view>
 
-      <!-- 底部操作栏 -->
+      <!-- 底部操作栏（收藏已上移为 hero 悬浮钮） -->
       <view class="action-bar safe-bottom">
-        <view class="action-bar__fav tap-scale" @tap="toggleFav">
-          <image
-            class="action-bar__fav-icon"
-            :src="isFavorited ? icons.heartRed : icons.heartGray"
-            mode="aspectFit"
-          ></image>
-          <text class="action-bar__fav-text">{{
-            isFavorited ? "已收藏" : "收藏"
-          }}</text>
-        </view>
         <button class="action-bar__share" open-type="share">
           <text class="action-bar__share-text">分享菜谱</text>
         </button>
@@ -425,6 +516,7 @@ export default {
       recipe: null,
       activeDishIndex: 0,
       isFavorited: false,
+      detailTab: "ingredients", // 三舱分段：ingredients 食材 / steps 步骤 / cook 烹饪
       servings: 2, // 当前显示份数
       baseServings: 2, // 菜谱生成时的基准份数（scaleAmount 的缩放基数）
       servingOptions: [
@@ -537,6 +629,20 @@ export default {
     isCurrentStepCompleted() {
       return !!this.completedSteps[this.cookingStepIndex];
     },
+    // 烹饪舱概览：步数 / 耗时 / 涉及火候
+    cookSummary() {
+      const steps = this.currentDish?.steps || [];
+      const heats = [];
+      steps.forEach((s) => {
+        const t = parseStepTags(s);
+        if (t.heat && !heats.includes(t.heat)) heats.push(t.heat);
+      });
+      return {
+        stepCount: steps.length,
+        time: this.currentDish?.cookTime || 0,
+        heats,
+      };
+    },
   },
   watch: {},
   onLoad(options) {
@@ -556,6 +662,10 @@ export default {
     // 解析步骤标签（火候/时间/状态）
     parseStep(text) {
       return parseStepTags(text);
+    },
+    // 切换三舱分段
+    setTab(tab) {
+      this.detailTab = tab;
     },
     // 份量下拉选择
     onServingChange(e) {
@@ -581,10 +691,10 @@ export default {
           this._pendingDishIndex = 0;
         }
 
-        // 检查收藏状态
+        // 检查收藏状态（精确到当前查看的这道菜）
         if (this.userStore.isLoggedIn) {
           try {
-            const favRes = await checkFavorite(id);
+            const favRes = await checkFavorite(id, this.activeDishIndex);
             this.isFavorited = favRes.data.favorited;
           } catch (e) {}
         }
@@ -600,7 +710,7 @@ export default {
         return;
       }
       try {
-        const res = await toggleFavorite(this.recipe._id);
+        const res = await toggleFavorite(this.recipe._id, this.activeDishIndex);
         this.isFavorited = res.data.favorited;
         uni.showToast({
           title: this.isFavorited ? "已收藏" : "已取消收藏",
@@ -873,6 +983,167 @@ export default {
 
   &__item--cuisine &__text {
     color: var(--color-primary);
+  }
+}
+
+/* 悬浮收藏钮：半压 hero 下缘 */
+.detail-fav {
+  position: relative;
+  z-index: 6;
+  width: 88rpx;
+  height: 88rpx;
+  margin-top: -44rpx;
+  margin-left: 40rpx;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1rpx solid var(--color-border-soft);
+  box-shadow: 0 8rpx 24rpx rgba(26, 26, 23, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__icon {
+    width: 40rpx;
+    height: 40rpx;
+  }
+}
+
+/* 三舱分段胶囊 */
+.detail-tabs {
+  display: flex;
+  gap: 8rpx;
+  margin: 24rpx 32rpx 8rpx;
+  padding: 8rpx;
+  background: rgba(45, 42, 32, 0.05);
+  border-radius: var(--radius-full);
+
+  &__item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18rpx 0;
+    border-radius: var(--radius-full);
+    transition: all 0.25s ease;
+
+    &--active {
+      background: var(--gradient-primary);
+      box-shadow: 0 6rpx 16rpx rgba(212, 175, 55, 0.3);
+
+      .detail-tabs__text {
+        color: #ffffff;
+        font-weight: var(--weight-semibold);
+      }
+    }
+  }
+
+  &__text {
+    font-size: var(--font-sm);
+    color: var(--color-muted);
+    letter-spacing: 4rpx;
+  }
+}
+
+/* 烹饪舱 */
+.cook-cabin {
+  padding: 16rpx 0 0;
+}
+
+.cook-prep {
+  margin: 0 32rpx 32rpx;
+  background: var(--color-surface);
+  border: 1rpx solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 8rpx 28rpx;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid var(--color-border-soft);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__label {
+    font-size: var(--font-sm);
+    color: var(--color-muted);
+    letter-spacing: 2rpx;
+  }
+
+  &__value {
+    font-size: var(--font-md);
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+  }
+}
+
+/* AI 推荐理由卡 */
+.reason-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin: 24rpx 32rpx 0;
+  padding: 24rpx;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.04) 100%);
+  border: 1rpx solid rgba(212, 175, 55, 0.3);
+  border-radius: var(--radius-md);
+
+  &__mark {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6rpx;
+    padding-top: 2rpx;
+
+    &-icon {
+      width: 28rpx;
+      height: 28rpx;
+    }
+
+    &-text {
+      font-size: 20rpx;
+      color: var(--color-primary-dark);
+      letter-spacing: 2rpx;
+      font-weight: var(--weight-medium);
+    }
+  }
+
+  &__text {
+    flex: 1;
+    font-size: var(--font-sm);
+    color: var(--color-primary-dark);
+    line-height: 1.7;
+  }
+}
+
+/* 缺的食材提示 */
+.missing-tip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin: 20rpx 32rpx 0;
+  padding: 18rpx 22rpx;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1rpx solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius-md);
+
+  &__icon {
+    width: 28rpx;
+    height: 28rpx;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    flex: 1;
+    font-size: var(--font-xs);
+    color: var(--color-primary-dark);
+    line-height: 1.6;
   }
 }
 

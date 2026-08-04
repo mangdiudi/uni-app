@@ -29,181 +29,127 @@
         <view class="masthead__rule gold-rule"></view>
       </view>
 
-      <!-- Hero: 拍食材入口（签名元素） -->
-      <view class="hero" @tap="goCamera">
-        <view class="hero__card animate-breathe tap-scale">
-          <view class="hero__icon-wrap">
+      <!-- 细搜索条：工具入口（搜索不再是目的地） -->
+      <view class="search-strip tap-scale animate-fade-in-up delay-1" @tap="goSearch">
+        <image
+          class="search-strip__icon"
+          src="/static/icons/icon-search.svg"
+          mode="aspectFit"
+        ></image>
+        <text class="search-strip__placeholder">搜索菜名或食材…</text>
+      </view>
+
+      <!-- 决策双入口：拍冰箱 / 报菜名（Hero 区） -->
+      <view class="decide animate-fade-in-up delay-2">
+        <view class="decide__card decide__card--camera tap-scale" @tap="goCamera">
+          <view class="decide__icon-wrap">
             <image
-              class="hero__icon"
-              :src="icons.camera"
+              class="decide__icon"
+              src="/static/icons/icon-camera-white.svg"
               mode="aspectFit"
             ></image>
           </view>
-          <view class="hero__text">
-            <text class="hero__title">拍下食材</text>
-            <text class="hero__desc">AI 为你量身生成菜谱</text>
-          </view>
-          <view class="hero__arrow">
-            <view class="chevron-right chevron-right--light"></view>
+          <text class="decide__title font-display">拍冰箱</text>
+          <text class="decide__desc">拍一下现有食材，AI 出菜</text>
+          <view class="decide__seal seal seal--sm seal--gold">
+            <text class="seal__text">拍</text>
           </view>
         </view>
-      </view>
-
-      <!-- 次要入口：文字搜索 -->
-      <view class="search-entry tap-scale" @tap="goSearch">
-        <image
-          class="search-entry__icon"
-          :src="icons.search"
-          mode="aspectFit"
-        ></image>
-        <text class="search-entry__placeholder">输入食材或菜名搜索...</text>
-        <view class="search-entry__btn">
-          <text class="search-entry__btn-text">搜索</text>
+        <view class="decide__card decide__card--manual tap-scale" @tap="goManual">
+          <view class="decide__icon-wrap decide__icon-wrap--light">
+            <image
+              class="decide__icon"
+              src="/static/icons/icon-sparkle-gold.svg"
+              mode="aspectFit"
+            ></image>
+          </view>
+          <text class="decide__title font-display">报菜名</text>
+          <text class="decide__desc">打字也行，直接说要什么</text>
         </view>
       </view>
 
-      <!-- 加载骨架屏 -->
-      <view class="home-skeleton" v-if="loading">
-        <view class="home-skeleton__section">
-          <view class="skeleton" style="width: 40%; height: 28rpx; margin-bottom: 24rpx;"></view>
-          <scroll-view scroll-x class="home-skeleton__scroll" :show-scrollbar="false">
-            <view class="skeleton" style="width: 280rpx; height: 320rpx; border-radius: 24rpx; flex-shrink: 0; margin-right: 20rpx;" v-for="i in 4" :key="i"></view>
-          </scroll-view>
-        </view>
-        <view class="home-skeleton__section">
-          <view class="skeleton" style="width: 30%; height: 28rpx; margin-bottom: 24rpx;"></view>
-          <view class="skeleton" style="width: 100%; height: 120rpx; border-radius: 20rpx; margin-bottom: 16rpx;" v-for="i in 3" :key="i"></view>
-        </view>
-      </view>
-
-      <!-- 今日推荐 -->
-      <view class="section" v-if="flatDishes.length > 0">
+      <!-- 今晚吃什么：决策抽卡 -->
+      <view class="section" v-if="!loading && flatDishes.length > 0">
         <view class="section__header">
           <view class="section__heading">
-            <text class="section-eyebrow">TODAY'S PICK</text>
-            <text class="section-title font-display">今日推荐</text>
+            <text class="section-eyebrow">DECIDE FOR YOU</text>
+            <text class="section-title font-display">今晚吃什么</text>
           </view>
-          <view class="section__more" @tap="goSearch">
-            <text class="section__more-text">更多</text>
-            <view class="chevron-right"></view>
+          <view class="section__more" @tap="drawAgain">
+            <image
+              class="section__more-icon"
+              src="/static/icons/icon-refresh.svg"
+              mode="aspectFit"
+            ></image>
+            <text class="section__more-text">换一个</text>
           </view>
         </view>
-        <scroll-view scroll-x class="section__scroll" :show-scrollbar="false">
-          <view
-            class="recipe-card animate-fade-in-up"
-            v-for="(item, index) in flatDishes.slice(0, 8)"
-            :key="item._recipeId + '-' + item._dishIndex"
-            @tap="goDetail(item._recipeId, item._dishIndex)"
-            :style="{ animationDelay: index * 0.08 + 's' }"
-          >
-            <!-- 有图变体 -->
-            <view class="recipe-card__visual" v-if="getDishImage(item)">
+        <view class="gacha tap-scale animate-fade-in-up" @tap="goDrawDetail">
+          <text class="gacha__index font-num">{{ drawIndex }}</text>
+          <view class="gacha__body">
+            <text class="gacha__name font-display">{{ drawDish.name }}</text>
+            <text class="gacha__reason" v-if="drawDish.reason">{{
+              drawDish.reason
+            }}</text>
+            <view class="gacha__meta">
               <image
-                class="recipe-card__visual-img"
-                :src="getDishImage(item)"
-                mode="aspectFill"
+                class="gacha__meta-icon"
+                src="/static/icons/icon-clock-blue.svg"
+                mode="aspectFit"
               ></image>
-            </view>
-            <!-- 无图变体：排版卡片（编辑感大字 + 序号） -->
-            <view class="recipe-card__type" v-else>
-              <text class="recipe-card__type-index font-num">{{
-                formatIndex(index)
+              <text class="gacha__time font-num"
+                >{{ drawDish.cookTime || 15 }} 分钟</text
+              >
+              <text class="gacha__dot"></text>
+              <text class="gacha__difficulty">{{
+                drawDish.difficulty || "简单"
               }}</text>
-              <text class="recipe-card__type-char font-display">{{
-                item.name.charAt(0)
-              }}</text>
-              <view class="gold-rule"></view>
-            </view>
-            <view class="recipe-card__body">
-              <text class="recipe-card__name font-display">{{
-                item.name
-              }}</text>
-              <view class="recipe-card__meta">
-                <image
-                  class="recipe-card__meta-icon"
-                  src="/static/icons/icon-clock-blue.svg"
-                  mode="aspectFit"
-                ></image>
-                <text class="recipe-card__time font-num"
-                  >{{ item.cookTime || 15 }} 分钟</text
-                >
-                <text class="recipe-card__dot"></text>
-                <text class="recipe-card__difficulty">{{
-                  item.difficulty || "简单"
-                }}</text>
-              </view>
-              <view class="recipe-card__tags">
-                <text class="recipe-card__tag"
-                  ><text class="font-num">{{
-                    item.nutrition?.calories || 0
-                  }}</text>
-                  kcal</text
-                >
-              </view>
+              <text class="gacha__dot"></text>
+              <text class="gacha__cal font-num"
+                >{{ drawDish.nutrition?.calories || 0 }} kcal</text
+              >
             </view>
           </view>
-        </scroll-view>
-      </view>
-
-      <!-- 分类入口 -->
-      <view class="section" v-if="categories.length > 0">
-        <view class="section__header">
-          <view class="section__heading">
-            <text class="section-eyebrow">CATEGORIES</text>
-            <text class="section-title font-display">菜谱分类</text>
-          </view>
-        </view>
-        <view class="category-grid">
-          <view
-            class="category-item tap-scale"
-            v-for="cat in categories"
-            :key="cat._id"
-            @tap="goSearchWithCategory(cat)"
-          >
-            <view class="category-item__img-wrap">
-              <image
-                v-if="cat.image"
-                class="category-item__img"
-                :src="cat.image"
-                mode="aspectFill"
-              ></image>
-              <text class="category-item__char font-display" v-else>{{
-                cat.name.charAt(0)
-              }}</text>
-            </view>
-            <view class="category-item__info">
-              <text class="category-item__name">{{ cat.name }}</text>
-              <text class="category-item__desc">点击查看</text>
-            </view>
-          </view>
+          <view class="chevron-right gacha__arrow"></view>
         </view>
       </view>
 
-      <!-- 热门菜谱列表（编辑式序号） -->
-      <view class="section" v-if="flatDishes.length > 8">
+      <!-- 晚餐灵感：随机 3 道（替代「今日推荐」+「大家都在看」） -->
+      <view class="section" v-if="inspiration.length > 0">
         <view class="section__header">
           <view class="section__heading">
-            <text class="section-eyebrow">POPULAR</text>
-            <text class="section-title font-display">大家都在看</text>
+            <text class="section-eyebrow">INSPIRATION</text>
+            <text class="section-title font-display">晚餐灵感</text>
           </view>
         </view>
         <view class="recipe-list">
           <view
             class="recipe-row tap-scale animate-fade-in-up"
             :class="'delay-' + Math.min(index + 1, 5)"
-            v-for="(item, index) in flatDishes.slice(8, 18)"
+            v-for="(item, index) in inspiration"
             :key="item._recipeId + '-' + item._dishIndex"
             @tap="goDetail(item._recipeId, item._dishIndex)"
           >
-            <text class="recipe-row__index font-num">{{
-              formatIndex(index)
-            }}</text>
+            <view
+              class="recipe-row__visual"
+              :style="{ background: getDishImage(item) ? '' : getColor(index) }"
+            >
+              <image
+                v-if="getDishImage(item)"
+                class="recipe-row__visual-img"
+                :src="getDishImage(item)"
+                mode="aspectFill"
+              ></image>
+              <text class="recipe-row__visual-char font-display" v-else>{{
+                item.name.charAt(0)
+              }}</text>
+            </view>
             <view class="recipe-row__body">
               <text class="recipe-row__name font-display">{{
                 item.name
               }}</text>
               <text class="recipe-row__ingredients">{{
-                (item.ingredients || []).map(i => i.name).join(" · ")
+                (item.ingredients || []).map((i) => i.name).join(" · ")
               }}</text>
               <view class="recipe-row__meta">
                 <image
@@ -215,10 +161,6 @@
                   >{{ item.cookTime || 15 }} 分钟</text
                 >
                 <text class="recipe-row__dot"></text>
-                <text class="recipe-row__difficulty">{{
-                  item.difficulty || "简单"
-                }}</text>
-                <text class="recipe-row__dot"></text>
                 <text class="recipe-row__cal font-num"
                   >{{ item.nutrition?.calories || 0 }} kcal</text
                 >
@@ -229,7 +171,14 @@
         </view>
       </view>
 
-      <!-- 底部留白 -->
+      <!-- 加载骨架屏 -->
+      <view class="home-skeleton" v-if="loading">
+        <view class="skeleton" style="width: 100%; height: 180rpx; border-radius: 24rpx; margin-bottom: 32rpx;"></view>
+        <view class="skeleton" style="width: 30%; height: 28rpx; margin-bottom: 24rpx;"></view>
+        <view class="skeleton" style="width: 100%; height: 120rpx; border-radius: 20rpx; margin-bottom: 16rpx;" v-for="i in 3" :key="i"></view>
+      </view>
+
+      <!-- 页脚印章 -->
       <view class="home__footer">
         <view class="seal seal--sm home__footer-seal">
           <text class="seal__text">厨意</text>
@@ -243,11 +192,11 @@
 
 <script>
 import { useUserStore } from "../../stores/user";
-import { getHotRecipes, getCategoryList } from "../../utils/request";
+import { getHotRecipes } from "../../utils/request";
 import {
   flattenDishes,
   getDishImageUrl,
-  getApiOrigin,
+  getCardGradient,
 } from "../../utils/recipe-helpers";
 import TabBar from "../../components/TabBar.vue";
 
@@ -263,16 +212,37 @@ export default {
       navBarHeight: 44,
       loading: true,
       hotRecipes: [],
-      icons: {
-        camera: "/static/icons/icon-camera.svg",
-        search: "/static/icons/icon-search.svg",
-      },
-      categories: [],
+      drawPos: 0, // 抽卡当前下标
     };
   },
   computed: {
     flatDishes() {
       return flattenDishes(this.hotRecipes);
+    },
+    /** 抽卡：随机起点 + 「换一个」步进，循环抽取 */
+    drawDish() {
+      const list = this.flatDishes;
+      if (list.length === 0) return {};
+      return list[this.drawPos % list.length];
+    },
+    drawIndex() {
+      return String((this.drawPos % Math.max(this.flatDishes.length, 1)) + 1).padStart(2, "0");
+    },
+    /** 晚餐灵感：排除抽卡当前菜品后随机取 3 道 */
+    inspiration() {
+      const list = this.flatDishes.filter(
+        (d) =>
+          !(
+            d._recipeId === this.drawDish._recipeId &&
+            d._dishIndex === this.drawDish._dishIndex
+          )
+      );
+      const pool = [...list];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, 3);
     },
     /** 分时问候：按当前时段返回刊头文案 */
     greeting() {
@@ -290,30 +260,27 @@ export default {
     // 获取胶囊按钮位置，计算导航栏内容高度
     const menuBtn = uni.getMenuButtonBoundingClientRect();
     this.navBarHeight = (menuBtn.top - this.statusBarHeight) * 2 + menuBtn.height;
+    // 抽卡随机起点
+    this.drawPos = Math.floor(Math.random() * 18);
   },
   onShow() {
     // 仅在无数据时拉取，避免每次回前台列表闪烁；下拉刷新负责手动更新
     if (this.hotRecipes.length === 0) {
       this.fetchHotRecipes();
     }
-    if (this.categories.length === 0) {
-      this.fetchCategories();
-    }
     if (this.userStore.isLoggedIn) {
       this.userStore.refreshUserInfo();
     }
   },
   onPullDownRefresh() {
-    Promise.all([this.fetchHotRecipes(), this.fetchCategories()]).finally(
-      () => {
-        uni.stopPullDownRefresh();
-      }
-    );
+    this.fetchHotRecipes().finally(() => {
+      uni.stopPullDownRefresh();
+    });
   },
   methods: {
     getDishImage: getDishImageUrl,
-    formatIndex(index) {
-      return String(index + 1).padStart(2, "0");
+    getColor(index) {
+      return getCardGradient(index);
     },
     async fetchHotRecipes() {
       try {
@@ -325,33 +292,16 @@ export default {
         this.loading = false;
       }
     },
-    async fetchCategories() {
-      // 本地分类图片映射（真机不支持 HTTP 时用本地图片）
-      const localCategoryImages = {
-        家常菜: "/static/images/Classification/Homemade-and-simple.jpg",
-        快手菜: "/static/images/Classification/quick-meal.jpg",
-        减脂餐: "/static/images/Classification/fat-loss-meal.jpg",
-        儿童餐: "/static/images/Classification/Kids-Meal.jpg",
-      };
-      try {
-        const res = await getCategoryList();
-        const origin = getApiOrigin();
-        this.categories = (res.data || []).map((cat) => {
-          let img = cat.image;
-          if (img && !img.startsWith("http")) {
-            img = origin + img;
-          }
-          // 如果图片是 http 或为空，且本地有映射，则用本地图片
-          if ((!img || !img.startsWith("https")) && localCategoryImages[cat.name]) {
-            img = localCategoryImages[cat.name];
-          }
-          return { ...cat, image: img };
-        });
-      } catch (err) {
-        console.error("获取分类失败:", err);
-        this.categories = [];
-      }
+    /** 抽卡换一个：步进到下一道 */
+    drawAgain() {
+      if (this.flatDishes.length === 0) return;
+      this.drawPos = (this.drawPos + 1 + Math.floor(Math.random() * 3)) % this.flatDishes.length;
     },
+    goDrawDetail() {
+      if (!this.drawDish._recipeId) return;
+      this.goDetail(this.drawDish._recipeId, this.drawDish._dishIndex);
+    },
+    /** 拍冰箱：走拍照流程（未登录先登录） */
     goCamera() {
       if (!this.userStore.isLoggedIn) {
         uni.navigateTo({ url: "/pages/login/login" });
@@ -359,13 +309,17 @@ export default {
       }
       uni.navigateTo({ url: "/pages/camera/camera" });
     },
-    goSearch() {
-      uni.switchTab({ url: "/pages/search/search" });
+    /** 报菜名：手动输入食材直达确认步 */
+    goManual() {
+      if (!this.userStore.isLoggedIn) {
+        uni.navigateTo({ url: "/pages/login/login" });
+        return;
+      }
+      uni.navigateTo({ url: "/pages/camera/camera?mode=manual" });
     },
-    goSearchWithCategory(cat) {
-      uni.switchTab({ url: "/pages/search/search" });
-      // 通过全局事件传递分类信息
-      uni.$emit("search-category", { id: cat._id, name: cat.name });
+    /** 搜索降级为工具：navigateTo 进入，不再占 Tab */
+    goSearch() {
+      uni.navigateTo({ url: "/pages/search/search" });
     },
     goDetail(id, dishIndex = 0) {
       uni.navigateTo({ url: `/pages/recipe/detail?id=${id}&dishIndex=${dishIndex}` });
@@ -380,7 +334,7 @@ export default {
   background: var(--color-base);
 
   &__footer {
-    padding: 48rpx 0 180rpx;
+    padding: 48rpx 0 220rpx;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -468,99 +422,9 @@ export default {
   }
 }
 
-/* Hero - 签名元素 */
-.hero {
-  padding: 28rpx 32rpx 20rpx;
-
-  &__card {
-    background: linear-gradient(135deg, #2d2d2d 0%, #3d3520 50%, #5a4a1e 100%);
-    border-radius: var(--radius-xl);
-    padding: 44rpx 36rpx;
-    display: flex;
-    align-items: center;
-    gap: 28rpx;
-    box-shadow: 0 12rpx 40rpx rgba(45, 42, 32, 0.2);
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* 装饰性纹理 */
-  &__card::before {
-    content: "";
-    position: absolute;
-    top: -80rpx;
-    right: -40rpx;
-    width: 240rpx;
-    height: 240rpx;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(212, 175, 55, 0.08) 0%,
-      transparent 70%
-    );
-  }
-
-  &__card::after {
-    content: "";
-    position: absolute;
-    bottom: -60rpx;
-    right: 60rpx;
-    width: 160rpx;
-    height: 160rpx;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(212, 175, 55, 0.05) 0%,
-      transparent 70%
-    );
-  }
-
-  &__icon-wrap {
-    flex-shrink: 0;
-    width: 88rpx;
-    height: 88rpx;
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1rpx solid rgba(255, 255, 255, 0.08);
-  }
-
-  &__icon {
-    width: 56rpx;
-    height: 56rpx;
-  }
-
-  &__text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8rpx;
-  }
-
-  &__title {
-    font-size: var(--font-xl);
-    font-weight: var(--weight-bold);
-    color: #ffffff;
-    letter-spacing: 3rpx;
-  }
-
-  &__desc {
-    font-size: var(--font-sm);
-    color: rgba(255, 255, 255, 0.65);
-    letter-spacing: 2rpx;
-  }
-
-  &__arrow {
-    flex-shrink: 0;
-    padding: 16rpx;
-  }
-}
-
-/* 搜索入口 */
-.search-entry {
-  margin: 0 32rpx 36rpx;
+/* 细搜索条（工具入口） */
+.search-strip {
+  margin: 24rpx 32rpx 0;
   background: var(--color-surface);
   border-radius: var(--radius-full);
   padding: 18rpx 28rpx;
@@ -571,34 +435,108 @@ export default {
   border: 1rpx solid var(--color-border-soft);
 
   &__icon {
-    width: 32rpx;
-    height: 32rpx;
+    width: 28rpx;
+    height: 28rpx;
     flex-shrink: 0;
+    opacity: 0.55;
   }
 
   &__placeholder {
-    flex: 1;
-    font-size: var(--font-base);
+    font-size: var(--font-sm);
     color: var(--color-muted);
+    letter-spacing: 1rpx;
+  }
+}
+
+/* 决策双入口（Hero 区） */
+.decide {
+  padding: 28rpx 32rpx 8rpx;
+  display: flex;
+  gap: 20rpx;
+
+  &__card {
+    flex: 1;
+    border-radius: var(--radius-xl);
+    padding: 36rpx 28rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+    position: relative;
+    overflow: hidden;
+
+    /* 拍冰箱：深色主卡 */
+    &--camera {
+      background: linear-gradient(135deg, #2d2d2d 0%, #3d3520 50%, #5a4a1e 100%);
+      box-shadow: 0 12rpx 40rpx rgba(45, 42, 32, 0.2);
+
+      .decide__title {
+        color: #ffffff;
+      }
+      .decide__desc {
+        color: rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    /* 报菜名：奶油副卡 */
+    &--manual {
+      background: var(--color-surface);
+      border: 1rpx solid var(--color-border-soft);
+      box-shadow: var(--shadow-sm);
+
+      .decide__title {
+        color: var(--color-ink);
+      }
+      .decide__desc {
+        color: var(--color-muted);
+      }
+    }
   }
 
-  &__btn {
-    background: var(--color-primary);
-    padding: 12rpx 32rpx;
-    border-radius: var(--radius-full);
+  &__icon-wrap {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: var(--radius-lg);
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12rpx;
+    box-shadow: 0 6rpx 18rpx rgba(212, 175, 55, 0.35);
 
-    &-text {
-      font-size: var(--font-sm);
-      color: #ffffff;
-      font-weight: var(--weight-medium);
-      letter-spacing: 1rpx;
+    &--light {
+      background: var(--color-primary-soft);
+      box-shadow: none;
     }
+  }
+
+  &__icon {
+    width: 40rpx;
+    height: 40rpx;
+  }
+
+  &__title {
+    font-size: 36rpx;
+    font-weight: var(--weight-bold);
+    letter-spacing: 3rpx;
+  }
+
+  &__desc {
+    font-size: var(--font-xs);
+    letter-spacing: 1rpx;
+    line-height: 1.5;
+  }
+
+  &__seal {
+    position: absolute;
+    top: 20rpx;
+    right: 16rpx;
+    transform: rotate(8deg);
   }
 }
 
 /* 分区通用 */
 .section {
-  margin-bottom: 48rpx;
+  margin-top: 44rpx;
 
   &__header {
     padding: 0 32rpx 24rpx;
@@ -618,194 +556,100 @@ export default {
     align-items: center;
     gap: 8rpx;
 
+    &-icon {
+      width: 26rpx;
+      height: 26rpx;
+    }
+
     &-text {
       font-size: var(--font-sm);
-      color: var(--color-muted);
+      color: var(--color-accent);
+      font-weight: var(--weight-medium);
     }
-  }
-
-  &__scroll {
-    white-space: nowrap;
-    padding: 0 32rpx;
   }
 }
 
-/* 横滑菜谱卡片 */
-.recipe-card {
-  display: inline-block;
-  width: 300rpx;
-  margin-right: 20rpx;
+/* 决策抽卡 */
+.gacha {
+  margin: 0 32rpx;
   background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 4rpx 20rpx rgba(26, 26, 23, 0.08),
-    0 1rpx 3rpx rgba(26, 26, 23, 0.04);
+  border-radius: var(--radius-xl);
   border: 1rpx solid var(--color-border-soft);
-  vertical-align: top;
-  transition: box-shadow 0.2s ease;
+  border-left: 6rpx solid var(--color-primary);
+  padding: 36rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  box-shadow: 0 8rpx 32rpx rgba(26, 26, 23, 0.07);
 
-  &__visual {
-    height: 180rpx;
-    position: relative;
-    overflow: hidden;
-
-    &-img {
-      width: 100%;
-      height: 100%;
-    }
-  }
-
-  /* 无图排版变体：奶油底 + 大字 + 序号 */
-  &__type {
-    height: 180rpx;
-    background: linear-gradient(160deg, #f7f4ec 0%, #efe9da 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10rpx;
-    position: relative;
-
-    &-index {
-      position: absolute;
-      top: 14rpx;
-      left: 18rpx;
-      font-size: var(--font-xs);
-      font-weight: var(--weight-semibold);
-      color: var(--color-primary-dark);
-      letter-spacing: 2rpx;
-    }
-
-    &-char {
-      font-size: 84rpx;
-      line-height: 1;
-      color: var(--color-ink);
-      opacity: 0.85;
-    }
+  &__index {
+    flex-shrink: 0;
+    font-size: 64rpx;
+    font-weight: var(--weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+    letter-spacing: 1rpx;
   }
 
   &__body {
-    padding: 22rpx 24rpx;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+    overflow: hidden;
   }
 
   &__name {
-    font-size: var(--font-md);
-    font-weight: var(--weight-semibold);
+    font-size: 40rpx;
+    font-weight: var(--weight-bold);
     color: var(--color-ink);
-    letter-spacing: 1rpx;
-    margin-bottom: 12rpx;
-    white-space: normal;
+    letter-spacing: 2rpx;
     overflow: hidden;
     text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
+    white-space: nowrap;
+  }
+
+  &__reason {
+    font-size: var(--font-sm);
+    color: var(--color-accent);
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   &__meta {
     display: flex;
     align-items: center;
     gap: 8rpx;
-    margin-bottom: 12rpx;
+    margin-top: 4rpx;
   }
 
   &__meta-icon {
-    width: 24rpx;
-    height: 24rpx;
+    width: 22rpx;
+    height: 22rpx;
   }
 
   &__time,
-  &__difficulty {
+  &__difficulty,
+  &__cal {
     font-size: var(--font-xs);
     color: var(--color-muted);
   }
 
   &__dot {
-    width: 4rpx;
-    height: 4rpx;
+    width: 3rpx;
+    height: 3rpx;
     border-radius: 50%;
     background: var(--color-border);
   }
 
-  &__tags {
-    display: flex;
-    gap: 8rpx;
-  }
-
-  &__tag {
-    font-size: var(--font-xs);
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
-    padding: 4rpx 16rpx;
-    border-radius: var(--radius-full);
-    font-weight: var(--weight-medium);
-  }
-}
-
-/* 分类宫格 */
-.category-grid {
-  padding: 0 32rpx;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20rpx;
-}
-
-.category-item {
-  border-radius: var(--radius-lg);
-  padding: 28rpx 24rpx;
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  background: var(--color-surface);
-  box-shadow: 0 2rpx 16rpx rgba(26, 26, 23, 0.06);
-  border: 1rpx solid var(--color-border-soft);
-  position: relative;
-  overflow: hidden;
-
-  &__img-wrap {
+  &__arrow {
     flex-shrink: 0;
-    width: 88rpx;
-    height: 88rpx;
-    border-radius: 50%;
-    overflow: hidden;
-    box-shadow: 0 2rpx 12rpx rgba(212, 175, 55, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-primary-soft);
-  }
-
-  &__char {
-    font-size: 40rpx;
-    font-weight: var(--weight-bold);
-    color: var(--color-primary-dark);
-    line-height: 1;
-  }
-
-  &__img {
-    width: 100%;
-    height: 100%;
-  }
-
-  &__info {
-    display: flex;
-    flex-direction: column;
-    gap: 6rpx;
-  }
-
-  &__name {
-    font-size: var(--font-md);
-    font-weight: var(--weight-bold);
-    color: var(--color-ink);
-  }
-
-  &__desc {
-    font-size: var(--font-xs);
-    color: var(--color-muted);
   }
 }
 
-/* 列表式菜谱（编辑式序号） */
+/* 晚餐灵感列表 */
 .recipe-list {
   padding: 0 32rpx;
 }
@@ -821,14 +665,27 @@ export default {
     border-bottom: none;
   }
 
-  &__index {
+  &__visual {
     flex-shrink: 0;
-    width: 72rpx;
-    text-align: center;
-    font-size: 44rpx;
-    font-weight: var(--weight-bold);
-    color: var(--color-primary-dark);
-    letter-spacing: 1rpx;
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    &-img {
+      width: 100%;
+      height: 100%;
+    }
+
+    &-char {
+      font-size: 44rpx;
+      font-weight: var(--weight-bold);
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1;
+    }
   }
 
   &__body {
@@ -869,7 +726,6 @@ export default {
   }
 
   &__time,
-  &__difficulty,
   &__cal {
     font-size: var(--font-xs);
     color: var(--color-muted);
@@ -889,15 +745,6 @@ export default {
 
 /* 加载骨架屏 */
 .home-skeleton {
-  padding: 0 32rpx;
-
-  &__section {
-    margin-bottom: 48rpx;
-  }
-
-  &__scroll {
-    display: flex;
-    white-space: nowrap;
-  }
+  padding: 44rpx 32rpx 0;
 }
 </style>

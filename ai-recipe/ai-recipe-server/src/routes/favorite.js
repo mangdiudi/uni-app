@@ -6,30 +6,30 @@ const { auth, asyncHandler } = require('../middleware/auth');
 const router = express.Router();
 
 /**
- * 收藏/取消收藏菜谱
+ * 收藏/取消收藏菜谱（精确到具体哪道菜）
  * POST /api/favorite/toggle
- * body: { recipeId }
+ * body: { recipeId, dishIndex }
  */
 router.post('/toggle', auth, asyncHandler(async (req, res) => {
-  const { recipeId } = req.body;
+  const { recipeId, dishIndex = 0 } = req.body;
   if (!recipeId) {
     return res.status(400).json({ success: false, errMsg: '缺少 recipeId' });
   }
 
-  const existing = await Favorite.findOne({ userId: req.userId, recipeId });
+  const existing = await Favorite.findOne({ userId: req.userId, recipeId, dishIndex });
   if (existing) {
     await Favorite.deleteOne({ _id: existing._id });
     await Recipe.findByIdAndUpdate(recipeId, { $inc: { likeCount: -1 } });
     res.json({ success: true, data: { favorited: false } });
   } else {
-    await Favorite.create({ userId: req.userId, recipeId });
+    await Favorite.create({ userId: req.userId, recipeId, dishIndex });
     await Recipe.findByIdAndUpdate(recipeId, { $inc: { likeCount: 1 } });
     res.json({ success: true, data: { favorited: true } });
   }
 }));
 
 /**
- * 获取收藏列表
+ * 获取收藏列表（返回每道菜对应的 dishIndex）
  * GET /api/favorite/list
  */
 router.get('/list', auth, asyncHandler(async (req, res) => {
@@ -45,7 +45,10 @@ router.get('/list', auth, asyncHandler(async (req, res) => {
       match: { deletedAt: null }
     });
 
-  const list = favorites.filter(f => f.recipeId).map(f => f.recipeId);
+  // 保留 dishIndex 信息，供前端精确展示（fileDb 返回的是纯对象，直接展开即可）
+  const list = favorites
+    .filter(f => f.recipeId)
+    .map(f => ({ ...f.recipeId, _dishIndex: f.dishIndex || 0 }));
   const total = await Favorite.countDocuments({ userId: req.userId });
 
   res.json({
@@ -55,11 +58,12 @@ router.get('/list', auth, asyncHandler(async (req, res) => {
 }));
 
 /**
- * 检查是否已收藏
- * GET /api/favorite/check/:recipeId
+ * 检查是否已收藏（精确到具体哪道菜）
+ * GET /api/favorite/check/:recipeId?dishIndex=0
  */
 router.get('/check/:recipeId', auth, asyncHandler(async (req, res) => {
-  const existing = await Favorite.findOne({ userId: req.userId, recipeId: req.params.recipeId });
+  const { dishIndex = 0 } = req.query;
+  const existing = await Favorite.findOne({ userId: req.userId, recipeId: req.params.recipeId, dishIndex: Number(dishIndex) });
   res.json({ success: true, data: { favorited: !!existing } });
 }));
 

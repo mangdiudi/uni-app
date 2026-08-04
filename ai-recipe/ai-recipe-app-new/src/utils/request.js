@@ -92,6 +92,11 @@ export const recognizeIngredients = (filePath) => {
   })
 }
 export const getRecipeDetail = (id) => request({ url: `/api/recipe/${id}` })
+// v3 新增：我的生成历史（后端纯增量接口）
+export const getMyHistory = (params) => {
+  const query = buildQuery(params)
+  return request({ url: `/api/recipe/my-history?${query}` })
+}
 export const searchRecipes = (params) => {
   const query = buildQuery(params)
   return request({ url: `/api/recipe/search/list?${query}` })
@@ -102,12 +107,12 @@ export const getHotRecipes = (limit = 10) => request({ url: `/api/recipe/hot/lis
 export const getCategoryList = () => request({ url: '/api/category/list' })
 
 // ========== 收藏相关 ==========
-export const toggleFavorite = (recipeId) => request({ url: '/api/favorite/toggle', method: 'POST', data: { recipeId } })
+export const toggleFavorite = (recipeId, dishIndex = 0) => request({ url: '/api/favorite/toggle', method: 'POST', data: { recipeId, dishIndex } })
 export const getFavoriteList = (params) => {
   const query = buildQuery(params)
   return request({ url: `/api/favorite/list?${query}` })
 }
-export const checkFavorite = (recipeId) => request({ url: `/api/favorite/check/${recipeId}` })
+export const checkFavorite = (recipeId, dishIndex = 0) => request({ url: `/api/favorite/check/${recipeId}?dishIndex=${dishIndex}` })
 
 // ========== 文件上传 ==========
 export const uploadFile = (filePath, formData = {}) => {

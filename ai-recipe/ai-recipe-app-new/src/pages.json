@@ -43,11 +43,15 @@
       }
     },
     {
+      "path": "pages/plan/plan",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
       "path": "pages/favorite/favorite",
       "style": {
-        "navigationBarTitleText": "我的收藏",
-        "navigationBarBackgroundColor": "#FAFAF7",
-        "navigationBarTextStyle": "black"
+        "navigationStyle": "custom"
       }
     },
     {
@@ -78,8 +82,8 @@
     "backgroundColor": "#FFFFFF",
     "list": [
       { "pagePath": "pages/home/home", "text": "首页" },
-      { "pagePath": "pages/search/search", "text": "搜索" },
-      { "pagePath": "pages/favorite/favorite", "text": "收藏" },
+      { "pagePath": "pages/plan/plan", "text": "计划" },
+      { "pagePath": "pages/favorite/favorite", "text": "菜谱" },
       { "pagePath": "pages/profile/profile", "text": "我的" }
     ]
   }

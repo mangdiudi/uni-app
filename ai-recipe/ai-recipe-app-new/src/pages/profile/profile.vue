@@ -80,17 +80,6 @@
           <text class="menu-item__hint">{{ healthProfileStatus }}</text>
           <view class="chevron-right menu-item__arrow"></view>
         </view>
-        <view class="menu-item tap-scale" @tap="goFavorite">
-          <view class="menu-item__icon menu-item__icon--fav">
-            <image
-              class="menu-ico-img"
-              :src="icons.heartAmber"
-              mode="aspectFit"
-            ></image>
-          </view>
-          <text class="menu-item__text">我的收藏</text>
-          <view class="chevron-right menu-item__arrow"></view>
-        </view>
       </view>
 
       <!-- 设置 -->
@@ -151,7 +140,6 @@ export default {
       healthProfileStatus: "未设置", // "已完善" | "未设置"
       icons: {
         heart: "/static/icons/icon-heart.svg",
-        heartAmber: "/static/icons/icon-heart-amber.svg",
         info: "/static/icons/icon-info.svg",
         logout: "/static/icons/icon-logout.svg",
       },
@@ -191,9 +179,6 @@ export default {
     },
     goHealthProfile() {
       uni.navigateTo({ url: "/pages/profile/health-profile" });
-    },
-    goFavorite() {
-      uni.switchTab({ url: "/pages/favorite/favorite" });
     },
     async handleCheckin() {
       try {
@@ -259,7 +244,7 @@ export default {
   }
 
   &__footer {
-    padding: 64rpx 0 160rpx;
+    padding: 64rpx 0 220rpx;
     display: flex;
     flex-direction: column;
     align-items: center;

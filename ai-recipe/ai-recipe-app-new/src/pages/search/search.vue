@@ -4,26 +4,35 @@
       class="search-page__header"
       :style="{ paddingTop: statusBarHeight + 'px' }"
     >
-      <view class="search-bar" :style="{ height: navBarHeight + 'px' }">
-        <image
-          class="search-bar__icon"
-          :src="icons.search"
-          mode="aspectFit"
-        ></image>
-        <input
-          class="search-bar__input"
-          v-model="keyword"
-          placeholder="输入食材或菜名，如：番茄 鸡蛋"
-          confirm-type="search"
-          @confirm="handleSearch"
-        />
-        <view class="search-bar__clear" v-if="keyword" @tap="keyword = ''">
-          <view class="search-bar__clear-icon"></view>
+      <view class="search-page__nav" :style="{ height: navBarHeight + 'px' }">
+        <view class="search-page__back tap-scale" @tap="goBack">
+          <image
+            class="search-page__back-icon"
+            src="/static/icons/icon-back.svg"
+            mode="aspectFit"
+          ></image>
+        </view>
+        <view class="search-bar">
+          <image
+            class="search-bar__icon"
+            :src="icons.search"
+            mode="aspectFit"
+          ></image>
+          <input
+            class="search-bar__input"
+            v-model="keyword"
+            placeholder="输入食材或菜名，如：番茄 鸡蛋"
+            confirm-type="search"
+            @confirm="handleSearch"
+          />
+          <view class="search-bar__clear" v-if="keyword" @tap="keyword = ''">
+            <view class="search-bar__clear-icon"></view>
+          </view>
         </view>
       </view>
     </view>
 
-    <scroll-view scroll-y class="search-page__body" :style="{ height: 'calc(100vh - ' + (statusBarHeight + navBarHeight) + 'px - 110rpx)' }">
+    <scroll-view scroll-y class="search-page__body" :style="{ height: 'calc(100vh - ' + (statusBarHeight + navBarHeight) + 'px)' }">
       <!-- 分类筛选标识 -->
       <view class="category-filter" v-if="currentCategory">
         <view class="category-filter__tag">
@@ -180,7 +189,6 @@
         </view>
       </view>
     </scroll-view>
-    <TabBar active="search" />
   </view>
 </template>
 
@@ -191,10 +199,8 @@ import {
   getDishImageUrl,
   getCardGradient,
 } from "../../utils/recipe-helpers";
-import TabBar from "../../components/TabBar.vue";
 
 export default {
-  components: { TabBar },
   data() {
     return {
       statusBarHeight: 20,
@@ -257,6 +263,14 @@ export default {
     uni.$off("search-category");
   },
   methods: {
+    goBack() {
+      const pages = getCurrentPages();
+      if (pages.length > 1) {
+        uni.navigateBack();
+      } else {
+        uni.switchTab({ url: "/pages/home/home" });
+      }
+    },
     async handleSearch() {
       const kw = this.keyword.trim();
       if (!kw) {
@@ -343,13 +357,38 @@ export default {
     padding: 0 32rpx 24rpx;
   }
 
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+
+  &__back {
+    flex-shrink: 0;
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1rpx solid var(--color-border-soft);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-icon {
+      width: 32rpx;
+      height: 32rpx;
+    }
+  }
+
   &__body {
     padding-bottom: 20rpx;
   }
 }
 
 .search-bar {
-  height: 80rpx;
+  flex: 1;
+  height: 72rpx;
   background: var(--color-surface);
   border-radius: var(--radius-full);
   display: flex;

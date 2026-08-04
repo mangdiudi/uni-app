@@ -38,8 +38,8 @@
       </view>
 
       <view class="manual-entry tap-scale" @tap="goManual">
-        <text class="manual-entry__text">没有图片？</text>
-        <text class="manual-entry__link">手动输入食材</text>
+        <text class="manual-entry__text">不拍照也行，</text>
+        <text class="manual-entry__link">直接报菜名生成</text>
       </view>
     </view>
 
@@ -59,14 +59,23 @@
 
     <!-- 步骤 3: 确认食材 -->
     <view class="camera-page__body camera-page__body--confirm" v-if="step === 'confirm'">
-      <!-- 成功横幅 -->
-      <view class="confirm-banner">
+      <!-- 成功横幅（拍照识别） / 手动模式横幅（报菜名） -->
+      <view class="confirm-banner" v-if="imagePath">
         <view class="confirm-banner__icon-wrap">
           <image class="confirm-banner__icon" src="/static/icons/icon-check-green.svg" mode="aspectFit"></image>
         </view>
         <view class="confirm-banner__text">
           <text class="confirm-banner__title">识别成功</text>
           <text class="confirm-banner__desc">发现 {{ ingredients.length }} 种食材，确认后生成菜谱</text>
+        </view>
+      </view>
+      <view class="confirm-banner confirm-banner--manual" v-else>
+        <view class="confirm-banner__icon-wrap">
+          <image class="confirm-banner__icon" src="/static/icons/icon-sparkle-gold.svg" mode="aspectFit"></image>
+        </view>
+        <view class="confirm-banner__text">
+          <text class="confirm-banner__title">报菜名</text>
+          <text class="confirm-banner__desc">写下你手头有的食材，至少 1 种，推荐 3-6 种</text>
         </view>
       </view>
 
@@ -153,6 +162,11 @@
           </view>
         </view>
 
+        <!-- 本次搭配解读（AI 新字段 menuSummary，缺失时隐藏） -->
+        <view class="result-summary" v-if="menuSummary">
+          <text class="result-summary__text font-display">“{{ menuSummary }}”</text>
+        </view>
+
         <!-- 状态徽章条：缓存命中 / 健康定制 -->
         <view class="result-badges" v-if="cacheHit || hasHealthCustomization">
           <view class="result-badge" :class="cacheHit ? 'result-badge--cache' : 'result-badge--fresh'" v-if="cacheHit">
@@ -176,6 +190,7 @@
           </view>
           <view class="result-dish__body">
             <text class="result-dish__name">{{ dish.name }}</text>
+            <text class="result-dish__reason" v-if="dish.reason">{{ dish.reason }}</text>
             <view class="result-dish__cuisine" v-if="dish.cuisine">
               <text class="result-dish__cuisine-text">{{ dish.cuisine }}系</text>
             </view>
@@ -258,6 +273,10 @@ export default {
     recipeDishes() {
       return this.recipeData?.content?.dishes || []
     },
+    // 本次搭配解读（v3 新字段，旧缓存无此字段时为空串→隐藏）
+    menuSummary() {
+      return this.recipeData?.content?.menuSummary || ''
+    },
     // 是否展示"健康定制"徽章
     hasHealthCustomization() {
       const p = this.healthProfile
@@ -269,9 +288,13 @@ export default {
       return this.servings - 1
     }
   },
-  onLoad() {
+  onLoad(options) {
     const sysInfo = uni.getSystemInfoSync()
     this.statusBarHeight = sysInfo.statusBarHeight || 20
+    // 首页「报菜名」入口带参直达确认步，跳过拍照
+    if (options && options.mode === 'manual') {
+      this.goManual()
+    }
   },
   methods: {
     goBack() {
@@ -729,6 +752,11 @@ export default {
     font-size: var(--font-sm);
     color: var(--color-ink-soft);
   }
+
+  /* 手动模式（报菜名）横幅变体 */
+  &--manual {
+    background: linear-gradient(135deg, #F6F1E4 0%, #FBF7ED 100%);
+  }
 }
 
 .confirm-thumb {
@@ -1032,6 +1060,22 @@ export default {
   }
 }
 
+/* 本次搭配解读：AI 的话用衬线 + 金色引线，与数据分层 */
+.result-summary {
+  border-left: 6rpx solid var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+
+  &__text {
+    font-size: var(--font-sm);
+    color: var(--color-primary-dark);
+    line-height: 1.6;
+    letter-spacing: 1rpx;
+  }
+}
+
 /* 状态徽章 */
 .result-badges {
   display: flex;
@@ -1120,6 +1164,12 @@ export default {
     font-size: var(--font-base);
     font-weight: var(--weight-semibold);
     color: var(--color-ink);
+  }
+
+  &__reason {
+    font-size: var(--font-xs);
+    color: var(--color-accent);
+    line-height: 1.5;
   }
 
   &__cuisine {
