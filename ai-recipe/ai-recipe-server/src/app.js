@@ -31,6 +31,7 @@ app.use('/api/user', require('./routes/user'));
 app.use('/api/favorite', require('./routes/favorite'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/category', require('./routes/category'));
+app.use('/api/behavior', require('./routes/behavior')); // v4 新增：行为事件上报
 app.use('/api/admin', require('./routes/admin'));
 
 // ========== 404 处理 ==========

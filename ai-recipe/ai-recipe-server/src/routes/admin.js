@@ -5,6 +5,7 @@ const Favorite = require('../models/Favorite');
 const ApiCallLog = require('../models/ApiCallLog');
 const AiConfig = require('../models/AiConfig');
 const Ingredient = require('../models/Ingredient');
+const BehaviorEvent = require('../models/BehaviorEvent');
 const { auth, asyncHandler } = require('../middleware/auth');
 
 const router = express.Router();
@@ -228,6 +229,39 @@ router.delete('/recipes/:id', asyncHandler(async (req, res) => {
   );
   if (!recipe) return res.status(404).json({ success: false, errMsg: '菜谱不存在' });
   res.json({ success: true, data: { _id: recipe._id, deletedAt: recipe.deletedAt } });
+}));
+
+// ========== 用户行为统计（v4 新增） ==========
+
+/**
+ * 行为埋点统计
+ * GET /api/admin/behavior/stats
+ * 返回：总事件数 / 今日事件数 / 按事件类型聚合
+ */
+router.get('/behavior/stats', asyncHandler(async (req, res) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const all = await BehaviorEvent.find({});
+  const byType = {};
+  let todayEvents = 0;
+  const activeUsers = new Set();
+
+  all.forEach(ev => {
+    byType[ev.eventType] = (byType[ev.eventType] || 0) + 1;
+    if (ev.userId) activeUsers.add(String(ev.userId));
+    if (ev.createdAt && new Date(ev.createdAt) >= today) todayEvents += 1;
+  });
+
+  res.json({
+    success: true,
+    data: {
+      totalEvents: all.length,
+      todayEvents,
+      activeUsers: activeUsers.size,
+      byType
+    }
+  });
 }));
 
 // ========== API 调用日志 ==========

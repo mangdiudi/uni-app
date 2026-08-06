@@ -102,6 +102,11 @@ export const searchRecipes = (params) => {
   return request({ url: `/api/recipe/search/list?${query}` })
 }
 export const getHotRecipes = (limit = 10) => request({ url: `/api/recipe/hot/list?limit=${limit}` })
+// v4 新增：个性化推荐（后端纯增量接口，未登录自动退化为热门+探索位）
+export const getRecommendRecipes = (limit = 12) => request({ url: `/api/recipe/recommend?limit=${limit}` })
+
+// ========== 行为埋点（v4 新增，失败静默，不阻塞 UI） ==========
+export const reportBehavior = (data) => request({ url: '/api/behavior/report', method: 'POST', data, timeout: 5000 }).catch(() => {})
 
 // ========== 分类相关 ==========
 export const getCategoryList = () => request({ url: '/api/category/list' })

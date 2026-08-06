@@ -52,10 +52,10 @@ const optionalAuth = async (req, res, next) => {
 };
 
 /**
- * 管理员鉴权中间件
+ * 管理员鉴权中间件（admin 与 super_admin 均放行）
  */
 const adminOnly = (req, res, next) => {
-  if (!req.user || req.user.role !== 'admin') {
+  if (!req.user || !['admin', 'super_admin'].includes(req.user.role)) {
     return res.status(403).json({ success: false, errMsg: '需要管理员权限' });
   }
   next();

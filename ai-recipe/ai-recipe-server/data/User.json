@@ -271,5 +271,35 @@
     "vipLevel": 0,
     "role": "user",
     "deletedAt": null
+  },
+  {
+    "openid": "dev_1785999775440",
+    "nickName": "微信用户",
+    "avatarUrl": "",
+    "freeCount": 99,
+    "_id": "21",
+    "createdAt": "2026-08-06T07:02:55.440Z",
+    "updatedAt": "2026-08-06T07:02:55.440Z",
+    "phone": "",
+    "username": "",
+    "password": "",
+    "vipLevel": 0,
+    "role": "user",
+    "deletedAt": null
+  },
+  {
+    "openid": "dev_1786006003774",
+    "nickName": "admin-test",
+    "avatarUrl": "",
+    "freeCount": 99,
+    "_id": "22",
+    "createdAt": "2026-08-06T08:46:43.774Z",
+    "updatedAt": "2026-08-06T08:46:43.776Z",
+    "phone": "",
+    "username": "",
+    "password": "",
+    "vipLevel": 0,
+    "role": "user",
+    "deletedAt": null
   }
 ]

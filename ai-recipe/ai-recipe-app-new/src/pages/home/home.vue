@@ -192,7 +192,11 @@
 
 <script>
 import { useUserStore } from "../../stores/user";
-import { getHotRecipes } from "../../utils/request";
+import {
+  getHotRecipes,
+  getRecommendRecipes,
+  reportBehavior,
+} from "../../utils/request";
 import {
   flattenDishes,
   getDishImageUrl,
@@ -284,17 +288,35 @@ export default {
     },
     async fetchHotRecipes() {
       try {
-        const res = await getHotRecipes(12);
+        // v4：优先个性化推荐（后端新接口，未登录自动退化为热门+探索位）
+        const res = await getRecommendRecipes(12);
         this.hotRecipes = res.data || [];
       } catch (err) {
-        console.error("获取热门菜谱失败:", err);
+        // 推荐接口异常时回退到原热门接口，保证老逻辑兼容
+        console.error("获取推荐菜谱失败，回退热门列表:", err);
+        try {
+          const res = await getHotRecipes(12);
+          this.hotRecipes = res.data || [];
+        } catch (e) {
+          console.error("获取热门菜谱失败:", e);
+        }
       } finally {
         this.loading = false;
       }
     },
-    /** 抽卡换一个：步进到下一道 */
+    /** 抽卡换一个：步进到下一道，并上报「跳过当前菜」埋点 */
     drawAgain() {
       if (this.flatDishes.length === 0) return;
+      // v4：记录用户跳过的菜，供推荐降权
+      const skipped = this.drawDish;
+      if (skipped && skipped._recipeId) {
+        reportBehavior({
+          recipeId: skipped._recipeId,
+          dishIndex: skipped._dishIndex,
+          eventType: "draw_skip",
+          source: "home",
+        });
+      }
       this.drawPos = (this.drawPos + 1 + Math.floor(Math.random() * 3)) % this.flatDishes.length;
     },
     goDrawDetail() {

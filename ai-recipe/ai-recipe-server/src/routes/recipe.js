@@ -3,9 +3,12 @@ const multer = require('multer');
 const crypto = require('crypto');
 const Recipe = require('../models/Recipe');
 const UserProfile = require('../models/UserProfile');
+const UserTasteProfile = require('../models/UserTasteProfile');
 const ApiCallLog = require('../models/ApiCallLog');
 const User = require('../models/User');
 const { auth, optionalAuth, asyncHandler } = require('../middleware/auth');
+const { rateLimit } = require('../middleware/rateLimit');
+const { trackEvent, getDishScores } = require('../utils/behavior');
 const {
   computeIngredientsHash,
   jaccardSimilarity,
@@ -13,7 +16,9 @@ const {
   generateRecipe,
   generateFallbackRecipe,
   normalizeRecipeResult,
-  recognizeIngredients
+  recognizeIngredients,
+  getModeConfig,
+  GENERATE_MODES
 } = require('../utils/ai');
 const { calcDishNutrition, calcMultiDishNutrition } = require('../utils/nutritionCalc');
 
@@ -36,10 +41,16 @@ const router = express.Router();
 /**
  * 生成菜谱（核心接口）
  * POST /api/recipe/generate
- * body: { ingredients, preferences?, servings?, difficulty? }
+ * body: { ingredients, preferences?, servings?, difficulty?, mode?, forceRefresh? }
+ * mode（v4 新增，旧版不传默认 smart 行为不变）：smart | quick | soup | meat | light
  */
-router.post('/generate', auth, asyncHandler(async (req, res) => {
-  const { ingredients, preferences, servings, difficulty, forceRefresh } = req.body;
+// 限流：单 IP 每小时 30 次（缓存命中也计数，防刷）
+const generateLimiter = rateLimit({ max: 30, windowMs: 3600 * 1000, message: '生成请求过于频繁，请稍后再试' });
+
+router.post('/generate', generateLimiter, auth, asyncHandler(async (req, res) => {
+  const { ingredients, preferences, servings, difficulty, forceRefresh, mode } = req.body;
+  const normalizedMode = GENERATE_MODES[mode] ? mode : 'smart'; // 旧版不传 mode → smart，行为不变
+  const modeCfg = getModeConfig(normalizedMode);
 
   if (!ingredients || !Array.isArray(ingredients) || ingredients.length === 0) {
     return res.status(400).json({ success: false, errMsg: '请提供食材列表' });
@@ -91,11 +102,13 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
   const ingredientsHash = await computeIngredientsHash(normalizedIngredients);
   // Cache must include every input that can change a recipe, especially
   // health constraints. Reusing an ingredient-only cache here is unsafe.
+  // v4：mode 也会改变产出（道数/菜式），必须纳入缓存键
   const generationKey = crypto.createHash('sha256').update(JSON.stringify({
     ingredientsHash,
     preferences: String(preferences || '').trim(),
     servings: normalizedServings,
     difficulty: normalizedDifficulty,
+    mode: normalizedMode,
     allergies: [...allergies].sort(),
     healthConditions: [...healthConditions].sort(),
     dietaryRestrictions: [...dietaryRestrictions].sort()
@@ -125,25 +138,26 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
       healthConditions,
       dietaryRestrictions,
       servings: normalizedServings,
-      difficulty: normalizedDifficulty
+      difficulty: normalizedDifficulty,
+      mode: normalizedMode
     });
 
-    aiResult.result = normalizeRecipeResult(aiResult.result);
+    aiResult.result = normalizeRecipeResult(aiResult.result, { maxDishes: modeCfg.dishCount });
 
-    // 兜底校验：若 AI 返回菜数 < 3，从兜底数据补足到 3 道（避免 AI 偶发返回不足）
-    if (!aiResult.result.dishes || aiResult.result.dishes.length < 3) {
-      console.warn(`[Recipe] AI 返回 ${aiResult.result.dishes?.length || 0} 道菜，不足 3 道，启用兜底补足`);
+    // 兜底校验：若 AI 返回菜数不足本模式要求，从兜底数据补足（避免 AI 偶发返回不足）
+    if (!aiResult.result.dishes || aiResult.result.dishes.length < modeCfg.dishCount) {
+      console.warn(`[Recipe] AI 返回 ${aiResult.result.dishes?.length || 0} 道菜，不足 ${modeCfg.dishCount} 道，启用兜底补足`);
       const fallback = generateFallbackRecipe({ ingredients: normalizedIngredients });
       const existingDishes = aiResult.result.dishes || [];
       // 保留 AI 已返回的菜，从兜底数据中挑不重名的补足
       const existingNames = new Set(existingDishes.map(d => d.name));
       for (const d of fallback.result.dishes) {
-        if (existingDishes.length >= 3) break;
+        if (existingDishes.length >= modeCfg.dishCount) break;
         if (!existingNames.has(d.name)) {
           existingDishes.push(d);
         }
       }
-      aiResult.result.dishes = existingDishes;
+      aiResult.result.dishes = existingDishes.slice(0, modeCfg.dishCount);
     }
 
     // 过敏原二次校验
@@ -171,7 +185,7 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
       if (existingRecipe) {
         existingRecipe.content = aiResult.result;
         existingRecipe.ingredients = normalizedIngredients;
-        existingRecipe.generationMeta = { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty };
+        existingRecipe.generationMeta = { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty, mode: normalizedMode };
         existingRecipe.userId = req.userId; // v3：归属生成者，供 my-history 查询
         await existingRecipe.save();
         recipe = existingRecipe;
@@ -181,7 +195,7 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
           ingredientsHash,
           generationKey,
           ingredients: normalizedIngredients,
-          generationMeta: { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty },
+          generationMeta: { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty, mode: normalizedMode },
           content: aiResult.result,
           source: 0
         });
@@ -192,7 +206,7 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
         ingredientsHash,
         generationKey,
         ingredients: normalizedIngredients,
-        generationMeta: { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty },
+        generationMeta: { servings: normalizedServings, preferences: String(preferences || '').trim(), difficulty: normalizedDifficulty, mode: normalizedMode },
         content: aiResult.result,
         source: 0
       });
@@ -230,6 +244,16 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
     await user.save();
   }
 
+  // v4：生成行为埋点（权重最高的正向信号，缓存命中也记，供热度/画像使用）
+  trackEvent({
+    userId: req.userId,
+    recipeId: recipe._id,
+    dishIndex: -1,
+    eventType: 'generate',
+    source: 'camera',
+    meta: { cacheHit, mode: normalizedMode }
+  });
+
   // 返回结果 + 过敏原警告
   res.json({
     success: true,
@@ -246,8 +270,11 @@ router.post('/generate', auth, asyncHandler(async (req, res) => {
  * 食材图片识别（AI 视觉）
  * POST /api/recipe/recognize
  * multipart/form-data: file=图片文件
+ * 限流：单 IP 每 10 分钟 20 次（识别免费不扣次，需防刷）
  */
-router.post('/recognize', auth, upload.single('file'), asyncHandler(async (req, res) => {
+const recognizeLimiter = rateLimit({ max: 20, windowMs: 10 * 60 * 1000, message: '识别请求过于频繁，请稍后再试' });
+
+router.post('/recognize', recognizeLimiter, auth, upload.single('file'), asyncHandler(async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ success: false, errMsg: '请上传图片' });
   }
@@ -311,6 +338,102 @@ router.get('/my-history', auth, asyncHandler(async (req, res) => {
 }));
 
 /**
+ * 个性化推荐（v4 新增纯增量接口，旧版小程序不调用）
+ * GET /api/recipe/recommend?limit=12
+ * 四级瀑布：①口味画像匹配 → ②个人历史复推 → ③全局热门 → ④随机探索位
+ * 未登录/无画像时自动退化为 ③+④，与 hot/list 体验相当但带探索位
+ * 注意：本路由必须注册在 /:id 之前，否则会被参数路由吞掉
+ */
+function tasteScore(recipe, profile) {
+  let score = 0;
+  const cuisines = profile.cuisines || {};
+  const flavors = profile.flavors || {};
+  const dishTypes = profile.dishTypes || {};
+  const ingredients = profile.ingredients || {};
+  (recipe.content?.dishes || []).forEach(dish => {
+    if (dish.cuisine && cuisines[dish.cuisine]) score += cuisines[dish.cuisine];
+    if (dish.flavor && flavors[dish.flavor]) score += flavors[dish.flavor];
+    if (dish.dishType && dishTypes[dish.dishType]) score += dishTypes[dish.dishType];
+    // 主料重合（取前 3 个食材，权重减半避免食材维度压制口味维度）
+    (dish.ingredients || []).slice(0, 3).forEach(ing => {
+      if (ing && ing.name && ingredients[ing.name]) score += ingredients[ing.name] * 0.5;
+    });
+  });
+  return score;
+}
+
+router.get('/recommend', optionalAuth, asyncHandler(async (req, res) => {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 12, 4), 30);
+
+  const all = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } });
+  const valid = all.filter(r => Array.isArray(r.content?.dishes) && r.content.dishes.length > 0);
+  if (valid.length === 0) {
+    return res.json({ success: true, data: [] });
+  }
+
+  const dishScores = await getDishScores();
+  // 菜谱级热度 = 其名下所有菜品热度之和（兼顺保留 viewCount 弱信号兼容冷启动）
+  const popScore = (r) => r.content.dishes.reduce(
+    (sum, d, i) => sum + (dishScores.get(`${r._id}:${i}`) || 0), 0
+  ) + (r.viewCount || 0) * 0.05;
+
+  const usedIds = new Set();
+  const result = [];
+  const pushRecipes = (items) => {
+    for (const r of items) {
+      if (result.length >= limit) break;
+      if (!r || usedIds.has(r._id)) continue;
+      usedIds.add(r._id);
+      result.push(r);
+    }
+  };
+
+  // ① 口味画像匹配（登录且有行为积累的用户）
+  let profile = null;
+  if (req.userId) {
+    profile = await UserTasteProfile.findOne({ userId: req.userId });
+  }
+  if (profile && (profile.eventCount || 0) > 0) {
+    const scored = valid
+      .map(r => ({ r, s: tasteScore(r, profile) }))
+      .filter(x => x.s > 0)
+      .sort((a, b) => b.s - a.s);
+    pushRecipes(scored.slice(0, Math.ceil(limit * 0.5)).map(x => x.r));
+  }
+
+  // ② 个人历史复推（自己生成过的菜，最近优先）
+  if (req.userId) {
+    const mine = valid
+      .filter(r => String(r.userId) === String(req.userId))
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    pushRecipes(mine.slice(0, 4));
+  }
+
+  // ③ 全局热门（精选优先，其余按热度分）
+  const rest = valid
+    .filter(r => !usedIds.has(r._id))
+    .sort((a, b) => {
+      if (!!b.isFeatured !== !!a.isFeatured) return b.isFeatured ? 1 : -1;
+      return popScore(b) - popScore(a);
+    });
+  pushRecipes(rest);
+
+  // ④ 随机探索位：尾部 1~2 个位置换成低曝光随机菜，防推荐茧房
+  const candidates = valid.filter(r => !usedIds.has(r._id));
+  if (candidates.length > 0 && result.length >= 4) {
+    const exploreCount = Math.min(result.length >= 8 ? 2 : 1, candidates.length);
+    for (let i = 0; i < exploreCount; i++) {
+      const idx = Math.floor(Math.random() * candidates.length);
+      result[result.length - 1 - i] = candidates[idx];
+      usedIds.add(candidates[idx]._id);
+      candidates.splice(idx, 1);
+    }
+  }
+
+  res.json({ success: true, data: result });
+}));
+
+/**
  * 获取菜谱详情
  * GET /api/recipe/:id
  */
@@ -322,6 +445,11 @@ router.get('/:id', optionalAuth, asyncHandler(async (req, res) => {
 
   recipe.viewCount += 1;
   await recipe.save();
+
+  // v4：浏览行为埋点（同用户同菜谱 24h 内去重，防 viewCount 式污染）
+  if (req.userId) {
+    trackEvent({ userId: req.userId, recipeId: recipe._id, eventType: 'view', source: 'detail' });
+  }
 
   res.json({ success: true, data: recipe });
 }));

@@ -55,6 +55,36 @@
       </div>
     </div>
 
+    <!-- 用户行为埋点（v4 新增） -->
+    <div class="stat-cards">
+      <div class="stat-card stat-card--behavior">
+        <div class="stat-label">行为总事件</div>
+        <div class="stat-value tabular-nums">{{ behaviorStats.totalEvents }}</div>
+        <div class="stat-change">今日 {{ behaviorStats.todayEvents }}</div>
+      </div>
+      <div class="stat-card stat-card--behavior">
+        <div class="stat-label">活跃用户</div>
+        <div class="stat-value tabular-nums">{{ behaviorStats.activeUsers }}</div>
+        <div class="stat-change">有行为记录</div>
+      </div>
+      <div class="stat-card stat-card--behavior">
+        <div class="stat-label">生成 / 收藏</div>
+        <div class="stat-value tabular-nums">
+          {{ behaviorStats.byType.generate || 0 }} /
+          {{ behaviorStats.byType.favorite || 0 }}
+        </div>
+        <div class="stat-change">次数</div>
+      </div>
+      <div class="stat-card stat-card--behavior">
+        <div class="stat-label">浏览 / 跳过</div>
+        <div class="stat-value tabular-nums">
+          {{ behaviorStats.byType.view || 0 }} /
+          {{ behaviorStats.byType.draw_skip || 0 }}
+        </div>
+        <div class="stat-change">次数</div>
+      </div>
+    </div>
+
     <!-- 趋势图 -->
     <div class="chart-row">
       <el-card shadow="never" class="chart-card chart-card--trend">
@@ -112,6 +142,7 @@ import {
   getHotRecipes,
   getAdminDashboard,
   getAdminLogStats,
+  getBehaviorStats,
 } from "../api/request";
 import * as echarts from "echarts";
 
@@ -131,6 +162,12 @@ const aiStats = ref({
   totalTokens: 0,
   byType: {},
   byDate: [],
+});
+const behaviorStats = ref({
+  totalEvents: 0,
+  todayEvents: 0,
+  activeUsers: 0,
+  byType: {},
 });
 
 const trendChart = ref(null);
@@ -166,6 +203,13 @@ const fetchData = async () => {
     if (res.success) aiStats.value = res.data;
   } catch (e) {
     console.error("获取AI统计失败:", e);
+  }
+
+  try {
+    const res = await getBehaviorStats();
+    if (res.success) behaviorStats.value = res.data;
+  } catch (e) {
+    console.error("获取行为统计失败:", e);
   }
 };
 

@@ -317,6 +317,7 @@ export default {
   },
   methods: {
     getDishImage: getDishImageUrl,
+    getCardGradient,
     // ===== 日期工具 =====
     formatDate(date) {
       const m = String(date.getMonth() + 1).padStart(2, "0");

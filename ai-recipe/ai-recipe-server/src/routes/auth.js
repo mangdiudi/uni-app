@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const User = require('../models/User');
 const { auth, asyncHandler } = require('../middleware/auth');
+const { hashPassword, verifyPassword } = require('../utils/password');
 
 const router = express.Router();
 
@@ -55,7 +56,7 @@ router.post('/wx-login', asyncHandler(async (req, res) => {
       openid,
       nickName: nickName || '微信用户',
       avatarUrl: avatarUrl || '',
-      freeCount: 5
+      freeCount: 8   // 新用户赠送 8 次（v4 配额：撑过前 3 天习惯养成期）
     });
   } else {
     // 已存在用户：若传了新值则更新（不覆盖空值）
@@ -141,8 +142,16 @@ router.post('/admin-login', asyncHandler(async (req, res) => {
   }
 
   const user = await User.findOne({ username, deletedAt: null });
-  if (!user || user.password !== password) {
+  const check = user ? verifyPassword(user.password, password) : { ok: false, needsMigration: false };
+  if (!user || !check.ok) {
     return res.status(401).json({ success: false, errMsg: '用户名或密码错误' });
+  }
+
+  // 旧明文密码首次登录成功后懒迁移为 scrypt 哈希
+  if (check.needsMigration) {
+    user.password = hashPassword(password);
+    await user.save();
+    console.log(`[Auth] 管理员 ${username} 密码已迁移为哈希存储`);
   }
 
   if (user.role !== 'admin' && user.role !== 'super_admin') {

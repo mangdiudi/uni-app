@@ -2,6 +2,7 @@ const express = require('express');
 const Favorite = require('../models/Favorite');
 const Recipe = require('../models/Recipe');
 const { auth, asyncHandler } = require('../middleware/auth');
+const { trackEvent } = require('../utils/behavior');
 
 const router = express.Router();
 
@@ -20,10 +21,12 @@ router.post('/toggle', auth, asyncHandler(async (req, res) => {
   if (existing) {
     await Favorite.deleteOne({ _id: existing._id });
     await Recipe.findByIdAndUpdate(recipeId, { $inc: { likeCount: -1 } });
+    trackEvent({ userId: req.userId, recipeId, dishIndex: Number(dishIndex), eventType: 'unfavorite', source: 'favorite' });
     res.json({ success: true, data: { favorited: false } });
   } else {
     await Favorite.create({ userId: req.userId, recipeId, dishIndex });
     await Recipe.findByIdAndUpdate(recipeId, { $inc: { likeCount: 1 } });
+    trackEvent({ userId: req.userId, recipeId, dishIndex: Number(dishIndex), eventType: 'favorite', source: 'favorite' });
     res.json({ success: true, data: { favorited: true } });
   }
 }));

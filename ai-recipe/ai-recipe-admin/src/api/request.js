@@ -57,6 +57,8 @@ export const toggleRecipeFeatured = (id) => api.patch(`/admin/recipes/${id}/feat
 
 // ========== Admin: Dashboard 统计 ==========
 export const getAdminDashboard = () => api.get('/admin/dashboard')
+// v4 新增：用户行为埋点统计
+export const getBehaviorStats = () => api.get('/admin/behavior/stats')
 
 // ========== Admin: 图片上传 ==========
 export const uploadImage = (file) => {

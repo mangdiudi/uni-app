@@ -70,28 +70,48 @@ router.put('/health-profile', auth, asyncHandler(async (req, res) => {
 }));
 
 /**
- * 每日签到
+ * 每日签到（v4 配额：+1/天，连签 7 天额外 +2，免费次数封顶 15）
  * POST /api/user/checkin
  */
+const CHECKIN_MAX_COUNT = 15;
+
 router.post('/checkin', auth, asyncHandler(async (req, res) => {
   const user = req.user;
-  const today = new Date().toDateString();
+  const now = new Date();
+  const today = now.toDateString();
 
-  // 检查今天是否已签到（用 freeCount 上次更新时间粗略判断）
+  // 检查今天是否已签到
   const lastCheckin = user.get('lastCheckinDate');
   if (lastCheckin && new Date(lastCheckin).toDateString() === today) {
     return res.status(400).json({ success: false, errMsg: '今天已经签到过了' });
   }
 
-  user.freeCount += 1;
-  user.set('lastCheckinDate', new Date());
+  // 连签判定：上次签到是昨天 → 连签数 +1，否则重置为 1
+  let streak = 1;
+  if (lastCheckin) {
+    const yesterday = new Date(now);
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (new Date(lastCheckin).toDateString() === yesterday.toDateString()) {
+      streak = (user.get('checkinStreak') || 0) + 1;
+    }
+  }
+
+  let gained = 1;
+  if (streak > 0 && streak % 7 === 0) gained += 2; // 每连签满 7 天额外奖励
+
+  user.freeCount = Math.min((user.freeCount || 0) + gained, CHECKIN_MAX_COUNT);
+  user.set('lastCheckinDate', now);
+  user.set('checkinStreak', streak);
   await user.save();
 
   res.json({
     success: true,
     data: {
       freeCount: user.freeCount,
-      message: '签到成功，获得 1 次免费生成机会'
+      streak,
+      message: gained > 1
+        ? `签到成功，连签 ${streak} 天奖励 ${gained} 次生成机会`
+        : '签到成功，获得 1 次免费生成机会'
     }
   });
 }));

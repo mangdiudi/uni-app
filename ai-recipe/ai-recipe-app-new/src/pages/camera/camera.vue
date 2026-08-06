@@ -118,6 +118,12 @@
           <text class="generation-options__title">本次偏好</text>
           <text class="generation-options__hint">可选，会影响菜谱搭配</text>
         </view>
+        <view class="generation-options__row generation-options__row--stack">
+          <text class="generation-options__label">菜式</text>
+          <view class="generation-options__chips">
+            <view v-for="option in modeOptions" :key="option.value" class="generation-options__chip" :class="{ 'generation-options__chip--active': mode === option.value }" @tap="mode = option.value">{{ option.label }}</view>
+          </view>
+        </view>
         <view class="generation-options__row">
           <text class="generation-options__label">人数</text>
           <picker :range="servingOptions" :range-key="'label'" :value="servingIndex" @change="onServingChange">
@@ -259,6 +265,14 @@ export default {
       healthProfile: null  // { allergies, healthConditions } 用于结果显示徽章
       ,servings: 2,
       servingOptions: [{ label: '1人份', value: 1 }, { label: '2人份', value: 2 }, { label: '3人份', value: 3 }, { label: '4人份', value: 4 }],
+      mode: 'smart',
+      modeOptions: [
+        { value: 'smart', label: '智能搭配' },
+        { value: 'quick', label: '快手单菜' },
+        { value: 'soup', label: '只要汤羹' },
+        { value: 'meat', label: '全是硬菜' },
+        { value: 'light', label: '轻食减脂' }
+      ],
       preferences: '',
       preferenceOptions: ['清淡少油', '下饭浓香', '高蛋白', '低碳水'],
       difficulty: '',
@@ -393,7 +407,8 @@ export default {
           ingredients: this.ingredients,
           servings: this.servings,
           preferences: this.preferences,
-          difficulty: this.difficulty
+          difficulty: this.difficulty,
+          mode: this.mode
         })
         this.recipeData = res.data.recipe
         this.cacheHit = !!res.data.cacheHit
@@ -434,6 +449,7 @@ export default {
           servings: this.servings,
           preferences: this.preferences,
           difficulty: this.difficulty,
+          mode: this.mode,
           forceRefresh: true
         })
         this.recipeData = res.data.recipe

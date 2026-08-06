@@ -1,0 +1,16 @@
+const { createModel } = require('../utils/fileDb');
+
+/**
+ * 用户口味画像（由行为事件增量聚合而来，供个性化推荐打分）
+ * 各 map 结构：{ 标签: 累计权重 }
+ */
+module.exports = createModel('UserTasteProfile', {
+  defaults: {
+    userId: '',
+    cuisines: {},
+    flavors: {},
+    dishTypes: {},
+    ingredients: {},
+    eventCount: 0
+  }
+});

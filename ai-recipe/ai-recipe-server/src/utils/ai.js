@@ -85,12 +85,26 @@ const healthConditionMap = {
   '儿童': '少盐少辣，食材切小块便于咀嚼，色彩丰富增进食欲，避免骨刺'
 };
 
-// ========== Prompt 构建 ==========
-function buildRecipePrompt({ ingredients, preferences, allergies, healthConditions, servings, difficulty }) {
-  const people = servings || 2;
-  let prompt = `# 任务：为用户推荐 3 道菜谱
+// ========== 生成模式定义（v4 新增，旧版小程序不传 mode 时默认 smart，行为不变） ==========
+const GENERATE_MODES = {
+  smart: { dishCount: 3, label: '智能搭配', rule: '3 道菜须涵盖不同类型与烹饪方式（如一荤一素一汤，或一炒一炖一凉），避免重复' },
+  quick: { dishCount: 1, label: '快手单菜', rule: '只生成 1 道最省时的菜，cookTime 必须 ≤20 分钟，difficulty 必须为「简单」，优先一锅出的做法' },
+  soup: { dishCount: 2, label: '只要汤羹', rule: '生成 2 道汤羹（dishType 均为「汤羹」），一浓一清形成对比，主料以用户已有食材为主' },
+  meat: { dishCount: 3, label: '全是硬菜', rule: '生成 3 道荤菜（dishType 均为「荤菜」），适合请客聚餐，烹饪方式要有区分度（如烧/炖/煎各一道）' },
+  light: { dishCount: 2, label: '轻食减脂', rule: '生成 2 道低卡菜，每人份热量 ≤350kcal，高蛋白多蔬菜，避免油炸与勾芡' }
+};
 
-⚠️ **强制要求：dishes 数组长度必须 === 3，不多不少**
+function getModeConfig(mode) {
+  return GENERATE_MODES[mode] || GENERATE_MODES.smart;
+}
+
+// ========== Prompt 构建 ==========
+function buildRecipePrompt({ ingredients, preferences, allergies, healthConditions, servings, difficulty, mode }) {
+  const people = servings || 2;
+  const modeCfg = getModeConfig(mode);
+  let prompt = `# 任务：为用户推荐 ${modeCfg.dishCount} 道菜谱（${modeCfg.label}模式）
+
+⚠️ **强制要求：dishes 数组长度必须 === ${modeCfg.dishCount}，不多不少**
 
 ## 用户信息
 - 拥有食材：${ingredients.join('、')}
@@ -116,9 +130,9 @@ function buildRecipePrompt({ ingredients, preferences, allergies, healthConditio
 
   prompt += `
 ## 烹饪原则
-1. **食材利用**：3 道菜必须以用户已有食材为主料，辅料（盐/油/酱油/醋/糖/淀粉等基础调味料）可默认具备
-2. **菜式搭配**：3 道菜须涵盖不同类型与烹饪方式（如一荤一素一汤，或一炒一炖一凉），避免重复
-3. **难度梯度**：3 道菜中至少一道简单（≤15 分钟）、一道中等（15-30 分钟），让用户有选择空间
+1. **食材利用**：${modeCfg.dishCount} 道菜必须以用户已有食材为主料，辅料（盐/油/酱油/醋/糖/淀粉等基础调味料）可默认具备
+2. **菜式搭配（本模式要求）**：${modeCfg.rule}
+3. **难度梯度**：若生成多道菜，至少一道简单（≤15 分钟）、一道中等（15-30 分钟），让用户有选择空间
 4. **过敏原安全**：严禁使用过敏原食材，包括隐藏来源（如酱油含小麦对麸质过敏者、豆瓣酱含蚕豆）
 5. **健康优先**：若存在健康约束，烹饪方式与调味必须严格遵循上述要求
 
@@ -154,17 +168,21 @@ nutrition 字段按 ${people} 人份的整道菜总量估算，基于食材实�
 - cuisine 取值：川/粤/鲁/苏/浙/闽/湘/徽/家常/西式/日式/其他
 - suitableFor 从以下选取：['减脂期','增肌期','儿童','老人','孕妇','上班族','学生','素食者','一般人群']
 - reason：每道菜一句话推荐理由（≤25 字，口语化，结合用户食材/偏好/健康约束说明为什么推这道，禁止以"这道菜"开头，如"用掉你剩的半个洋葱，下饭又快手"）
+- dishType：菜式类型，取值：荤菜 | 素菜 | 汤羹 | 主食 | 凉菜
+- flavor：口味标签，取值：清淡 | 咸鲜 | 香辣 | 酸甜 | 浓郁
 - missingIngredients：完成这道菜可能需要额外采购的食材（仅限用户未提供且非基础调味料的，如特殊酱料/配料；基础调味料盐/油/酱/醋/糖/淀粉不算；没有则返回空数组）
-- menuSummary：顶层字段，一句话总结 3 道菜的整体搭配思路（≤30 字，如"一荤一素一汤，约 50 分钟搞定"）
+- menuSummary：顶层字段，一句话总结整组菜的整体搭配思路（≤30 字，如"一荤一素一汤，约 50 分钟搞定"）
 
 ## JSON 结构
-⚠️ dishes 数组必须包含恰好 3 个对象（3 道菜），不可多不可少
+⚠️ dishes 数组必须包含恰好 ${modeCfg.dishCount} 个对象（${modeCfg.dishCount} 道菜），不可多不可少
 {
   "menuSummary": "整体搭配一句话解读",
   "dishes": [
     {
       "name": "菜名（含主食材）",
       "cuisine": "家常",
+      "dishType": "荤菜",
+      "flavor": "咸鲜",
       "suitableFor": ["一般人群"],
       "reason": "一句话推荐理由（≤25字）",
       "ingredients": [
@@ -210,7 +228,8 @@ function checkAllergens(dishes, allergies) {
  * by the client. This is deliberately kept server-side: callers should never
  * need to defend against a missing ingredients/steps array from the model.
  */
-function normalizeRecipeResult(result) {
+function normalizeRecipeResult(result, options = {}) {
+  const maxDishes = options.maxDishes || 3;
   const dishes = Array.isArray(result?.dishes) ? result.dishes : [];
   // v3 新增顶层字段：AI 未返回时给空串，前端走隐藏逻辑（旧缓存无此字段同样安全）
   const menuSummary = String(result?.menuSummary || '').trim();
@@ -231,6 +250,9 @@ function normalizeRecipeResult(result) {
       return {
         name,
         cuisine: String(dish.cuisine || '家常').trim(),
+        // v4 新增标签字段（推荐/筛选数据地基；旧数据无此字段时给合理默认）
+        dishType: ['荤菜', '素菜', '汤羹', '主食', '凉菜'].includes(dish.dishType) ? dish.dishType : '',
+        flavor: ['清淡', '咸鲜', '香辣', '酸甜', '浓郁'].includes(dish.flavor) ? dish.flavor : '',
         suitableFor: Array.isArray(dish.suitableFor) ? dish.suitableFor.filter(Boolean).map(String) : ['一般人群'],
         ingredients,
         steps,
@@ -256,7 +278,7 @@ function normalizeRecipeResult(result) {
       return true;
     });
 
-  return { dishes: validDishes.slice(0, 3), menuSummary };
+  return { dishes: validDishes.slice(0, maxDishes), menuSummary };
 }
 
 // ========== 调用 Qwen 大模型 (OpenAI 兼容接口) ==========
@@ -553,5 +575,7 @@ module.exports = {
   generateRecipe,
   generateFallbackRecipe,
   recognizeIngredients,
-  getAiConfig
+  getAiConfig,
+  GENERATE_MODES,
+  getModeConfig
 };

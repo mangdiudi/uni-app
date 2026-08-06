@@ -60,11 +60,15 @@
     <!-- 菜谱表格 -->
     <el-card shadow="never" class="table-card">
       <el-table :data="recipes" stripe v-loading="loading" style="width: 100%">
-        <el-table-column label="菜名" min-width="160">
+        <el-table-column label="菜品" min-width="260">
           <template #default="{ row }">
-            <div v-for="(dish, di) in (row.content?.dishes || [null])" :key="di" class="dish-name-row">
-              <span class="dish-name">{{ dish?.name || '未知' }}</span>
-              <el-tag v-if="(row.content?.dishes?.length || 0) > 1" size="small" effect="plain" type="info" style="margin-left: 4px">{{ di + 1 }}</el-tag>
+            <div v-for="(dish, di) in (row.content?.dishes || [])" :key="di" class="dish-row">
+              <div class="dish-row__line">
+                <span class="dish-name">{{ dish?.name || '未知' }}</span>
+                <el-tag v-if="dish?.dishType" size="small" effect="plain" class="dish-tag">{{ dish.dishType }}</el-tag>
+                <el-tag v-if="dish?.flavor" size="small" effect="plain" type="warning" class="dish-tag">{{ dish.flavor }}</el-tag>
+              </div>
+              <div class="dish-row__meta">{{ dish?.cookTime || '?' }} 分钟 · {{ dish?.difficulty || '简单' }} · {{ dish?.nutrition?.calories || 0 }} kcal</div>
             </div>
           </template>
         </el-table-column>
@@ -81,25 +85,18 @@
             <span v-else class="text-muted">未分类</span>
           </template>
         </el-table-column>
-        <el-table-column label="食材" min-width="220">
+        <el-table-column label="生成食材" min-width="200">
           <template #default="{ row }">
-            <span class="text-muted">{{ getDishIngredients(row) }}</span>
+            <span class="text-muted">{{ row.ingredients?.join('、') || '' }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="烹饪时间" width="100">
-          <template #default="{ row }"
-            >{{ getFirstDish(row)?.cookTime || 0 }} 分钟</template
-          >
-        </el-table-column>
-        <el-table-column label="难度" width="90">
-          <template #default="{ row }">{{
-            getFirstDish(row)?.difficulty || "简单"
-          }}</template>
-        </el-table-column>
-        <el-table-column label="热量" width="100">
-          <template #default="{ row }"
-            >{{ getFirstDish(row)?.nutrition?.calories || 0 }} kcal</template
-          >
+        <el-table-column label="菜数/模式" width="130">
+          <template #default="{ row }">
+            <div class="mode-cell">
+              <span class="mode-cell__count">{{ row.content?.dishes?.length || 0 }} 道菜</span>
+              <el-tag size="small" effect="plain" type="info">{{ getModeLabel(row) }}</el-tag>
+            </div>
+          </template>
         </el-table-column>
         <el-table-column prop="viewCount" label="浏览" width="80" />
         <el-table-column prop="likeCount" label="收藏" width="80" />
@@ -587,14 +584,17 @@ const handleDelete = async (recipe) => {
 };
 
 const getFirstName = (recipe) => recipe?.content?.dishes?.[0]?.name || "未知";
-const getFirstDish = (recipe) => recipe?.content?.dishes?.[0] || null;
-const getDishIngredients = (recipe) => {
-  const dish = recipe?.content?.dishes?.[0];
-  if (dish?.ingredients) {
-    return dish.ingredients.map(i => typeof i === 'string' ? i : i.name).filter(Boolean).join("、");
-  }
-  // 回退到顶层 ingredients
-  return recipe?.ingredients?.join("、") || "";
+// v4：生成模式标签（与后端 GENERATE_MODES 对齐）
+const MODE_LABELS = {
+  smart: "智能搭配",
+  quick: "快手单菜",
+  soup: "只要汤羹",
+  meat: "全是硬菜",
+  light: "轻食减脂",
+};
+const getModeLabel = (recipe) => {
+  if (recipe.source === 1) return "预置";
+  return MODE_LABELS[recipe.generationMeta?.mode] || "智能搭配";
 };
 const formatDate = (iso) =>
   iso ? new Date(iso).toLocaleDateString("zh-CN") : "--";
@@ -639,10 +639,41 @@ onMounted(async () => {
   color: #2d2d2d;
 }
 
-.dish-name-row {
+.dish-row {
+  padding: 3px 0;
+
+  & + .dish-row {
+    border-top: 1px dashed #f1efea;
+  }
+
+  &__line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: #9a938a;
+    line-height: 1.5;
+  }
+}
+
+.dish-tag {
+  margin-left: 4px;
+}
+
+.mode-cell {
   display: flex;
-  align-items: center;
-  line-height: 1.6;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+
+  &__count {
+    font-size: 12px;
+    color: #8a8980;
+  }
 }
 
 .edit-dish-name {
