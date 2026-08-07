@@ -1,0 +1,79 @@
+[
+  {
+    "userId": "7",
+    "_id": "1",
+    "createdAt": "2026-07-14T05:17:18.303Z",
+    "updatedAt": "2026-07-14T05:17:18.303Z",
+    "height": null,
+    "weight": null,
+    "age": null,
+    "gender": 0,
+    "allergies": [],
+    "dietaryRestrictions": [],
+    "healthConditions": [],
+    "cookingLevel": 1,
+    "targetGoal": "无"
+  },
+  {
+    "userId": "11",
+    "_id": "2",
+    "createdAt": "2026-07-14T07:32:29.214Z",
+    "updatedAt": "2026-07-20T02:34:27.870Z",
+    "height": 170,
+    "weight": 56,
+    "age": 27,
+    "gender": 1,
+    "allergies": [
+      "海鲜"
+    ],
+    "dietaryRestrictions": [],
+    "healthConditions": [],
+    "cookingLevel": 1,
+    "targetGoal": "无"
+  },
+  {
+    "userId": "12",
+    "_id": "3",
+    "createdAt": "2026-07-15T05:52:27.778Z",
+    "updatedAt": "2026-07-15T05:52:53.856Z",
+    "height": 170,
+    "weight": 56,
+    "age": 27,
+    "gender": 1,
+    "allergies": [],
+    "dietaryRestrictions": [],
+    "healthConditions": [],
+    "cookingLevel": 1,
+    "targetGoal": "无"
+  },
+  {
+    "userId": "16",
+    "_id": "4",
+    "createdAt": "2026-07-16T06:11:06.470Z",
+    "updatedAt": "2026-07-16T06:11:06.470Z",
+    "height": null,
+    "weight": null,
+    "age": null,
+    "gender": 0,
+    "allergies": [],
+    "dietaryRestrictions": [],
+    "healthConditions": [],
+    "cookingLevel": 1,
+    "targetGoal": "无"
+  },
+  {
+    "userId": "17",
+    "_id": "5",
+    "createdAt": "2026-07-16T06:11:51.025Z",
+    "updatedAt": "2026-07-16T06:11:51.025Z",
+    "height": null,
+    "weight": null,
+    "age": null,
+    "gender": 0,
+    "allergies": [],
+    "dietaryRestrictions": [],
+    "healthConditions": [],
+    "cookingLevel": 1,
+    "targetGoal": "无"
+  }
+]

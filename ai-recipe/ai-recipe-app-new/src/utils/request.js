@@ -108,6 +108,11 @@ export const getRecommendRecipes = (limit = 12) => request({ url: `/api/recipe/r
 // ========== 行为埋点（v4 新增，失败静默，不阻塞 UI） ==========
 export const reportBehavior = (data) => request({ url: '/api/behavior/report', method: 'POST', data, timeout: 5000 }).catch(() => {})
 
+// ========== 周晚餐计划（v4 新增：服务端 A4 Planner 生成 + 持久化） ==========
+export const getWeekPlan = (weekStart) => request({ url: `/api/plan/current?weekStart=${weekStart}` })
+export const generateWeekPlan = (weekStart) => request({ url: '/api/plan/generate', method: 'POST', data: { weekStart }, timeout: 120000 })
+export const swapWeekPlanDish = (weekStart, date) => request({ url: '/api/plan/swap', method: 'POST', data: { weekStart, date } })
+
 // ========== 分类相关 ==========
 export const getCategoryList = () => request({ url: '/api/category/list' })
 

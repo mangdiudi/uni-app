@@ -6,12 +6,13 @@ const ApiCallLog = require('../models/ApiCallLog');
 const AiConfig = require('../models/AiConfig');
 const Ingredient = require('../models/Ingredient');
 const BehaviorEvent = require('../models/BehaviorEvent');
-const { auth, asyncHandler } = require('../middleware/auth');
+const { auth, adminOnly, asyncHandler } = require('../middleware/auth');
+const { getDishScores } = require('../utils/behavior');
 
 const router = express.Router();
 
-// 所有 admin 接口都需要登录（暂不强制 admin 角色，便于体验）
-router.use(auth);
+// 所有 admin 接口需登录且具备 admin / super_admin 角色（v4 安全加固）
+router.use(auth, adminOnly);
 
 // ========== Dashboard 统计 ==========
 
@@ -155,6 +156,32 @@ router.get('/recipes', asyncHandler(async (req, res) => {
 }));
 
 /**
+ * 行为热度 TOP 菜谱（v4 新增）
+ * GET /api/admin/recipes/hot?limit=10
+ * 热度 = 行为埋点加权分（生成×3/收藏×5/浏览×1...带时间衰减） + viewCount×0.05 兼容冷启动
+ */
+router.get('/recipes/hot', asyncHandler(async (req, res) => {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 50);
+
+  const all = await Recipe.find({ deletedAt: null, 'content.dishes.0': { $exists: true } });
+  const dishScores = await getDishScores();
+  const popScore = (r) => (r.content.dishes || []).reduce(
+    (sum, d, i) => sum + (dishScores.get(`${r._id}:${i}`) || 0), 0
+  ) + (r.viewCount || 0) * 0.05;
+
+  const list = all
+    .map(r => {
+      const plain = JSON.parse(JSON.stringify(r));
+      plain.heatScore = Number(popScore(r).toFixed(1));
+      return plain;
+    })
+    .sort((a, b) => b.heatScore - a.heatScore)
+    .slice(0, limit);
+
+  res.json({ success: true, data: list });
+}));
+
+/**
  * 新增菜谱（后台手动录入）
  * POST /api/admin/recipes
  */
@@ -229,6 +256,107 @@ router.delete('/recipes/:id', asyncHandler(async (req, res) => {
   );
   if (!recipe) return res.status(404).json({ success: false, errMsg: '菜谱不存在' });
   res.json({ success: true, data: { _id: recipe._id, deletedAt: recipe.deletedAt } });
+}));
+
+/**
+ * 将单道菜拆分为独立菜谱（v4 新增）
+ * POST /api/admin/recipes/:id/dishes/:dishIndex/split
+ * 拆出后该菜成为独立 Recipe，可单独设分类/封面/精选/删除；
+ * 原菜谱中移除该菜，收藏关系同步迁移/重排索引
+ */
+router.post('/recipes/:id/dishes/:dishIndex/split', asyncHandler(async (req, res) => {
+  const recipe = await Recipe.findById(req.params.id);
+  if (!recipe || recipe.deletedAt) return res.status(404).json({ success: false, errMsg: '菜谱不存在' });
+
+  const dishIndex = Number(req.params.dishIndex);
+  const dishes = recipe.content?.dishes || [];
+  if (!Number.isInteger(dishIndex) || dishIndex < 0 || dishIndex >= dishes.length) {
+    return res.status(400).json({ success: false, errMsg: '菜品索引无效' });
+  }
+  if (dishes.length === 1) {
+    return res.status(400).json({ success: false, errMsg: '仅剩 1 道菜，无需拆分' });
+  }
+
+  const dish = dishes[dishIndex];
+
+  // 新建独立菜谱，继承原菜谱的基础信息
+  const newRecipe = await Recipe.create({
+    userId: recipe.userId || '',
+    ingredients: recipe.ingredients || [],
+    ingredientsHash: recipe.ingredientsHash || '',
+    generationKey: `${recipe.generationKey || ''}_split_${dishIndex}_${Date.now()}`,
+    generationMeta: recipe.generationMeta || {},
+    content: { dishes: [dish] },
+    categoryId: recipe.categoryId || '',
+    coverImage: recipe.coverImage || '',
+    source: recipe.source === 1 ? 1 : 0,
+    isFeatured: false
+  });
+
+  // 从原菜谱移除该菜
+  dishes.splice(dishIndex, 1);
+  recipe.content.dishes = dishes;
+  await recipe.save();
+
+  // 收藏关系修正：被拆出的菜迁到新菜谱；后面的菜索引前移
+  const favorites = await Favorite.find({ recipeId: recipe._id });
+  for (const fav of favorites) {
+    if (fav.dishIndex === dishIndex) {
+      fav.recipeId = newRecipe._id;
+      fav.dishIndex = 0;
+      await fav.save();
+    } else if (fav.dishIndex > dishIndex) {
+      fav.dishIndex = fav.dishIndex - 1;
+      await fav.save();
+    }
+  }
+
+  res.json({ success: true, data: { newRecipeId: newRecipe._id, sourceRecipeId: recipe._id } });
+}));
+
+/**
+ * 删除单道菜（v4 新增）
+ * DELETE /api/admin/recipes/:id/dishes/:dishIndex
+ * 菜删完后菜谱自动软删；收藏同步清理/重排索引
+ */
+router.delete('/recipes/:id/dishes/:dishIndex', asyncHandler(async (req, res) => {
+  const recipe = await Recipe.findById(req.params.id);
+  if (!recipe || recipe.deletedAt) return res.status(404).json({ success: false, errMsg: '菜谱不存在' });
+
+  const dishIndex = Number(req.params.dishIndex);
+  const dishes = recipe.content?.dishes || [];
+  if (!Number.isInteger(dishIndex) || dishIndex < 0 || dishIndex >= dishes.length) {
+    return res.status(400).json({ success: false, errMsg: '菜品索引无效' });
+  }
+
+  dishes.splice(dishIndex, 1);
+
+  if (dishes.length === 0) {
+    // 最后一道菜被删：菜谱整体软删，收藏全部清理
+    recipe.deletedAt = new Date().toISOString();
+    await recipe.save();
+    const favorites = await Favorite.find({ recipeId: recipe._id });
+    for (const fav of favorites) {
+      await Favorite.deleteOne({ _id: fav._id });
+    }
+    return res.json({ success: true, data: { recipeDeleted: true } });
+  }
+
+  recipe.content.dishes = dishes;
+  await recipe.save();
+
+  // 收藏修正：对应菜的收藏删除，后面的索引前移
+  const favorites = await Favorite.find({ recipeId: recipe._id });
+  for (const fav of favorites) {
+    if (fav.dishIndex === dishIndex) {
+      await Favorite.deleteOne({ _id: fav._id });
+    } else if (fav.dishIndex > dishIndex) {
+      fav.dishIndex = fav.dishIndex - 1;
+      await fav.save();
+    }
+  }
+
+  res.json({ success: true, data: { remainingDishes: dishes.length } });
 }));
 
 // ========== 用户行为统计（v4 新增） ==========

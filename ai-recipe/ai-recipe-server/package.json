@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "seed": "node src/scripts/seed.js"
+    "seed": "node src/scripts/seed.js",
+    "backup": "node src/scripts/backup-data.js"
   },
   "dependencies": {
     "express": "^4.18.2",

@@ -57,111 +57,125 @@
       </div>
     </el-card>
 
-    <!-- 菜谱表格 -->
+    <!-- 菜谱表格（每道菜独立一行，同 Recipe 的共享列自动合并） -->
     <el-card shadow="never" class="table-card">
-      <el-table :data="recipes" stripe v-loading="loading" style="width: 100%">
+      <el-table
+        :data="flatRows"
+        stripe
+        v-loading="loading"
+        style="width: 100%"
+        :span-method="objectSpanMethod"
+      >
+        <!-- 菜品（每行一道） -->
         <el-table-column label="菜品" min-width="260">
           <template #default="{ row }">
-            <div v-for="(dish, di) in (row.content?.dishes || [])" :key="di" class="dish-row">
+            <div class="dish-row">
               <div class="dish-row__line">
-                <span class="dish-name">{{ dish?.name || '未知' }}</span>
-                <el-tag v-if="dish?.dishType" size="small" effect="plain" class="dish-tag">{{ dish.dishType }}</el-tag>
-                <el-tag v-if="dish?.flavor" size="small" effect="plain" type="warning" class="dish-tag">{{ dish.flavor }}</el-tag>
+                <span class="dish-name">{{ row.dish?.name || '未知' }}</span>
+                <el-tag v-if="row.dish?.dishType" size="small" effect="plain" class="dish-tag">{{ row.dish.dishType }}</el-tag>
+                <el-tag v-if="row.dish?.flavor" size="small" effect="plain" type="warning" class="dish-tag">{{ row.dish.flavor }}</el-tag>
               </div>
-              <div class="dish-row__meta">{{ dish?.cookTime || '?' }} 分钟 · {{ dish?.difficulty || '简单' }} · {{ dish?.nutrition?.calories || 0 }} kcal</div>
+              <div class="dish-row__meta">
+                {{ row.dish?.cookTime || '?' }} 分钟 · {{ row.dish?.difficulty || '简单' }} · {{ row.dish?.nutrition?.calories || 0 }} kcal
+                <span class="dish-row__ops">
+                  <el-button v-if="(row.recipe.content?.dishes?.length || 0) > 1" type="primary" text size="small" @click="handleSplitDish(row.recipe, row.dishIndex)">拆出</el-button>
+                  <el-button type="danger" text size="small" @click="handleDeleteDish(row.recipe, row.dishIndex)">删菜</el-button>
+                </span>
+              </div>
             </div>
           </template>
         </el-table-column>
+        <!-- 分类（同 Recipe 合并） -->
         <el-table-column label="分类" width="120">
           <template #default="{ row }">
             <el-tag
-              v-if="getCategoryName(row.categoryId)"
+              v-if="getCategoryName(row.recipe.categoryId)"
               size="small"
               effect="plain"
               type="info"
             >
-              {{ getCategoryLabel(row.categoryId) }}
+              {{ getCategoryLabel(row.recipe.categoryId) }}
             </el-tag>
             <span v-else class="text-muted">未分类</span>
           </template>
         </el-table-column>
+        <!-- 生成食材（同 Recipe 合并） -->
         <el-table-column label="生成食材" min-width="200">
           <template #default="{ row }">
-            <span class="text-muted">{{ row.ingredients?.join('、') || '' }}</span>
+            <span class="text-muted">{{ row.recipe.ingredients?.join('、') || '' }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="菜数/模式" width="130">
+        <!-- 模式（同 Recipe 合并，仅首行显示菜数） -->
+        <el-table-column label="模式" width="110">
           <template #default="{ row }">
             <div class="mode-cell">
-              <span class="mode-cell__count">{{ row.content?.dishes?.length || 0 }} 道菜</span>
-              <el-tag size="small" effect="plain" type="info">{{ getModeLabel(row) }}</el-tag>
+              <span v-if="row.dishIndex === 0" class="mode-cell__count">{{ row.recipe.content?.dishes?.length || 0 }} 道菜</span>
+              <el-tag size="small" effect="plain" type="info">{{ getModeLabel(row.recipe) }}</el-tag>
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="viewCount" label="浏览" width="80" />
-        <el-table-column prop="likeCount" label="收藏" width="80" />
-        <el-table-column label="来源" width="100">
+        <el-table-column label="浏览" width="70">
+          <template #default="{ row }">{{ row.recipe.viewCount || 0 }}</template>
+        </el-table-column>
+        <el-table-column label="收藏" width="70">
+          <template #default="{ row }">{{ row.recipe.likeCount || 0 }}</template>
+        </el-table-column>
+        <!-- 来源（同 Recipe 合并） -->
+        <el-table-column label="来源" width="90">
           <template #default="{ row }">
             <el-tag
-              :class="row.source === 1 ? 'status-tag preset' : 'status-tag ai'"
+              :class="row.recipe.source === 1 ? 'status-tag preset' : 'status-tag ai'"
               size="small"
               effect="light"
             >
-              {{ row.source === 1 ? "预置" : "AI生成" }}
+              {{ row.recipe.source === 1 ? "预置" : "AI生成" }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="封面图" width="90">
+        <!-- 封面图（同 Recipe 合并） -->
+        <el-table-column label="封面图" width="80">
           <template #default="{ row }">
             <el-image
-              v-if="row.coverImage"
-              :src="row.coverImage"
-              :preview-src="[row.coverImage]"
+              v-if="row.recipe.coverImage"
+              :src="row.recipe.coverImage"
+              :preview-src="[row.recipe.coverImage]"
               fit="cover"
               class="cover-thumb"
             />
             <span v-else class="text-muted">未设置</span>
           </template>
         </el-table-column>
-        <el-table-column label="精选" width="80">
+        <!-- 精选（同 Recipe 合并） -->
+        <el-table-column label="精选" width="70">
           <template #default="{ row }">
             <el-switch
-              :model-value="!!row.isFeatured"
-              @change="handleToggleFeatured(row)"
+              :model-value="!!row.recipe.isFeatured"
+              @change="handleToggleFeatured(row.recipe)"
             />
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" width="120">
+        <!-- 创建时间（同 Recipe 合并） -->
+        <el-table-column label="创建时间" width="110">
           <template #default="{ row }">
-            <span class="text-muted">{{ formatDate(row.createdAt) }}</span>
+            <span class="text-muted">{{ formatDate(row.recipe.createdAt) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="220" fixed="right">
+        <!-- 操作：首行放菜谱级操作，每行放菜品级操作 -->
+        <el-table-column label="操作" width="260" fixed="right">
           <template #default="{ row }">
-            <el-button
-              type="primary"
-              text
-              size="small"
-              @click="openEditDialog(row)"
-            >
-              <el-icon><Edit /></el-icon>分类
-            </el-button>
-            <el-button
-              type="success"
-              text
-              size="small"
-              @click="openCoverDialog(row)"
-            >
-              <el-icon><Picture /></el-icon>封面
-            </el-button>
-            <el-button
-              type="danger"
-              text
-              size="small"
-              @click="handleDelete(row)"
-            >
-              <el-icon><Delete /></el-icon>删除
-            </el-button>
+            <div class="op-cell">
+              <div v-if="row.dishIndex === 0" class="op-cell__recipe">
+                <el-button type="primary" text size="small" @click="openEditDialog(row.recipe)">
+                  <el-icon><Edit /></el-icon>分类
+                </el-button>
+                <el-button type="success" text size="small" @click="openCoverDialog(row.recipe)">
+                  <el-icon><Picture /></el-icon>封面
+                </el-button>
+                <el-button type="danger" text size="small" @click="handleDelete(row.recipe)">
+                  <el-icon><Delete /></el-icon>删除
+                </el-button>
+              </div>
+            </div>
           </template>
         </el-table-column>
         <template #empty>
@@ -171,7 +185,7 @@
 
       <!-- 分页 -->
       <div class="pagination">
-        <span class="pagination__info">共 {{ total }} 条</span>
+        <span class="pagination__info">共 {{ total }} 份菜谱 · {{ flatRows.length }} 道菜</span>
         <el-pagination
           v-model:current-page="page"
           :page-size="pageSize"
@@ -331,6 +345,8 @@ import {
   deleteAdminRecipe,
   updateAdminRecipe,
   toggleRecipeFeatured,
+  splitRecipeDish,
+  deleteRecipeDish,
   uploadImage,
   getAdminCategories,
 } from "../api/request";
@@ -340,6 +356,7 @@ const sourceFilter = ref("");
 const categoryIdFilter = ref("");
 const categories = ref([]);
 const recipes = ref([]);
+const flatRows = ref([]); // 扁平化：每道菜一行 { recipe, dish, dishIndex }
 const page = ref(1);
 const pageSize = 20;
 const total = ref(0);
@@ -384,12 +401,35 @@ const fetchRecipes = async () => {
     const res = await getAdminRecipes(params);
     recipes.value = res.data.list || [];
     total.value = res.data.total || 0;
+    // 扁平化：每个 Recipe 的每道菜展开为一行
+    flatRows.value = [];
+    for (const r of recipes.value) {
+      const dishes = r.content?.dishes || [];
+      dishes.forEach((dish, dishIndex) => {
+        flatRows.value.push({ recipe: r, dish, dishIndex });
+      });
+    }
   } catch (e) {
     ElMessage.error("获取菜谱失败：" + e.message);
     recipes.value = [];
+    flatRows.value = [];
   } finally {
     loading.value = false;
   }
+};
+
+// 同 Recipe 的共享列合并（分类/食材/模式/浏览/收藏/来源/封面/精选/创建时间/操作）
+const MERGE_COLS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+const objectSpanMethod = ({ row, rowIndex, columnIndex }) => {
+  if (!MERGE_COLS.has(columnIndex)) return;
+  const recipeId = row.recipe._id;
+  let start = rowIndex;
+  while (start > 0 && flatRows.value[start - 1].recipe._id === recipeId) start--;
+  let end = rowIndex;
+  while (end < flatRows.value.length - 1 && flatRows.value[end + 1].recipe._id === recipeId) end++;
+  const rowspan = end - start + 1;
+  if (rowIndex === start) return { rowspan, colspan: 1 };
+  return { rowspan: 0, colspan: 0 };
 };
 
 const handleSearch = () => {
@@ -502,6 +542,50 @@ const handleToggleFeatured = async (recipe) => {
   }
 };
 
+// 拆出单道菜为独立菜谱（v4）
+const handleSplitDish = async (recipe, dishIndex) => {
+  const dishName = recipe?.content?.dishes?.[dishIndex]?.name || "该菜";
+  try {
+    await ElMessageBox.confirm(
+      `将「${dishName}」拆分为独立菜谱？\n拆出后可单独设置分类、封面、精选，原菜谱中会移除该菜。`,
+      "拆分确认",
+      {
+        type: "info",
+        confirmButtonText: "确认拆分",
+        cancelButtonText: "取消",
+      }
+    );
+    await splitRecipeDish(recipe._id, dishIndex);
+    ElMessage.success("拆分成功，已生成独立菜谱");
+    fetchRecipes();
+  } catch (e) {
+    if (e !== "cancel") ElMessage.error("拆分失败：" + e.message);
+  }
+};
+
+// 删除单道菜（v4）
+const handleDeleteDish = async (recipe, dishIndex) => {
+  const dishName = recipe?.content?.dishes?.[dishIndex]?.name || "该菜";
+  const isLast = (recipe?.content?.dishes?.length || 0) === 1;
+  try {
+    await ElMessageBox.confirm(
+      isLast
+        ? `「${dishName}」是该菜谱最后一道菜，删除后整份菜谱将被移除，确认删除？`
+        : `确认删除菜谱中的「${dishName}」？\n该操作不可恢复，对应收藏会同步清理。`,
+      "删菜确认",
+      {
+        type: "warning",
+        confirmButtonText: "确认删除",
+        cancelButtonText: "取消",
+      }
+    );
+    await deleteRecipeDish(recipe._id, dishIndex);
+    ElMessage.success(isLast ? "菜谱已删除" : "菜品已删除");
+    fetchRecipes();
+  } catch (e) {
+    if (e !== "cancel") ElMessage.error("删除失败：" + e.message);
+  }
+};
 // 打开封面上传对话框
 const openCoverDialog = (recipe) => {
   coverEditing.value = {
@@ -583,7 +667,12 @@ const handleDelete = async (recipe) => {
   }
 };
 
-const getFirstName = (recipe) => recipe?.content?.dishes?.[0]?.name || "未知";
+const getFirstName = (recipe) => {
+  const dishes = recipe?.content?.dishes || [];
+  return dishes.length > 1
+    ? `${dishes[0].name} 等${dishes.length}道`
+    : (dishes[0]?.name || "未知");
+};
 // v4：生成模式标签（与后端 GENERATE_MODES 对齐）
 const MODE_LABELS = {
   smart: "智能搭配",
@@ -640,11 +729,7 @@ onMounted(async () => {
 }
 
 .dish-row {
-  padding: 3px 0;
-
-  & + .dish-row {
-    border-top: 1px dashed #f1efea;
-  }
+  padding: 2px 0;
 
   &__line {
     display: flex;
@@ -657,6 +742,31 @@ onMounted(async () => {
     font-size: 12px;
     color: #9a938a;
     line-height: 1.5;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  &__ops {
+    margin-left: 8px;
+    display: inline-flex;
+
+    .el-button {
+      padding: 0 4px;
+      height: 20px;
+    }
+  }
+}
+
+.op-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__recipe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
   }
 }
 

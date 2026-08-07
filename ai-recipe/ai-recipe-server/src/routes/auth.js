@@ -134,18 +134,51 @@ router.post('/dev-login', asyncHandler(async (req, res) => {
  * 管理员账号登录
  * POST /api/auth/admin-login
  * body: { username, password }
+ * 安全：同 IP 连续失败 5 次锁定 10 分钟，登录成功即清零
  */
+const LOGIN_MAX_FAILS = 5;
+const LOGIN_LOCK_MS = 10 * 60 * 1000;
+const loginFails = new Map(); // ip -> { count, firstAt }
+
+function isLoginLocked(ip) {
+  const rec = loginFails.get(ip);
+  if (!rec) return false;
+  if (Date.now() - rec.firstAt > LOGIN_LOCK_MS) {
+    loginFails.delete(ip);
+    return false;
+  }
+  return rec.count >= LOGIN_MAX_FAILS;
+}
+
+function recordLoginFail(ip) {
+  const rec = loginFails.get(ip);
+  if (!rec || Date.now() - rec.firstAt > LOGIN_LOCK_MS) {
+    loginFails.set(ip, { count: 1, firstAt: Date.now() });
+  } else {
+    rec.count += 1;
+  }
+}
+
 router.post('/admin-login', asyncHandler(async (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) {
     return res.status(400).json({ success: false, errMsg: '请输入用户名和密码' });
   }
 
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  if (isLoginLocked(clientIp)) {
+    return res.status(429).json({ success: false, errMsg: '失败次数过多，账号已锁定 10 分钟，请稍后再试' });
+  }
+
   const user = await User.findOne({ username, deletedAt: null });
   const check = user ? verifyPassword(user.password, password) : { ok: false, needsMigration: false };
   if (!user || !check.ok) {
+    recordLoginFail(clientIp);
     return res.status(401).json({ success: false, errMsg: '用户名或密码错误' });
   }
+
+  // 登录成功：清除失败计数
+  loginFails.delete(clientIp);
 
   // 旧明文密码首次登录成功后懒迁移为 scrypt 哈希
   if (check.needsMigration) {

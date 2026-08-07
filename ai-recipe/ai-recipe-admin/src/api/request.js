@@ -32,6 +32,8 @@ export const getUserInfo = () => api.get('/user/profile')
 
 // ========== 菜谱 ==========
 export const getHotRecipes = (limit = 100) => api.get(`/recipe/hot/list?limit=${limit}`)
+// v4 新增：行为热度 TOP（埋点加权分排序，仅后台使用）
+export const getAdminHotRecipes = (limit = 10) => api.get(`/admin/recipes/hot?limit=${limit}`)
 export const searchRecipes = (params) => api.get('/recipe/search/list', { params })
 export const getRecipeDetail = (id) => api.get(`/recipe/${id}`)
 
@@ -54,6 +56,9 @@ export const createAdminRecipe = (data) => api.post('/admin/recipes', data)
 export const updateAdminRecipe = (id, data) => api.put(`/admin/recipes/${id}`, data)
 export const deleteAdminRecipe = (id) => api.delete(`/admin/recipes/${id}`)
 export const toggleRecipeFeatured = (id) => api.patch(`/admin/recipes/${id}/featured`)
+// v4 新增：单道菜操作（拆分为独立菜谱 / 单独删除）
+export const splitRecipeDish = (id, dishIndex) => api.post(`/admin/recipes/${id}/dishes/${dishIndex}/split`)
+export const deleteRecipeDish = (id, dishIndex) => api.delete(`/admin/recipes/${id}/dishes/${dishIndex}`)
 
 // ========== Admin: Dashboard 统计 ==========
 export const getAdminDashboard = () => api.get('/admin/dashboard')

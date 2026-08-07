@@ -1,0 +1,42 @@
+[
+  {
+    "userId": "23",
+    "weekStart": "2026-08-03",
+    "days": [
+      {
+        "date": "2026-08-03",
+        "recipeId": "preset_1784708424622_16",
+        "dishIndex": 1,
+        "reason": ""
+      },
+      {
+        "date": "2026-08-04",
+        "recipeId": "34",
+        "dishIndex": 0,
+        "reason": "周二酸甜开胃，番茄汤快手暖身"
+      },
+      {
+        "date": "2026-08-05",
+        "recipeId": "preset_1784706901117_4",
+        "dishIndex": 0,
+        "reason": "周三素菜清爽，三蔬咸鲜不腻"
+      },
+      {
+        "date": "2026-08-06",
+        "recipeId": "37",
+        "dishIndex": 0,
+        "reason": "周四牛肉香菜，咸鲜提神不重口"
+      },
+      {
+        "date": "2026-08-07",
+        "recipeId": "preset_1784707130270_12",
+        "dishIndex": 1,
+        "reason": "周五清淡收尾，西芹百合降火"
+      }
+    ],
+    "generatedBy": "ai",
+    "_id": "1",
+    "createdAt": "2026-08-07T07:33:23.453Z",
+    "updatedAt": "2026-08-07T07:33:23.465Z"
+  }
+]

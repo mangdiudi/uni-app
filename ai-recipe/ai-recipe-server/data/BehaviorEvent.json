@@ -11,5 +11,71 @@
     "_id": "1",
     "createdAt": "2026-08-06T07:02:55.734Z",
     "updatedAt": "2026-08-06T07:02:55.734Z"
+  },
+  {
+    "userId": "23",
+    "recipeId": "3",
+    "dishIndex": 0,
+    "eventType": "plan_adopt",
+    "source": "plan",
+    "meta": {},
+    "_id": "2",
+    "createdAt": "2026-08-07T07:33:23.454Z",
+    "updatedAt": "2026-08-07T07:33:23.454Z"
+  },
+  {
+    "userId": "23",
+    "recipeId": "34",
+    "dishIndex": 0,
+    "eventType": "plan_adopt",
+    "source": "plan",
+    "meta": {},
+    "_id": "3",
+    "createdAt": "2026-08-07T07:33:23.454Z",
+    "updatedAt": "2026-08-07T07:33:23.454Z"
+  },
+  {
+    "userId": "23",
+    "recipeId": "preset_1784706901117_4",
+    "dishIndex": 0,
+    "eventType": "plan_adopt",
+    "source": "plan",
+    "meta": {},
+    "_id": "4",
+    "createdAt": "2026-08-07T07:33:23.455Z",
+    "updatedAt": "2026-08-07T07:33:23.455Z"
+  },
+  {
+    "userId": "23",
+    "recipeId": "37",
+    "dishIndex": 0,
+    "eventType": "plan_adopt",
+    "source": "plan",
+    "meta": {},
+    "_id": "5",
+    "createdAt": "2026-08-07T07:33:23.456Z",
+    "updatedAt": "2026-08-07T07:33:23.456Z"
+  },
+  {
+    "userId": "23",
+    "recipeId": "preset_1784707130270_12",
+    "dishIndex": 1,
+    "eventType": "plan_adopt",
+    "source": "plan",
+    "meta": {},
+    "_id": "6",
+    "createdAt": "2026-08-07T07:33:23.457Z",
+    "updatedAt": "2026-08-07T07:33:23.457Z"
+  },
+  {
+    "userId": "23",
+    "recipeId": "preset_1784708424622_16",
+    "dishIndex": 1,
+    "eventType": "plan_adopt",
+    "source": "plan_swap",
+    "meta": {},
+    "_id": "7",
+    "createdAt": "2026-08-07T07:33:23.466Z",
+    "updatedAt": "2026-08-07T07:33:23.466Z"
   }
 ]

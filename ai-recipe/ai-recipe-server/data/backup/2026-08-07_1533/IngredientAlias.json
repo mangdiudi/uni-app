@@ -1,0 +1,58 @@
+[
+  {
+    "aliasName": "西红柿",
+    "canonicalName": "番茄",
+    "_id": "1",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "土豆",
+    "canonicalName": "马铃薯",
+    "_id": "2",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "洋芋",
+    "canonicalName": "马铃薯",
+    "_id": "3",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "地瓜",
+    "canonicalName": "红薯",
+    "_id": "4",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "大白菜",
+    "canonicalName": "白菜",
+    "_id": "5",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "小葱",
+    "canonicalName": "葱",
+    "_id": "6",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "香葱",
+    "canonicalName": "葱",
+    "_id": "7",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  },
+  {
+    "aliasName": "大葱",
+    "canonicalName": "葱",
+    "_id": "8",
+    "createdAt": "2026-07-14T02:56:39.942Z",
+    "updatedAt": "2026-07-14T02:56:39.942Z"
+  }
+]

@@ -106,6 +106,7 @@
       <template #header>
         <div class="card-header">
           <span class="card-title">热门菜谱 TOP 10</span>
+          <span class="card-sub">按行为热度排序（生成/收藏/浏览加权）</span>
         </div>
       </template>
       <el-table :data="recipes" stripe style="width: 100%">
@@ -116,6 +117,11 @@
         <el-table-column label="食材" min-width="220">
           <template #default="{ row }">
             <span class="text-muted">{{ row.ingredients?.join("、") }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="热度" width="100">
+          <template #default="{ row }">
+            <span class="heat-score">{{ row.heatScore ?? 0 }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="viewCount" label="浏览量" width="100" />
@@ -139,7 +145,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 import {
-  getHotRecipes,
+  getAdminHotRecipes,
   getAdminDashboard,
   getAdminLogStats,
   getBehaviorStats,
@@ -192,7 +198,8 @@ const fetchData = async () => {
   }
 
   try {
-    const res = await getHotRecipes(10);
+    // v4：改用行为热度榜（埋点加权分）替代旧 viewCount 榜
+    const res = await getAdminHotRecipes(10);
     recipes.value = res.data || [];
   } catch (e) {
     console.error("获取菜谱数据失败:", e);
@@ -327,6 +334,17 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: #9a938a;
+}
+
+.heat-score {
+  font-family: "SF Mono", Consolas, monospace;
+  font-weight: 700;
+  color: #b8732e;
 }
 
 .chart-row {

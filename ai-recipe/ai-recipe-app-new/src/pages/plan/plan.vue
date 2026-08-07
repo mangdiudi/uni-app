@@ -43,7 +43,7 @@
           </view>
           <text class="empty-state__title">这周的晚餐，交给厨意</text>
           <text class="empty-state__desc"
-            >从你生成过的菜谱里，安排 5 天晚餐不重样</text
+            >AI 按你的口味安排一周晚餐，不和上周重样</text
           >
           <view class="empty-state__btn tap-scale" @tap="generatePlan">
             <text class="empty-state__btn-text">{{
@@ -84,7 +84,9 @@
                   src="/static/icons/icon-refresh.svg"
                   mode="aspectFit"
                 ></image>
-                <text class="tonight__swap-text">换一个</text>
+                <text class="tonight__swap-text">{{
+                  swapping ? "换菜中…" : "换一个"
+                }}</text>
               </view>
             </view>
             <view class="tonight__card tap-scale" @tap="goDetail(selectedDish)">
@@ -223,16 +225,20 @@
 </template>
 
 <script>
-import { getMyHistory, getHotRecipes, checkFavorite, toggleFavorite } from "../../utils/request";
 import {
-  flattenDishes,
+  getWeekPlan,
+  generateWeekPlan,
+  swapWeekPlanDish,
+  checkFavorite,
+  toggleFavorite,
+} from "../../utils/request";
+import {
   getDishImageUrl,
   getCardGradient,
 } from "../../utils/recipe-helpers";
 import { useUserStore } from "../../stores/user";
 import TabBar from "../../components/TabBar.vue";
 
-const PLAN_DAYS = 5; // 先做工作日 5 天，控制生成成本
 const WEEK_LABELS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
 
 export default {
@@ -246,9 +252,9 @@ export default {
       statusBarHeight: 20,
       navBarHeight: 44,
       generating: false,
+      swapping: false,
       selectedFavorited: false, // 当前选中菜的收藏状态
-      plan: null, // { weekStart, days: [{ date, recipeId, dishIndex }] }
-      pool: [], // 候选菜池（flatten 后的 dish 列表）
+      plan: null, // 服务端计划 { weekStart, generatedBy, days: [{ date, reason, dish }] }
       selectedDate: "",
       ownedMap: {}, // 食材名 -> 是否家里有
     };
@@ -277,14 +283,14 @@ export default {
       return this.planDays[this.selectedIndex] || null;
     },
     selectedDish() {
-      if (!this.selectedDay || this.pool.length === 0) return null;
-      return this.findDish(this.selectedDay.recipeId, this.selectedDay.dishIndex);
+      if (!this.selectedDay || !this.selectedDay.dish) return null;
+      // 服务端返回的 dish 已携带完整字段，reason 挂在 day 上
+      return { ...this.selectedDay.dish, reason: this.selectedDay.reason };
     },
     shoppingItems() {
       const map = {};
       this.planDays.forEach((day) => {
-        const dish = this.findDish(day.recipeId, day.dishIndex);
-        (dish?.ingredients || []).forEach((ing) => {
+        (day.dish?.ingredients || []).forEach((ing) => {
           const name = (ing.name || "").trim();
           if (!name) return;
           if (!map[name]) map[name] = { name, count: 0 };
@@ -311,9 +317,7 @@ export default {
   onShow() {
     if (!this.userStore.isLoggedIn) return;
     this.loadOwned();
-    this.loadPool().then(() => {
-      this.loadPlan();
-    });
+    this.loadPlan();
   },
   methods: {
     getDishImage: getDishImageUrl,
@@ -330,31 +334,21 @@ export default {
       dt.setDate(dt.getDate() - (day - 1));
       return this.formatDate(dt);
     },
-    // ===== 数据加载 =====
-    async loadPool() {
+    // ===== 数据加载（v4：计划数据源改为服务端） =====
+    async loadPlan() {
       try {
-        // 优先用「我生成的」，兜底用热门菜谱
-        if (this.userStore.isLoggedIn) {
-          const res = await getMyHistory({ page: 1, pageSize: 30 });
-          const dishes = flattenDishes(res.data?.list || []);
-          if (dishes.length >= PLAN_DAYS) {
-            this.pool = dishes;
-            return;
-          }
+        const res = await getWeekPlan(this.weekStart);
+        if (res.data) {
+          this.plan = res.data;
+          uni.setStorageSync("weekPlan", res.data); // 本地缓存供离线降级
+        } else {
+          uni.removeStorageSync("weekPlan");
+          this.plan = null;
         }
-        const hot = await getHotRecipes(20);
-        const hotDishes = flattenDishes(hot.data?.list || hot.data || []);
-        this.pool = [...this.pool, ...hotDishes];
-      } catch (err) {
-        console.error("加载菜池失败:", err);
-      }
-    },
-    loadPlan() {
-      const raw = uni.getStorageSync("weekPlan");
-      if (raw && raw.weekStart === this.weekStart) {
-        this.plan = raw;
-      } else {
-        this.plan = null; // 跨周自动失效
+      } catch (e) {
+        // 网络异常降级：读本地缓存（同周才有效）
+        const raw = uni.getStorageSync("weekPlan");
+        this.plan = raw && raw.weekStart === this.weekStart ? raw : null;
       }
       this.selectedDate = this.defaultSelectedDate();
     },
@@ -371,65 +365,34 @@ export default {
     saveOwned() {
       uni.setStorageSync("shoppingOwned", this.ownedMap);
     },
-    findDish(recipeId, dishIndex) {
-      return this.pool.find(
-        (d) => d._recipeId === recipeId && d._dishIndex === dishIndex
-      );
-    },
-    // ===== 计划生成 =====
-    generatePlan() {
+    // ===== 计划生成（v4：服务端 A4 Planner，含口味匹配 + 防上周重复） =====
+    async generatePlan() {
       if (this.generating) return;
-      if (this.pool.length === 0) {
-        uni.showToast({ title: "菜谱加载中，请稍后再试", icon: "none" });
-        return;
-      }
       this.generating = true;
-      // 随机抽 5 道不重样的菜（按菜谱维度去重，一周不吃同一道）
-      const byRecipe = {};
-      this.pool.forEach((d) => {
-        if (!byRecipe[d._recipeId]) byRecipe[d._recipeId] = d;
-      });
-      const candidates = Object.values(byRecipe);
-      const picked = [];
-      const bag = [...candidates];
-      while (picked.length < PLAN_DAYS && bag.length > 0) {
-        const idx = Math.floor(Math.random() * bag.length);
-        picked.push(bag.splice(idx, 1)[0]);
+      try {
+        const res = await generateWeekPlan(this.weekStart);
+        this.plan = res.data;
+        uni.setStorageSync("weekPlan", res.data);
+        this.selectedDate = this.defaultSelectedDate();
+        uni.showToast({ title: "本周晚餐已安排好", icon: "none" });
+      } catch (err) {
+        uni.showToast({ title: err.message || "计划生成失败", icon: "none" });
+      } finally {
+        this.generating = false;
       }
-      const days = picked.map((dish, i) => {
-        const dt = new Date(this.weekStart + "T00:00:00");
-        dt.setDate(dt.getDate() + i);
-        return {
-          date: this.formatDate(dt),
-          recipeId: dish._recipeId,
-          dishIndex: dish._dishIndex,
-        };
-      });
-      this.plan = { weekStart: this.weekStart, days };
-      uni.setStorageSync("weekPlan", this.plan);
-      this.selectedDate = this.defaultSelectedDate();
-      this.generating = false;
-      uni.showToast({ title: "本周晚餐已安排好", icon: "none" });
     },
-    swapDish() {
-      if (!this.selectedDay || this.pool.length === 0) return;
-      const usedIds = this.plan.days.map((d) => d.recipeId);
-      const byRecipe = {};
-      this.pool.forEach((d) => {
-        if (!byRecipe[d._recipeId]) byRecipe[d._recipeId] = d;
-      });
-      const alternatives = Object.values(byRecipe).filter(
-        (d) => !usedIds.includes(d._recipeId)
-      );
-      if (alternatives.length === 0) {
-        uni.showToast({ title: "菜池里没有更多新菜了", icon: "none" });
-        return;
+    async swapDish() {
+      if (!this.selectedDay || this.swapping) return;
+      this.swapping = true;
+      try {
+        const res = await swapWeekPlanDish(this.weekStart, this.selectedDate);
+        this.plan = res.data;
+        uni.setStorageSync("weekPlan", res.data);
+      } catch (err) {
+        uni.showToast({ title: err.message || "换菜失败", icon: "none" });
+      } finally {
+        this.swapping = false;
       }
-      const next = alternatives[Math.floor(Math.random() * alternatives.length)];
-      const target = this.plan.days[this.selectedIndex];
-      target.recipeId = next._recipeId;
-      target.dishIndex = next._dishIndex;
-      uni.setStorageSync("weekPlan", this.plan);
     },
     // ===== 采购清单 =====
     toggleOwned(name) {

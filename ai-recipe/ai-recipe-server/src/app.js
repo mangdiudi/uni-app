@@ -5,6 +5,7 @@ const cors = require('cors');
 const path = require('path');
 const { errorHandler, asyncHandler } = require('./middleware/errorHandler');
 const { seedData } = require('./utils/fileDb');
+const { runBackup } = require('./scripts/backup-data');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +33,7 @@ app.use('/api/favorite', require('./routes/favorite'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/category', require('./routes/category'));
 app.use('/api/behavior', require('./routes/behavior')); // v4 新增：行为事件上报
+app.use('/api/plan', require('./routes/plan')); // v4 新增：周晚餐计划（服务端生成）
 app.use('/api/admin', require('./routes/admin'));
 
 // ========== 404 处理 ==========
@@ -51,5 +53,13 @@ app.listen(PORT, () => {
   console.log(`[Server] 环境: ${process.env.NODE_ENV || 'development'}`);
   console.log(`[Server] 数据库: JSON 文件持久化 (data/ 目录)`);
   console.log(`[Server] AI 模型: ${process.env.AI_MODEL || '未配置'}`);
+
+  // v4：自动备份 — 启动 1 分钟后首次备份，之后每 24 小时一次（保留最近 7 份）
+  setTimeout(() => {
+    try { runBackup(); } catch (e) { console.warn('[Backup] 自动备份失败:', e.message); }
+    setInterval(() => {
+      try { runBackup(); } catch (e) { console.warn('[Backup] 自动备份失败:', e.message); }
+    }, 24 * 3600 * 1000);
+  }, 60 * 1000);
 });
 

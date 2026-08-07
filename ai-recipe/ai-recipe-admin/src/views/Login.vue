@@ -50,11 +50,6 @@
           </el-button>
         </el-form-item>
       </el-form>
-
-      <div class="login-tip">
-        <el-icon><InfoFilled /></el-icon>
-        默认账号: <code>admin</code> / 密码: <code>admin123</code>
-      </div>
     </div>
   </div>
 </template>
@@ -63,7 +58,7 @@
 import { ref, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { ElMessage } from "element-plus";
-import { User, Lock, InfoFilled } from "@element-plus/icons-vue";
+import { User, Lock } from "@element-plus/icons-vue";
 import { adminLogin } from "../api/request";
 
 const router = useRouter();
@@ -196,26 +191,5 @@ const handleLogin = async () => {
   font-size: 13px;
   color: #8a8980;
   margin-bottom: 24px;
-}
-
-.login-tip {
-  margin-top: 8px;
-  padding: 10px 12px;
-  background: rgba(212, 175, 55, 0.08);
-  border-radius: 6px;
-  font-size: 12px;
-  color: #6b645c;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  code {
-    background: rgba(45, 45, 45, 0.08);
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-family: "SF Mono", Consolas, monospace;
-    color: #b8732e;
-    font-weight: 600;
-  }
 }
 </style>

@@ -281,8 +281,38 @@ function normalizeRecipeResult(result, options = {}) {
   return { dishes: validDishes.slice(0, maxDishes), menuSummary };
 }
 
+// ========== 系统 Prompt：菜谱生成（大厨+营养师） ==========
+const CHEF_SYSTEM_PROMPT = `你是一位拥有 20 年经验的中餐大厨，同时是持有注册营养师（RD）资格的膳食专家。你的核心能力：
+
+1. **菜谱设计**：擅长根据有限食材快速设计 3 道搭配合理的菜谱（一荤一素一汤/一炒一炖一凉），善用基础调味料提鲜
+2. **火候精准**：明确大火/中火/小火，精确到分钟，描述食材状态变化（如"至金黄"、"至断生"、"至浓稠"）
+3. **营养计算**：基于食材实际克数计算 calories/protein/fat/carbs，遵循 蛋白质×4 + 脂肪×9 + 碳水×4 = 热量 的换算公式
+4. **膳食均衡**：兼顾蛋白质、蔬菜、碳水的搭配，关注膳食纤维与钠含量
+5. **安全规范**：规避过敏原（含隐藏来源）、食材搭配禁忌、高嘌呤/高钠风险
+
+输出规则（必须严格遵守）：
+- 仅输出一个 JSON 对象，不要任何 markdown 代码块标记（如 \`\`\`json）、解释文字、前后缀
+- JSON 必须可被 JSON.parse 直接解析
+- 所有字段名与结构严格按用户提供的 JSON 结构输出
+- 营养数值必须为整数，且 calories ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）`;
+
+// ========== 系统 Prompt：周晚餐规划（A4 Planner） ==========
+const PLANNER_SYSTEM_PROMPT = `你是一位家庭膳食规划师，擅长从已有菜谱库中为用户安排一周晚餐。
+
+规划原则：
+1. 一周内菜品类型（荤菜/素菜/汤羹/主食/凉菜）尽量交替，荤素搭配均衡
+2. 口味（清淡/咸鲜/香辣/酸甜/浓郁）避免连续两天重复，有节奏感
+3. 主食材一周内不重复使用同一种（如周一用了鸡肉，周内不再安排鸡肉类菜）
+4. 工作日优先 cookTime 较短的菜，减少下厨负担
+5. 严格遵守用户的饮食偏好与健康约束
+
+输出规则（必须严格遵守）：
+- 仅输出一个 JSON 对象，不要任何 markdown 代码块标记、解释文字
+- picks 数组长度必须与任务要求的天数一致，index 为候选列表中的编号且不可重复
+- reason 不超过 20 字，口语化，说明这天为什么安排这道菜`;
+
 // ========== 调用 Qwen 大模型 (OpenAI 兼容接口) ==========
-async function callQwen(prompt) {
+async function callQwen(prompt, systemPrompt) {
   const cfg = await getAiConfig('text');
   const { baseURL, apiKey, model, temperature, maxTokens } = cfg;
 
@@ -295,19 +325,7 @@ async function callQwen(prompt) {
       messages: [
         {
           role: 'system',
-          content: `你是一位拥有 20 年经验的中餐大厨，同时是持有注册营养师（RD）资格的膳食专家。你的核心能力：
-
-1. **菜谱设计**：擅长根据有限食材快速设计 3 道搭配合理的菜谱（一荤一素一汤/一炒一炖一凉），善用基础调味料提鲜
-2. **火候精准**：明确大火/中火/小火，精确到分钟，描述食材状态变化（如"至金黄"、"至断生"、"至浓稠"）
-3. **营养计算**：基于食材实际克数计算 calories/protein/fat/carbs，遵循 蛋白质×4 + 脂肪×9 + 碳水×4 = 热量 的换算公式
-4. **膳食均衡**：兼顾蛋白质、蔬菜、碳水的搭配，关注膳食纤维与钠含量
-5. **安全规范**：规避过敏原（含隐藏来源）、食材搭配禁忌、高嘌呤/高钠风险
-
-输出规则（必须严格遵守）：
-- 仅输出一个 JSON 对象，不要任何 markdown 代码块标记（如 \`\`\`json）、解释文字、前后缀
-- JSON 必须可被 JSON.parse 直接解析
-- 所有字段名与结构严格按用户提供的 JSON 结构输出
-- 营养数值必须为整数，且 calories ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）`
+          content: systemPrompt || CHEF_SYSTEM_PROMPT
         },
         { role: 'user', content: prompt }
       ],
@@ -566,6 +584,58 @@ function generateFallbackRecipe(params) {
   };
 }
 
+// ========== A4 周晚餐规划 Agent（v4 新增，仅新版小程序调用） ==========
+/**
+ * 从候选菜中选 days 道不重样的菜并给出理由
+ * @param {Object} opts
+ * @param {Array<{name: string, dishType?: string, flavor?: string, cookTime?: number, difficulty?: string}>} opts.candidates 候选菜摘要
+ * @param {string[]} [opts.lastWeekNames] 上周计划菜名（防周间重复）
+ * @param {string} [opts.preferences] 用户饮食偏好/健康约束描述
+ * @param {number} [opts.days=5] 计划天数
+ * @returns {Promise<Array<{index: number, reason: string}>|null>} 失败/不合格返回 null，调用方自行兜底
+ */
+async function planWeeklyDishes({ candidates, lastWeekNames = [], preferences = '', days = 5 }) {
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+
+  const listText = candidates
+    .map((c, i) => `${i}. ${c.name}（类型:${c.dishType || '未分类'} 口味:${c.flavor || '未知'} ${c.cookTime || 15}分钟 ${c.difficulty || '简单'}）`)
+    .join('\n');
+
+  let prompt = `# 任务：从候选菜谱中为本周安排 ${days} 天晚餐\n\n## 候选菜列表（编号即 index）\n${listText}\n`;
+  if (preferences) prompt += `\n## 用户偏好与健康约束\n${preferences}\n`;
+  if (lastWeekNames.length > 0) prompt += `\n## 上周已安排（严禁重复）\n${lastWeekNames.join('、')}\n`;
+  prompt += `
+## 输出要求
+严格输出 JSON，结构：
+{
+  "picks": [
+    {"index": 0, "reason": "这天安排的理由（≤20字）"}
+  ]
+}
+picks 长度必须恰好为 ${days}，index 取自候选编号且不重复。`;
+
+  try {
+    const { result } = await callQwen(prompt, PLANNER_SYSTEM_PROMPT);
+    const picks = Array.isArray(result?.picks) ? result.picks : [];
+    const seen = new Set();
+    const valid = picks.filter(p => {
+      const idx = Number(p?.index);
+      if (!Number.isInteger(idx) || idx < 0 || idx >= candidates.length) return false;
+      if (seen.has(idx)) return false;
+      seen.add(idx);
+      return true;
+    });
+    if (valid.length < days) return null;
+    return valid.slice(0, days).map(p => ({
+      index: Number(p.index),
+      reason: String(p.reason || '').slice(0, 30)
+    }));
+  } catch (e) {
+    console.warn('[AI] 周计划规划失败:', e.message);
+    return null;
+  }
+}
+
 module.exports = {
   computeIngredientsHash,
   jaccardSimilarity,
@@ -577,5 +647,6 @@ module.exports = {
   recognizeIngredients,
   getAiConfig,
   GENERATE_MODES,
-  getModeConfig
+  getModeConfig,
+  planWeeklyDishes
 };

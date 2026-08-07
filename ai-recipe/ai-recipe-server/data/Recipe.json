@@ -14189,5 +14189,60 @@
     "viewCount": 2,
     "likeCount": 0,
     "deletedAt": null
+  },
+  {
+    "name": "冒烟测试菜谱",
+    "ingredients": [
+      "测试食材A",
+      "测试食材B"
+    ],
+    "content": {
+      "dishes": []
+    },
+    "categoryId": "",
+    "coverImage": "",
+    "isFeatured": false,
+    "source": 1,
+    "_id": "178471066349763",
+    "createdAt": "2026-08-07T07:01:49.036Z",
+    "updatedAt": "2026-08-07T07:01:49.049Z",
+    "userId": "",
+    "viewCount": 0,
+    "likeCount": 0,
+    "deletedAt": "2026-08-07T07:01:49.049Z"
+  },
+  {
+    "userId": "",
+    "ingredients": [
+      "测试食材A",
+      "测试食材B"
+    ],
+    "ingredientsHash": "",
+    "generationKey": "_split_0_1786086109041",
+    "generationMeta": {},
+    "content": {
+      "dishes": [
+        {
+          "name": "测试菜1",
+          "cookTime": 10,
+          "difficulty": "简单",
+          "nutrition": {
+            "calories": 100
+          },
+          "ingredients": [],
+          "steps": []
+        }
+      ]
+    },
+    "categoryId": "",
+    "coverImage": "",
+    "source": 1,
+    "isFeatured": false,
+    "_id": "178471066349764",
+    "createdAt": "2026-08-07T07:01:49.041Z",
+    "updatedAt": "2026-08-07T07:01:49.054Z",
+    "viewCount": 0,
+    "likeCount": 0,
+    "deletedAt": "2026-08-07T07:01:49.054Z"
   }
 ]

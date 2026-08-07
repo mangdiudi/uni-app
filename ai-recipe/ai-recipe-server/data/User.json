@@ -185,8 +185,8 @@
   {
     "openid": "admin_root",
     "nickName": "超级管理员",
-    "username": "admin",
-    "password": "admin123",
+    "username": "17344090687",
+    "password": "scrypt$17dbfbe6e3092c3cdddb940dbbc4001a$e675a1a983c339c86e2b4911100ea9f1fe4f027d08849708d82ab25501c5a171dc5a87ca1d43008076adfd0b7a5da620249685305503100ff3f8e51beaa5b0e6",
     "role": "super_admin",
     "vipLevel": 3,
     "freeCount": 9999,
@@ -194,7 +194,7 @@
     "createdAt": "2026-07-16T01:16:39.855Z",
     "updatedAt": "2026-07-16T01:16:39.855Z",
     "avatarUrl": "",
-    "phone": "",
+    "phone": "17344090687",
     "deletedAt": null
   },
   {
@@ -295,6 +295,21 @@
     "_id": "22",
     "createdAt": "2026-08-06T08:46:43.774Z",
     "updatedAt": "2026-08-06T08:46:43.776Z",
+    "phone": "",
+    "username": "",
+    "password": "",
+    "vipLevel": 0,
+    "role": "user",
+    "deletedAt": null
+  },
+  {
+    "openid": "dev_1786088000924",
+    "nickName": "冒烟测试用户",
+    "avatarUrl": "",
+    "freeCount": 99,
+    "_id": "23",
+    "createdAt": "2026-08-07T07:33:20.924Z",
+    "updatedAt": "2026-08-07T07:33:20.924Z",
     "phone": "",
     "username": "",
     "password": "",
