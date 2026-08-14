@@ -12,6 +12,8 @@
             mode="aspectFit"
           ></image>
         </view>
+      </view>
+      <view class="search-page__search-row">
         <view class="search-bar">
           <image
             class="search-bar__icon"
@@ -32,7 +34,7 @@
       </view>
     </view>
 
-    <scroll-view scroll-y class="search-page__body" :style="{ height: 'calc(100vh - ' + (statusBarHeight + navBarHeight) + 'px)' }">
+    <scroll-view scroll-y class="search-page__body" :style="{ height: 'calc(100vh - ' + (statusBarHeight + navBarHeight + searchRowHeight) + 'px)' }">
       <!-- 分类筛选标识 -->
       <view class="category-filter" v-if="currentCategory">
         <view class="category-filter__tag">
@@ -205,6 +207,7 @@ export default {
     return {
       statusBarHeight: 20,
       navBarHeight: 44,
+      searchRowHeight: 56,
       keyword: "",
       searching: false,
       currentCategory: null, // { id, name } 当前筛选的分类
@@ -381,13 +384,17 @@ export default {
     }
   }
 
+  &__search-row {
+    padding: 0 32rpx 16rpx;
+  }
+
   &__body {
     padding-bottom: 20rpx;
   }
 }
 
 .search-bar {
-  flex: 1;
+  width: 100%;
   height: 72rpx;
   background: var(--color-surface);
   border-radius: var(--radius-full);

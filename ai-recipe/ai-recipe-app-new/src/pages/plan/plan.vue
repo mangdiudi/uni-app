@@ -5,7 +5,7 @@
       :style="{ paddingTop: statusBarHeight + 'px' }"
     >
       <view class="nav-bar" :style="{ height: navBarHeight + 'px' }">
-        <text class="nav-bar__title font-display">本周晚餐</text>
+        <text class="nav-bar__title font-display">晚餐计划</text>
         <view class="seal seal--sm nav-bar__seal">
           <text class="seal__text">厨意</text>
         </view>
@@ -24,7 +24,7 @@
         </view>
         <text class="empty-state__title">登录后可生成晚餐计划</text>
         <text class="empty-state__desc"
-          >AI 帮你安排好一周的晚餐，买菜做饭不纠结</text
+          >AI 帮你安排好接下来 3 天的晚餐，买菜做饭不纠结</text
         >
         <view class="empty-state__btn tap-scale" @tap="goLogin">
           <text class="empty-state__btn-text">去登录</text>
@@ -41,13 +41,13 @@
               mode="aspectFit"
             ></image>
           </view>
-          <text class="empty-state__title">这周的晚餐，交给厨意</text>
+          <text class="empty-state__title">接下来的晚餐，交给厨意</text>
           <text class="empty-state__desc"
-            >AI 按你的口味安排一周晚餐，不和上周重样</text
+            >AI 按你的口味安排 3 天晚餐，不和上一轮重样</text
           >
           <view class="empty-state__btn tap-scale" @tap="generatePlan">
             <text class="empty-state__btn-text">{{
-              generating ? "安排中…" : "生成本周计划"
+              generating ? "安排中…" : "生成 3 天计划"
             }}</text>
           </view>
         </view>
@@ -163,39 +163,46 @@
             </view>
           </view>
 
-          <!-- 采购清单 -->
+          <!-- 采购清单（按分类分组 + 用量汇总） -->
           <view class="shopping animate-fade-in-up delay-2">
             <view class="shopping__head">
               <view class="shopping__title-wrap">
                 <text class="shopping__title font-display">采购清单</text>
                 <text class="shopping__hint"
-                  >本周 {{ shoppingItems.length }} 种食材，勾掉家里有的</text
+                  >共 {{ shoppingFlat.length }} 种食材，勾掉家里有的</text
                 >
               </view>
               <view class="shopping__copy tap-scale" @tap="copyShoppingList">
                 <text class="shopping__copy-text">复制待买清单</text>
               </view>
             </view>
-            <view class="shopping__list">
-              <view
-                class="shopping__item tap-scale"
-                :class="{ 'shopping__item--owned': item.owned }"
-                v-for="item in shoppingItems"
-                :key="item.name"
-                @tap="toggleOwned(item.name)"
-              >
-                <view class="shopping__check">
-                  <image
-                    v-if="item.owned"
-                    class="shopping__check-icon"
-                    src="/static/icons/icon-check-green.svg"
-                    mode="aspectFit"
-                  ></image>
-                </view>
-                <text class="shopping__name">{{ item.name }}</text>
-                <text class="shopping__count" v-if="item.count > 1"
-                  >×{{ item.count }}</text
+            <view
+              class="shopping__group"
+              v-for="group in shoppingGroups"
+              :key="group.category"
+            >
+              <text class="shopping__group-label">{{ group.label }}</text>
+              <view class="shopping__list">
+                <view
+                  class="shopping__item tap-scale"
+                  :class="{ 'shopping__item--owned': isOwned(item.name) }"
+                  v-for="item in group.items"
+                  :key="item.name"
+                  @tap="toggleOwned(item.name)"
                 >
+                  <view class="shopping__check">
+                    <image
+                      v-if="isOwned(item.name)"
+                      class="shopping__check-icon"
+                      src="/static/icons/icon-check-green.svg"
+                      mode="aspectFit"
+                    ></image>
+                  </view>
+                  <text class="shopping__name">{{ item.name }}</text>
+                  <text class="shopping__count" v-if="item.amount">{{
+                    item.amount
+                  }}</text>
+                </view>
               </view>
             </view>
           </view>
@@ -204,7 +211,7 @@
           <view class="plan-actions">
             <view class="plan-actions__regen tap-scale" @tap="generatePlan">
               <text class="plan-actions__regen-text">{{
-                generating ? "安排中…" : "重新安排本周晚餐"
+                generating ? "安排中…" : "重新安排"
               }}</text>
             </view>
           </view>
@@ -216,7 +223,7 @@
           <text class="seal__text">厨意</text>
         </view>
         <text class="plan-page__footer-text"
-          >一周晚餐，厨意帮你出主意</text
+          >晚餐吃什么，厨意帮你出主意</text
         >
       </view>
     </scroll-view>
@@ -240,6 +247,7 @@ import { useUserStore } from "../../stores/user";
 import TabBar from "../../components/TabBar.vue";
 
 const WEEK_LABELS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+const PLAN_SPAN = 3; // 滚动 3 天，与后端 PLAN_DAYS 对齐
 
 export default {
   components: { TabBar },
@@ -260,17 +268,23 @@ export default {
     };
   },
   computed: {
-    weekStart() {
-      return this.getWeekStart(new Date());
-    },
     planDays() {
       if (!this.plan) return [];
-      const today = this.formatDate(new Date());
+      const now = new Date();
+      const today = this.formatDate(now);
+      const tomorrow = this.formatDate(
+        new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+      );
       return this.plan.days.map((d) => {
         const dt = new Date(d.date + "T00:00:00");
         return {
           ...d,
-          label: WEEK_LABELS[dt.getDay() === 0 ? 6 : dt.getDay() - 1],
+          label:
+            d.date === today
+              ? "今天"
+              : d.date === tomorrow
+              ? "明天"
+              : WEEK_LABELS[dt.getDay() === 0 ? 6 : dt.getDay() - 1],
           dateText: d.date.slice(5).replace("-", "/"),
           isToday: d.date === today,
         };
@@ -287,19 +301,25 @@ export default {
       // 服务端返回的 dish 已携带完整字段，reason 挂在 day 上
       return { ...this.selectedDay.dish, reason: this.selectedDay.reason };
     },
-    shoppingItems() {
+    shoppingGroups() {
+      if (this.plan?.shopping?.length) return this.plan.shopping;
+      // 兜底：旧缓存无 shopping 时按名称聚合不分组
       const map = {};
       this.planDays.forEach((day) => {
         (day.dish?.ingredients || []).forEach((ing) => {
           const name = (ing.name || "").trim();
           if (!name) return;
-          if (!map[name]) map[name] = { name, count: 0 };
-          map[name].count += 1;
+          map[name] = (map[name] || 0) + 1;
         });
       });
-      return Object.values(map)
-        .sort((a, b) => b.count - a.count)
-        .map((item) => ({ ...item, owned: !!this.ownedMap[item.name] }));
+      const items = Object.entries(map).map(([name, count]) => ({
+        name,
+        amount: count > 1 ? `×${count}` : "",
+      }));
+      return items.length ? [{ category: "other", label: "食材", items }] : [];
+    },
+    shoppingFlat() {
+      return this.shoppingGroups.reduce((acc, g) => acc.concat(g.items), []);
     },
   },
   onLoad() {
@@ -328,16 +348,19 @@ export default {
       const d = String(date.getDate()).padStart(2, "0");
       return `${date.getFullYear()}-${m}-${d}`;
     },
-    getWeekStart(date) {
-      const dt = new Date(date);
-      const day = dt.getDay() === 0 ? 7 : dt.getDay();
-      dt.setDate(dt.getDate() - (day - 1));
-      return this.formatDate(dt);
+    /** 计划是否在有效期（滚动 3 天窗口，与后端同口径） */
+    isPlanValid(plan) {
+      if (!plan?.weekStart || !(plan.days || []).length) return false;
+      const today = this.formatDate(new Date());
+      const start = new Date(plan.weekStart + "T00:00:00");
+      const end = new Date(start);
+      end.setDate(end.getDate() + PLAN_SPAN - 1);
+      return plan.weekStart <= today && today <= this.formatDate(end);
     },
-    // ===== 数据加载（v4：计划数据源改为服务端） =====
+    // ===== 数据加载（v4：滚动 3 天计划，服务端自动判定有效期） =====
     async loadPlan() {
       try {
-        const res = await getWeekPlan(this.weekStart);
+        const res = await getWeekPlan();
         if (res.data) {
           this.plan = res.data;
           uni.setStorageSync("weekPlan", res.data); // 本地缓存供离线降级
@@ -346,9 +369,9 @@ export default {
           this.plan = null;
         }
       } catch (e) {
-        // 网络异常降级：读本地缓存（同周才有效）
+        // 网络异常降级：读本地缓存（仍在有效期内才有效）
         const raw = uni.getStorageSync("weekPlan");
-        this.plan = raw && raw.weekStart === this.weekStart ? raw : null;
+        this.plan = this.isPlanValid(raw) ? raw : null;
       }
       this.selectedDate = this.defaultSelectedDate();
     },
@@ -365,16 +388,16 @@ export default {
     saveOwned() {
       uni.setStorageSync("shoppingOwned", this.ownedMap);
     },
-    // ===== 计划生成（v4：服务端 A4 Planner，含口味匹配 + 防上周重复） =====
+    // ===== 计划生成（v4：服务端 A4 Planner，滚动 3 天 + 口味匹配 + 防重复） =====
     async generatePlan() {
       if (this.generating) return;
       this.generating = true;
       try {
-        const res = await generateWeekPlan(this.weekStart);
+        const res = await generateWeekPlan();
         this.plan = res.data;
         uni.setStorageSync("weekPlan", res.data);
         this.selectedDate = this.defaultSelectedDate();
-        uni.showToast({ title: "本周晚餐已安排好", icon: "none" });
+        uni.showToast({ title: "晚餐已安排好", icon: "none" });
       } catch (err) {
         uni.showToast({ title: err.message || "计划生成失败", icon: "none" });
       } finally {
@@ -385,7 +408,7 @@ export default {
       if (!this.selectedDay || this.swapping) return;
       this.swapping = true;
       try {
-        const res = await swapWeekPlanDish(this.weekStart, this.selectedDate);
+        const res = await swapWeekPlanDish(this.selectedDate);
         this.plan = res.data;
         uni.setStorageSync("weekPlan", res.data);
       } catch (err) {
@@ -395,18 +418,21 @@ export default {
       }
     },
     // ===== 采购清单 =====
+    isOwned(name) {
+      return !!this.ownedMap[name];
+    },
     toggleOwned(name) {
       this.ownedMap = { ...this.ownedMap, [name]: !this.ownedMap[name] };
       this.saveOwned();
     },
     copyShoppingList() {
-      const toBuy = this.shoppingItems.filter((i) => !i.owned);
+      const toBuy = this.shoppingFlat.filter((i) => !this.isOwned(i.name));
       if (toBuy.length === 0) {
         uni.showToast({ title: "食材都齐了，开做吧", icon: "none" });
         return;
       }
       uni.setClipboardData({
-        data: toBuy.map((i) => i.name).join("、"),
+        data: toBuy.map((i) => (i.amount ? `${i.name} ${i.amount}` : i.name)).join("、"),
         success() {
           uni.showToast({ title: "待买食材已复制", icon: "none" });
         },
@@ -824,6 +850,21 @@ export default {
       color: #ffffff;
       font-weight: var(--weight-medium);
     }
+  }
+
+  &__group {
+    margin-bottom: 20rpx;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__group-label {
+    display: block;
+    font-size: var(--font-xs);
+    color: var(--color-muted);
+    margin-bottom: 12rpx;
   }
 
   &__list {

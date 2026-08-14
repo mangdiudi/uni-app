@@ -22,6 +22,67 @@ const COUNT_UNITS = ['个', '只', '根', '条', '块', '片', '颗', '头', '�
 // 模糊量词 → 默认克数
 const FUZZY_AMOUNTS = ['适量', '少许', '一小撮', '若干', '按口味', '依个人口味', '个人喜好'];
 
+// ========== 用量归一化（v4：统一「公制为主 + 家常等价括号」） ==========
+// 液态调料关键词（勺转 ml，其余转 g）
+const LIQUID_KEYWORDS = ['油', '酱', '醋', '酒', '汁', '蜜', '奶', '抽'];
+// 模糊/缺失用量时按食材名给默认值
+const DEFAULT_AMOUNTS = [
+  [/盐/, '3g（约1/2茶匙）'],
+  [/食用油|植物油|花生油|橄榄油|玉米油|沙拉油|^油$/, '15ml（1汤匙）'],
+  [/淀粉|生粉/, '10g（2茶匙）'],
+  [/老抽/, '5ml（1茶匙）'],
+  [/生抽|酱油/, '10ml（2/3汤匙）'],
+  [/蚝油/, '10g（2茶匙）'],
+  [/料酒|黄酒/, '10ml（2/3汤匙）'],
+  [/醋/, '10ml（2/3汤匙）'],
+  [/香油|芝麻油/, '5ml（1茶匙）'],
+  [/糖/, '5g（1茶匙）'],
+  [/鸡精|味精/, '2g（约1/2茶匙）'],
+  [/蒜/, '6g（2瓣）'],
+  [/姜/, '5g（2片）'],
+  [/葱/, '10g（2根）'],
+];
+
+/**
+ * 归一化食材用量字符串 → 「公制为主 + 家常等价括号」
+ * 例："1汤匙"→"15ml（1汤匙）"；"适量"(盐)→"3g（约1/2茶匙）"；"200g"→原样
+ * @param {string} name 食材名
+ * @param {string} amountStr 原始用量
+ * @returns {string} 归一化后的用量
+ */
+function spoonToMetric(nm, countStr, unit) {
+  const count = parseFloat(countStr);
+  const grams = Math.round(count * (UNIT_GRAMS[unit] || 15));
+  const mUnit = LIQUID_KEYWORDS.some(k => nm.includes(k)) ? 'ml' : 'g';
+  return `${grams}${mUnit}（${countStr}${unit}）`;
+}
+
+function normalizeAmount(name, amountStr) {
+  const nm = String(name || '').trim();
+  const raw = String(amountStr || '').trim();
+  const s = raw.replace(/\s+/g, '').replace(/（/g, '(').replace(/）/g, ')');
+
+  // 0. 括号内是整数勺单位 → 按液态关键词重算公制（幂等自纠，重跑脚本可修正历史误转）
+  const parenSpoon = s.match(/^\d+(?:\.\d+)?(?:g|ml)\((\d+(?:\.\d+)?)(汤匙|汤勺|大勺|勺|茶匙|茶勺|小勺)\)$/i);
+  if (parenSpoon) return spoonToMetric(nm, parenSpoon[1], parenSpoon[2]);
+
+  // 1. 已是公制主单位（g/ml 开头）→ 原样返回
+  if (/^\d+(?:\.\d+)?(?:g|ml|毫升|克)/i.test(s)) return raw;
+
+  // 2. 模糊词或空 → 按食材名给默认值
+  if (!s || FUZZY_AMOUNTS.some(f => s.includes(f))) {
+    const hit = DEFAULT_AMOUNTS.find(([re]) => re.test(nm));
+    return hit ? hit[1] : (s || '5g（1茶匙）');
+  }
+
+  // 3. 纯家常勺单位 → 补公制（液态 ml，其余 g）
+  const spoon = s.match(/^(\d+(?:\.\d+)?)(汤匙|汤勺|大勺|勺|茶匙|茶勺|小勺)$/);
+  if (spoon) return spoonToMetric(nm, spoon[1], spoon[2]);
+
+  // 4. 其他（数量单位等，如 2个/3根）→ 原样保留
+  return raw;
+}
+
 /**
  * 解析用量字符串 → 克数
  * @param {string} amountStr 用量描述，如 "200g"、"1勺"、"适量"、"2个"
@@ -106,20 +167,55 @@ async function buildIngredientIndex(names) {
   return { nameToIngredient, missing };
 }
 
+// 通用类别单字兜底（用于模糊匹配的最后防线）
+const SINGLE_CHAR_CATEGORIES = ['鱼', '虾', '肉', '鸡', '鸭', '牛', '羊', '猪', '蛋', '奶', '油', '米', '面', '豆', '菜', '葱', '姜', '蒜', '盐', '糖', '醋', '酒', '酱'];
+
+/**
+ * 清洗食材名：去掉括号说明、加工描述等修饰语，提高匹配率
+ * 例："臭鳜鱼（腌制发酵鳜鱼）" → "臭鳜鱼"
+ *     "去皮番茄块" → "番茄块"
+ *     "猪瘦肉末" → "猪肉末"
+ */
+function cleanIngredientName(name) {
+  if (!name) return name;
+  let cleaned = String(name).trim();
+  // 去掉括号及括号内说明（中英文括号）
+  cleaned = cleaned.replace(/[（(][^）)]*[）)]/g, '');
+  // 去掉常见加工前缀（去皮/去骨/去籽/去壳/去头/去尾/去内脏/洗净/切块/切片/切丝/切丁/切末/切段/切条）
+  cleaned = cleaned.replace(/^(去皮|去骨|去籽|去壳|去头|去尾|去内脏|洗净|切块|切片|切丝|切丁|切末|切段|切条)/, '');
+  return cleaned.trim();
+}
+
 /**
  * 模糊匹配（针对食材名带修饰，如 "番茄块"、"去皮番茄"）
+ * 匹配优先级：精确 → 别名精确 → 子串(≥2字) → 单字类别兜底
  */
 function fuzzyMatch(name, nameToIngredient) {
   if (!name) return null;
-  // 精确
+  // 0. 名称清洗：去括号说明、加工前缀
+  const cleaned = cleanIngredientName(name);
+  // 精确（含清洗后）
   if (nameToIngredient.has(name)) return nameToIngredient.get(name);
-  // 包含匹配：食材库中某个标准名/别名是 name 的子串
+  if (cleaned !== name && nameToIngredient.has(cleaned)) return nameToIngredient.get(cleaned);
+  // 包含匹配：食材库中某个标准名/别名是 name 的子串（≥2字，避免误匹配）
   for (const [key, ing] of nameToIngredient) {
     if (key.length >= 2 && name.includes(key)) return ing;
   }
-  // 反向：name 是某标准名的子串
+  // 清洗后的子串匹配
+  if (cleaned !== name) {
+    for (const [key, ing] of nameToIngredient) {
+      if (key.length >= 2 && cleaned.includes(key)) return ing;
+    }
+  }
+  // 反向：name 是某标准名的子串（≥2字）
   for (const [key, ing] of nameToIngredient) {
     if (key.length >= 2 && key.includes(name)) return ing;
+  }
+  // 单字类别兜底：提取食材名中的单字类别关键词
+  for (const cat of SINGLE_CHAR_CATEGORIES) {
+    if (name.includes(cat) && nameToIngredient.has(cat)) {
+      return nameToIngredient.get(cat);
+    }
   }
   return null;
 }
@@ -213,6 +309,7 @@ async function calcMultiDishNutrition(dishes) {
 
 module.exports = {
   parseAmount,
+  normalizeAmount,
   buildIngredientIndex,
   fuzzyMatch,
   calcDishNutrition,

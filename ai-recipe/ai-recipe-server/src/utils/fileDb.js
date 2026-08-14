@@ -147,8 +147,9 @@ class Query {
           let bVal = key.includes('.') ? getNestedValue(b, key) : b[key];
           if (aVal == null) aVal = 0;
           if (bVal == null) bVal = 0;
-          if (aVal < bVal) return order;
-          if (aVal > bVal) return -order;
+          // 对齐 Mongoose 语义：1=升序，-1=降序
+          if (aVal < bVal) return -order;
+          if (aVal > bVal) return order;
         }
         return 0;
       });

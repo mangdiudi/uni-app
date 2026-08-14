@@ -60,9 +60,13 @@ export const getUserInfo = () => request({ url: '/api/user/profile' })
 export const getHealthProfile = () => request({ url: '/api/user/health-profile' })
 export const updateHealthProfile = (data) => request({ url: '/api/user/health-profile', method: 'PUT', data })
 export const dailyCheckin = () => request({ url: '/api/user/checkin', method: 'POST' })
+// v5 新增：AI 口味画像（“AI 眼中的你”）
+export const getTasteProfile = () => request({ url: '/api/user/taste-profile' })
 
 // ========== 菜谱相关 ==========
 export const generateRecipe = (data) => request({ url: '/api/recipe/generate', method: 'POST', data, timeout: 120000 })
+export const suggestDishes = (data) => request({ url: '/api/recipe/suggest-dishes', method: 'POST', data, timeout: 60000 })
+export const generateSelected = (data) => request({ url: '/api/recipe/generate-selected', method: 'POST', data, timeout: 120000 })
 export const calculateNutrition = (data) => request({ url: '/api/recipe/calculate-nutrition', method: 'POST', data })
 
 // ========== 食材图片识别 ==========
@@ -104,14 +108,16 @@ export const searchRecipes = (params) => {
 export const getHotRecipes = (limit = 10) => request({ url: `/api/recipe/hot/list?limit=${limit}` })
 // v4 新增：个性化推荐（后端纯增量接口，未登录自动退化为热门+探索位）
 export const getRecommendRecipes = (limit = 12) => request({ url: `/api/recipe/recommend?limit=${limit}` })
+// v5 新增：意图灵感（池优先，零 AI 成本；exclude 用于换一批）
+export const getIntentRecipes = (data) => request({ url: '/api/recipe/intent', method: 'POST', data })
 
 // ========== 行为埋点（v4 新增，失败静默，不阻塞 UI） ==========
 export const reportBehavior = (data) => request({ url: '/api/behavior/report', method: 'POST', data, timeout: 5000 }).catch(() => {})
 
-// ========== 周晚餐计划（v4 新增：服务端 A4 Planner 生成 + 持久化） ==========
-export const getWeekPlan = (weekStart) => request({ url: `/api/plan/current?weekStart=${weekStart}` })
-export const generateWeekPlan = (weekStart) => request({ url: '/api/plan/generate', method: 'POST', data: { weekStart }, timeout: 120000 })
-export const swapWeekPlanDish = (weekStart, date) => request({ url: '/api/plan/swap', method: 'POST', data: { weekStart, date } })
+// ========== 滚动晚餐计划（v4：服务端 A4 Planner 生成，3 天滚动窗口） ==========
+export const getWeekPlan = () => request({ url: '/api/plan/current' })
+export const generateWeekPlan = () => request({ url: '/api/plan/generate', method: 'POST', data: {}, timeout: 120000 })
+export const swapWeekPlanDish = (date) => request({ url: '/api/plan/swap', method: 'POST', data: { date } })
 
 // ========== 分类相关 ==========
 export const getCategoryList = () => request({ url: '/api/category/list' })

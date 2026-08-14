@@ -234,7 +234,7 @@ export default {
       try {
         const [favRes, hisRes] = await Promise.all([
           getFavoriteList({ page: 1, pageSize: 50 }),
-          getMyHistory({ page: 1, pageSize: 50 }),
+          getMyHistory({ page: 1, pageSize: 100 }),
         ]);
         this.favorites = favRes.data.list || [];
         this.history = hisRes.data.list || [];

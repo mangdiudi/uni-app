@@ -66,6 +66,44 @@
         </view>
       </view>
 
+      <!-- AI 眼中的你 -->
+      <view class="taste-card" v-if="userStore.isLoggedIn">
+        <view class="taste-card__head">
+          <text class="taste-card__title font-display">AI 眼中的你</text>
+          <view class="taste-card__level">
+            <text class="taste-card__level-text"
+              >{{ taste.level }} · 已学习 {{ taste.eventCount }} 次</text
+            >
+          </view>
+        </view>
+        <template v-if="taste.hasData">
+          <text class="taste-card__summary" v-if="taste.summary">{{
+            taste.summary
+          }}</text>
+          <view
+            class="taste-card__section"
+            v-for="sec in tasteSections"
+            :key="sec.label"
+          >
+            <text class="taste-card__label">{{ sec.label }}</text>
+            <view class="taste-card__tags">
+              <view
+                class="taste-card__tag"
+                v-for="t in sec.items"
+                :key="t.name"
+              >
+                <text class="taste-card__tag-text">{{ t.name }}</text>
+              </view>
+            </view>
+          </view>
+        </template>
+        <view v-else class="taste-card__empty">
+          <text class="taste-card__empty-text"
+            >AI 还不了解你，去生成或收藏几道菜吧</text
+          >
+        </view>
+      </view>
+
       <!-- 功能列表 -->
       <view class="menu-group" v-if="userStore.isLoggedIn">
         <view class="menu-item tap-scale" @tap="goHealthProfile">
@@ -123,7 +161,7 @@
 
 <script>
 import { useUserStore } from "../../stores/user";
-import { getHealthProfile } from "../../utils/request";
+import { getHealthProfile, getTasteProfile } from "../../utils/request";
 import { getApiOrigin } from "../../utils/recipe-helpers";
 import TabBar from "../../components/TabBar.vue";
 
@@ -138,6 +176,16 @@ export default {
       statusBarHeight: 20,
       allergyCount: 0,
       healthProfileStatus: "未设置", // "已完善" | "未设置"
+      taste: {
+        hasData: false,
+        eventCount: 0,
+        level: "初识",
+        summary: "",
+        cuisines: [],
+        flavors: [],
+        dishTypes: [],
+        ingredients: [],
+      },
       icons: {
         heart: "/static/icons/icon-heart.svg",
         info: "/static/icons/icon-info.svg",
@@ -151,11 +199,21 @@ export default {
       if (!url) return '';
       if (url.startsWith('http')) return url;
       return getApiOrigin() + url;
+    },
+    tasteSections() {
+      const t = this.taste;
+      const secs = [];
+      if (t.cuisines?.length) secs.push({ label: "菜系", items: t.cuisines });
+      if (t.flavors?.length) secs.push({ label: "口味", items: t.flavors });
+      if (t.dishTypes?.length) secs.push({ label: "菜式", items: t.dishTypes });
+      if (t.ingredients?.length) secs.push({ label: "常做", items: t.ingredients });
+      return secs;
     }
   },
   onShow() {
     if (this.userStore.isLoggedIn) {
       this.fetchHealthProfile();
+      this.fetchTasteProfile();
     }
   },
   methods: {
@@ -172,6 +230,14 @@ export default {
         uni.setStorageSync("healthConditions", data.healthConditions || []);
       } catch (err) {
         console.error("获取健康档案失败:", err);
+      }
+    },
+    async fetchTasteProfile() {
+      try {
+        const res = await getTasteProfile();
+        this.taste = { ...this.taste, ...(res.data || {}) };
+      } catch (err) {
+        console.error("获取口味画像失败:", err);
       }
     },
     goLogin() {
@@ -424,6 +490,95 @@ export default {
       font-size: var(--font-sm);
       color: #2d2d2d;
       font-weight: var(--weight-semibold);
+    }
+  }
+}
+
+/* AI 眼中的你 */
+.taste-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: var(--font-md);
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+  }
+
+  &__level {
+    padding: 6rpx 20rpx;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-full);
+
+    &-text {
+      font-size: 22rpx;
+      color: var(--color-primary);
+      font-weight: var(--weight-medium);
+    }
+  }
+
+  &__summary {
+    font-size: var(--font-sm);
+    color: var(--color-ink);
+    line-height: 1.6;
+    padding: 20rpx 24rpx;
+    background: var(--color-base);
+    border-radius: var(--radius-md);
+    border-left: 6rpx solid var(--color-primary);
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+  }
+
+  &__label {
+    font-size: var(--font-xs);
+    color: var(--color-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+  }
+
+  &__tag {
+    padding: 8rpx 24rpx;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-full);
+
+    &-text {
+      font-size: var(--font-sm);
+      color: var(--color-primary);
+      font-weight: var(--weight-medium);
+    }
+  }
+
+  &__empty {
+    padding: 24rpx 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-text {
+      font-size: var(--font-sm);
+      color: var(--color-muted);
     }
   }
 }

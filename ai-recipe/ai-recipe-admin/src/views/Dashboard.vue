@@ -266,7 +266,11 @@ const initCharts = () => {
     const byType = aiStats.value.byType || {};
     const typeMap = {
       recipe_generate: "菜谱生成",
+      recipe_generate_selected: "选菜生成",
       image_recognize: "图片识别",
+      intent_parse: "意图解析",
+      suggest_dishes: "候选列菜",
+      weekly_plan: "周计划规划",
     };
     const data = Object.keys(byType).map((k) => ({
       name: typeMap[k] || k,

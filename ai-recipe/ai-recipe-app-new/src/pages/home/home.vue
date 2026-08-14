@@ -9,11 +9,6 @@
             <text class="seal__text">厨意</text>
           </view>
         </view>
-        <view class="nav-bar__badge" v-if="userStore.freeCount > 0">
-          <text class="nav-bar__badge-text"
-            >今日剩余 {{ userStore.freeCount }} 次</text
-          >
-        </view>
       </view>
     </view>
 
@@ -39,7 +34,7 @@
         <text class="search-strip__placeholder">搜索菜名或食材…</text>
       </view>
 
-      <!-- 决策双入口：拍冰箱 / 报菜名（Hero 区） -->
+      <!-- 决策双入口：拍冰箱 / 说想法（Hero 区） -->
       <view class="decide animate-fade-in-up delay-2">
         <view class="decide__card decide__card--camera tap-scale" @tap="goCamera">
           <view class="decide__icon-wrap">
@@ -55,7 +50,7 @@
             <text class="seal__text">拍</text>
           </view>
         </view>
-        <view class="decide__card decide__card--manual tap-scale" @tap="goManual">
+        <view class="decide__card decide__card--manual tap-scale" @tap="goIdea">
           <view class="decide__icon-wrap decide__icon-wrap--light">
             <image
               class="decide__icon"
@@ -63,17 +58,17 @@
               mode="aspectFit"
             ></image>
           </view>
-          <text class="decide__title font-display">报菜名</text>
-          <text class="decide__desc">打字也行，直接说要什么</text>
+          <text class="decide__title font-display">说想法</text>
+          <text class="decide__desc">不知道吃啥，说个感觉</text>
         </view>
       </view>
 
-      <!-- 今晚吃什么：决策抽卡 -->
+      <!-- 今日抽一菜：决策抽卡 -->
       <view class="section" v-if="!loading && flatDishes.length > 0">
         <view class="section__header">
           <view class="section__heading">
             <text class="section-eyebrow">DECIDE FOR YOU</text>
-            <text class="section-title font-display">今晚吃什么</text>
+            <text class="section-title font-display">今日抽一菜</text>
           </view>
           <view class="section__more" @tap="drawAgain">
             <image
@@ -114,12 +109,12 @@
         </view>
       </view>
 
-      <!-- 晚餐灵感：随机 3 道（替代「今日推荐」+「大家都在看」） -->
+      <!-- 灵感推荐：随机 3 道（替代「今日推荐」+「大家都在看」） -->
       <view class="section" v-if="inspiration.length > 0">
         <view class="section__header">
           <view class="section__heading">
             <text class="section-eyebrow">INSPIRATION</text>
-            <text class="section-title font-display">晚餐灵感</text>
+            <text class="section-title font-display">灵感推荐</text>
           </view>
         </view>
         <view class="recipe-list">
@@ -248,14 +243,16 @@ export default {
       }
       return pool.slice(0, 3);
     },
-    /** 分时问候：按当前时段返回刊头文案 */
+    /** 分时问候：hello 按时段，标题中性（不按餐次承诺内容） */
     greeting() {
       const h = new Date().getHours();
-      if (h >= 5 && h < 10) return { hello: "早上好", title: "早餐想吃点什么？" };
-      if (h >= 10 && h < 14) return { hello: "中午好", title: "午餐吃点好的？" };
-      if (h >= 14 && h < 17) return { hello: "下午好", title: "来点晚餐灵感？" };
-      if (h >= 17 && h < 21) return { hello: "晚上好", title: "今晚吃什么？" };
-      return { hello: "夜深了", title: "明天想吃点什么？" };
+      let hello = "你好";
+      if (h >= 5 && h < 10) hello = "早上好";
+      else if (h >= 10 && h < 14) hello = "中午好";
+      else if (h >= 14 && h < 17) hello = "下午好";
+      else if (h >= 17 && h < 21) hello = "晚上好";
+      else hello = "夜深了";
+      return { hello, title: "今天吃什么，AI 有主意" };
     },
   },
   onLoad() {
@@ -331,13 +328,13 @@ export default {
       }
       uni.navigateTo({ url: "/pages/camera/camera" });
     },
-    /** 报菜名：手动输入食材直达确认步 */
-    goManual() {
+    /** 说想法：意图灵感入口（池优先，零 AI 成本） */
+    goIdea() {
       if (!this.userStore.isLoggedIn) {
         uni.navigateTo({ url: "/pages/login/login" });
         return;
       }
-      uni.navigateTo({ url: "/pages/camera/camera?mode=manual" });
+      uni.navigateTo({ url: "/pages/idea/idea" });
     },
     /** 搜索降级为工具：navigateTo 进入，不再占 Tab */
     goSearch() {
@@ -402,18 +399,6 @@ export default {
 
   &__seal {
     transform: rotate(-6deg);
-  }
-
-  &__badge {
-    background: var(--color-primary-soft);
-    padding: 8rpx 20rpx;
-    border-radius: var(--radius-full);
-
-    &-text {
-      font-size: var(--font-xs);
-      color: var(--color-primary);
-      font-weight: var(--weight-medium);
-    }
   }
 }
 

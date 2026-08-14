@@ -72,6 +72,8 @@
             <div class="dish-row">
               <div class="dish-row__line">
                 <span class="dish-name">{{ row.dish?.name || '未知' }}</span>
+                <el-tag v-if="row.dish?.source === 'pool'" size="small" type="success" effect="light" class="dish-tag">池</el-tag>
+                <el-tag v-else-if="row.dish?.source === 'ai'" size="small" type="primary" effect="light" class="dish-tag">AI</el-tag>
                 <el-tag v-if="row.dish?.dishType" size="small" effect="plain" class="dish-tag">{{ row.dish.dishType }}</el-tag>
                 <el-tag v-if="row.dish?.flavor" size="small" effect="plain" type="warning" class="dish-tag">{{ row.dish.flavor }}</el-tag>
               </div>

@@ -59,8 +59,17 @@
 
     <!-- 步骤 3: 确认食材 -->
     <view class="camera-page__body camera-page__body--confirm" v-if="step === 'confirm'">
-      <!-- 成功横幅（拍照识别） / 手动模式横幅（报菜名） -->
-      <view class="confirm-banner" v-if="imagePath">
+      <!-- 意图模式横幅（说想法跳转） / 成功横幅（拍照识别） / 手动模式横幅（报菜名） -->
+      <view class="confirm-banner confirm-banner--intent" v-if="intentMode">
+        <view class="confirm-banner__icon-wrap">
+          <image class="confirm-banner__icon" src="/static/icons/icon-sparkle-gold.svg" mode="aspectFit"></image>
+        </view>
+        <view class="confirm-banner__text">
+          <text class="confirm-banner__title">你的想法</text>
+          <input class="confirm-banner__intent-input" v-model="intentText" placeholder="想吃啥感觉？如：油炸的、清淡来点汤" />
+        </view>
+      </view>
+      <view class="confirm-banner" v-else-if="imagePath">
         <view class="confirm-banner__icon-wrap">
           <image class="confirm-banner__icon" src="/static/icons/icon-check-green.svg" mode="aspectFit"></image>
         </view>
@@ -90,7 +99,7 @@
       <!-- 食材清单卡片 -->
       <view class="confirm-card">
         <view class="confirm-card__header">
-          <text class="confirm-card__title">食材清单</text>
+          <text class="confirm-card__title">{{ intentMode ? '补充手头食材（可选）' : '食材清单' }}</text>
           <text class="confirm-card__hint" v-if="ingredients.length > 0">点击标签可删除</text>
         </view>
         <view class="ingredient-tags" v-if="ingredients.length > 0">
@@ -102,7 +111,7 @@
           </view>
         </view>
         <view class="confirm-empty" v-else>
-          <text class="confirm-empty__text">暂无食材，请手动添加</text>
+          <text class="confirm-empty__text">{{ intentMode ? '不补充也行，AI 按你的想法自由设计' : '暂无食材，请手动添加' }}</text>
         </view>
         <view class="add-ingredient">
           <input class="add-ingredient__input" v-model="newIngredient" placeholder="补充遗漏的食材..." confirm-type="done" @confirm="addIngredient" />
@@ -149,9 +158,53 @@
         <view class="confirm-bar__secondary tap-scale" @tap="retakePhoto" v-if="imagePath">
           <text class="confirm-bar__secondary-text">重新拍照</text>
         </view>
-        <button class="confirm-bar__primary" @tap="generateRecipe" :disabled="generating || ingredients.length === 0">
-          <text class="confirm-bar__primary-text">{{ generating ? 'AI 生成中...' : '生成菜谱' }}</text>
+        <button class="confirm-bar__primary" @tap="fetchSuggestions" :disabled="suggestLoading || (!intentMode && ingredients.length === 0)">
+          <text class="confirm-bar__primary-text">{{ suggestLoading ? 'AI 挑选中...' : '下一步：挑几道想吃的' }}</text>
         </button>
+      </view>
+    </view>
+
+    <!-- 步骤 3.5: 选菜（两段式 Stage1） -->
+    <view class="camera-page__body camera-page__body--confirm" v-if="step === 'pick'">
+      <view class="pick-zone">
+        <view class="pick-zone__heading">
+          <text class="pick-zone__title font-display">挑几道想吃的</text>
+          <text class="pick-zone__hint">选中后 AI 才生成完整菜谱；标了「池」的是库里现成菜，不扣次数</text>
+        </view>
+        <view class="pick-list" v-if="candidates.length > 0">
+          <view class="pick-item" v-for="c in candidates" :key="c.name" :class="{ 'pick-item--active': selectedNames.includes(c.name) }" @tap="toggleCandidate(c.name)">
+            <view class="pick-item__check">
+              <view class="pick-item__check-dot" v-if="selectedNames.includes(c.name)"></view>
+            </view>
+            <view class="pick-item__body">
+              <view class="pick-item__line">
+                <text class="pick-item__name">{{ c.name }}</text>
+                <text class="pick-item__src pick-item__src--pool" v-if="c.source === 'pool'">池·免费</text>
+                <text class="pick-item__src pick-item__src--ai" v-else>AI·现做</text>
+              </view>
+              <text class="pick-item__reason" v-if="c.reason">{{ c.reason }}</text>
+              <view class="pick-item__meta" v-if="c.dishType || c.flavor">
+                <text v-if="c.dishType">{{ c.dishType }}</text><text v-if="c.flavor"> · {{ c.flavor }}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="pick-empty" v-if="!suggestLoading && candidates.length === 0">
+          <text class="pick-empty__text">暂无候选，可让 AI 直接生成全部</text>
+        </view>
+        <view class="confirm-bar">
+          <button class="confirm-bar__primary" @tap="generateFromPick" :disabled="generating || selectedNames.length === 0">
+            <text class="confirm-bar__primary-text">{{ generating ? 'AI 生成中...' : '生成选中（' + selectedNames.length + ' 道）' }}</text>
+          </button>
+        </view>
+        <view class="result-zone__secondary-actions">
+          <button class="result-zone__regenerate" @tap="fetchSuggestions" :disabled="suggestLoading">
+            <text class="result-zone__regenerate-text">{{ suggestLoading ? '刷新中...' : '换一批候选' }}</text>
+          </button>
+          <button class="result-zone__change-ingredients" @tap="generateRecipe">
+            <text class="result-zone__change-text">跳过选菜，AI 直接生成全部</text>
+          </button>
+        </view>
       </view>
     </view>
 
@@ -228,12 +281,12 @@
       </view>
     </view>
 
-    <!-- 生成菜谱全屏遮罩 -->
-    <view class="generating-overlay" v-if="generating">
+    <!-- 生成菜谱/挑候选 全屏遮罩 -->
+    <view class="generating-overlay" v-if="generating || suggestLoading">
       <view class="generating-overlay__content">
         <view class="generating-overlay__spinner"></view>
-        <text class="generating-overlay__title">AI 正在生成菜谱</text>
-        <text class="generating-overlay__desc">请稍候，正在为你定制专属菜谱...</text>
+        <text class="generating-overlay__title">{{ suggestLoading ? 'AI 正在挑选候选菜' : 'AI 正在生成菜谱' }}</text>
+        <text class="generating-overlay__desc">{{ suggestLoading ? '请稍候，马上就好...' : '请稍候，正在为你定制专属菜谱...' }}</text>
       </view>
     </view>
   </view>
@@ -241,7 +294,7 @@
 
 <script>
 import { useUserStore } from '../../stores/user'
-import { generateRecipe, recognizeIngredients, getHealthProfile } from '../../utils/request'
+import { generateRecipe, suggestDishes, generateSelected, recognizeIngredients, getHealthProfile } from '../../utils/request'
 import { getDishImageUrl, getCardGradient } from '../../utils/recipe-helpers'
 
 export default {
@@ -276,12 +329,17 @@ export default {
       preferences: '',
       preferenceOptions: ['清淡少油', '下饭浓香', '高蛋白', '低碳水'],
       difficulty: '',
-      difficultyOptions: ['简单', '中等', '复杂']
+      difficultyOptions: ['简单', '中等', '复杂'],
+      candidates: [],
+      selectedNames: [],
+      suggestLoading: false,
+      intentMode: false,
+      intentText: ''
     }
   },
   computed: {
     stepTitle() {
-      const map = { capture: '识别食材', loading: 'AI 识别中', confirm: '确认食材', result: '为你定制的菜谱' }
+      const map = { capture: '识别食材', loading: 'AI 识别中', confirm: '确认食材', pick: '挑选菜谱', result: '为你定制的菜谱' }
       return map[this.step] || '识别食材'
     },
     recipeDishes() {
@@ -290,6 +348,9 @@ export default {
     // 本次搭配解读（v3 新字段，旧缓存无此字段时为空串→隐藏）
     menuSummary() {
       return this.recipeData?.content?.menuSummary || ''
+    },
+    selectedCandidates() {
+      return this.candidates.filter(c => this.selectedNames.includes(c.name))
     },
     // 是否展示"健康定制"徽章
     hasHealthCustomization() {
@@ -308,11 +369,23 @@ export default {
     // 首页「报菜名」入口带参直达确认步，跳过拍照
     if (options && options.mode === 'manual') {
       this.goManual()
+      // P1-3：说想法页 needAI 时预填意图作为食材
+      if (options.prefill) {
+        this.ingredients = [decodeURIComponent(options.prefill)]
+      }
+    }
+    // 说想法页 intent 模式：想法作为意图驱动生成，食材可选
+    if (options && options.mode === 'intent') {
+      this.intentMode = true
+      this.intentText = options.intent ? decodeURIComponent(options.intent) : ''
+      this.step = 'confirm'
+      this.imagePath = ''
+      this.ingredients = []
     }
   },
   methods: {
     goBack() {
-      if (this.step === 'capture') {
+      if (this.step === 'capture' || (this.intentMode && this.step === 'confirm')) {
         uni.navigateBack()
       } else if (this.step === 'result') {
         // 结果页返回直接回首页，减少导航层级
@@ -363,13 +436,7 @@ export default {
         this.newIngredient = ''
       }
     },
-    async generateRecipe() {
-      if (this.ingredients.length === 0) {
-        uni.showToast({ title: '请至少添加一种食材', icon: 'none' })
-        return
-      }
-
-      // 健康档案检查：未填写则引导用户先填写（首次提示，可跳过；之后不再强制）
+    async ensureHealthProfile() {
       const checked = uni.getStorageSync('healthProfileChecked')
       if (!checked) {
         try {
@@ -379,11 +446,9 @@ export default {
                           (!p.allergies || p.allergies.length === 0) &&
                           (!p.healthConditions || p.healthConditions.length === 0)
           if (isBlank) {
-            // 非阻断 toast 提示
             uni.showToast({ title: '完善健康档案可获定制菜谱', icon: 'none', duration: 2000 })
             uni.setStorageSync('healthProfileChecked', true)
           } else {
-            // 已填写，记忆并缓存用于结果显示徽章
             uni.setStorageSync('healthProfileChecked', true)
             this.healthProfile = {
               allergies: p.allergies || [],
@@ -394,13 +459,79 @@ export default {
           console.warn('获取健康档案失败，跳过检查:', err.message)
         }
       } else if (!this.healthProfile) {
-        // 已检查过但本会话未缓存，从本地存储恢复
         this.healthProfile = {
           allergies: uni.getStorageSync('allergies') || [],
           healthConditions: uni.getStorageSync('healthConditions') || []
         }
       }
-
+    },
+    // 两段式 Stage1：确认食材后先列候选菜名
+    async fetchSuggestions() {
+      if (this.ingredients.length === 0 && !this.intentMode) {
+        uni.showToast({ title: '请至少添加一种食材', icon: 'none' })
+        return
+      }
+      this.suggestLoading = true
+      try {
+        const res = await suggestDishes({
+          ingredients: this.ingredients,
+          mode: this.mode,
+          preferences: this.preferences,
+          intent: this.intentMode ? this.intentText : ''
+        })
+        this.candidates = res.data.candidates || []
+        this.selectedNames = res.data.recommended || []
+        this.step = 'pick'
+      } catch (err) {
+        uni.showToast({ title: '获取候选失败：' + err.message, icon: 'none' })
+      } finally {
+        this.suggestLoading = false
+      }
+    },
+    toggleCandidate(name) {
+      const i = this.selectedNames.indexOf(name)
+      if (i >= 0) this.selectedNames.splice(i, 1)
+      else this.selectedNames.push(name)
+    },
+    // 两段式 Stage2：按选定菜名生成完整菜谱
+    async generateFromPick() {
+      if (this.selectedNames.length === 0) return
+      await this.ensureHealthProfile()
+      this.generating = true
+      try {
+        const res = await generateSelected({
+          ingredients: this.ingredients,
+          selected: this.selectedCandidates.map(c => ({ name: c.name, source: c.source, poolRef: c.poolRef })),
+          servings: this.servings,
+          preferences: this.preferences,
+          difficulty: this.difficulty,
+          mode: this.mode,
+          intent: this.intentMode ? this.intentText : ''
+        })
+        this.recipeData = res.data.recipe
+        this.cacheHit = !!res.data.cacheHit
+        this.step = 'result'
+        if (res.data.freeCount !== undefined) {
+          this.userStore.userInfo.freeCount = res.data.freeCount
+          uni.setStorageSync('userInfo', JSON.stringify(this.userStore.userInfo))
+        }
+        if (res.data.allergenWarning && !res.data.allergenWarning.safe) {
+          const warns = res.data.allergenWarning.warnings.map(w => w.dish).join('、')
+          uni.showModal({ title: '过敏原提醒', content: `以下菜谱可能含有过敏原：${warns}，请注意安全`, showCancel: false })
+        }
+      } catch (err) {
+        uni.showToast({ title: '生成失败，请重试：' + err.message, icon: 'none' })
+      } finally {
+        this.generating = false
+      }
+    },
+    // 直接生成（跳过选菜，走旧 /generate）
+    async generateRecipe() {
+      if (this.ingredients.length === 0 && !this.intentMode) {
+        uni.showToast({ title: '请至少添加一种食材', icon: 'none' })
+        return
+      }
+      await this.ensureHealthProfile()
       this.generating = true
       try {
         const res = await generateRecipe({
@@ -408,19 +539,18 @@ export default {
           servings: this.servings,
           preferences: this.preferences,
           difficulty: this.difficulty,
-          mode: this.mode
+          mode: this.mode,
+          intent: this.intentMode ? this.intentText : ''
         })
         this.recipeData = res.data.recipe
         this.cacheHit = !!res.data.cacheHit
         this.step = 'result'
 
-        // 更新剩余次数
         if (res.data.freeCount !== undefined) {
           this.userStore.userInfo.freeCount = res.data.freeCount
           uni.setStorageSync('userInfo', JSON.stringify(this.userStore.userInfo))
         }
 
-        // 过敏原警告
         if (res.data.allergenWarning && !res.data.allergenWarning.safe) {
           const warns = res.data.allergenWarning.warnings.map(w => w.dish).join('、')
           uni.showModal({
@@ -773,6 +903,22 @@ export default {
   &--manual {
     background: linear-gradient(135deg, #F6F1E4 0%, #FBF7ED 100%);
   }
+
+  /* 意图模式（说想法）横幅变体 */
+  &--intent {
+    background: linear-gradient(135deg, #F6F1E4 0%, #FBF7ED 100%);
+  }
+
+  &__intent-input {
+    margin-top: 8rpx;
+    height: 72rpx;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1rpx solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+    padding: 0 20rpx;
+    font-size: var(--font-sm);
+    color: var(--color-ink);
+  }
 }
 
 .confirm-thumb {
@@ -800,6 +946,124 @@ export default {
       color: #FFFFFF;
       font-weight: var(--weight-medium);
     }
+  }
+}
+
+/* 选菜步（两段式 Stage1） */
+.pick-zone {
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+    margin-bottom: 24rpx;
+  }
+
+  &__title {
+    font-size: var(--font-xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+  }
+
+  &__hint {
+    font-size: var(--font-xs);
+    color: var(--color-ink-soft);
+    line-height: 1.5;
+  }
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.pick-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 24rpx;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid transparent;
+  transition: border-color 0.15s ease;
+
+  &--active {
+    border-color: var(--color-primary);
+    background: var(--color-primary-bg);
+  }
+
+  &__check {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    border: 2rpx solid var(--color-border, #E0DCD2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4rpx;
+  }
+
+  &__check-dot {
+    width: 22rpx;
+    height: 22rpx;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6rpx;
+  }
+
+  &__line {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+  }
+
+  &__name {
+    font-size: var(--font-md);
+    font-weight: var(--weight-semi, 600);
+    color: var(--color-ink);
+  }
+
+  &__src {
+    font-size: var(--font-xs);
+    padding: 2rpx 12rpx;
+    border-radius: 999rpx;
+
+    &--pool {
+      color: #3C7A4E;
+      background: rgba(60, 122, 78, 0.12);
+    }
+
+    &--ai {
+      color: var(--color-primary-dark, #A8862A);
+      background: var(--color-primary-soft);
+    }
+  }
+
+  &__reason {
+    font-size: var(--font-xs);
+    color: var(--color-ink-soft);
+  }
+
+  &__meta {
+    font-size: var(--font-xs);
+    color: var(--color-ink-mute, #A8A29A);
+  }
+}
+
+.pick-empty {
+  padding: 60rpx 0;
+  text-align: center;
+
+  &__text {
+    font-size: var(--font-sm);
+    color: var(--color-ink-soft);
   }
 }
 
@@ -954,7 +1218,7 @@ export default {
   &__primary {
     flex: 1;
     height: 96rpx;
-    background: var(--color-primary);
+    background: linear-gradient(135deg, #C9A227 0%, #A8862A 100%);
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
@@ -970,8 +1234,15 @@ export default {
       font-weight: var(--weight-semibold);
     }
 
+    /* 显式覆盖微信原生 button[disabled] 默认白底，避免白字白底看不见 */
     &[disabled] {
-      opacity: 0.5;
+      opacity: 1;
+      background: #F0EDE6;
+      box-shadow: none;
+    }
+
+    &[disabled] .confirm-bar__primary-text {
+      color: #B5AFA3;
     }
   }
 }
@@ -1061,7 +1332,7 @@ export default {
   &__home-btn {
     flex: 1;
     height: 88rpx;
-    background: var(--color-primary);
+    background: linear-gradient(135deg, #C9A227 0%, #A8862A 100%);
     border-radius: var(--radius-full);
     border: none;
     box-shadow: var(--shadow-primary);

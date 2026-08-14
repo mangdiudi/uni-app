@@ -2,6 +2,7 @@ const axios = require('axios');
 const crypto = require('crypto');
 const IngredientAlias = require('../models/IngredientAlias');
 const AiConfig = require('../models/AiConfig');
+const { normalizeAmount } = require('./nutritionCalc');
 
 /**
  * 从数据库读取指定类型的默认 AI 配置
@@ -14,6 +15,15 @@ async function getAiConfig(type) {
   if (!dbConfig) {
     const list = await AiConfig.find({ type, enabled: true });
     dbConfig = list[0] || null;
+  }
+  // 2.5 light 类型（意图解析/列菜名等轻量调用）未单独配置时，复用 text 配置，
+  // 避免回退到可能已失效的环境变量端点
+  if (!dbConfig && type === 'light') {
+    dbConfig = await AiConfig.findOne({ type: 'text', isDefault: true, enabled: true });
+    if (!dbConfig) {
+      const list = await AiConfig.find({ type: 'text', enabled: true });
+      dbConfig = list[0] || null;
+    }
   }
 
   if (dbConfig && dbConfig.baseUrl && dbConfig.model) {
@@ -63,6 +73,15 @@ async function computeIngredientsHash(ingredients) {
   return crypto.createHash('md5').update(normalized.join(',')).digest('hex');
 }
 
+// ========== 食材别名归一（西红柿→番茄 等） ==========
+async function normalizeAliases(names) {
+  const list = Array.isArray(names) ? names : [names];
+  const aliases = await IngredientAlias.find({ aliasName: { $in: list } });
+  const map = {};
+  aliases.forEach(a => { map[a.aliasName] = a.canonicalName; });
+  return list.map(n => map[n] || n);
+}
+
 // ========== Jaccard 相似度 ==========
 function jaccardSimilarity(listA, listB) {
   const setA = new Set(listA);
@@ -99,7 +118,7 @@ function getModeConfig(mode) {
 }
 
 // ========== Prompt 构建 ==========
-function buildRecipePrompt({ ingredients, preferences, allergies, healthConditions, servings, difficulty, mode }) {
+function buildRecipePrompt({ ingredients, preferences, allergies, healthConditions, servings, difficulty, mode, tasteSummary, intent }) {
   const people = servings || 2;
   const modeCfg = getModeConfig(mode);
   let prompt = `# 任务：为用户推荐 ${modeCfg.dishCount} 道菜谱（${modeCfg.label}模式）
@@ -107,10 +126,12 @@ function buildRecipePrompt({ ingredients, preferences, allergies, healthConditio
 ⚠️ **强制要求：dishes 数组长度必须 === ${modeCfg.dishCount}，不多不少**
 
 ## 用户信息
-- 拥有食材：${ingredients.join('、')}
+- 手头食材：${ingredients && ingredients.length ? ingredients.join('、') : '未提供'}
 - 用餐人数：${people} 人
 `;
+  if (intent) prompt += `- 用户意图：${intent}（围绕意图设计菜品；未提供手头食材时食材不受限制）\n`;
   if (preferences) prompt += `- 饮食偏好：${preferences}\n`;
+  if (tasteSummary) prompt += `- 用户长期口味画像：${tasteSummary}\n`;
   if (allergies && allergies.length > 0) {
     prompt += `- 过敏原（严禁出现）：${allergies.join('、')}\n`;
   }
@@ -130,15 +151,19 @@ function buildRecipePrompt({ ingredients, preferences, allergies, healthConditio
 
   prompt += `
 ## 烹饪原则
-1. **食材利用**：${modeCfg.dishCount} 道菜必须以用户已有食材为主料，辅料（盐/油/酱油/醋/糖/淀粉等基础调味料）可默认具备
+1. **食材利用**：手头食材尽量都用上作主料（避免浪费）；但若设计经典名菜（干锅/鱼香/红烧/麻婆/糖醋等），必须保留该菜标志性主料与调味（如干锅茶树菇需五花肉或腊肉、鱼香肉丝需木耳笋丝），用户未提供的列入 missingIngredients 提示采购，严禁为迁就手头食材而改配方；未提供手头食材时按意图/偏好自由设计
 2. **菜式搭配（本模式要求）**：${modeCfg.rule}
 3. **难度梯度**：若生成多道菜，至少一道简单（≤15 分钟）、一道中等（15-30 分钟），让用户有选择空间
 4. **过敏原安全**：严禁使用过敏原食材，包括隐藏来源（如酱油含小麦对麸质过敏者、豆瓣酱含蚕豆）
 5. **健康优先**：若存在健康约束，烹饪方式与调味必须严格遵循上述要求
 
 ## 食材用量标准化（必须遵守）
-- 主食材按 ${people} 人份计算总量，标注具体克数（如「番茄 300g（约 2 个中等）」）
-- 调味料使用标准计量：1 茶匙=5g、1 汤匙=15ml、少许=2g、适量=按口味微调
+- 主食材按 ${people} 人份计算总量，标注具体克数（如「番茄 300g（约2个中等）」）
+- amount 格式统一为「公制主单位 + 家常等价括号」：
+  · 液体用 ml：食用油 15ml（1汤匙）、生抽 10ml（2/3汤匙）、芝麻油 5ml（1茶匙）
+  · 固体用 g：淀粉 10g（2茶匙）、盐 3g（约1/2茶匙）、大蒜 6g（2瓣）
+- 换算基准：1 汤匙=15ml、1 茶匙=5g/5ml
+- 严禁「适量/少许/酌情」等模糊表述，每种食材都必须有具体数字
 - 食材克数须合理（如鸡蛋 1 个≈50g、鸡腿 1 只≈200g、番茄 1 个≈150g）
 
 ## 步骤描述规范（必须遵守）
@@ -170,6 +195,7 @@ nutrition 字段按 ${people} 人份的整道菜总量估算，基于食材实�
 - reason：每道菜一句话推荐理由（≤25 字，口语化，结合用户食材/偏好/健康约束说明为什么推这道，禁止以"这道菜"开头，如"用掉你剩的半个洋葱，下饭又快手"）
 - dishType：菜式类型，取值：荤菜 | 素菜 | 汤羹 | 主食 | 凉菜
 - flavor：口味标签，取值：清淡 | 咸鲜 | 香辣 | 酸甜 | 浓郁
+- cookMethod：烹饪方式，取值：炒 | 炸 | 烧 | 炖 | 蒸 | 煮 | 凉拌 | 烤 | 煎 | 其他
 - missingIngredients：完成这道菜可能需要额外采购的食材（仅限用户未提供且非基础调味料的，如特殊酱料/配料；基础调味料盐/油/酱/醋/糖/淀粉不算；没有则返回空数组）
 - menuSummary：顶层字段，一句话总结整组菜的整体搭配思路（≤30 字，如"一荤一素一汤，约 50 分钟搞定"）
 
@@ -183,11 +209,12 @@ nutrition 字段按 ${people} 人份的整道菜总量估算，基于食材实�
       "cuisine": "家常",
       "dishType": "荤菜",
       "flavor": "咸鲜",
+      "cookMethod": "炒",
       "suitableFor": ["一般人群"],
       "reason": "一句话推荐理由（≤25字）",
       "ingredients": [
-        {"name": "主食材", "amount": "200g"},
-        {"name": "调味料", "amount": "1茶匙"}
+        {"name": "主食材", "amount": "200g（约1块）"},
+        {"name": "生抽", "amount": "10ml（2/3汤匙）"}
       ],
       "steps": [
         "动作+火候+时间+状态判断",
@@ -241,7 +268,10 @@ function normalizeRecipeResult(result, options = {}) {
       const ingredients = Array.isArray(dish.ingredients)
         ? dish.ingredients
           .filter(item => item && item.name)
-          .map(item => ({ name: String(item.name).trim(), amount: String(item.amount || '适量').trim() }))
+          .map(item => {
+            const name = String(item.name).trim();
+            return { name, amount: normalizeAmount(name, item.amount) };
+          })
         : [];
       const steps = Array.isArray(dish.steps)
         ? dish.steps.map(step => String(step || '').trim()).filter(Boolean)
@@ -253,6 +283,7 @@ function normalizeRecipeResult(result, options = {}) {
         // v4 新增标签字段（推荐/筛选数据地基；旧数据无此字段时给合理默认）
         dishType: ['荤菜', '素菜', '汤羹', '主食', '凉菜'].includes(dish.dishType) ? dish.dishType : '',
         flavor: ['清淡', '咸鲜', '香辣', '酸甜', '浓郁'].includes(dish.flavor) ? dish.flavor : '',
+        cookMethod: ['炒', '炸', '烧', '炖', '蒸', '煮', '凉拌', '烤', '煎', '其他'].includes(dish.cookMethod) ? dish.cookMethod : '',
         suitableFor: Array.isArray(dish.suitableFor) ? dish.suitableFor.filter(Boolean).map(String) : ['一般人群'],
         ingredients,
         steps,
@@ -294,7 +325,8 @@ const CHEF_SYSTEM_PROMPT = `你是一位拥有 20 年经验的中餐大厨，同
 - 仅输出一个 JSON 对象，不要任何 markdown 代码块标记（如 \`\`\`json）、解释文字、前后缀
 - JSON 必须可被 JSON.parse 直接解析
 - 所有字段名与结构严格按用户提供的 JSON 结构输出
-- 营养数值必须为整数，且 calories ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）`;
+- 营养数值必须为整数，且 calories ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）
+- 食材 amount 格式：公制主单位（固体 g、液体 ml）+ 家常等价括号，如「15ml（1汤匙）」，禁止「适量/少许」`;
 
 // ========== 系统 Prompt：周晚餐规划（A4 Planner） ==========
 const PLANNER_SYSTEM_PROMPT = `你是一位家庭膳食规划师，擅长从已有菜谱库中为用户安排一周晚餐。
@@ -312,8 +344,8 @@ const PLANNER_SYSTEM_PROMPT = `你是一位家庭膳食规划师，擅长从已�
 - reason 不超过 20 字，口语化，说明这天为什么安排这道菜`;
 
 // ========== 调用 Qwen 大模型 (OpenAI 兼容接口) ==========
-async function callQwen(prompt, systemPrompt) {
-  const cfg = await getAiConfig('text');
+async function callQwen(prompt, systemPrompt, type = 'text') {
+  const cfg = await getAiConfig(type);
   const { baseURL, apiKey, model, temperature, maxTokens } = cfg;
 
   console.log(`[AI] 菜谱生成调用: ${model}, 来源=${cfg.source}, 配置=${cfg.configName}`);
@@ -362,7 +394,9 @@ async function callQwen(prompt, systemPrompt) {
       outputTokens: usage.completion_tokens || 0
     },
     model: `${model}`,
-    configId: cfg.configId
+    configId: cfg.configId,
+    configName: cfg.configName,
+    configSource: cfg.source
   };
 }
 
@@ -439,7 +473,9 @@ async function recognizeIngredients(imageBase64, mimeType) {
       outputTokens: usage.completion_tokens || 0
     },
     model: `${model}`,
-    configId: cfg.configId
+    configId: cfg.configId,
+    configName: cfg.configName,
+    configSource: cfg.source
   };
 }
 
@@ -592,7 +628,7 @@ function generateFallbackRecipe(params) {
  * @param {string[]} [opts.lastWeekNames] 上周计划菜名（防周间重复）
  * @param {string} [opts.preferences] 用户饮食偏好/健康约束描述
  * @param {number} [opts.days=5] 计划天数
- * @returns {Promise<Array<{index: number, reason: string}>|null>} 失败/不合格返回 null，调用方自行兜底
+ * @returns {Promise<{picks: Array<{index: number, reason: string}>|null, _meta: Object}|null>} 候选为空返回 null；AI 失败/不合格时 picks 为 null，_meta 供日志
  */
 async function planWeeklyDishes({ candidates, lastWeekNames = [], preferences = '', days = 5 }) {
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
@@ -614,9 +650,11 @@ async function planWeeklyDishes({ candidates, lastWeekNames = [], preferences = 
 }
 picks 长度必须恰好为 ${days}，index 取自候选编号且不重复。`;
 
+  const meta = { model: '', configName: '', usage: { inputTokens: 0, outputTokens: 0 }, failed: true };
   try {
-    const { result } = await callQwen(prompt, PLANNER_SYSTEM_PROMPT);
-    const picks = Array.isArray(result?.picks) ? result.picks : [];
+    const ai = await callQwen(prompt, PLANNER_SYSTEM_PROMPT);
+    Object.assign(meta, { model: ai.model, configName: ai.configName || '', usage: ai.usage, failed: false });
+    const picks = Array.isArray(ai.result?.picks) ? ai.result.picks : [];
     const seen = new Set();
     const valid = picks.filter(p => {
       const idx = Number(p?.index);
@@ -625,19 +663,146 @@ picks 长度必须恰好为 ${days}，index 取自候选编号且不重复。`;
       seen.add(idx);
       return true;
     });
-    if (valid.length < days) return null;
-    return valid.slice(0, days).map(p => ({
-      index: Number(p.index),
-      reason: String(p.reason || '').slice(0, 30)
-    }));
+    const picksOut = valid.length >= days
+      ? valid.slice(0, days).map(p => ({ index: Number(p.index), reason: String(p.reason || '').slice(0, 30) }))
+      : null;
+    return { picks: picksOut, _meta: meta };
   } catch (e) {
     console.warn('[AI] 周计划规划失败:', e.message);
-    return null;
+    return { picks: null, _meta: meta };
+  }
+}
+
+/**
+ * 意图解析（轻量 LLM 调用，一次/找灵感，换一批不重复调用）
+ * 区分「具体名词」（食材/菜名→keywords）与「抽象意图」（→tags），解决规则解析误判
+ * vocab 为菜谱池真实标签词汇，LLM 在其中映射，保证输出永远可匹配、不局限
+ * 返回 { keywords, flavor, dishType, cuisine, suitableFor, quick, light }
+ * @param {string} text 用户输入
+ * @param {{flavor?:string[],dishType?:string[],cuisine?:string[],suitableFor?:string[]}} [vocab] 池真实词汇
+ */
+async function parseIntent(text, vocab = {}) {
+  const empty = { keywords: [], flavor: [], dishType: [], cuisine: [], cookMethod: [], suitableFor: [], quick: false, light: false };
+  const failMeta = { model: '', configName: '', usage: { inputTokens: 0, outputTokens: 0 }, failed: true };
+  if (!text || !String(text).trim()) return { ...empty, _meta: failMeta };
+  const v = {
+    flavor: (vocab.flavor || []).join('/') || '香辣/清淡/酸甜/咸鲜/浓郁',
+    dishType: (vocab.dishType || []).join('/') || '汤羹/荤菜/素菜/主食/凉菜',
+    cuisine: (vocab.cuisine || []).join('/') || '川菜/粤菜/湘菜/家常菜',
+    cookMethod: (vocab.cookMethod || []).join('/') || '炒/炸/烧/炖/蒸/煮/凉拌/烤/煎',
+    suitableFor: (vocab.suitableFor || []).join('/') || '减脂期/儿童/老人/健身'
+  };
+  const systemPrompt = '你是意图解析器，只输出一个 JSON 对象，不要任何解释。';
+  const prompt = `用户输入："${String(text).trim()}"。
+菜谱库可用标签（只能从中选）：
+口味 flavor: ${v.flavor}
+菜式 dishType: ${v.dishType}
+菜系 cuisine: ${v.cuisine}
+烹饪方式 cookMethod: ${v.cookMethod}
+适用人群/场景 suitableFor: ${v.suitableFor}
+请输出 JSON：
+{"keywords":["具体食材或菜名名词，如小龙虾/番茄/麻婆豆腐，没有则空数组"],"flavor":[],"dishType":[],"cuisine":[],"cookMethod":[],"suitableFor":[],"quick":false,"light":false}
+规则：具体名词只放 keywords；抽象意图映射到对应标签，如"减脂餐"→suitableFor 选减脂相关、"川菜"→cuisine 选川、"清淡"→flavor、"油炸的/想吃炸的"→cookMethod 选炸、"烧烤"→cookMethod 选烤；"辣的X"中 X 是 keyword、"辣的"才是 flavor；quick=要快/省时；light=减脂/低卡。没有则空数组。`;
+  try {
+    const ai = await callQwen(prompt, systemPrompt, 'light');
+    const arr = (x) => (Array.isArray(x) ? x.map(String).filter(Boolean).slice(0, 4) : []);
+    const result = ai.result || {};
+    return {
+      keywords: arr(result.keywords).slice(0, 5),
+      flavor: arr(result.flavor),
+      dishType: arr(result.dishType),
+      cuisine: arr(result.cuisine),
+      cookMethod: arr(result.cookMethod),
+      suitableFor: arr(result.suitableFor),
+      quick: !!result.quick,
+      light: !!result.light,
+      _meta: { model: ai.model, configName: ai.configName || '', usage: ai.usage, failed: false }
+    };
+  } catch (e) {
+    console.warn('[AI] 意图解析失败，返回空意图:', e.message);
+    return { ...empty, _meta: failMeta };
+  }
+}
+
+// ========== 两段式 Stage1：列候选菜名（light，便宜） ==========
+function buildSuggestPrompt({ ingredients, mode, preferences, tasteSummary, count, intent }) {
+  const modeCfg = getModeConfig(mode);
+  return `# 任务：为用户挑选 ${count} 个候选菜名（${modeCfg.label}）
+## 用户信息
+- 手头食材：${(ingredients || []).length ? (ingredients || []).join('、') : '未提供'}
+${intent ? `- 用户意图：${intent}（菜名须贴合意图）\n` : ''}${preferences ? `- 本次偏好：${preferences}\n` : ''}${tasteSummary ? `- 长期口味画像：${tasteSummary}\n` : ''}## 搭配要求：${modeCfg.rule}
+## 输出 JSON：{"dishes":[{"name":"菜名(4-8字,体现主食材)","reason":"≤25字推荐理由","dishType":"荤菜|素菜|汤羹|主食|凉菜","flavor":"清淡|咸鲜|香辣|酸甜|浓郁"}]}
+规则：${(ingredients || []).length ? '菜名必须能用用户已有食材做出（经典名菜可保留标志性主料，缺的算需采购）' : '按意图/偏好自由设计菜名'}；dishes 长度必须===${count}；只输出 JSON，不要解释。`;
+}
+
+async function listDishNames(params) {
+  const meta = { model: '', configName: '', usage: { inputTokens: 0, outputTokens: 0 }, failed: true };
+  try {
+    const ai = await callQwen(buildSuggestPrompt(params), '你是点菜助手，只输出 JSON。', 'light');
+    Object.assign(meta, { model: ai.model, configName: ai.configName || '', usage: ai.usage, failed: false });
+    const dishes = Array.isArray(ai.result?.dishes) ? ai.result.dishes : [];
+    return {
+      dishes: dishes
+        .map(d => ({ name: String(d.name || '').trim(), reason: String(d.reason || '').slice(0, 30), dishType: d.dishType || '', flavor: d.flavor || '' }))
+        .filter(d => d.name),
+      _meta: meta
+    };
+  } catch (e) {
+    console.warn('[AI] 列菜名失败:', e.message);
+    return { dishes: [], _meta: meta };
+  }
+}
+
+// ========== 两段式 Stage2：按选定菜名写全（text，质量型） ==========
+function buildSelectedRecipePrompt({ ingredients, names, preferences, allergies, healthConditions, servings, difficulty, tasteSummary, intent }) {
+  const people = servings || 2;
+  let prompt = `# 任务：为用户选定的 ${names.length} 道菜写完整菜谱
+⚠️ dishes 数组必须与下列菜名一一对应，长度===${names.length}，菜名不可更改
+## 用户选定菜名
+${names.map((n, i) => `${i + 1}. ${n}`).join('\n')}
+## 用户信息
+- 手头食材：${(ingredients || []).length ? (ingredients || []).join('、') : '未提供'}
+- 用餐人数：${people} 人
+${intent ? `- 用户意图：${intent}\n` : ''}${preferences ? `- 本次偏好：${preferences}\n` : ''}${tasteSummary ? `- 长期口味画像：${tasteSummary}\n` : ''}`;
+  if (allergies && allergies.length) prompt += `- 过敏原（严禁出现）：${allergies.join('、')}\n`;
+  if (healthConditions && healthConditions.length) prompt += `- 健康约束：${healthConditions.join('、')}\n`;
+  if (difficulty) prompt += `- 烹饪难度要求：${difficulty}\n`;
+  prompt += `
+## 烹饪原则
+1. 手头食材尽量用上作主料；但经典名菜（干锅/鱼香/红烧/麻婆等）必须保留标志性主料与调味（如干锅茶树菇需五花肉或腊肉），用户未提供的列入 missingIngredients，严禁改配方迁就；未提供手头食材时自由设计
+2. 调味与做法贴合用户口味画像
+3. 过敏原严禁出现，包括隐藏来源
+## 食材用量标准化（必须遵守）
+- 主食材按 ${people} 人份计算总量，标注具体克数；amount 格式「公制主单位+家常等价括号」；严禁「适量/少许」
+## 步骤描述规范（每步含动作+火候+时间+状态判断）
+## 营养估算规则（按 ${people} 人份总量，calories≈protein×4+fat×9+carbs×4）
+## 输出要求
+- 严格输出 JSON，不要任何额外文字或 markdown 标记
+- cuisine 取值：川/粤/鲁/苏/浙/闽/湘/徽/家常/西式/日式/其他
+- suitableFor 从 ['减脂期','增肌期','儿童','老人','孕妇','上班族','学生','素食者','一般人群'] 选
+- dishType：荤菜|素菜|汤羹|主食|凉菜；flavor：清淡|咸鲜|香辣|酸甜|浓郁；cookMethod：炒|炸|烧|炖|蒸|煮|凉拌|烤|煎|其他
+- reason≤25字；每道菜步骤4-6步；menuSummary 一句话总结搭配
+## JSON 结构
+{"menuSummary":"...","dishes":[{"name":"与选定菜名一致","cuisine":"家常","dishType":"荤菜","flavor":"咸鲜","cookMethod":"炒","suitableFor":["一般人群"],"reason":"...","ingredients":[{"name":"主食材","amount":"200g（约1块）"}],"steps":["动作+火候+时间+状态"],"cookTime":15,"difficulty":"简单","nutrition":{"calories":350,"protein":20,"fat":10,"carbs":45},"tips":"...","missingIngredients":[]}]}
+⚠️ dishes 长度必须===${names.length}`;
+  return prompt;
+}
+
+async function generateSelectedRecipes(params) {
+  try {
+    const cfg = await getAiConfig('text');
+    const hasCfg = cfg.source === 'db' || (process.env.AI_API_KEY && !process.env.AI_API_KEY.startsWith('your-'));
+    if (!hasCfg) return generateFallbackRecipe({ ingredients: params.ingredients || [] });
+    return await callQwen(buildSelectedRecipePrompt(params), undefined, 'text');
+  } catch (e) {
+    console.error('[AI] 按名生成失败:', e.message);
+    return generateFallbackRecipe({ ingredients: params.ingredients || [] });
   }
 }
 
 module.exports = {
   computeIngredientsHash,
+  normalizeAliases,
   jaccardSimilarity,
   buildRecipePrompt,
   checkAllergens,
@@ -648,5 +813,8 @@ module.exports = {
   getAiConfig,
   GENERATE_MODES,
   getModeConfig,
-  planWeeklyDishes
+  planWeeklyDishes,
+  parseIntent,
+  listDishNames,
+  generateSelectedRecipes
 };

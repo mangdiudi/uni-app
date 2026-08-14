@@ -22,6 +22,12 @@
       }
     },
     {
+      "path": "pages/idea/idea",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
       "path": "pages/camera/camera",
       "style": {
         "navigationStyle": "custom",

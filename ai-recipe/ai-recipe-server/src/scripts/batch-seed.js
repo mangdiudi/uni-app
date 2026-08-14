@@ -13,6 +13,10 @@ const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
 
+// 确保食材营养库已加载（calcDishNutrition 依赖 Ingredient 模型）
+require('../models/Ingredient');
+const { calcDishNutrition } = require('../utils/nutritionCalc');
+
 // ========== 菜谱批次定义 ==========
 // 每批 3 道菜 + 对应主食材，AI 会据此生成菜谱
 const BATCHES = [
@@ -96,7 +100,7 @@ const BATCHES = [
   { category: '3', ingredientList: ['虾仁', '牛油果', '藜麦'], hint: '藜麦虾仁沙拉、牛油果虾仁碗、清炒虾仁' },
 ];
 
-// ========== 简化的 AI Prompt（生成单批 3 道菜） ==========
+// ========== 简化的 AI Prompt（生成单批 3 道菜）==========
 function buildPresetPrompt(ingredients, hint) {
   return `# 任务：根据食材生成 3 道菜谱
 
@@ -114,7 +118,14 @@ ${hint}
 - 每道菜步骤 4-6 步，必须包含「动作 + 火候 + 时间 + 状态判断」
 - cuisine 取值：川/粤/鲁/苏/浙/闽/湘/徽/家常/西式/日式/其他
 - suitableFor 从：['减脂期','增肌期','儿童','老人','孕妇','上班族','学生','素食者','一般人群']
-- 营养按 2 人份整道菜总量估算：calories ≈ protein×4 + fat×9 + carbs×4
+
+## 食材用量标准化（必须遵守）
+- 按 2 人份计算总量，标注具体克数
+- amount 格式统一为「公制主单位 + 家常等价括号」：
+  · 液体用 ml：食用油 15ml（1汤匙）、生抽 10ml（2/3汤匙）
+  · 固体用 g：淀粉 10g（2茶匙）、盐 3g（约1/2茶匙）、大蒜 6g（2瓣）
+- 严禁「适量/少许/酌情」等模糊表述，每种食材都必须有具体数字
+- 食材克数须合理（如鸡蛋 1 个≈50g、鸡腿 1 只≈200g、番茄 1 个≈150g）
 
 ## JSON 结构
 {
@@ -124,8 +135,8 @@ ${hint}
       "cuisine": "家常",
       "suitableFor": ["一般人群"],
       "ingredients": [
-        {"name": "主食材", "amount": "200g"},
-        {"name": "调味料", "amount": "1茶匙"}
+        {"name": "主食材", "amount": "200g（约1块）"},
+        {"name": "调味料", "amount": "10ml（2/3汤匙）"}
       ],
       "steps": ["动作+火候+时间+状态判断"],
       "cookTime": 15,
@@ -310,6 +321,23 @@ async function main() {
         console.log(`  ⏭️ 全部重复，跳过`);
         skipped++;
         continue;
+      }
+
+      // 用食材库重新计算每道菜的营养值，覆盖 AI 估算值（防止 AI 幻觉）
+      for (const dish of newDishes) {
+        try {
+          const nutritionResult = await calcDishNutrition(dish.ingredients || []);
+          if (nutritionResult.nutrition && nutritionResult.nutrition.calories > 0) {
+            const oldCal = dish.nutrition?.calories || 0;
+            dish.nutrition = nutritionResult.nutrition;
+            console.log(`    🔄 ${dish.name}: AI估算 ${oldCal}kcal → 计算值 ${nutritionResult.nutrition.calories}kcal (命中 ${nutritionResult.matched.length}/${dish.ingredients.length} 食材)`);
+            if (nutritionResult.missing.length > 0) {
+              console.log(`      ⚠️ 未匹配食材: ${nutritionResult.missing.join(', ')}`);
+            }
+          }
+        } catch (e) {
+          console.warn(`    ⚠️ ${dish.name} 营养计算失败: ${e.message}，保留 AI 估算值`);
+        }
       }
 
       // 构建 Recipe 记录

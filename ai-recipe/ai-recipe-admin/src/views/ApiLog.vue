@@ -16,7 +16,11 @@
           @change="handleSearch"
         >
           <el-option label="菜谱生成" value="recipe_generate" />
+          <el-option label="选菜生成" value="recipe_generate_selected" />
           <el-option label="图片识别" value="image_recognize" />
+          <el-option label="意图解析" value="intent_parse" />
+          <el-option label="候选列菜" value="suggest_dishes" />
+          <el-option label="周计划规划" value="weekly_plan" />
         </el-select>
         <el-select
           v-model="cacheHitFilter"
@@ -39,6 +43,15 @@
     <!-- 日志表格 -->
     <el-card shadow="never" class="table-card">
       <el-table :data="logs" stripe v-loading="loading" style="width: 100%">
+        <el-table-column type="expand" width="48">
+          <template #default="{ row }">
+            <div class="log-detail">
+              <div class="log-detail__row"><span class="log-detail__label">配置名称</span><span>{{ row.configName || '--' }}</span></div>
+              <div class="log-detail__row"><span class="log-detail__label">请求摘要</span><span>{{ row.request || '--' }}</span></div>
+              <div class="log-detail__row"><span class="log-detail__label">返回摘要</span><span class="log-detail__resp">{{ row.response || '--' }}</span></div>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column label="时间" width="180">
           <template #default="{ row }">
             <span class="text-muted tabular-nums">{{
@@ -50,7 +63,9 @@
           <template #default="{ row }">
             <el-tag
               :class="
-                row.callType === 'image_recognize'
+                ['image_recognize', 'intent_parse', 'suggest_dishes', 'weekly_plan'].includes(
+                  row.callType
+                )
                   ? 'status-tag ai'
                   : 'status-tag preset'
               "
@@ -66,6 +81,11 @@
             <span class="text-muted font-mono">{{
               row.modelName || "--"
             }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="配置" min-width="140">
+          <template #default="{ row }">
+            <span class="text-muted">{{ row.configName || "--" }}</span>
           </template>
         </el-table-column>
         <el-table-column label="缓存命中" width="110">
@@ -131,7 +151,11 @@ const loading = ref(false);
 
 const typeMap = {
   recipe_generate: "菜谱生成",
+  recipe_generate_selected: "选菜生成",
   image_recognize: "图片识别",
+  intent_parse: "意图解析",
+  suggest_dishes: "候选列菜",
+  weekly_plan: "周计划规划",
 };
 
 const fetchLogs = async () => {
@@ -180,6 +204,31 @@ onMounted(() => fetchLogs());
 
 .table-card {
   margin-bottom: 16px;
+}
+
+.log-detail {
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__row {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  &__label {
+    flex-shrink: 0;
+    width: 64px;
+    color: #8a8980;
+  }
+
+  &__resp {
+    word-break: break-all;
+    color: #5a594f;
+  }
 }
 
 .pagination {

@@ -38,5 +38,33 @@
     "_id": "1",
     "createdAt": "2026-08-07T07:33:23.453Z",
     "updatedAt": "2026-08-07T07:33:23.465Z"
+  },
+  {
+    "userId": "15",
+    "weekStart": "2026-08-10",
+    "days": [
+      {
+        "date": "2026-08-10",
+        "recipeId": "preset_1784709644119_42",
+        "dishIndex": 0,
+        "reason": ""
+      },
+      {
+        "date": "2026-08-11",
+        "recipeId": "4",
+        "dishIndex": 0,
+        "reason": "香辣开胃，荤素兼备"
+      },
+      {
+        "date": "2026-08-12",
+        "recipeId": "35",
+        "dishIndex": 2,
+        "reason": "清爽凉菜，配饭刚好"
+      }
+    ],
+    "generatedBy": "ai",
+    "_id": "2",
+    "createdAt": "2026-08-10T07:47:27.697Z",
+    "updatedAt": "2026-08-10T07:47:27.711Z"
   }
 ]

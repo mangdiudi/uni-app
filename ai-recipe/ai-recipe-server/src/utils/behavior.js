@@ -18,7 +18,8 @@ const EVENT_WEIGHTS = {
   draw_skip: -1,
   plan_adopt: 4,
   copy_shopping: 2,
-  cook_done: 6
+  cook_done: 6,
+  dish_pick: 4
 };
 
 const VALID_EVENT_TYPES = Object.keys(EVENT_WEIGHTS).concat(['search']);
@@ -162,4 +163,21 @@ async function getDishScore(recipeId, dishIndex) {
   return scores.get(`${recipeId}:${dishIndex}`) || 0;
 }
 
-module.exports = { trackEvent, updateTasteProfile, getDishScores, getDishScore, EVENT_WEIGHTS };
+// ========== 口味画像 → 可读摘要（注入生成 prompt） ==========
+function topKeys(map, n = 3) {
+  return Object.entries(map || {}).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
+}
+
+function buildTasteSummary(profile) {
+  if (!profile || (profile.eventCount || 0) === 0) return '';
+  const parts = [];
+  const f = topKeys(profile.flavors);
+  if (f.length) parts.push(`口味偏${f.join('、')}`);
+  const c = topKeys(profile.cuisines);
+  if (c.length) parts.push(`喜欢${c.join('、')}菜`);
+  const d = topKeys(profile.dishTypes);
+  if (d.length) parts.push(`常做${d.join('、')}`);
+  return parts.join('；');
+}
+
+module.exports = { trackEvent, updateTasteProfile, getDishScores, getDishScore, EVENT_WEIGHTS, buildTasteSummary };

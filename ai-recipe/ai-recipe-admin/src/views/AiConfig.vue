@@ -62,7 +62,7 @@
                 size="small"
                 effect="light"
               >
-                {{ cfg.type === "multimodal" ? "多模态" : "文本" }}
+                {{ cfg.type === "multimodal" ? "多模态" : cfg.type === "light" ? "轻量" : "文本" }}
               </el-tag>
               <el-tag
                 v-if="cfg.isDefault"
@@ -195,6 +195,7 @@
           <el-select v-model="editing.type" style="width: 100%">
             <el-option label="文本模型（菜谱生成）" value="text" />
             <el-option label="多模态模型（图片识别）" value="multimodal" />
+            <el-option label="轻量模型（意图/列菜名）" value="light" />
           </el-select>
         </el-form-item>
         <el-form-item label="模型名称" required>

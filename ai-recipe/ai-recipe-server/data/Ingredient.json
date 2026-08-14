@@ -489,7 +489,9 @@
     "name": "蘑菇",
     "aliases": [
       "口蘑",
-      "白蘑菇"
+      "白蘑菇",
+      "茶树菇",
+      "干茶树菇"
     ],
     "category": "vegetable",
     "ediblePart": 99,
@@ -606,7 +608,12 @@
     "name": "猪里脊",
     "aliases": [
       "里脊肉",
-      "里脊"
+      "里脊",
+      "猪瘦肉末",
+      "猪瘦肉",
+      "瘦肉末",
+      "肉末",
+      "猪肉末"
     ],
     "category": "meat",
     "ediblePart": 100,
@@ -826,7 +833,11 @@
       "鲫鱼",
       "鲈鱼",
       "黑鱼",
-      "鳕鱼"
+      "鳕鱼",
+      "鳜鱼",
+      "桂鱼",
+      "臭鳜鱼",
+      "黄鳝"
     ],
     "category": "seafood",
     "ediblePart": 60,
@@ -3549,5 +3560,144 @@
     "createdAt": "2026-07-24T14:11:43.429Z",
     "updatedAt": "2026-07-24T14:11:43.429Z",
     "deletedAt": null
+  },
+  {
+    "_id": "156",
+    "name": "芥兰",
+    "aliases": [
+      "芥蓝"
+    ],
+    "category": "vegetable",
+    "ediblePart": 76,
+    "defaultWeight": 150,
+    "unitWeight": 150,
+    "nutrition": {
+      "calories": 22,
+      "protein": 2.1,
+      "fat": 0.3,
+      "carbs": 3.4,
+      "fiber": 1.6,
+      "sodium": 10
+    },
+    "deletedAt": null,
+    "createdAt": "2026-08-11T06:51:48.377Z",
+    "updatedAt": "2026-08-11T06:51:48.378Z"
+  },
+  {
+    "_id": "157",
+    "name": "蓬蒿",
+    "aliases": [
+      "茼蒿",
+      "皇帝菜"
+    ],
+    "category": "vegetable",
+    "ediblePart": 86,
+    "defaultWeight": 150,
+    "unitWeight": null,
+    "nutrition": {
+      "calories": 24,
+      "protein": 1.9,
+      "fat": 0.3,
+      "carbs": 3.9,
+      "fiber": 1.2,
+      "sodium": 172
+    },
+    "deletedAt": null,
+    "createdAt": "2026-08-11T06:51:48.378Z",
+    "updatedAt": "2026-08-11T06:51:48.378Z"
+  },
+  {
+    "_id": "158",
+    "name": "豆干",
+    "aliases": [
+      "豆腐干",
+      "香干",
+      "五香豆干"
+    ],
+    "category": "bean",
+    "ediblePart": 100,
+    "defaultWeight": 100,
+    "unitWeight": null,
+    "nutrition": {
+      "calories": 140,
+      "protein": 16,
+      "fat": 6,
+      "carbs": 6,
+      "fiber": 0.5,
+      "sodium": 308
+    },
+    "deletedAt": null,
+    "createdAt": "2026-08-11T06:51:48.378Z",
+    "updatedAt": "2026-08-11T06:51:48.378Z"
+  },
+  {
+    "_id": "159",
+    "name": "冬笋",
+    "aliases": [
+      "毛笋",
+      "春笋"
+    ],
+    "category": "vegetable",
+    "ediblePart": 65,
+    "defaultWeight": 150,
+    "unitWeight": null,
+    "nutrition": {
+      "calories": 40,
+      "protein": 2.6,
+      "fat": 0.2,
+      "carbs": 7.5,
+      "fiber": 2.2,
+      "sodium": 4
+    },
+    "deletedAt": null,
+    "createdAt": "2026-08-14T08:00:00.000Z",
+    "updatedAt": "2026-08-14T08:00:00.000Z"
+  },
+  {
+    "_id": "160",
+    "name": "空心菜",
+    "aliases": [
+      "蕹菜",
+      "通菜"
+    ],
+    "category": "vegetable",
+    "ediblePart": 76,
+    "defaultWeight": 200,
+    "unitWeight": null,
+    "nutrition": {
+      "calories": 20,
+      "protein": 2.4,
+      "fat": 0.3,
+      "carbs": 3.6,
+      "fiber": 1.4,
+      "sodium": 30
+    },
+    "deletedAt": null,
+    "createdAt": "2026-08-14T08:00:00.000Z",
+    "updatedAt": "2026-08-14T08:00:00.000Z"
+  },
+  {
+    "_id": "161",
+    "name": "米",
+    "aliases": [
+      "薏米",
+      "薏仁",
+      "薏苡仁"
+    ],
+    "category": "grain",
+    "ediblePart": 100,
+    "defaultWeight": 50,
+    "unitWeight": null,
+    "nutrition": {
+      "calories": 357,
+      "protein": 12.8,
+      "fat": 3.3,
+      "carbs": 71.1,
+      "fiber": 2,
+      "sodium": 5
+    },
+    "deletedAt": null,
+    "createdAt": "2026-08-14T08:00:00.000Z",
+    "updatedAt": "2026-08-14T08:00:00.000Z"
   }
 ]

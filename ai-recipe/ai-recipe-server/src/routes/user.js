@@ -1,6 +1,7 @@
 const express = require('express');
 const User = require('../models/User');
 const UserProfile = require('../models/UserProfile');
+const UserTasteProfile = require('../models/UserTasteProfile');
 const { auth, asyncHandler } = require('../middleware/auth');
 
 const router = express.Router();
@@ -112,6 +113,51 @@ router.post('/checkin', auth, asyncHandler(async (req, res) => {
       message: gained > 1
         ? `签到成功，连签 ${streak} 天奖励 ${gained} 次生成机会`
         : '签到成功，获得 1 次免费生成机会'
+    }
+  });
+}));
+
+/**
+ * AI 口味画像（“AI 眼中的你”）
+ * GET /api/user/taste-profile
+ * 返回 top 标签 + 学习进度 + 一句话总结，供前端展示
+ */
+router.get('/taste-profile', auth, asyncHandler(async (req, res) => {
+  const profile = await UserTasteProfile.findOne({ userId: req.userId });
+  const top = (map, n) => Object.entries(map || {})
+    .filter(([name]) => name)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n)
+    .map(([name, weight]) => ({ name, weight }));
+
+  const cuisines = top(profile?.cuisines, 3);
+  const flavors = top(profile?.flavors, 3);
+  const dishTypes = top(profile?.dishTypes, 3);
+  const ingredients = top(profile?.ingredients, 5);
+  const eventCount = profile?.eventCount || 0;
+
+  let level = '初识';
+  if (eventCount >= 30) level = '懂你';
+  else if (eventCount >= 10) level = '熟悉';
+
+  const parts = [];
+  if (cuisines.length) parts.push(`偏爱${cuisines.map(c => c.name).join('、')}`);
+  if (flavors.length) parts.push(`口味${flavors.map(f => f.name).join('、')}`);
+  if (dishTypes.length) parts.push(`喜欢${dishTypes.map(d => d.name).join('、')}`);
+  if (ingredients.length) parts.push(`常做${ingredients.map(i => i.name).join('、')}`);
+  const summary = parts.length ? `AI 发现你${parts.join('，')}` : '';
+
+  res.json({
+    success: true,
+    data: {
+      hasData: eventCount > 0,
+      eventCount,
+      level,
+      summary,
+      cuisines,
+      flavors,
+      dishTypes,
+      ingredients
     }
   });
 }));
