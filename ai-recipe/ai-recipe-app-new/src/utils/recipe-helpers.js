@@ -17,6 +17,14 @@ export const RECIPE_IMAGES = {
   '土豆炖牛肉': '/static/images/more/Beef-stew-with-potatoes.jpg'
 }
 
+// ========== 分类兜底图（dishType → 通用图） ==========
+const CATEGORY_FALLBACK = {
+  '荤菜': 'https://s41.ax1x.com/2026/08/17/pmjQRxg.webp',
+  '素菜': 'https://s41.ax1x.com/2026/08/17/pmjQ4qs.webp',
+  '汤羹': 'https://s41.ax1x.com/2026/08/17/pmjQfMQ.webp',
+  '凉菜': 'https://s41.ax1x.com/2026/08/17/pmjQhrj.webp'
+}
+
 /**
  * 获取 API 服务器 Origin（用于拼接相对路径的图片 URL）
  * @returns {string}
@@ -27,8 +35,9 @@ export function getApiOrigin() {
 }
 
 /**
- * 获取扁平化 dish 条目的封面图 URL（无图返回空字符串，页面走排版回退）
- * @param {{coverImage?: string, name?: string}} item
+ * 获取扁平化 dish 条目的封面图 URL
+ * 优先级：coverImage > 菜名精确匹配 > 分类兜底图 > 空字符串
+ * @param {{coverImage?: string, name?: string, dishType?: string}} item
  * @returns {string}
  */
 export function getDishImageUrl(item) {
@@ -37,7 +46,13 @@ export function getDishImageUrl(item) {
       ? item.coverImage
       : getApiOrigin() + item.coverImage
   }
-  return RECIPE_IMAGES[item?.name] || ''
+  // 菜名精确匹配（本地图）
+  if (RECIPE_IMAGES[item?.name]) return RECIPE_IMAGES[item.name]
+  // 分类兜底图（远程 CDN）
+  if (item?.dishType && CATEGORY_FALLBACK[item.dishType]) {
+    return CATEGORY_FALLBACK[item.dishType]
+  }
+  return ''
 }
 
 // ========== 共享：无图回退渐变色 ==========
@@ -162,6 +177,9 @@ export function flattenDishes(recipes) {
         _recipe: recipe,
         dish,
         name: dish.name || '未知菜谱',
+        dishType: dish.dishType || '',
+        flavor: dish.flavor || '',
+        cuisine: dish.cuisine || '',
         ingredients: dish.ingredients || [],
         cookTime: dish.cookTime || 0,
         difficulty: dish.difficulty || '简单',

@@ -2,9 +2,46 @@ const express = require('express');
 const User = require('../models/User');
 const UserProfile = require('../models/UserProfile');
 const UserTasteProfile = require('../models/UserTasteProfile');
+const { polishTasteSummary } = require('../utils/ai');
 const { auth, asyncHandler } = require('../middleware/auth');
 
 const router = express.Router();
+
+// 调料/辅料黑名单：不计入“常做食材”展示（干辣椒、红椒这类不是主料）
+const SEASONING_BLACKLIST = new Set([
+  '干辣椒', '辣椒', '红椒', '青椒', '小米辣', '剁椒', '花椒', '麻椒', '八角', '香叶', '桂皮',
+  '葱', '姜', '蒜', '大蒜', '生姜', '小葱', '香葱', '洋葱',
+  '盐', '糖', '白糖', '冰糖', '生抽', '老抽', '酱油', '料酒', '鸡精', '味精', '淀粉',
+  '食用油', '油', '香油', '蚝油', '醋', '香醋', '陈醋', '豆瓣酱', '芝麻', '白芝麻', '五香粉', '胡椒粉'
+]);
+
+// 菜系标签补全：川→川菜、家常→家常菜，读起来更顺
+function fmtCuisine(n) {
+  if (n === '家常') return '家常菜';
+  if (n.endsWith('菜') || n.endsWith('式')) return n;
+  return n + '菜';
+}
+
+// 规则兜底文案：LLM 不可用/缓存未命中时也能读起来自然
+function buildRuleSummary({ cuisines, flavors, dishTypes, ingredients }) {
+  const parts = [];
+  if (cuisines.length) parts.push(`偏爱${cuisines.slice(0, 2).map(fmtCuisine).join('和')}`);
+  if (flavors.length) parts.push(`口味以${flavors.slice(0, 2).join('、')}为主`);
+  if (dishTypes.length) parts.push(`常做${dishTypes.slice(0, 2).join('、')}`);
+  if (ingredients.length) parts.push(`${ingredients[0]}是你出场率最高的食材`);
+  return parts.length ? parts.join('，') + '。' : '';
+}
+
+// 调 LLM 润色并写回缓存；失败返回 null
+async function refreshAiSummary(profile, tags) {
+  const text = await polishTasteSummary(tags);
+  if (!text) return null;
+  profile.set('aiSummary', text);
+  profile.set('aiSummaryAt', Date.now());
+  profile.set('aiSummaryEventCount', profile.eventCount || 0);
+  await profile.save();
+  return text;
+}
 
 /**
  * 获取用户信息
@@ -133,19 +170,42 @@ router.get('/taste-profile', auth, asyncHandler(async (req, res) => {
   const cuisines = top(profile?.cuisines, 3);
   const flavors = top(profile?.flavors, 3);
   const dishTypes = top(profile?.dishTypes, 3);
-  const ingredients = top(profile?.ingredients, 5);
+  // 常做食材：多取几个再过滤调料，最终限 4 个
+  const ingredients = top(profile?.ingredients, 10)
+    .filter(t => !SEASONING_BLACKLIST.has(t.name))
+    .slice(0, 4);
   const eventCount = profile?.eventCount || 0;
 
   let level = '初识';
   if (eventCount >= 30) level = '懂你';
   else if (eventCount >= 10) level = '熟悉';
 
-  const parts = [];
-  if (cuisines.length) parts.push(`偏爱${cuisines.map(c => c.name).join('、')}`);
-  if (flavors.length) parts.push(`口味${flavors.map(f => f.name).join('、')}`);
-  if (dishTypes.length) parts.push(`喜欢${dishTypes.map(d => d.name).join('、')}`);
-  if (ingredients.length) parts.push(`常做${ingredients.map(i => i.name).join('、')}`);
-  const summary = parts.length ? `AI 发现你${parts.join('，')}` : '';
+  let summary = '';
+  if (eventCount > 0) {
+    const tags = {
+      cuisines: cuisines.map(t => t.name),
+      flavors: flavors.map(t => t.name),
+      dishTypes: dishTypes.map(t => t.name),
+      ingredients: ingredients.map(t => t.name)
+    };
+    const fresh = profile.aiSummary
+      && eventCount - (profile.aiSummaryEventCount || 0) < 5
+      && Date.now() - (profile.aiSummaryAt || 0) < 24 * 3600 * 1000;
+    if (fresh) {
+      summary = profile.aiSummary;
+    } else if (profile.aiSummary) {
+      // 缓存过期：先返回旧文案，后台静默刷新
+      summary = profile.aiSummary;
+      refreshAiSummary(profile, tags).catch(() => {});
+    } else {
+      // 首次生成：最多等 6 秒，超时/失败用规则模板兜底
+      const raced = await Promise.race([
+        refreshAiSummary(profile, tags).catch(() => null),
+        new Promise(r => setTimeout(() => r(null), 6000))
+      ]);
+      summary = raced || buildRuleSummary(tags);
+    }
+  }
 
   res.json({
     success: true,

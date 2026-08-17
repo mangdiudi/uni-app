@@ -48,7 +48,7 @@
           },
           "tips": "蛋液中加少许水，炒出来的蛋更嫩滑",
           "dishType": "荤菜",
-          "flavor": "咸鲜",
+          "flavor": "清淡",
           "cuisine": "家常",
           "cookMethod": "炒",
           "suitableFor": [
@@ -179,7 +179,7 @@
           },
           "tips": "土豆不要太早放，否则容易炖烂",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cuisine": "家常",
           "cookMethod": "炖",
           "suitableFor": [
@@ -195,7 +195,7 @@
     "likeCount": 55,
     "_id": "2",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-08-14T07:57:50.042Z",
+    "updatedAt": "2026-08-17T01:49:55.246Z",
     "categoryId": "5",
     "isFeatured": true
   },
@@ -275,7 +275,7 @@
     "likeCount": 120,
     "_id": "3",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-08-14T07:57:50.047Z",
+    "updatedAt": "2026-08-17T01:49:55.251Z",
     "categoryId": "3",
     "isFeatured": true
   },
@@ -345,7 +345,7 @@
           "dishType": "荤菜",
           "flavor": "香辣",
           "cuisine": "川",
-          "cookMethod": "烧",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群",
             "上班族"
@@ -358,7 +358,7 @@
     "likeCount": 66,
     "_id": "4",
     "createdAt": "2026-07-14T02:56:39.941Z",
-    "updatedAt": "2026-08-14T07:57:50.050Z",
+    "updatedAt": "2026-08-17T01:49:55.254Z",
     "categoryId": "1",
     "isFeatured": true
   },
@@ -425,7 +425,7 @@
           "dishType": "荤菜",
           "flavor": "咸鲜",
           "cuisine": "家常",
-          "cookMethod": "炒",
+          "cookMethod": "炖",
           "suitableFor": [
             "一般人群",
             "增肌期"
@@ -481,10 +481,10 @@
             "sodium": 549
           },
           "tips": "牛肉腌制时加少许蛋清更嫩，炒制时间需短保口感。",
-          "dishType": "汤羹",
-          "flavor": "清淡",
+          "dishType": "荤菜",
+          "flavor": "咸鲜",
           "cuisine": "家常",
-          "cookMethod": "煮",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群",
             "老人",
@@ -541,10 +541,10 @@
             "sodium": 1664
           },
           "tips": "汤底清甜可加少许红枣，牛肉不宜久炖保持鲜嫩。",
-          "dishType": "荤菜",
-          "flavor": "酸甜",
+          "dishType": "汤羹",
+          "flavor": "咸鲜",
           "cuisine": "川",
-          "cookMethod": "炒",
+          "cookMethod": "煮",
           "suitableFor": [
             "一般人群",
             "上班族"
@@ -555,8 +555,8 @@
     "source": 0,
     "_id": "7",
     "createdAt": "2026-07-14T05:55:49.325Z",
-    "updatedAt": "2026-08-14T07:57:50.054Z",
-    "viewCount": 11,
+    "updatedAt": "2026-08-17T01:49:55.257Z",
+    "viewCount": 10,
     "likeCount": 0,
     "deletedAt": null,
     "categoryId": "5",
@@ -629,7 +629,7 @@
           },
           "tips": "鸡丁提前腌制更嫩滑，蔬菜焯水缩短炒制时间",
           "dishType": "荤菜",
-          "flavor": "咸鲜",
+          "flavor": "酸甜",
           "cuisine": "家常",
           "cookMethod": "炒",
           "suitableFor": [
@@ -1181,7 +1181,7 @@
           "dishType": "荤菜",
           "flavor": "香辣",
           "cuisine": "川",
-          "cookMethod": "烧",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群"
           ]
@@ -1228,7 +1228,7 @@
           },
           "tips": "酱汁提前调好：酱油2勺+醋1勺+糖半勺+淀粉1勺",
           "dishType": "荤菜",
-          "flavor": "咸鲜",
+          "flavor": "酸甜",
           "cuisine": "家常",
           "cookMethod": "炒",
           "suitableFor": [
@@ -1279,9 +1279,9 @@
           },
           "tips": "焯水时加少许油保持蒜苔翠绿，肉丝滑炒时间勿过长",
           "dishType": "荤菜",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cuisine": "苏",
-          "cookMethod": "蒸",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群",
             "老人",
@@ -1389,10 +1389,10 @@
             "carbs": 22
           },
           "tips": "用蟹黄酱替代鲜蟹黄更便捷，勾芡时保持微沸状态。",
-          "dishType": "主食",
-          "flavor": "清淡",
+          "dishType": "荤菜",
+          "flavor": "咸鲜",
           "cuisine": "家常",
-          "cookMethod": "煮",
+          "cookMethod": "炖",
           "suitableFor": [
             "老人",
             "孕妇",
@@ -1438,10 +1438,10 @@
             "carbs": 42
           },
           "tips": "蟹肉需提前拆净碎壳，粥底加少许油更绵滑。",
-          "dishType": "主食",
+          "dishType": "汤羹",
           "flavor": "清淡",
           "cuisine": "浙",
-          "cookMethod": "蒸",
+          "cookMethod": "煮",
           "suitableFor": [
             "老人",
             "孕妇",
@@ -1676,7 +1676,7 @@
           },
           "tips": "番茄选熟透的更易出汁，蛋液加少量水更嫩滑",
           "dishType": "荤菜",
-          "flavor": "酸甜",
+          "flavor": "清淡",
           "cuisine": "家常",
           "cookMethod": "炒",
           "suitableFor": [
@@ -1778,7 +1778,7 @@
           "dishType": "荤菜",
           "flavor": "香辣",
           "cuisine": "川",
-          "cookMethod": "烧",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群",
             "上班族"
@@ -1854,9 +1854,9 @@
           },
           "tips": "茄子腌制后减少吸油量，豆瓣酱含盐需控制生抽用量。",
           "dishType": "荤菜",
-          "flavor": "香辣",
+          "flavor": "酸甜",
           "cuisine": "川",
-          "cookMethod": "蒸",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群"
           ]
@@ -2036,10 +2036,10 @@
             "sodium": 1333
           },
           "tips": "大肠需彻底清洗，焯水时加姜片料酒可去腥",
-          "dishType": "凉菜",
+          "dishType": "荤菜",
           "flavor": "香辣",
           "cuisine": "湘",
-          "cookMethod": "凉拌",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群"
           ]
@@ -2156,7 +2156,7 @@
           "dishType": "荤菜",
           "flavor": "香辣",
           "cuisine": "粤",
-          "cookMethod": "烧",
+          "cookMethod": "炖",
           "suitableFor": [
             "一般人群"
           ]
@@ -2166,7 +2166,7 @@
     "source": 0,
     "_id": "16",
     "createdAt": "2026-07-17T05:14:12.621Z",
-    "updatedAt": "2026-08-14T07:57:50.057Z",
+    "updatedAt": "2026-08-17T01:49:55.261Z",
     "categoryId": "1",
     "coverImage": "",
     "isFeatured": false,
@@ -2223,7 +2223,7 @@
           },
           "tips": "番茄选熟透的更易出汁，加糖可中和酸味。",
           "dishType": "荤菜",
-          "flavor": "酸甜",
+          "flavor": "清淡",
           "cuisine": "家常",
           "cookMethod": "炒",
           "suitableFor": [
@@ -4465,10 +4465,10 @@
             "carbs": 18
           },
           "tips": "小火慢炖汤色更清亮",
-          "dishType": "荤菜",
+          "dishType": "汤羹",
           "flavor": "清淡",
           "cuisine": "家常",
-          "cookMethod": "凉拌",
+          "cookMethod": "煮",
           "suitableFor": [
             "一般人群",
             "减脂期"
@@ -4575,10 +4575,10 @@
             "carbs": 20
           },
           "tips": "蛋液下锅后快速翻炒，保持嫩滑口感",
-          "dishType": "汤羹",
-          "flavor": "清淡",
+          "dishType": "荤菜",
+          "flavor": "咸鲜",
           "cuisine": "家常",
-          "cookMethod": "煮",
+          "cookMethod": "炒",
           "suitableFor": [
             "一般人群",
             "老人",
@@ -4620,10 +4620,10 @@
             "carbs": 18
           },
           "tips": "小火慢炖汤色更清亮",
-          "dishType": "荤菜",
-          "flavor": "清淡",
+          "dishType": "汤羹",
+          "flavor": "咸鲜",
           "cuisine": "家常",
-          "cookMethod": "凉拌",
+          "cookMethod": "煮",
           "suitableFor": [
             "一般人群",
             "减脂期"
@@ -4873,7 +4873,7 @@
     "source": 0,
     "_id": "34",
     "createdAt": "2026-07-20T02:31:10.648Z",
-    "updatedAt": "2026-08-14T07:57:50.061Z",
+    "updatedAt": "2026-08-17T01:49:55.265Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -5055,7 +5055,7 @@
     "source": 0,
     "_id": "35",
     "createdAt": "2026-07-20T02:35:52.856Z",
-    "updatedAt": "2026-08-14T07:57:50.064Z",
+    "updatedAt": "2026-08-17T01:49:55.268Z",
     "categoryId": "3",
     "coverImage": "",
     "isFeatured": false,
@@ -5186,7 +5186,7 @@
     "source": 0,
     "_id": "36",
     "createdAt": "2026-07-20T02:37:37.678Z",
-    "updatedAt": "2026-08-14T07:57:50.067Z",
+    "updatedAt": "2026-08-17T01:49:55.271Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -5246,7 +5246,7 @@
           },
           "tips": "大火快炒保持食材口感，调味后快速翻炒均匀即可出锅",
           "dishType": "荤菜",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "炒"
         },
         {
@@ -5298,7 +5298,7 @@
           },
           "tips": "大火烧开后转小火慢炖，汤色更清亮不浑浊",
           "dishType": "汤羹",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "煮"
         }
       ]
@@ -5306,7 +5306,7 @@
     "source": 0,
     "_id": "37",
     "createdAt": "2026-07-20T02:38:57.873Z",
-    "updatedAt": "2026-08-14T07:57:50.070Z",
+    "updatedAt": "2026-08-17T01:49:55.274Z",
     "categoryId": "5",
     "coverImage": "",
     "isFeatured": false,
@@ -5392,8 +5392,8 @@
           },
           "tips": "五花肉焯水可去腥，炖煮时加热水肉质更软烂。",
           "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "flavor": "咸鲜",
+          "cookMethod": "炖"
         },
         {
           "name": "白菜粉条烩五花肉",
@@ -5460,7 +5460,7 @@
           "tips": "粉条提前泡软可缩短烹饪时间，烩制时保持汤汁适中。",
           "dishType": "荤菜",
           "flavor": "咸鲜",
-          "cookMethod": "烧"
+          "cookMethod": "炖"
         },
         {
           "name": "粉条白菜肉片汤",
@@ -5528,7 +5528,7 @@
     "likeCount": 56,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:52:33.391Z",
-    "updatedAt": "2026-08-14T07:57:50.074Z"
+    "updatedAt": "2026-08-17T01:49:55.277Z"
   },
   {
     "_id": "preset_1784706832276_2",
@@ -5600,7 +5600,7 @@
           },
           "tips": "茄子提前撒盐腌制10分钟可去涩且吸油少。",
           "dishType": "荤菜",
-          "flavor": "香辣",
+          "flavor": "酸甜",
           "cookMethod": "炒"
         },
         {
@@ -5731,7 +5731,7 @@
     "likeCount": 19,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:53:52.276Z",
-    "updatedAt": "2026-08-14T07:57:50.078Z"
+    "updatedAt": "2026-08-17T01:49:55.281Z"
   },
   {
     "_id": "preset_1784706901117_4",
@@ -5904,9 +5904,9 @@
             "sodium": 1414
           },
           "tips": "高汤替代水增加鲜味，焖煮时间根据食材大小调整",
-          "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "炖"
+          "dishType": "素菜",
+          "flavor": "清淡",
+          "cookMethod": "炒"
         }
       ]
     },
@@ -5918,7 +5918,7 @@
     "likeCount": 29,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:55:01.117Z",
-    "updatedAt": "2026-08-14T07:57:50.082Z"
+    "updatedAt": "2026-08-17T01:49:55.284Z"
   },
   {
     "_id": "preset_1784706925373_5",
@@ -5986,7 +5986,7 @@
           "tips": "香菇泡发水可替代部分烹饪用水提鲜",
           "dishType": "荤菜",
           "flavor": "咸鲜",
-          "cookMethod": "蒸"
+          "cookMethod": "炖"
         },
         {
           "name": "栗香滑鸡煲",
@@ -6043,8 +6043,8 @@
           },
           "tips": "砂锅提前温热可防止鸡肉收缩变柴",
           "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "flavor": "咸鲜",
+          "cookMethod": "炖"
         },
         {
           "name": "香菇栗烧鸡",
@@ -6102,7 +6102,7 @@
           },
           "tips": "鸡翅划刀深度至骨可加速入味",
           "dishType": "荤菜",
-          "flavor": "香辣",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         }
       ]
@@ -6111,11 +6111,11 @@
     "categoryId": "1",
     "coverImage": "",
     "isFeatured": false,
-    "viewCount": 272,
+    "viewCount": 270,
     "likeCount": 43,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:55:25.374Z",
-    "updatedAt": "2026-08-14T07:57:50.085Z"
+    "updatedAt": "2026-08-17T01:49:55.287Z"
   },
   {
     "_id": "preset_1784707042314_8",
@@ -6183,7 +6183,7 @@
           },
           "tips": "豆角需彻底煸干水分再炒制，避免生硬",
           "dishType": "素菜",
-          "flavor": "香辣",
+          "flavor": "咸鲜",
           "cookMethod": "炒"
         },
         {
@@ -6303,7 +6303,7 @@
     "likeCount": 31,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:57:22.314Z",
-    "updatedAt": "2026-08-14T07:57:50.089Z"
+    "updatedAt": "2026-08-17T01:49:55.290Z"
   },
   {
     "_id": "preset_1784707056455_9",
@@ -6490,7 +6490,7 @@
     "likeCount": 48,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:57:36.455Z",
-    "updatedAt": "2026-08-14T07:57:50.092Z"
+    "updatedAt": "2026-08-17T01:49:55.293Z"
   },
   {
     "_id": "preset_1784707130270_12",
@@ -6668,7 +6668,7 @@
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T07:58:50.270Z",
-    "updatedAt": "2026-08-14T07:57:50.096Z"
+    "updatedAt": "2026-08-17T01:49:55.296Z"
   },
   {
     "_id": "preset_1784707282930_17",
@@ -6781,9 +6781,9 @@
             "sodium": 1102
           },
           "tips": "豌豆焯水时加少许油保持色泽",
-          "dishType": "汤羹",
+          "dishType": "荤菜",
           "flavor": "清淡",
-          "cookMethod": "煮"
+          "cookMethod": "炒"
         },
         {
           "name": "鲜虾蛋花汤",
@@ -6832,9 +6832,9 @@
             "sodium": 268
           },
           "tips": "蛋花倒入后勿搅动保持絮状口感",
-          "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "dishType": "汤羹",
+          "flavor": "清淡",
+          "cookMethod": "煮"
         }
       ]
     },
@@ -6846,7 +6846,7 @@
     "likeCount": 20,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:01:22.930Z",
-    "updatedAt": "2026-08-14T07:57:50.099Z"
+    "updatedAt": "2026-08-17T01:49:55.300Z"
   },
   {
     "_id": "preset_1784707391125_0",
@@ -6919,8 +6919,8 @@
           },
           "tips": "炖煮时保持小火使肉质酥烂，白菜最后放避免过软。",
           "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "flavor": "咸鲜",
+          "cookMethod": "炖"
         },
         {
           "name": "白菜粉条烧肉",
@@ -6983,9 +6983,9 @@
             "sodium": 4018
           },
           "tips": "粉条勿久煮防糊烂，白菜分两次加入保持口感。",
-          "dishType": "凉菜",
-          "flavor": "酸甜",
-          "cookMethod": "凉拌"
+          "dishType": "荤菜",
+          "flavor": "咸鲜",
+          "cookMethod": "烧"
         },
         {
           "name": "凉拌白菜粉条",
@@ -7046,7 +7046,7 @@
           },
           "tips": "白菜腌制后挤水提升爽脆度，调料可依口味调整辣度。",
           "dishType": "凉菜",
-          "flavor": "香辣",
+          "flavor": "清淡",
           "cookMethod": "凉拌"
         }
       ]
@@ -7059,7 +7059,7 @@
     "likeCount": 88,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:03:11.125Z",
-    "updatedAt": "2026-08-14T07:57:50.102Z"
+    "updatedAt": "2026-08-17T01:49:55.303Z"
   },
   {
     "_id": "preset_1784707442537_1",
@@ -7169,7 +7169,7 @@
             "sodium": 45
           },
           "tips": "醋需沿热锅边淋入激发出酸香",
-          "dishType": "凉菜",
+          "dishType": "素菜",
           "flavor": "酸甜",
           "cookMethod": "炒"
         },
@@ -7234,7 +7234,7 @@
     "likeCount": 85,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:04:02.537Z",
-    "updatedAt": "2026-08-14T07:57:50.105Z"
+    "updatedAt": "2026-08-17T01:49:55.306Z"
   },
   {
     "_id": "preset_1784707523816_2",
@@ -7303,7 +7303,7 @@
           },
           "tips": "杀水后的茄子不易吸油，烧制更入味",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         }
       ]
@@ -7316,7 +7316,7 @@
     "likeCount": 65,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:05:23.816Z",
-    "updatedAt": "2026-08-14T07:57:50.108Z"
+    "updatedAt": "2026-08-17T01:49:55.309Z"
   },
   {
     "_id": "preset_1784707591282_3",
@@ -7475,8 +7475,8 @@
           },
           "tips": "炸豆腐前可撒少许淀粉提升酥脆度",
           "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "炸"
+          "flavor": "咸鲜",
+          "cookMethod": "煎"
         }
       ]
     },
@@ -7488,7 +7488,7 @@
     "likeCount": 57,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:06:31.282Z",
-    "updatedAt": "2026-08-14T07:57:50.111Z"
+    "updatedAt": "2026-08-17T01:49:55.311Z"
   },
   {
     "_id": "preset_1784707609739_4",
@@ -7667,7 +7667,7 @@
     "likeCount": 32,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:06:49.739Z",
-    "updatedAt": "2026-08-14T07:57:50.114Z"
+    "updatedAt": "2026-08-17T01:49:55.314Z"
   },
   {
     "_id": "preset_1784707692862_5",
@@ -7734,8 +7734,8 @@
           },
           "tips": "栗子提前蒸熟可缩短焖煮时间",
           "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "flavor": "咸鲜",
+          "cookMethod": "炖"
         },
         {
           "name": "香菇滑鸡",
@@ -7845,7 +7845,7 @@
           },
           "tips": "栗子划口防炸裂且更易入味",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         }
       ]
@@ -7858,7 +7858,7 @@
     "likeCount": 78,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:08:12.862Z",
-    "updatedAt": "2026-08-14T07:57:50.117Z"
+    "updatedAt": "2026-08-17T01:49:55.317Z"
   },
   {
     "_id": "preset_1784707965138_8",
@@ -7928,7 +7928,7 @@
     "likeCount": 53,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:12:45.138Z",
-    "updatedAt": "2026-08-14T07:57:50.120Z"
+    "updatedAt": "2026-08-17T01:49:55.320Z"
   },
   {
     "_id": "preset_1784707998881_9",
@@ -8000,7 +8000,7 @@
     "likeCount": 65,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:13:18.881Z",
-    "updatedAt": "2026-08-14T07:57:50.123Z"
+    "updatedAt": "2026-08-17T01:49:55.323Z"
   },
   {
     "_id": "preset_1784708292599_11",
@@ -8184,7 +8184,7 @@
     "likeCount": 35,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:18:12.599Z",
-    "updatedAt": "2026-08-14T07:57:50.126Z"
+    "updatedAt": "2026-08-17T01:49:55.326Z"
   },
   {
     "_id": "preset_1784708367688_13",
@@ -8295,7 +8295,7 @@
           "tips": "瘦肉先腌制更嫩滑，汤沸后转中火避免浑浊",
           "dishType": "汤羹",
           "flavor": "清淡",
-          "cookMethod": "炖"
+          "cookMethod": "煮"
         },
         {
           "name": "凉拌苦瓜",
@@ -8358,7 +8358,7 @@
     "likeCount": 87,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:19:27.688Z",
-    "updatedAt": "2026-08-14T07:57:50.129Z"
+    "updatedAt": "2026-08-17T01:49:55.328Z"
   },
   {
     "_id": "preset_1784708394689_14",
@@ -8517,7 +8517,7 @@
             "sodium": 63
           },
           "tips": "熬粥时滴两滴香油可防溢锅",
-          "dishType": "主食",
+          "dishType": "汤羹",
           "flavor": "清淡",
           "cookMethod": "煮"
         }
@@ -8531,7 +8531,7 @@
     "likeCount": 43,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:19:54.689Z",
-    "updatedAt": "2026-08-14T07:57:50.132Z"
+    "updatedAt": "2026-08-17T01:49:55.331Z"
   },
   {
     "_id": "preset_1784708414969_15",
@@ -8591,7 +8591,7 @@
           },
           "tips": "番茄去皮更顺滑，可先用开水烫10秒",
           "dishType": "荤菜",
-          "flavor": "咸鲜",
+          "flavor": "清淡",
           "cookMethod": "炒"
         },
         {
@@ -8710,7 +8710,7 @@
     "likeCount": 50,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:20:14.969Z",
-    "updatedAt": "2026-08-14T07:57:50.135Z"
+    "updatedAt": "2026-08-17T01:49:55.334Z"
   },
   {
     "_id": "preset_1784708424622_16",
@@ -8885,7 +8885,7 @@
           "tips": "煮鸡胸肉时保持微沸状态，肉质更紧实",
           "dishType": "凉菜",
           "flavor": "清淡",
-          "cookMethod": "煮"
+          "cookMethod": "凉拌"
         }
       ]
     },
@@ -8897,7 +8897,7 @@
     "likeCount": 42,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:20:24.622Z",
-    "updatedAt": "2026-08-14T07:57:50.139Z"
+    "updatedAt": "2026-08-17T01:49:55.337Z"
   },
   {
     "_id": "preset_1784708448980_17",
@@ -8978,7 +8978,7 @@
     "likeCount": 77,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:20:48.980Z",
-    "updatedAt": "2026-08-14T07:57:50.141Z"
+    "updatedAt": "2026-08-17T01:49:55.340Z"
   },
   {
     "_id": "preset_1784708546128_19",
@@ -9040,9 +9040,9 @@
             "sodium": 2954
           },
           "tips": "金针菇去根部可提升口感，鸡蛋液加少许水更嫩滑",
-          "dishType": "凉菜",
-          "flavor": "咸鲜",
-          "cookMethod": "凉拌"
+          "dishType": "荤菜",
+          "flavor": "清淡",
+          "cookMethod": "炒"
         },
         {
           "name": "葱油金针菇",
@@ -9095,9 +9095,9 @@
             "sodium": 2058
           },
           "tips": "葱油小火慢炸避免焦苦，焯水时间勿过长保持脆嫩",
-          "dishType": "汤羹",
+          "dishType": "素菜",
           "flavor": "清淡",
-          "cookMethod": "煮"
+          "cookMethod": "蒸"
         },
         {
           "name": "金针菇蛋汤",
@@ -9149,9 +9149,9 @@
             "sodium": 2090
           },
           "tips": "蛋液缓慢倒入可形成完整蛋花，汤沸后转小火防蛋花散碎",
-          "dishType": "凉菜",
+          "dishType": "汤羹",
           "flavor": "清淡",
-          "cookMethod": "凉拌"
+          "cookMethod": "煮"
         }
       ]
     },
@@ -9163,7 +9163,7 @@
     "likeCount": 13,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:22:26.128Z",
-    "updatedAt": "2026-08-14T07:57:50.144Z"
+    "updatedAt": "2026-08-17T01:49:55.342Z"
   },
   {
     "_id": "preset_1784708564749_20",
@@ -9276,7 +9276,7 @@
           },
           "tips": "压豆腐时保留部分颗粒感可提升咀嚼体验",
           "dishType": "凉菜",
-          "flavor": "香辣",
+          "flavor": "清淡",
           "cookMethod": "凉拌"
         },
         {
@@ -9342,7 +9342,7 @@
     "likeCount": 45,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:22:44.749Z",
-    "updatedAt": "2026-08-14T07:57:50.147Z"
+    "updatedAt": "2026-08-17T01:49:55.345Z"
   },
   {
     "_id": "preset_1784708715851_22",
@@ -9538,7 +9538,7 @@
     "likeCount": 38,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:25:15.851Z",
-    "updatedAt": "2026-08-14T07:57:50.150Z"
+    "updatedAt": "2026-08-17T01:49:55.348Z"
   },
   {
     "_id": "preset_1784708741645_23",
@@ -9719,7 +9719,7 @@
     "likeCount": 86,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:25:41.645Z",
-    "updatedAt": "2026-08-14T07:57:50.154Z"
+    "updatedAt": "2026-08-17T01:49:55.352Z"
   },
   {
     "_id": "preset_1784708758930_24",
@@ -9897,7 +9897,7 @@
             "sodium": 2566
           },
           "tips": "使用骨头汤替代清水可提升汤底鲜味",
-          "dishType": "主食",
+          "dishType": "汤羹",
           "flavor": "清淡",
           "cookMethod": "煮"
         }
@@ -9911,7 +9911,7 @@
     "likeCount": 86,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:25:58.930Z",
-    "updatedAt": "2026-08-14T07:57:50.157Z"
+    "updatedAt": "2026-08-17T01:49:55.354Z"
   },
   {
     "_id": "preset_1784708834912_25",
@@ -10022,9 +10022,9 @@
             "sodium": 88
           },
           "tips": "酸奶酱汁冷藏后口感更浓郁",
-          "dishType": "荤菜",
+          "dishType": "凉菜",
           "flavor": "清淡",
-          "cookMethod": "煎"
+          "cookMethod": "凉拌"
         },
         {
           "name": "鸡胸蔬菜卷",
@@ -10076,7 +10076,7 @@
           "tips": "鸡片卷紧可防止蒸煮时散开",
           "dishType": "荤菜",
           "flavor": "清淡",
-          "cookMethod": "炒"
+          "cookMethod": "煎"
         }
       ]
     },
@@ -10088,7 +10088,7 @@
     "likeCount": 42,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:27:14.912Z",
-    "updatedAt": "2026-08-14T07:57:50.159Z"
+    "updatedAt": "2026-08-17T01:49:55.357Z"
   },
   {
     "_id": "preset_1784708877132_26",
@@ -10150,7 +10150,7 @@
           },
           "tips": "煎制时不要频繁翻动，确保形成完整脆壳",
           "dishType": "荤菜",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "煎"
         },
         {
@@ -10276,7 +10276,7 @@
     "likeCount": 71,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:27:57.132Z",
-    "updatedAt": "2026-08-14T07:57:50.162Z"
+    "updatedAt": "2026-08-17T01:49:55.360Z"
   },
   {
     "_id": "preset_1784708926437_27",
@@ -10437,7 +10437,7 @@
           },
           "tips": "木耳勿用冷水泡发影响口感",
           "dishType": "凉菜",
-          "flavor": "咸鲜",
+          "flavor": "清淡",
           "cookMethod": "凉拌"
         }
       ]
@@ -10450,7 +10450,7 @@
     "likeCount": 38,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:28:46.437Z",
-    "updatedAt": "2026-08-14T07:57:50.165Z"
+    "updatedAt": "2026-08-17T01:49:55.362Z"
   },
   {
     "_id": "preset_1784709038661_29",
@@ -10556,7 +10556,7 @@
             "sodium": 1518
           },
           "tips": "蒸制时在盘底垫竹筷避免豆腐粘底",
-          "dishType": "汤羹",
+          "dishType": "素菜",
           "flavor": "清淡",
           "cookMethod": "蒸"
         },
@@ -10607,7 +10607,7 @@
             "sodium": 416
           },
           "tips": "冬瓜切厚片可保持口感不易煮烂",
-          "dishType": "汤羹",
+          "dishType": "素菜",
           "flavor": "清淡",
           "cookMethod": "炖"
         }
@@ -10621,7 +10621,7 @@
     "likeCount": 21,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:30:38.661Z",
-    "updatedAt": "2026-08-14T07:57:50.169Z"
+    "updatedAt": "2026-08-17T01:49:55.367Z"
   },
   {
     "_id": "preset_1784709181897_31",
@@ -10757,7 +10757,7 @@
           "tips": "生菜叶可提前用冰水浸泡保持脆度",
           "dishType": "荤菜",
           "flavor": "清淡",
-          "cookMethod": "烤"
+          "cookMethod": "煎"
         },
         {
           "name": "烤彩椒鸡胸",
@@ -10821,7 +10821,7 @@
           },
           "tips": "烤制时覆盖锡纸可防止表面过焦",
           "dishType": "荤菜",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "烤"
         }
       ]
@@ -10834,7 +10834,7 @@
     "likeCount": 25,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:33:01.897Z",
-    "updatedAt": "2026-08-14T07:57:50.172Z"
+    "updatedAt": "2026-08-17T01:49:55.370Z"
   },
   {
     "_id": "preset_1784709270372_33",
@@ -10896,7 +10896,7 @@
           },
           "tips": "土豆泥加少量牛奶更绵密，煎制时火候需稳定防粘锅",
           "dishType": "主食",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "煎"
         }
       ]
@@ -10909,7 +10909,7 @@
     "likeCount": 82,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:34:30.372Z",
-    "updatedAt": "2026-08-14T07:57:50.174Z"
+    "updatedAt": "2026-08-17T01:49:55.372Z"
   },
   {
     "_id": "preset_1784709413593_35",
@@ -11088,7 +11088,7 @@
             "sodium": 1456
           },
           "tips": "蒸蛋时火候要小避免产生蜂窝状气孔",
-          "dishType": "荤菜",
+          "dishType": "汤羹",
           "flavor": "清淡",
           "cookMethod": "蒸"
         }
@@ -11102,7 +11102,7 @@
     "likeCount": 11,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:36:53.593Z",
-    "updatedAt": "2026-08-14T07:57:50.177Z"
+    "updatedAt": "2026-08-17T01:49:55.375Z"
   },
   {
     "_id": "preset_1784709425690_36",
@@ -11165,7 +11165,7 @@
           "tips": "面团硬度以不粘手为宜，煎制时保持中小火防焦糊",
           "dishType": "主食",
           "flavor": "清淡",
-          "cookMethod": "蒸"
+          "cookMethod": "煎"
         },
         {
           "name": "胡萝卜蒸蛋糕",
@@ -11220,9 +11220,9 @@
             "sodium": 535
           },
           "tips": "面糊过筛可使蛋糕组织更细腻，蒸制后焖3分钟防塌陷",
-          "dishType": "素菜",
+          "dishType": "荤菜",
           "flavor": "清淡",
-          "cookMethod": "煎"
+          "cookMethod": "蒸"
         },
         {
           "name": "蛋煎胡萝卜丝",
@@ -11274,9 +11274,9 @@
             "sodium": 953
           },
           "tips": "腌制后挤干水分可提升脆度，煎制时勿频繁翻动",
-          "dishType": "汤羹",
+          "dishType": "荤菜",
           "flavor": "清淡",
-          "cookMethod": "蒸"
+          "cookMethod": "煎"
         }
       ]
     },
@@ -11288,7 +11288,7 @@
     "likeCount": 48,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:37:05.690Z",
-    "updatedAt": "2026-08-14T07:57:50.180Z"
+    "updatedAt": "2026-08-17T01:49:55.377Z"
   },
   {
     "_id": "preset_1784709463451_37",
@@ -11345,9 +11345,9 @@
             "sodium": 173
           },
           "tips": "蛋奶过筛可提升口感，蒸制时避免水滴入碗内",
-          "dishType": "汤羹",
-          "flavor": "浓郁",
-          "cookMethod": "煮"
+          "dishType": "荤菜",
+          "flavor": "清淡",
+          "cookMethod": "蒸"
         },
         {
           "name": "浓醇南瓜奶羹",
@@ -11394,9 +11394,9 @@
             "sodium": 229
           },
           "tips": "加入蛋黄后需控制火候防止蛋花结块",
-          "dishType": "主食",
+          "dishType": "汤羹",
           "flavor": "浓郁",
-          "cookMethod": "蒸"
+          "cookMethod": "煮"
         },
         {
           "name": "松软南瓜蛋糕",
@@ -11446,8 +11446,8 @@
           },
           "tips": "面糊翻拌需轻柔避免消泡，烤制后倒扣冷却防塌陷",
           "dishType": "主食",
-          "flavor": "清淡",
-          "cookMethod": "蒸"
+          "flavor": "浓郁",
+          "cookMethod": "烤"
         }
       ]
     },
@@ -11459,7 +11459,7 @@
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:37:43.451Z",
-    "updatedAt": "2026-08-14T07:57:50.183Z"
+    "updatedAt": "2026-08-17T01:49:55.381Z"
   },
   {
     "_id": "preset_1784709474313_38",
@@ -11520,7 +11520,7 @@
           },
           "tips": "可乐需选无糖型降低热量",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         },
         {
@@ -11570,9 +11570,9 @@
             "sodium": 182
           },
           "tips": "土豆泥可提前冷藏方便即食",
-          "dishType": "荤菜",
-          "flavor": "清淡",
-          "cookMethod": "煎"
+          "dishType": "主食",
+          "flavor": "咸鲜",
+          "cookMethod": "煮"
         },
         {
           "name": "烤翅薯条双拼",
@@ -11636,7 +11636,7 @@
     "likeCount": 22,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:37:54.313Z",
-    "updatedAt": "2026-08-14T07:57:50.186Z"
+    "updatedAt": "2026-08-17T01:49:55.384Z"
   },
   {
     "_id": "preset_1784709489575_39",
@@ -11749,7 +11749,7 @@
             "sodium": 1254
           },
           "tips": "粥底可提前用电饭煲预约功能准备",
-          "dishType": "主食",
+          "dishType": "汤羹",
           "flavor": "清淡",
           "cookMethod": "煮"
         },
@@ -11801,8 +11801,8 @@
             "sodium": 125
           },
           "tips": "煎三文鱼时勿频繁翻动以保持外皮酥脆",
-          "dishType": "荤菜",
-          "flavor": "清淡",
+          "dishType": "主食",
+          "flavor": "咸鲜",
           "cookMethod": "煎"
         }
       ]
@@ -11815,7 +11815,7 @@
     "likeCount": 83,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:38:09.575Z",
-    "updatedAt": "2026-08-14T07:57:50.189Z"
+    "updatedAt": "2026-08-17T01:49:55.387Z"
   },
   {
     "_id": "preset_1784709559404_40",
@@ -11924,7 +11924,7 @@
           },
           "tips": "洋葱切块后冰水浸泡可减辛辣",
           "dishType": "荤菜",
-          "flavor": "咸鲜",
+          "flavor": "香辣",
           "cookMethod": "炒"
         },
         {
@@ -11973,8 +11973,8 @@
             "sodium": 2238
           },
           "tips": "羊肉焯水时加姜片可去腥增鲜",
-          "dishType": "荤菜",
-          "flavor": "浓郁",
+          "dishType": "汤羹",
+          "flavor": "清淡",
           "cookMethod": "炖"
         }
       ]
@@ -11987,7 +11987,7 @@
     "likeCount": 56,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:39:19.404Z",
-    "updatedAt": "2026-08-14T07:57:50.192Z"
+    "updatedAt": "2026-08-17T01:49:55.389Z"
   },
   {
     "_id": "preset_1784709601256_41",
@@ -12050,8 +12050,8 @@
             "sodium": 2106
           },
           "tips": "猪蹄焯水时加姜片可更好去腥",
-          "dishType": "汤羹",
-          "flavor": "清淡",
+          "dishType": "荤菜",
+          "flavor": "咸鲜",
           "cookMethod": "炖"
         },
         {
@@ -12100,9 +12100,9 @@
             "sodium": 2083
           },
           "tips": "黄豆提前浸泡可减少炖煮时间且更易消化",
-          "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "dishType": "汤羹",
+          "flavor": "清淡",
+          "cookMethod": "炖"
         },
         {
           "name": "红烧猪蹄",
@@ -12155,7 +12155,7 @@
           },
           "tips": "炒糖色时注意火候避免发苦",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         }
       ]
@@ -12168,7 +12168,7 @@
     "likeCount": 81,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:40:01.256Z",
-    "updatedAt": "2026-08-14T07:57:50.195Z"
+    "updatedAt": "2026-08-17T01:49:55.392Z"
   },
   {
     "_id": "preset_1784709644119_42",
@@ -12233,7 +12233,7 @@
           },
           "tips": "牛腩焯水可去腥，番茄帮助软化肉质并增加酸甜风味",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "炖"
         },
         {
@@ -12290,7 +12290,7 @@
           },
           "tips": "土豆切块后泡水防氧化，炖煮时注意火候避免糊底",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         },
         {
@@ -12348,7 +12348,7 @@
           },
           "tips": "牛肉逆纹切片更嫩，番茄去皮后口感更细腻",
           "dishType": "汤羹",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "煮"
         }
       ]
@@ -12361,7 +12361,7 @@
     "likeCount": 74,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:40:44.119Z",
-    "updatedAt": "2026-08-14T07:57:50.198Z"
+    "updatedAt": "2026-08-17T01:49:55.395Z"
   },
   {
     "_id": "preset_1784709682780_43",
@@ -12436,7 +12436,7 @@
           },
           "tips": "煎带鱼前用厨房纸吸干水分，可防止油溅且更易定型",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         },
         {
@@ -12567,7 +12567,7 @@
     "likeCount": 24,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:41:22.780Z",
-    "updatedAt": "2026-08-14T07:57:50.201Z"
+    "updatedAt": "2026-08-17T01:49:55.398Z"
   },
   {
     "_id": "preset_1784709720962_44",
@@ -12644,7 +12644,7 @@
           },
           "tips": "鸡肉提前冷藏更易切丁，花生米最后下锅保持酥脆",
           "dishType": "荤菜",
-          "flavor": "香辣",
+          "flavor": "酸甜",
           "cookMethod": "炒"
         },
         {
@@ -12781,11 +12781,11 @@
     "categoryId": "1",
     "coverImage": "",
     "isFeatured": false,
-    "viewCount": 605,
+    "viewCount": 603,
     "likeCount": 36,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:42:00.962Z",
-    "updatedAt": "2026-08-14T07:57:50.204Z"
+    "updatedAt": "2026-08-17T01:49:55.401Z"
   },
   {
     "_id": "preset_1784709738131_45",
@@ -12853,7 +12853,7 @@
           },
           "tips": "煸炒五花肉时火候需控制，避免油脂过多影响口感",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "香辣",
           "cookMethod": "炒"
         },
         {
@@ -12982,7 +12982,7 @@
     "likeCount": 83,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:42:18.131Z",
-    "updatedAt": "2026-08-14T07:57:50.207Z"
+    "updatedAt": "2026-08-17T01:49:55.404Z"
   },
   {
     "_id": "preset_1784709965237_47",
@@ -13043,8 +13043,8 @@
             "sodium": 449
           },
           "tips": "山药处理时戴手套防过敏，煲制后期加盐更保营养",
-          "dishType": "汤羹",
-          "flavor": "清淡",
+          "dishType": "荤菜",
+          "flavor": "咸鲜",
           "cookMethod": "炖"
         },
         {
@@ -13109,7 +13109,7 @@
     "likeCount": 81,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:46:05.237Z",
-    "updatedAt": "2026-08-14T07:57:50.210Z"
+    "updatedAt": "2026-08-17T01:49:55.407Z"
   },
   {
     "_id": "preset_1784710069608_49",
@@ -13277,7 +13277,7 @@
     "likeCount": 15,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:47:49.608Z",
-    "updatedAt": "2026-08-14T07:57:50.213Z"
+    "updatedAt": "2026-08-17T01:49:55.410Z"
   },
   {
     "_id": "preset_1784710232595_51",
@@ -13337,7 +13337,7 @@
           "tips": "鱿鱼须提前划刀更易入味，烤制时避免频繁翻动保持完整性",
           "dishType": "荤菜",
           "flavor": "香辣",
-          "cookMethod": "烤"
+          "cookMethod": "煎"
         },
         {
           "name": "青椒爆炒鱿鱼",
@@ -13436,8 +13436,8 @@
             "sodium": 569
           },
           "tips": "洋葱煎制时加盖可加速软化，鱿鱼圈煎制时间不宜过长防变韧",
-          "dishType": "荤菜",
-          "flavor": "清淡",
+          "dishType": "素菜",
+          "flavor": "咸鲜",
           "cookMethod": "煎"
         }
       ]
@@ -13450,7 +13450,7 @@
     "likeCount": 28,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:50:32.595Z",
-    "updatedAt": "2026-08-14T07:57:50.217Z"
+    "updatedAt": "2026-08-17T01:49:55.412Z"
   },
   {
     "_id": "preset_1784710245377_52",
@@ -13513,8 +13513,8 @@
           },
           "tips": "啤酒需没过鸭肉，收汁时注意防粘锅",
           "dishType": "荤菜",
-          "flavor": "浓郁",
-          "cookMethod": "烧"
+          "flavor": "咸鲜",
+          "cookMethod": "炖"
         },
         {
           "name": "姜香炖鸭",
@@ -13565,7 +13565,7 @@
           },
           "tips": "老姜需足量才能激发温补功效",
           "dishType": "荤菜",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "炖"
         },
         {
@@ -13620,7 +13620,7 @@
           },
           "tips": "煎鸭块时勿频繁翻动，避免破皮",
           "dishType": "荤菜",
-          "flavor": "浓郁",
+          "flavor": "咸鲜",
           "cookMethod": "烧"
         }
       ]
@@ -13633,7 +13633,7 @@
     "likeCount": 39,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:50:45.377Z",
-    "updatedAt": "2026-08-14T07:57:50.219Z"
+    "updatedAt": "2026-08-17T01:49:55.416Z"
   },
   {
     "_id": "preset_1784710451627_55",
@@ -13820,7 +13820,7 @@
     "likeCount": 76,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:54:11.627Z",
-    "updatedAt": "2026-08-14T07:57:50.223Z"
+    "updatedAt": "2026-08-17T01:49:55.419Z"
   },
   {
     "_id": "preset_1784710522535_56",
@@ -13882,7 +13882,7 @@
           "tips": "韭菜加盐静置可释放水分，拌馅前务必挤干防破皮",
           "dishType": "主食",
           "flavor": "清淡",
-          "cookMethod": "蒸"
+          "cookMethod": "煮"
         },
         {
           "name": "香煎韭菜饺",
@@ -13998,7 +13998,7 @@
     "likeCount": 44,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:55:22.535Z",
-    "updatedAt": "2026-08-14T07:57:50.225Z"
+    "updatedAt": "2026-08-17T01:49:55.422Z"
   },
   {
     "_id": "preset_1784710589159_57",
@@ -14118,7 +14118,7 @@
           },
           "tips": "鼓包时快速灌蛋液避免饼皮破裂",
           "dishType": "主食",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "cookMethod": "煎"
         },
         {
@@ -14173,8 +14173,8 @@
           },
           "tips": "面糊稠度适中易摊开且不易破损",
           "dishType": "主食",
-          "flavor": "酸甜",
-          "cookMethod": "炒"
+          "flavor": "咸鲜",
+          "cookMethod": "煎"
         }
       ]
     },
@@ -14186,7 +14186,7 @@
     "likeCount": 79,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:56:29.159Z",
-    "updatedAt": "2026-08-14T07:57:50.229Z"
+    "updatedAt": "2026-08-17T01:49:55.425Z"
   },
   {
     "_id": "preset_1784710602651_58",
@@ -14251,8 +14251,8 @@
           },
           "tips": "米粉提前冷水浸泡30分钟更易炒散",
           "dishType": "主食",
-          "flavor": "咸鲜",
-          "cookMethod": "凉拌"
+          "flavor": "香辣",
+          "cookMethod": "炒"
         },
         {
           "name": "肉末酸豆角拌粉",
@@ -14365,7 +14365,7 @@
           "tips": "干辣椒剪段后温水泡5分钟可防炒糊",
           "dishType": "主食",
           "flavor": "香辣",
-          "cookMethod": "煎"
+          "cookMethod": "炒"
         }
       ]
     },
@@ -14377,7 +14377,7 @@
     "likeCount": 87,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:56:42.651Z",
-    "updatedAt": "2026-08-14T07:57:50.232Z"
+    "updatedAt": "2026-08-17T01:49:55.428Z"
   },
   {
     "_id": "preset_1784710614813_59",
@@ -14492,7 +14492,7 @@
           },
           "tips": "蛋液浸泡时间勿超1分钟防吐司过软",
           "dishType": "主食",
-          "flavor": "浓郁",
+          "flavor": "清淡",
           "cookMethod": "煎"
         },
         {
@@ -14556,7 +14556,7 @@
     "likeCount": 58,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:56:54.813Z",
-    "updatedAt": "2026-08-14T07:57:50.235Z"
+    "updatedAt": "2026-08-17T01:49:55.430Z"
   },
   {
     "_id": "preset_1784710651096_60",
@@ -14614,7 +14614,7 @@
             "sodium": 591
           },
           "tips": "芝士需铺匀避免局部烤焦，蒸土豆前可浸泡10分钟去除多余淀粉",
-          "dishType": "主食",
+          "dishType": "素菜",
           "flavor": "浓郁",
           "cookMethod": "烤"
         },
@@ -14713,7 +14713,7 @@
             "sodium": 306
           },
           "tips": "土豆片需完全干燥再烤，避免水汽影响酥脆度，烤箱需提前预热",
-          "dishType": "主食",
+          "dishType": "素菜",
           "flavor": "咸鲜",
           "cookMethod": "烤"
         }
@@ -14727,7 +14727,7 @@
     "likeCount": 55,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:57:31.096Z",
-    "updatedAt": "2026-08-14T07:57:50.238Z"
+    "updatedAt": "2026-08-17T01:49:55.434Z"
   },
   {
     "_id": "preset_1784710663497_61",
@@ -14786,9 +14786,9 @@
             "sodium": 1672
           },
           "tips": "番茄需充分炒出沙汁增加天然鲜味",
-          "dishType": "荤菜",
+          "dishType": "素菜",
           "flavor": "咸鲜",
-          "cookMethod": "烧"
+          "cookMethod": "炖"
         },
         {
           "name": "西葫芦炒豆腐",
@@ -14837,7 +14837,7 @@
             "sodium": 241
           },
           "tips": "西葫芦勿炒太久保持脆嫩口感",
-          "dishType": "荤菜",
+          "dishType": "素菜",
           "flavor": "咸鲜",
           "cookMethod": "炒"
         },
@@ -14902,7 +14902,7 @@
     "likeCount": 38,
     "deletedAt": null,
     "createdAt": "2026-07-22T08:57:43.497Z",
-    "updatedAt": "2026-08-14T07:57:50.241Z"
+    "updatedAt": "2026-08-17T01:49:55.437Z"
   },
   {
     "ingredientsHash": "20422a8035954806567c72c7373ce003",
@@ -14974,7 +14974,7 @@
           "tips": "鸡爪务必彻底去甲、剪开两段并充分焯洗，避免腥味；无泡椒可用小米辣+白醋+少量醪糟汁替代",
           "dishType": "荤菜",
           "flavor": "香辣",
-          "cookMethod": "炒"
+          "cookMethod": "煮"
         },
         {
           "name": "辣炒鸡爪",
@@ -15031,9 +15031,9 @@
             "sodium": 1785
           },
           "tips": "鸡爪提前焯水并擦干再腌，可锁住水分、提升焦香；若怕辣可去椒籽，保留椒肉增色提味",
-          "dishType": "汤羹",
-          "flavor": "清淡",
-          "cookMethod": "炖"
+          "dishType": "荤菜",
+          "flavor": "香辣",
+          "cookMethod": "炒"
         },
         {
           "name": "鸡爪冬瓜汤",
@@ -15092,14 +15092,14 @@
           "tips": "冬瓜不需久煮，最后2分钟下锅可最大限度保留钾和维生素C；鸡爪选前段更易炖出胶质，且嘌呤低于鸡翅尖",
           "dishType": "汤羹",
           "flavor": "清淡",
-          "cookMethod": "炖"
+          "cookMethod": "煮"
         }
       ]
     },
     "source": 0,
     "_id": "178471066349762",
     "createdAt": "2026-07-24T14:02:16.212Z",
-    "updatedAt": "2026-08-14T07:57:50.244Z",
+    "updatedAt": "2026-08-17T01:49:55.440Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -15245,7 +15245,7 @@
           "tips": "蛋清与鱼肉比例1:1保证滑嫩；蒸时盖膜防滴水影响口感",
           "reason": "温润养胃，三文鱼碎+嫩豆腐补优质蛋白和钙",
           "missingIngredients": [],
-          "cookMethod": "蒸"
+          "cookMethod": "煮"
         },
         {
           "name": "三文鱼芥兰凉拌",
@@ -15311,7 +15311,7 @@
     "source": 0,
     "_id": "178471066349765",
     "createdAt": "2026-08-07T08:15:32.657Z",
-    "updatedAt": "2026-08-14T07:57:50.247Z",
+    "updatedAt": "2026-08-17T01:49:55.443Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -15338,7 +15338,7 @@
           "name": "香煎三文鱼",
           "cuisine": "家常",
           "dishType": "荤菜",
-          "flavor": "清淡",
+          "flavor": "咸鲜",
           "suitableFor": [
             "减脂期",
             "增肌期",
@@ -15392,7 +15392,7 @@
     "isFeatured": false,
     "_id": "178471066349766",
     "createdAt": "2026-08-07T08:36:00.093Z",
-    "updatedAt": "2026-08-14T07:57:50.250Z",
+    "updatedAt": "2026-08-17T01:49:55.445Z",
     "viewCount": 5,
     "likeCount": 1,
     "deletedAt": null
@@ -15595,7 +15595,7 @@
     "source": 0,
     "_id": "178471066349767",
     "createdAt": "2026-08-10T02:02:39.584Z",
-    "updatedAt": "2026-08-14T07:57:50.254Z",
+    "updatedAt": "2026-08-17T01:49:55.449Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -15789,7 +15789,7 @@
     "source": 0,
     "_id": "178471066349768",
     "createdAt": "2026-08-10T08:22:09.147Z",
-    "updatedAt": "2026-08-14T07:57:50.257Z",
+    "updatedAt": "2026-08-17T01:49:55.452Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,
@@ -15815,7 +15815,7 @@
         {
           "name": "香煎鸡胸沙拉",
           "cuisine": "家常",
-          "dishType": "荤菜",
+          "dishType": "凉菜",
           "flavor": "清淡",
           "suitableFor": [
             "减脂期",
@@ -15870,7 +15870,7 @@
           "missingIngredients": [
             "黑胡椒粉"
           ],
-          "cookMethod": "煎"
+          "cookMethod": "凉拌"
         },
         {
           "name": "蒜蓉西兰花沙拉",
@@ -15924,13 +15924,13 @@
           "missingIngredients": [
             "西兰花"
           ],
-          "cookMethod": "煮"
+          "cookMethod": "凉拌"
         },
         {
           "name": "柠檬橄榄油沙拉",
           "cuisine": "湘",
-          "dishType": "荤菜",
-          "flavor": "香辣",
+          "dishType": "凉菜",
+          "flavor": "清淡",
           "suitableFor": [
             "一般人群"
           ],
@@ -15979,7 +15979,7 @@
             "柠檬",
             "黑胡椒粉"
           ],
-          "cookMethod": "烧"
+          "cookMethod": "凉拌"
         }
       ],
       "menuSummary": "一荤一素一凉，低碳水搭配沙拉主料，30分钟内完成"
@@ -15987,7 +15987,7 @@
     "source": 0,
     "_id": "178471066349769",
     "createdAt": "2026-08-12T03:16:33.949Z",
-    "updatedAt": "2026-08-14T07:57:50.260Z",
+    "updatedAt": "2026-08-17T01:49:55.456Z",
     "categoryId": "3",
     "coverImage": "",
     "isFeatured": false,
@@ -16209,7 +16209,7 @@
     "source": 0,
     "_id": "178471066349770",
     "createdAt": "2026-08-13T06:40:25.008Z",
-    "updatedAt": "2026-08-14T07:57:50.263Z",
+    "updatedAt": "2026-08-17T01:49:55.459Z",
     "categoryId": "5",
     "coverImage": "",
     "isFeatured": false,
@@ -16238,8 +16238,8 @@
         {
           "name": "干锅茶树菇",
           "cuisine": "湘",
-          "dishType": "荤菜",
-          "flavor": "香辣",
+          "dishType": "素菜",
+          "flavor": "咸鲜",
           "suitableFor": [
             "上班族",
             "一般人群"
@@ -16311,7 +16311,7 @@
           "reason": "茶树菇高蛋白低脂，香辣干锅做法契合口味偏好",
           "missingIngredients": [],
           "source": "ai",
-          "cookMethod": "烧"
+          "cookMethod": "炒"
         }
       ],
       "menuSummary": "按你的选择生成 1 道菜"
@@ -16319,240 +16319,7 @@
     "source": 0,
     "_id": "178471066349771",
     "createdAt": "2026-08-14T01:15:08.431Z",
-    "updatedAt": "2026-08-14T07:57:50.266Z",
-    "categoryId": "",
-    "coverImage": "",
-    "isFeatured": false,
-    "viewCount": 2,
-    "likeCount": 0,
-    "deletedAt": null
-  },
-  {
-    "userId": "11",
-    "ingredientsHash": "df008f06b2f3080fce93e746d8f28603",
-    "generationKey": "c2f4df9232630a5cd9eb6ed65849290aa4a5cd32586b0689d52275ab7ca87354",
-    "ingredients": [
-      "蒜头"
-    ],
-    "generationMeta": {
-      "servings": 2,
-      "preferences": "",
-      "difficulty": "",
-      "mode": "smart",
-      "selectedNames": [
-        "蒜香黄鳝煲"
-      ],
-      "intent": "想吃黄鳝"
-    },
-    "content": {
-      "dishes": [
-        {
-          "name": "蒜香黄鳝煲",
-          "cuisine": "粤",
-          "dishType": "荤菜",
-          "flavor": "咸鲜",
-          "cookMethod": "烧",
-          "suitableFor": [
-            "一般人群"
-          ],
-          "ingredients": [
-            {
-              "name": "黄鳝",
-              "amount": "400g（2条，去骨切段）"
-            },
-            {
-              "name": "蒜头",
-              "amount": "50g（约10瓣，拍松）"
-            },
-            {
-              "name": "生姜",
-              "amount": "20g（1小块，切片）"
-            },
-            {
-              "name": "青葱",
-              "amount": "30g（2根，切段）"
-            },
-            {
-              "name": "生抽",
-              "amount": "23ml（1.5汤匙）"
-            },
-            {
-              "name": "老抽",
-              "amount": "5ml（1茶匙）"
-            },
-            {
-              "name": "料酒",
-              "amount": "15ml（1汤匙）"
-            },
-            {
-              "name": "白砂糖",
-              "amount": "5g（1茶匙）"
-            },
-            {
-              "name": "盐",
-              "amount": "3g（½茶匙）"
-            },
-            {
-              "name": "食用油",
-              "amount": "23ml（1.5汤匙）"
-            },
-            {
-              "name": "清水",
-              "amount": "150ml（小碗）"
-            }
-          ],
-          "steps": [
-            "热锅冷油，中火下蒜头、姜片煸炒至金黄出香（约2分钟）",
-            "转大火，下黄鳝段快速翻炒至表面微卷、断生（约3分钟）",
-            "沿锅边淋入料酒炝香，加生抽、老抽、糖、盐，翻炒均匀至黄鳝裹色（约1分钟）",
-            "倒入清水没过食材2/3，加盖转小火焖烧8分钟至汤汁收至浓稠、黄鳝软嫩入味",
-            "撒青葱段，略翻匀，关火焖2分钟激出葱香"
-          ],
-          "cookTime": 16,
-          "difficulty": "中等",
-          "nutrition": {
-            "calories": 604,
-            "protein": 44.2,
-            "fat": 35.8,
-            "carbs": 27.1,
-            "fiber": 1.4,
-            "sodium": 2938
-          },
-          "tips": "黄鳝务必彻底焯水或用沸水烫10秒去黏液；蒜头不可早切，防氧化变苦；煲制时勿频繁揭盖，保汁浓香",
-          "reason": "粤式经典做法，突出黄鳝本味与蒜香",
-          "missingIngredients": [
-            "黄鳝",
-            "生姜",
-            "青葱",
-            "生抽",
-            "老抽",
-            "料酒"
-          ],
-          "source": "ai"
-        }
-      ],
-      "menuSummary": "按你的选择生成 1 道菜"
-    },
-    "source": 0,
-    "_id": "178471066349772",
-    "createdAt": "2026-08-14T06:57:54.649Z",
-    "updatedAt": "2026-08-14T07:57:50.269Z",
-    "categoryId": "",
-    "coverImage": "",
-    "isFeatured": false,
-    "viewCount": 2,
-    "likeCount": 0,
-    "deletedAt": null
-  },
-  {
-    "userId": "11",
-    "ingredientsHash": "d41d8cd98f00b204e9800998ecf8427e",
-    "generationKey": "911d8d12f23286aee49556267307a6ca61ef3bac8184a5ce8fdc421574348068",
-    "ingredients": [],
-    "generationMeta": {
-      "servings": 2,
-      "preferences": "",
-      "difficulty": "",
-      "mode": "smart",
-      "selectedNames": [
-        "臭鳜鱼"
-      ],
-      "intent": "安徽臭鳜鱼怎么做么，想吃这个"
-    },
-    "content": {
-      "dishes": [
-        {
-          "name": "臭鳜鱼",
-          "cuisine": "徽",
-          "dishType": "荤菜",
-          "flavor": "咸鲜",
-          "cookMethod": "烧",
-          "suitableFor": [
-            "一般人群"
-          ],
-          "ingredients": [
-            {
-              "name": "臭鳜鱼（腌制发酵鳜鱼）",
-              "amount": "600g（2条，约300g/条）"
-            },
-            {
-              "name": "五花肉末",
-              "amount": "80g（约3汤匙）"
-            },
-            {
-              "name": "冬笋",
-              "amount": "120g（约1/2根，切薄片）"
-            },
-            {
-              "name": "青红椒",
-              "amount": "60g（各1个，去籽切菱形片）"
-            },
-            {
-              "name": "姜",
-              "amount": "15g（约3片，切末）"
-            },
-            {
-              "name": "蒜",
-              "amount": "20g（4瓣，切末）"
-            },
-            {
-              "name": "小葱",
-              "amount": "20g（2根，切段，葱白葱绿分开放）"
-            },
-            {
-              "name": "料酒",
-              "amount": "30ml（2汤匙）"
-            },
-            {
-              "name": "生抽",
-              "amount": "23ml（1.5汤匙）"
-            },
-            {
-              "name": "老抽",
-              "amount": "5ml（1茶匙）"
-            },
-            {
-              "name": "白糖",
-              "amount": "5g（1茶匙）"
-            },
-            {
-              "name": "盐",
-              "amount": "2g（1/4茶匙）"
-            },
-            {
-              "name": "猪油",
-              "amount": "15ml（1汤匙）"
-            }
-          ],
-          "steps": [
-            "臭鳜鱼用清水轻漂洗2分钟去浮盐，擦干表面水分；中火将猪油化开，放入鱼两面煎至金黄微焦（每面3分钟，鱼皮定型不破）",
-            "推至锅边，下五花肉末、姜末、蒜末，中火煸炒至肉末微黄出油（约2分钟，油脂渗出、香气释放）",
-            "加冬笋片、料酒、生抽、老抽、白糖、盐，翻匀后加热水没过鱼身2/3，大火烧沸后转中小火焖烧12分钟（汤汁收至浓稠，鱼肉呈蒜瓣状、用筷轻拨即离骨）",
-            "加入青红椒片、葱白段，中火翻匀1分钟（椒片断生、色泽鲜亮）",
-            "撒葱绿段，淋少许热油激香，关火装盘（葱香扑鼻、鱼肉嫩滑不散）"
-          ],
-          "cookTime": 25,
-          "difficulty": "中等",
-          "nutrition": {
-            "calories": 987,
-            "protein": 76.5,
-            "fat": 62.2,
-            "carbs": 32.4,
-            "fiber": 4.2,
-            "sodium": 2669
-          },
-          "tips": "臭鳜鱼务必选用正规发酵产品（pH≥5.5，无氨味刺鼻）；煎鱼前彻底擦干防溅；焖烧时勿频繁翻动保形",
-          "reason": "徽州传统工艺，发酵增香，咸鲜回甘，符合用户偏好",
-          "missingIngredients": [],
-          "source": "ai"
-        }
-      ],
-      "menuSummary": "按你的选择生成 1 道菜"
-    },
-    "source": 0,
-    "_id": "178471066349773",
-    "createdAt": "2026-08-14T07:11:43.298Z",
-    "updatedAt": "2026-08-14T07:57:50.271Z",
+    "updatedAt": "2026-08-17T01:49:55.461Z",
     "categoryId": "",
     "coverImage": "",
     "isFeatured": false,

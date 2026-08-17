@@ -501,6 +501,7 @@ import { useUserStore } from "../../stores/user";
 import {
   RECIPE_IMAGES,
   getApiOrigin,
+  getDishImageUrl,
   groupIngredients,
   parseStepTags,
 } from "../../utils/recipe-helpers";
@@ -594,14 +595,9 @@ export default {
       return colors[this.activeDishIndex % colors.length];
     },
     heroImage() {
-      // 优先使用后台上传的封面图
-      if (this.recipe?.coverImage) {
-        const url = this.recipe.coverImage;
-        return url.startsWith('http') ? url : getApiOrigin() + url;
-      }
-      // 其次使用本地硬编码映射（兼容旧数据）
-      const dishName = this.currentDish?.name || this.firstDish?.name || "";
-      return RECIPE_IMAGES[dishName] || "";
+      // 使用统一的图片获取逻辑（coverImage > 菜名匹配 > 分类兜底）
+      const dish = this.currentDish || this.firstDish || {};
+      return getDishImageUrl(dish);
     },
     allergyWarnings() {
       if (!this.userStore.userInfo) return [];

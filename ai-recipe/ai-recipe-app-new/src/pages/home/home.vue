@@ -37,29 +37,37 @@
       <!-- 决策双入口：拍冰箱 / 说想法（Hero 区） -->
       <view class="decide animate-fade-in-up delay-2">
         <view class="decide__card decide__card--camera tap-scale" @tap="goCamera">
-          <view class="decide__icon-wrap">
-            <image
-              class="decide__icon"
-              src="/static/icons/icon-camera-white.svg"
-              mode="aspectFit"
-            ></image>
-          </view>
-          <text class="decide__title font-display">拍冰箱</text>
-          <text class="decide__desc">拍一下现有食材，AI 出菜</text>
-          <view class="decide__seal seal seal--sm seal--gold">
-            <text class="seal__text">拍</text>
+          <image class="decide__bg" src="https://s41.ax1x.com/2026/08/17/pmj8Dl8.webp" mode="aspectFill"></image>
+          <view class="decide__overlay"></view>
+          <view class="decide__content">
+            <view class="decide__icon-wrap">
+              <image
+                class="decide__icon"
+                src="/static/icons/icon-camera-white.svg"
+                mode="aspectFit"
+              ></image>
+            </view>
+            <text class="decide__title font-display">拍冰箱</text>
+            <text class="decide__desc">拍一下现有食材，AI 出菜</text>
+            <view class="decide__seal seal seal--sm seal--gold">
+              <text class="seal__text">拍</text>
+            </view>
           </view>
         </view>
         <view class="decide__card decide__card--manual tap-scale" @tap="goIdea">
-          <view class="decide__icon-wrap decide__icon-wrap--light">
-            <image
-              class="decide__icon"
-              src="/static/icons/icon-sparkle-gold.svg"
-              mode="aspectFit"
-            ></image>
+          <image class="decide__bg" src="https://s41.ax1x.com/2026/08/17/pmj8BSf.webp" mode="aspectFill"></image>
+          <view class="decide__overlay decide__overlay--light"></view>
+          <view class="decide__content">
+            <view class="decide__icon-wrap decide__icon-wrap--light">
+              <image
+                class="decide__icon"
+                src="/static/icons/icon-sparkle-gold.svg"
+                mode="aspectFit"
+              ></image>
+            </view>
+            <text class="decide__title font-display">说想法</text>
+            <text class="decide__desc">不知道吃啥，说个感觉</text>
           </view>
-          <text class="decide__title font-display">说想法</text>
-          <text class="decide__desc">不知道吃啥，说个感觉</text>
         </view>
       </view>
 
@@ -464,30 +472,20 @@ export default {
   &__card {
     flex: 1;
     border-radius: var(--radius-xl);
-    padding: 36rpx 28rpx;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10rpx;
     position: relative;
     overflow: hidden;
+    min-height: 280rpx;
 
     /* 拍冰箱：深色主卡 */
     &--camera {
-      background: linear-gradient(135deg, #2d2d2d 0%, #3d3520 50%, #5a4a1e 100%);
       box-shadow: 0 12rpx 40rpx rgba(45, 42, 32, 0.2);
-
-      .decide__title {
-        color: #ffffff;
-      }
-      .decide__desc {
-        color: rgba(255, 255, 255, 0.6);
-      }
     }
 
-    /* 报菜名：奶油副卡 */
+    /* 说想法：浅色副卡 */
     &--manual {
-      background: var(--color-surface);
-      border: 1rpx solid var(--color-border-soft);
       box-shadow: var(--shadow-sm);
 
       .decide__title {
@@ -497,6 +495,41 @@ export default {
         color: var(--color-muted);
       }
     }
+  }
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+
+    &--light {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    padding: 36rpx 28rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+    flex: 1;
   }
 
   &__icon-wrap {
@@ -525,12 +558,14 @@ export default {
     font-size: 36rpx;
     font-weight: var(--weight-bold);
     letter-spacing: 3rpx;
+    color: #ffffff;
   }
 
   &__desc {
     font-size: var(--font-xs);
     letter-spacing: 1rpx;
     line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
   }
 
   &__seal {

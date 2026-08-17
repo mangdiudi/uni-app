@@ -72,7 +72,7 @@
           <text class="taste-card__title font-display">AI 眼中的你</text>
           <view class="taste-card__level">
             <text class="taste-card__level-text"
-              >{{ taste.level }} · 已学习 {{ taste.eventCount }} 次</text
+              >{{ taste.level }} · 已通过 {{ taste.eventCount }} 道菜了解你</text
             >
           </view>
         </view>

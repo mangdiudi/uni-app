@@ -23,13 +23,27 @@
       <!-- 意图输入 -->
       <view class="intent-box">
         <view class="intent-box__input-wrap">
-          <input
-            class="intent-box__input"
+          <textarea
+            class="intent-box__textarea"
             v-model="text"
-            placeholder="想吃啥感觉？如：辣的、清淡、来点汤"
-            confirm-type="search"
-            @confirm="find"
+            placeholder="说个感觉就行，比如：下班好累，来点快手的；想吃辣的开开胃"
+            placeholder-class="intent-box__placeholder"
+            maxlength="60"
+            auto-height
+            :show-confirm-bar="false"
           />
+          <text class="intent-box__count font-num">{{ text.length }}/60</text>
+        </view>
+        <view class="intent-box__ideas">
+          <text class="intent-box__ideas-label">试试说</text>
+          <view
+            v-for="s in ideas"
+            :key="s"
+            class="intent-box__idea tap-scale"
+            @tap="useIdea(s)"
+          >
+            <text class="intent-box__idea-text">{{ s }}</text>
+          </view>
         </view>
         <view class="intent-box__chips">
           <view
@@ -136,6 +150,12 @@ export default {
       exhausted: false,
       needAI: false,
       selected: [],
+      ideas: [
+        "下班好累，来点快手的",
+        "想吃辣的开开胃",
+        "清淡点，喝口热汤",
+        "周末想炖个硬菜",
+      ],
       chips: [
         { label: "香辣", key: "flavor", value: "香辣" },
         { label: "清淡", key: "flavor", value: "清淡" },
@@ -164,6 +184,9 @@ export default {
       const idx = this.selected.indexOf(i);
       if (idx >= 0) this.selected.splice(idx, 1);
       else this.selected.push(i);
+    },
+    useIdea(s) {
+      this.text = s;
     },
     buildIntent(extraExclude = []) {
       const sel = this.selected.map((i) => this.chips[i]);
@@ -287,19 +310,54 @@ export default {
   margin-bottom: 32rpx;
 
   &__input-wrap {
-    display: flex;
-    align-items: center;
+    position: relative;
     background: var(--color-base);
-    border-radius: var(--radius-full);
-    padding: 0 28rpx;
-    height: 80rpx;
+    border-radius: var(--radius-lg);
+    padding: 24rpx;
     border: 1rpx solid var(--color-border-soft);
   }
 
-  &__input {
-    flex: 1;
+  &__textarea {
+    width: 100%;
+    min-height: 120rpx;
     font-size: var(--font-base);
     color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  &__placeholder {
+    color: var(--color-muted);
+  }
+
+  &__count {
+    position: absolute;
+    right: 24rpx;
+    bottom: 12rpx;
+    font-size: 20rpx;
+    color: var(--color-muted);
+  }
+
+  &__ideas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12rpx;
+
+    &-label {
+      font-size: var(--font-xs);
+      color: var(--color-muted);
+    }
+  }
+
+  &__idea {
+    padding: 8rpx 20rpx;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+
+    &-text {
+      font-size: var(--font-xs);
+      color: var(--color-primary);
+    }
   }
 
   &__chips {
@@ -331,8 +389,11 @@ export default {
   }
 
   &__btn {
-    align-self: flex-end;
-    padding: 16rpx 48rpx;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20rpx 0;
     background: var(--color-primary);
     border-radius: var(--radius-full);
 

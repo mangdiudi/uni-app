@@ -800,6 +800,46 @@ async function generateSelectedRecipes(params) {
   }
 }
 
+// ========== 口味画像润色（“AI 眼中的你”展示文案） ==========
+/**
+ * 用 LLM 把行为统计标签润色成 1-2 句自然文案
+ * @returns {Promise<string>} 润色文案，失败返回 ''
+ */
+async function polishTasteSummary(tags) {
+  const lines = [];
+  if (tags.cuisines?.length) lines.push(`菜系：${tags.cuisines.join('、')}`);
+  if (tags.flavors?.length) lines.push(`口味：${tags.flavors.join('、')}`);
+  if (tags.dishTypes?.length) lines.push(`菜式：${tags.dishTypes.join('、')}`);
+  if (tags.ingredients?.length) lines.push(`常用食材：${tags.ingredients.join('、')}`);
+  if (!lines.length) return '';
+
+  try {
+    const cfg = await getAiConfig('light');
+    const response = await axios.post(
+      `${cfg.baseURL}/chat/completions`,
+      {
+        model: cfg.model,
+        messages: [
+          { role: 'system', content: '你是美食 App 的文案，用亲切的第二人称点评用户口味。直接输出 1-2 句话，不要任何前后缀。' },
+          { role: 'user', content: `用户偏好统计：\n${lines.join('\n')}\n请用 60 字以内、口语化有温度地描述“AI 眼中的这位用户”，像朋友点评，不要罗列标签，不要出现“标签/数据/统计”字样。` }
+        ],
+        temperature: 0.9,
+        max_tokens: 120
+      },
+      {
+        headers: { Authorization: `Bearer ${cfg.apiKey}`, 'Content-Type': 'application/json' },
+        timeout: 8000
+      }
+    );
+    const text = (response.data.choices?.[0]?.message?.content || '').trim();
+    if (!text || text.length > 120) return '';
+    return text.replace(/^["'“”「」]+|["'“”「」]+$/g, '');
+  } catch (e) {
+    console.warn('[AI] 口味画像润色失败:', e.message);
+    return '';
+  }
+}
+
 module.exports = {
   computeIngredientsHash,
   normalizeAliases,
@@ -816,5 +856,6 @@ module.exports = {
   planWeeklyDishes,
   parseIntent,
   listDishNames,
-  generateSelectedRecipes
+  generateSelectedRecipes,
+  polishTasteSummary
 };
