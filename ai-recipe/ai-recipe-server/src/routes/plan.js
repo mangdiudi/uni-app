@@ -11,12 +11,16 @@ const { buildIngredientIndex, parseAmount, fuzzyMatch } = require('../utils/nutr
 
 const router = express.Router();
 
-// 周计划全部需要登录（v4 新增纯增量接口，旧版小程序不调用）
+// 计划接口全部需要登录（v4 新增纯增量接口，旧版小程序不调用）
 router.use(auth);
 
-const PLAN_DAYS = 3; // 滚动 3 天晚餐计划，短视界更保鲜
+const PLAN_DAYS = 1; // 单天计划：午餐 1 主菜 + 晚餐 1 主菜 + 1 配餐，每天生成
+const ANTI_REPEAT_DAYS = 3; // 自动生成的菜在近 3 天的计划内不重复
 const DINNER_CUTOFF_HOUR = 19; // 19:00 后视为已过晚餐，计划从明天起
 const CANDIDATE_LIMIT = 40; // 喂给大模型的候选菜上限
+const MEALS = ['lunch', 'dinner']; // 每日两餐
+const MAIN_DISH_TYPES = ['荤菜', '素菜', '主食']; // 主菜槽类型（绝不用汤羹当主菜）
+const SIDE_DISH_TYPES = ['汤羹', '素菜', '凉菜']; // 晚餐配餐槽类型
 
 // ========== 日期工具（统一按北京时间 UTC+8，避免服务器 UTC 时区误判） ==========
 function pad(n) { return String(n).padStart(2, '0'); }
@@ -38,10 +42,10 @@ function rollingStart() {
   if (now.getUTCHours() >= DINNER_CUTOFF_HOUR) now.setUTCDate(now.getUTCDate() + 1);
   return formatDate(now);
 }
-/** 计划是否在有效期：weekStart ≤ 今天 ≤ weekStart + PLAN_DAYS-1 */
+/** 单天计划有效期：当天 + 前一晚（19 点后生成给明天用，今晚仍可见） */
 function isPlanActive(plan, today) {
   if (!plan?.weekStart) return false;
-  return plan.weekStart <= today && today <= addDays(plan.weekStart, PLAN_DAYS - 1);
+  return plan.weekStart === today || plan.weekStart === addDays(today, 1);
 }
 async function findActivePlan(userId) {
   const today = formatDate(chinaNow());
@@ -50,9 +54,28 @@ async function findActivePlan(userId) {
     .filter(p => isPlanActive(p, today) && (p.days || []).length)
     .sort((a, b) => (a.weekStart < b.weekStart ? 1 : -1))[0] || null;
 }
-async function findLatestPlan(userId) {
-  const plans = await WeeklyPlan.find({ userId });
-  return plans.sort((a, b) => (a.weekStart < b.weekStart ? 1 : -1))[0] || null;
+
+// ========== 数据结构归一化（v4 单餐 / v5 对象 / v6 数组 → 统一为数组） ==========
+/** 把任意版本的 day.meals 归一化成 { lunch: [entry], dinner: [entry] } */
+function normalizeMeals(day) {
+  const out = { lunch: [], dinner: [] };
+  if (day.meals && typeof day.meals === 'object') {
+    MEALS.forEach(mk => {
+      const v = day.meals[mk];
+      if (Array.isArray(v)) {
+        out[mk] = v.filter(Boolean);
+      } else if (v && typeof v === 'object') {
+        out[mk] = [v];
+      }
+    });
+    // v5 的 dinnerSide 并入晚餐数组
+    const side = day.meals.dinnerSide;
+    if (side && typeof side === 'object') out.dinner.push(side);
+  } else if (day.recipeId != null) {
+    // v4 天级单餐结构 → 视为晚餐
+    out.dinner = [{ recipeId: day.recipeId, dishIndex: day.dishIndex, reason: day.reason || '' }];
+  }
+  return out;
 }
 
 // ========== 候选菜池 ==========
@@ -92,6 +115,8 @@ async function loadCandidates(userId) {
         name,
         dishType: dish.dishType || '',
         flavor: dish.flavor || '',
+        cuisine: dish.cuisine || '',
+        cookMethod: dish.cookMethod || '',
         cookTime: dish.cookTime || 15,
         difficulty: dish.difficulty || '简单',
         coverImage: r.coverImage || '',
@@ -102,27 +127,29 @@ async function loadCandidates(userId) {
   return out.sort((a, b) => b.score - a.score);
 }
 
-// ========== 序列化 ==========
-function serializeDay(date, cand, reason) {
+// ========== 序列化（每餐为数组，手动指定菜直接内联） ==========
+function serializeEntry(entry, candMap) {
+  if (!entry) return null;
+  // 手动指定的池外菜：直接用内联 dish 数据
+  if (entry.manual && entry.manualDish) {
+    return { ...entry.manualDish, _manual: true, reason: entry.reason || '' };
+  }
+  const cand = candMap.get(`${entry.recipeId}:${entry.dishIndex}`);
+  if (!cand) return null; // 菜谱被删除/下架时该条目置空
   const d = cand.dish || {};
   return {
-    date,
-    recipeId: cand.recipeId,
-    dishIndex: cand.dishIndex,
-    reason: reason || '',
-    dish: {
-      _recipeId: cand.recipeId,
-      _dishIndex: cand.dishIndex,
-      name: cand.name,
-      dishType: cand.dishType,
-      flavor: cand.flavor,
-      ingredients: d.ingredients || [],
-      cookTime: cand.cookTime,
-      difficulty: cand.difficulty,
-      nutrition: d.nutrition || {},
-      missingIngredients: d.missingIngredients || [],
-      coverImage: cand.coverImage
-    }
+    _recipeId: cand.recipeId,
+    _dishIndex: cand.dishIndex,
+    name: cand.name,
+    dishType: cand.dishType,
+    flavor: cand.flavor,
+    ingredients: d.ingredients || [],
+    cookTime: cand.cookTime,
+    difficulty: cand.difficulty,
+    nutrition: d.nutrition || {},
+    missingIngredients: d.missingIngredients || [],
+    coverImage: cand.coverImage,
+    reason: entry.reason || ''
   };
 }
 
@@ -130,9 +157,11 @@ function serializePlan(plan, candidates) {
   const map = new Map(candidates.map(c => [`${c.recipeId}:${c.dishIndex}`, c]));
   const days = [];
   for (const day of plan.days || []) {
-    const cand = map.get(`${day.recipeId}:${day.dishIndex}`);
-    if (!cand) continue; // 菜谱被删除/下架时跳过该天
-    days.push(serializeDay(day.date, cand, day.reason));
+    const meals = normalizeMeals(day);
+    const lunch = meals.lunch.map(e => serializeEntry(e, map)).filter(Boolean);
+    const dinner = meals.dinner.map(e => serializeEntry(e, map)).filter(Boolean);
+    if (lunch.length === 0 && dinner.length === 0) continue;
+    days.push({ date: day.date, meals: { lunch, dinner } });
   }
   return { weekStart: plan.weekStart, generatedBy: plan.generatedBy || 'ai', days };
 }
@@ -150,14 +179,18 @@ function fmtAmount(grams) {
   return `${Math.round(grams)}g`;
 }
 
-/** 汇总计划内所有菜品食材 → 按分类分组 + 用量求和 */
+/** 汇总计划内所有餐品食材 → 按分类分组 + 用量求和 */
 async function buildShopping(days) {
   const allIngs = [];
   for (const day of days) {
-    (day.dish?.ingredients || []).forEach(i => {
-      const name = (i?.name || '').trim();
-      if (name) allIngs.push({ name, amount: i.amount });
-    });
+    for (const mk of MEALS) {
+      (day.meals?.[mk] || []).forEach(dish => {
+        (dish?.ingredients || []).forEach(i => {
+          const name = (i?.name || '').trim();
+          if (name) allIngs.push({ name, amount: i.amount });
+        });
+      });
+    }
   }
   if (allIngs.length === 0) return [];
 
@@ -205,9 +238,41 @@ function fallbackPick(candidates, count) {
   return picked.map(c => ({ candidate: c, reason: '' }));
 }
 
+/** 收集计划内所有池内菜 key（防重/换菜用，兼容新旧结构） */
+function collectEntryKeys(plan) {
+  const keys = new Set();
+  (plan?.days || []).forEach(d => {
+    const meals = normalizeMeals(d);
+    MEALS.forEach(mk => {
+      meals[mk].forEach(e => {
+        if (e && e.recipeId != null) keys.add(`${e.recipeId}:${e.dishIndex}`);
+      });
+    });
+  });
+  return keys;
+}
+
+/** 收集计划内所有菜名（手动池外菜也算，用于前端重复提示/防重） */
+function collectEntryNames(plan, all) {
+  const names = [];
+  (plan?.days || []).forEach(d => {
+    const meals = normalizeMeals(d);
+    MEALS.forEach(mk => {
+      meals[mk].forEach(e => {
+        if (!e) return;
+        if (e.manual && e.manualDish?.name) names.push(e.manualDish.name);
+        else if (e.recipeId != null) {
+          const cand = all.find(c => `${c.recipeId}:${c.dishIndex}` === `${e.recipeId}:${e.dishIndex}`);
+          if (cand) names.push(cand.name);
+        }
+      });
+    });
+  });
+  return names;
+}
+
 /**
- * 获取当前有效计划（滚动 3 天窗口内，无则返回 data: null，前端引导生成）
- * 计划期内保留原样（含已过去的日期＝已吃记录），过期后由用户重新生成
+ * 获取当前有效计划（当天 / 前一晚生成的明天计划），无则返回 data: null
  * GET /api/plan/current
  */
 router.get('/current', asyncHandler(async (req, res) => {
@@ -222,24 +287,28 @@ router.get('/current', asyncHandler(async (req, res) => {
 }));
 
 /**
- * 滚动 3 天计划核心逻辑（/generate 与 /current 自动滚动共用）
+ * 单天计划核心逻辑（/generate 调用）
  * 起点自动计算：19 点前今天起、否则明天起
- * 流程：候选池(口味+热度 Top40) → 排除上一份计划菜名 → 大模型挑选+理由 → 失败走加权随机兖底
+ * 防重：近 ANTI_REPEAT_DAYS 天计划里的菜名从候选池剔除（含手动指定的池外菜）
+ * 流程：候选池(口味+热度 Top40) → 排除近几天菜名 → 大模型挑 午主菜+晚主菜+晚配餐 → 失败按类型加权随机兜底
  * @returns {Promise<null|{plan: object, candidates: Array}>} 菜谱库为空时返回 null
  */
 async function generatePlanFor(userId) {
   const weekStart = rollingStart();
 
   const all = await loadCandidates(userId);
-  if (all.length === 0) return null;
+  if (all.length < 3) return null;
 
-  // 防重复：上一份计划里的菜名从候选池剔除
-  const lastPlan = await findLatestPlan(userId);
-  const lastNameSet = new Set((lastPlan?.days || [])
-    .map(d => all.find(c => c.recipeId === d.recipeId && c.dishIndex === d.dishIndex)?.name)
-    .filter(Boolean));
-  const pool = all.filter(c => !lastNameSet.has(c.name)).slice(0, CANDIDATE_LIMIT);
-  const candidates = pool.length >= PLAN_DAYS ? pool : all.slice(0, CANDIDATE_LIMIT);
+  // 防重复：近 ANTI_REPEAT_DAYS 天（含当天重排）所有计划里的菜名，从候选池剔除
+  const windowStart = addDays(weekStart, -(ANTI_REPEAT_DAYS - 1));
+  const existing = await WeeklyPlan.find({ userId });
+  const recentNames = new Set();
+  existing.forEach(p => {
+    if (!p?.weekStart || p.weekStart < windowStart || p.weekStart > weekStart) return;
+    collectEntryNames(p, all).forEach(n => recentNames.add(n));
+  });
+  const pool = all.filter(c => !recentNames.has(c.name)).slice(0, CANDIDATE_LIMIT);
+  const candidates = pool.length >= 3 ? pool : all.slice(0, CANDIDATE_LIMIT);
 
   // 用户偏好/健康约束摘要（喂给规划 Agent）
   let preferences = '';
@@ -256,11 +325,11 @@ async function generatePlanFor(userId) {
   let generatedBy = 'ai';
   const planRes = await planWeeklyDishes({
     candidates,
-    lastWeekNames: [...lastNameSet],
+    lastWeekNames: [...recentNames],
     preferences,
-    days: Math.min(PLAN_DAYS, candidates.length)
+    days: PLAN_DAYS
   });
-  // 记录周规划 AI 调用日志（后台 API 日志可见）
+  // 记录多餐规划 AI 调用日志（后台 API 日志可见）
   if (planRes && planRes._meta) {
     await ApiCallLog.create({
       userId,
@@ -271,44 +340,70 @@ async function generatePlanFor(userId) {
       outputTokens: planRes._meta.usage?.outputTokens || 0,
       cost: 0,
       cacheHit: false,
-      request: `周晚餐规划 ${Math.min(PLAN_DAYS, candidates.length)} 天|候选${candidates.length}道`,
+      request: `午晚餐规划 ${PLAN_DAYS} 天|候选${candidates.length}道`,
       response: planRes.picks ? JSON.stringify(planRes.picks).slice(0, 300) : '解析失败，降级随机'
     });
   }
-  let picks = planRes ? planRes.picks : null;
-  let selected;
-  if (picks) {
-    selected = picks.map(p => ({ candidate: candidates[p.index], reason: p.reason }));
+  const picks = planRes ? planRes.picks : null;
+  let dayMeals; // { lunch: [entry], dinner: [entry] }
+  if (picks && picks[0]) {
+    const p = picks[0];
+    const toEntry = (slot, fallbackReason) => slot
+      ? { recipeId: candidates[slot.index].recipeId, dishIndex: candidates[slot.index].dishIndex, reason: slot.reason || '' }
+      : null;
+    dayMeals = {
+      lunch: [toEntry(p.lunch)].filter(Boolean),
+      dinner: [toEntry(p.dinner), toEntry(p.side)].filter(Boolean)
+    };
   } else {
+    // 降级：按类型加权随机（主菜槽不出汤羹，配餐槽优先汤/素/凉）
     generatedBy = 'fallback';
-    selected = fallbackPick(candidates, Math.min(PLAN_DAYS, candidates.length));
+    const mains = candidates.filter(c => MAIN_DISH_TYPES.includes(c.dishType));
+    const [lunchPick] = fallbackPick(mains.length ? mains : candidates, 1);
+    const lunchKey = lunchPick ? `${lunchPick.candidate.recipeId}:${lunchPick.candidate.dishIndex}` : '';
+    const dinnerMains = (mains.length ? mains : candidates).filter(c => `${c.recipeId}:${c.dishIndex}` !== lunchKey);
+    const [dinnerPick] = fallbackPick(dinnerMains.length ? dinnerMains : candidates, 1);
+    const dinnerKey = dinnerPick ? `${dinnerPick.candidate.recipeId}:${dinnerPick.candidate.dishIndex}` : '';
+    const sides = candidates.filter(c => SIDE_DISH_TYPES.includes(c.dishType)
+      && `${c.recipeId}:${c.dishIndex}` !== lunchKey && `${c.recipeId}:${c.dishIndex}` !== dinnerKey);
+    const [sidePick] = fallbackPick(sides, 1);
+    dayMeals = {
+      lunch: lunchPick ? [{ recipeId: lunchPick.candidate.recipeId, dishIndex: lunchPick.candidate.dishIndex, reason: '' }] : [],
+      dinner: [
+        dinnerPick ? { recipeId: dinnerPick.candidate.recipeId, dishIndex: dinnerPick.candidate.dishIndex, reason: '' } : null,
+        sidePick ? { recipeId: sidePick.candidate.recipeId, dishIndex: sidePick.candidate.dishIndex, reason: '' } : null
+      ].filter(Boolean)
+    };
   }
 
-  // 写入新计划，清理旧计划（每个用户只保留一份）
-  const days = selected.map((s, i) => {
-    return { date: addDays(weekStart, i), recipeId: s.candidate.recipeId, dishIndex: s.candidate.dishIndex, reason: s.reason };
-  });
-
-  await WeeklyPlan.deleteMany({ userId, weekStart: { $ne: weekStart } });
+  // 写入新计划；清理超出防重窗口的旧计划（窗口内的保留用于跨期防重）
+  const planDays = [{ date: weekStart, meals: dayMeals }];
+  for (const p of existing) {
+    if (p.weekStart < windowStart) {
+      try { await WeeklyPlan.deleteMany({ _id: p._id }); } catch (e) { /* ignore */ }
+    }
+  }
   let plan = await WeeklyPlan.findOne({ userId, weekStart });
   if (!plan) {
-    plan = await WeeklyPlan.create({ userId, weekStart, days, generatedBy });
+    plan = await WeeklyPlan.create({ userId, weekStart, days: planDays, generatedBy });
   } else {
-    plan.days = days;
+    plan.days = planDays;
     plan.generatedBy = generatedBy;
     await plan.save();
   }
 
   // 采纳埋点：每道菜记一次 plan_adopt（热度权重 ×4）
-  days.forEach(d => {
-    trackEvent({ userId, recipeId: d.recipeId, dishIndex: d.dishIndex, eventType: 'plan_adopt', source: 'plan' });
+  MEALS.forEach(mk => {
+    dayMeals[mk].forEach(m => {
+      trackEvent({ userId, recipeId: m.recipeId, dishIndex: m.dishIndex, eventType: 'plan_adopt', source: 'plan' });
+    });
   });
 
   return { plan, candidates: all };
 }
 
 /**
- * 生成滚动 3 天计划（A4 Planner）
+ * 生成单天计划（午主菜 + 晚主菜 + 晚配餐，近 3 天不重样）
  * POST /api/plan/generate
  */
 router.post('/generate', asyncHandler(async (req, res) => {
@@ -321,39 +416,149 @@ router.post('/generate', asyncHandler(async (req, res) => {
   res.json({ success: true, data });
 }));
 
+/** 定位计划内某天的某餐数组（自动归一化旧结构） */
+function locateMealArray(plan, date, meal) {
+  const day = (plan.days || []).find(d => d.date === date);
+  if (!day) return null;
+  const normalized = normalizeMeals(day);
+  day.meals = normalized; // 写回归一化结构，后续操作统一按数组
+  return day.meals[meal];
+}
+
 /**
- * 换一道：替换指定日期的菜（加权随机，不额外调用大模型）
- * POST /api/plan/swap  body: { date }
+ * 换一道：替换指定日期某餐第 index 道菜（加权随机，不额外调用大模型）
+ * POST /api/plan/swap  body: { date, meal: 'lunch'|'dinner', index }
  */
 router.post('/swap', asyncHandler(async (req, res) => {
   const date = req.body?.date;
+  const meal = MEALS.includes(req.body?.meal) ? req.body.meal : 'dinner';
+  const index = Number(req.body?.index);
   const plan = await findActivePlan(req.userId);
   if (!plan) {
     return res.status(404).json({ success: false, errMsg: '当前没有有效计划，请先生成' });
   }
-  const day = plan.days.find(d => d.date === date);
-  if (!day) {
-    return res.status(400).json({ success: false, errMsg: '该日期不在计划内' });
+  const arr = locateMealArray(plan, date, meal);
+  if (!arr || !Number.isInteger(index) || index < 0 || index >= arr.length) {
+    return res.status(400).json({ success: false, errMsg: '该菜位不在计划内' });
   }
 
   const all = await loadCandidates(req.userId);
-  const usedKeys = new Set(plan.days.map(d => `${d.recipeId}:${d.dishIndex}`));
+  const usedKeys = collectEntryKeys(plan);
   const alternatives = all.filter(c => !usedKeys.has(`${c.recipeId}:${c.dishIndex}`));
   if (alternatives.length === 0) {
     return res.status(409).json({ success: false, errMsg: '菜谱库里没有更多新菜了' });
   }
 
   const [picked] = fallbackPick(alternatives, 1);
-  day.recipeId = picked.candidate.recipeId;
-  day.dishIndex = picked.candidate.dishIndex;
-  day.reason = picked.candidate.reason || '';
+  arr[index] = { recipeId: picked.candidate.recipeId, dishIndex: picked.candidate.dishIndex, reason: '' };
   await plan.save();
 
-  trackEvent({ userId: req.userId, recipeId: day.recipeId, dishIndex: day.dishIndex, eventType: 'plan_adopt', source: 'plan_swap' });
+  trackEvent({ userId: req.userId, recipeId: arr[index].recipeId, dishIndex: arr[index].dishIndex, eventType: 'plan_adopt', source: 'plan_swap' });
 
   const data = serializePlan(plan, all);
   data.shopping = await buildShopping(data.days);
   res.json({ success: true, data });
+}));
+
+/**
+ * 手动指定 / 加菜：用户在计划内自己输入一道菜
+ * 带 index → 替换该位置；不带 index → 追加到该餐末尾（加一道）
+ * 命中菜谱库 → 关联池内菜谱（可点详情）；未命中 → 存为自由文本条目
+ * POST /api/plan/manual-set  body: { date, meal, name, index? }
+ */
+router.post('/manual-set', asyncHandler(async (req, res) => {
+  const { date, meal, name } = req.body || {};
+  const mealKey = MEALS.includes(meal) ? meal : 'dinner';
+  const rawIndex = req.body?.index;
+  const dishName = String(name || '').trim();
+  if (!dishName) {
+    return res.status(400).json({ success: false, errMsg: '请输入菜名' });
+  }
+  const plan = await findActivePlan(req.userId);
+  if (!plan) {
+    return res.status(404).json({ success: false, errMsg: '当前没有有效计划，请先生成' });
+  }
+  const arr = locateMealArray(plan, date, mealKey);
+  if (!arr) {
+    return res.status(400).json({ success: false, errMsg: '该日期不在计划内' });
+  }
+  // 替换模式需校验 index；追加模式不校验
+  const isReplace = rawIndex != null;
+  const index = Number(rawIndex);
+  if (isReplace && (!Number.isInteger(index) || index < 0 || index >= arr.length)) {
+    return res.status(400).json({ success: false, errMsg: '该菜位不在计划内' });
+  }
+
+  const all = await loadCandidates(req.userId);
+  // 池内匹配：规范化后精确匹配优先，其次双向包含匹配
+  const norm = s => String(s || '').replace(/\s/g, '').toLowerCase();
+  const q = norm(dishName);
+  const match = all.find(c => norm(c.name) === q)
+    || all.find(c => norm(c.name).includes(q) || q.includes(norm(c.name)));
+
+  const entry = match
+    ? { recipeId: match.recipeId, dishIndex: match.dishIndex, reason: '手动指定' }
+    : {
+        manual: true,
+        reason: '手动指定',
+        manualDish: {
+          name: dishName, dishType: '', flavor: '', ingredients: [],
+          cookTime: 0, difficulty: '', nutrition: {}, missingIngredients: [], coverImage: ''
+        }
+      };
+  if (isReplace) arr[index] = entry;
+  else arr.push(entry);
+  await plan.save();
+
+  if (match) {
+    trackEvent({ userId: req.userId, recipeId: match.recipeId, dishIndex: match.dishIndex, eventType: 'plan_adopt', source: 'plan_manual' });
+  }
+
+  const data = serializePlan(plan, all);
+  data.shopping = await buildShopping(data.days);
+  res.json({ success: true, data, matched: !!match });
+}));
+
+/**
+ * 删除某餐里的一道菜（手动加的或 AI 排的都可删）
+ * POST /api/plan/remove  body: { date, meal, index }
+ */
+router.post('/remove', asyncHandler(async (req, res) => {
+  const date = req.body?.date;
+  const meal = MEALS.includes(req.body?.meal) ? req.body.meal : 'dinner';
+  const index = Number(req.body?.index);
+  const plan = await findActivePlan(req.userId);
+  if (!plan) {
+    return res.status(404).json({ success: false, errMsg: '当前没有有效计划，请先生成' });
+  }
+  const arr = locateMealArray(plan, date, meal);
+  if (!arr || !Number.isInteger(index) || index < 0 || index >= arr.length) {
+    return res.status(400).json({ success: false, errMsg: '该菜位不在计划内' });
+  }
+  arr.splice(index, 1);
+  await plan.save();
+
+  const all = await loadCandidates(req.userId);
+  const data = serializePlan(plan, all);
+  data.shopping = await buildShopping(data.days);
+  res.json({ success: true, data });
+}));
+
+/**
+ * 手动指定时的池内菜名联想（前端输入时防抖调用）
+ * GET /api/plan/search-dish?name=番茄
+ */
+router.get('/search-dish', asyncHandler(async (req, res) => {
+  const name = String(req.query.name || '').trim();
+  if (!name) return res.json({ success: true, data: [] });
+  const all = await loadCandidates(req.userId);
+  const norm = s => String(s || '').replace(/\s/g, '').toLowerCase();
+  const q = norm(name);
+  const matches = all
+    .filter(c => norm(c.name).includes(q))
+    .slice(0, 5)
+    .map(c => ({ name: c.name, recipeId: c.recipeId, dishIndex: c.dishIndex, dishType: c.dishType, flavor: c.flavor, cookTime: c.cookTime }));
+  res.json({ success: true, data: matches });
 }));
 
 module.exports = router;

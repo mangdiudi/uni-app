@@ -169,6 +169,17 @@ swiper-item {
   height: 16rpx;
 }
 
+/* 下箭头（折叠展开） */
+.chevron-down {
+  display: inline-block;
+  width: 14rpx;
+  height: 14rpx;
+  border-bottom: 3rpx solid var(--color-muted);
+  border-right: 3rpx solid var(--color-muted);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
 /* 卡片基础 */
 .card {
   background: var(--color-surface);

@@ -48,7 +48,7 @@
       <div class="stat-card stat-card--ai">
         <div class="stat-label">生成 / 识别</div>
         <div class="stat-value tabular-nums">
-          {{ aiStats.byType.recipe_generate || 0 }} /
+          {{ aiGenTotal }} /
           {{ aiStats.byType.image_recognize || 0 }}
         </div>
         <div class="stat-change">次数</div>
@@ -70,7 +70,7 @@
       <div class="stat-card stat-card--behavior">
         <div class="stat-label">生成 / 收藏</div>
         <div class="stat-value tabular-nums">
-          {{ behaviorStats.byType.generate || 0 }} /
+          {{ behaviorGenTotal }} /
           {{ behaviorStats.byType.favorite || 0 }}
         </div>
         <div class="stat-change">次数</div>
@@ -143,7 +143,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import {
   getAdminHotRecipes,
   getAdminDashboard,
@@ -175,6 +175,19 @@ const behaviorStats = ref({
   activeUsers: 0,
   byType: {},
 });
+
+// 生成次数 = 标准生成 + 两段式选菜生成（两种流程都是真实生成行为）
+const aiGenTotal = computed(
+  () =>
+    (aiStats.value.byType.recipe_generate || 0) +
+    (aiStats.value.byType.recipe_generate_selected || 0)
+);
+// 行为侧生成次数 = generate（拍照流程） + dish_pick（选菜流程）
+const behaviorGenTotal = computed(
+  () =>
+    (behaviorStats.value.byType.generate || 0) +
+    (behaviorStats.value.byType.dish_pick || 0)
+);
 
 const trendChart = ref(null);
 const pieChart = ref(null);

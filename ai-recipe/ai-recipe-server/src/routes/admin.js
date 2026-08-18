@@ -445,16 +445,13 @@ router.get('/logs/stats', asyncHandler(async (req, res) => {
     const type = log.callType || 'other';
     byType[type] = (byType[type] || 0) + 1;
 
-    // 日期聚合
+    // 日期聚合：缓存/识别单列，其余文本类调用（菜谱生成/选菜生成/周计划/意图等）统一计为生成，兼容后续新类型
     if (log.createdAt) {
       const key = log.createdAt.slice(0, 10);
       if (byDate[key]) {
-        if (log.callType === 'recipe_generate') {
-          if (log.cacheHit) byDate[key].cache += 1;
-          else byDate[key].generate += 1;
-        } else if (log.callType === 'image_recognize') {
-          byDate[key].recognize += 1;
-        }
+        if (log.cacheHit) byDate[key].cache += 1;
+        else if (log.callType === 'image_recognize') byDate[key].recognize += 1;
+        else byDate[key].generate += 1;
       }
     }
 

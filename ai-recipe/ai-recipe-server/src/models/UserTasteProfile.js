@@ -10,7 +10,12 @@ module.exports = createModel('UserTasteProfile', {
     cuisines: {},
     flavors: {},
     dishTypes: {},
+    cookMethods: {},
     ingredients: {},
+    // 近期做过的菜名（新→旧，供生成时防重复推荐）
+    recentDishes: [],
+    // 近期跳过/不感兴趣的菜名（负反馈，生成时规避同类）
+    skippedDishes: [],
     eventCount: 0,
     // “AI 眼中的你”润色文案缓存（LLM 生成，行为累积或超时后重新生成）
     aiSummary: '',

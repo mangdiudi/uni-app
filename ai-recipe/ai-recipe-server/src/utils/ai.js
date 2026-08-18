@@ -131,7 +131,7 @@ function buildRecipePrompt({ ingredients, preferences, allergies, healthConditio
 `;
   if (intent) prompt += `- 用户意图：${intent}（围绕意图设计菜品；未提供手头食材时食材不受限制）\n`;
   if (preferences) prompt += `- 饮食偏好：${preferences}\n`;
-  if (tasteSummary) prompt += `- 用户长期口味画像：${tasteSummary}\n`;
+  if (tasteSummary) prompt += `\n${tasteSummary}\n`;
   if (allergies && allergies.length > 0) {
     prompt += `- 过敏原（严禁出现）：${allergies.join('、')}\n`;
   }
@@ -312,10 +312,10 @@ function normalizeRecipeResult(result, options = {}) {
   return { dishes: validDishes.slice(0, maxDishes), menuSummary };
 }
 
-// ========== 系统 Prompt：菜谱生成（大厨+营养师） ==========
-const CHEF_SYSTEM_PROMPT = `你是一位拥有 20 年经验的中餐大厨，同时是持有注册营养师（RD）资格的膳食专家。你的核心能力：
+// ========== 系统 Prompt：菜谱生成（多国料理主厨+营养师） ==========
+const CHEF_SYSTEM_PROMPT = `你是一位精通多国料理的资深主厨，同时是持有注册营养师（RD）资格的膳食专家。你的核心能力：
 
-1. **菜谱设计**：擅长根据有限食材快速设计 3 道搭配合理的菜谱（一荤一素一汤/一炒一炖一凉），善用基础调味料提鲜
+1. **菜谱设计**：覆盖中餐各大菜系（川/粤/鲁/苏/浙/闽/湘/徽）、家常菜、日韩料理、西餐（意面/牛排/焦烤/沙拉）、东南亚风味（泰/越/印度）等，能根据用户意图自由切换菜系风格，不局限于任何单一菜系；擅长根据有限食材快速设计搭配合理的菜谱（一荤一素一汤/一炒一炖一凉），善用基础调味料提鲜
 2. **火候精准**：明确大火/中火/小火，精确到分钟，描述食材状态变化（如"至金黄"、"至断生"、"至浓稠"）
 3. **营养计算**：基于食材实际克数计算 calories/protein/fat/carbs，遵循 蛋白质×4 + 脂肪×9 + 碳水×4 = 热量 的换算公式
 4. **膳食均衡**：兼顾蛋白质、蔬菜、碳水的搭配，关注膳食纤维与钠含量
@@ -328,20 +328,22 @@ const CHEF_SYSTEM_PROMPT = `你是一位拥有 20 年经验的中餐大厨，同
 - 营养数值必须为整数，且 calories ≈ protein×4 + fat×9 + carbs×4（允许 ±10% 误差）
 - 食材 amount 格式：公制主单位（固体 g、液体 ml）+ 家常等价括号，如「15ml（1汤匙）」，禁止「适量/少许」`;
 
-// ========== 系统 Prompt：周晚餐规划（A4 Planner） ==========
-const PLANNER_SYSTEM_PROMPT = `你是一位家庭膳食规划师，擅长从已有菜谱库中为用户安排一周晚餐。
+// ========== 系统 Prompt：多餐计划规划（A4 Planner） ==========
+const PLANNER_SYSTEM_PROMPT = `你是一位家庭膳食规划师，擅长从已有菜谱库中为用户安排每日午餐与晚餐。
 
 规划原则：
-1. 一周内菜品类型（荤菜/素菜/汤羹/主食/凉菜）尽量交替，荤素搭配均衡
-2. 口味（清淡/咸鲜/香辣/酸甜/浓郁）避免连续两天重复，有节奏感
-3. 主食材一周内不重复使用同一种（如周一用了鸡肉，周内不再安排鸡肉类菜）
-4. 工作日优先 cookTime 较短的菜，减少下厨负担
-5. 严格遵守用户的饮食偏好与健康约束
+1. 每天三个槽位：午餐 1 道主菜，晚餐 1 道主菜 + 1 道配餐（汤/素菜/凉菜），全部互不重复；同一天三道菜的主食材不重复
+2. 类型硬约束：主菜只能从「荤菜/素菜/主食」中选，绝不能用汤羹当主菜；配餐只能从「汤羹/素菜/凉菜」中选，且要与晚餐主菜相搭（主菜浓郁则配清淡汤）
+3. 口味（清淡/咸鲜/香辣/酸甜/浓郁）避免连续重复，有节奏感
+4. 主食材在近期计划内不重复使用同一种
+5. 菜系尽量多样化，至少覆盖 2 种不同菜系
+6. 烹饪复杂度不设硬性限制：午餐可偏便捷、晚餐可更正式，但用户时间充裕时任意一餐都可安排复杂菜，除非用户明确表达偏好
+7. 严格遵守用户的饮食偏好与健康约束
 
 输出规则（必须严格遵守）：
 - 仅输出一个 JSON 对象，不要任何 markdown 代码块标记、解释文字
-- picks 数组长度必须与任务要求的天数一致，index 为候选列表中的编号且不可重复
-- reason 不超过 20 字，口语化，说明这天为什么安排这道菜`;
+- picks 数组长度必须与任务要求的天数一致，每项含 lunch、dinner、side 三个选择，index 为候选列表中的编号且全部不重复；side 没有合适选择时置为 null
+- reason 不超过 20 字，口语化，说明这餐为什么安排这道菜`;
 
 // ========== 调用 Qwen 大模型 (OpenAI 兼容接口) ==========
 async function callQwen(prompt, systemPrompt, type = 'text') {
@@ -620,35 +622,46 @@ function generateFallbackRecipe(params) {
   };
 }
 
-// ========== A4 周晚餐规划 Agent（v4 新增，仅新版小程序调用） ==========
+// ========== A4 多餐规划 Agent（v6：单日 午主菜 + 晚主菜 + 晚配餐） ==========
+// 主菜槽只出主菜类，配餐槽只出汤/素/凉菜，类型不合则该项作废
+const MAIN_DISH_TYPES = ['荤菜', '素菜', '主食'];
+const SIDE_DISH_TYPES = ['汤羹', '素菜', '凉菜'];
 /**
- * 从候选菜中选 days 道不重样的菜并给出理由
+ * 从候选菜中为 days 天安排：午餐 1 主菜 + 晚餐 1 主菜 + 晚餐 1 配餐（汤/素/凉，可空）
  * @param {Object} opts
- * @param {Array<{name: string, dishType?: string, flavor?: string, cookTime?: number, difficulty?: string}>} opts.candidates 候选菜摘要
- * @param {string[]} [opts.lastWeekNames] 上周计划菜名（防周间重复）
+ * @param {Array<{name: string, dishType?: string, flavor?: string, cuisine?: string, cookMethod?: string, cookTime?: number, difficulty?: string}>} opts.candidates 候选菜摘要
+ * @param {string[]} [opts.lastWeekNames] 近几天计划菜名（防跨期重复）
  * @param {string} [opts.preferences] 用户饮食偏好/健康约束描述
- * @param {number} [opts.days=5] 计划天数
- * @returns {Promise<{picks: Array<{index: number, reason: string}>|null, _meta: Object}|null>} 候选为空返回 null；AI 失败/不合格时 picks 为 null，_meta 供日志
+ * @param {number} [opts.days=1] 计划天数
+ * @returns {Promise<{picks: Array<{lunch: {index:number, reason:string}, dinner: {index:number, reason:string}, side: {index:number, reason:string}|null}>|null, _meta: Object}|null>} 候选为空返回 null；AI 失败/不合格时 picks 为 null
  */
-async function planWeeklyDishes({ candidates, lastWeekNames = [], preferences = '', days = 5 }) {
+async function planWeeklyDishes({ candidates, lastWeekNames = [], preferences = '', days = 1 }) {
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
+  // 候选不够三槽分时自动缩减天数，保证不重样
+  days = Math.max(1, Math.min(days, Math.floor(candidates.length / 3)));
 
   const listText = candidates
-    .map((c, i) => `${i}. ${c.name}（类型:${c.dishType || '未分类'} 口味:${c.flavor || '未知'} ${c.cookTime || 15}分钟 ${c.difficulty || '简单'}）`)
+    .map((c, i) => `${i}. ${c.name}（菜系:${c.cuisine || '未分类'} 类型:${c.dishType || '未分类'} 口味:${c.flavor || '未知'} 做法:${c.cookMethod || '其他'} ${c.cookTime || 15}分钟）`)
     .join('\n');
 
-  let prompt = `# 任务：从候选菜谱中为本周安排 ${days} 天晚餐\n\n## 候选菜列表（编号即 index）\n${listText}\n`;
+  let prompt = `# 任务：从候选菜谱中安排 ${days} 天的午晚餐\n\n## 候选菜列表（编号即 index）\n${listText}\n`;
   if (preferences) prompt += `\n## 用户偏好与健康约束\n${preferences}\n`;
-  if (lastWeekNames.length > 0) prompt += `\n## 上周已安排（严禁重复）\n${lastWeekNames.join('、')}\n`;
+  if (lastWeekNames.length > 0) prompt += `\n## 近几天已安排（严禁重复）\n${lastWeekNames.join('、')}\n`;
   prompt += `
+## 安排原则
+1. 每天三个槽位：午餐主菜 1 道、晚餐主菜 1 道、晚餐配餐（汤/素菜/凉菜）1 道；所有 index 互不重复
+2. 类型硬性要求：午餐与晚餐主菜只能从「荤菜/素菜/主食」中选（绝不能用汤羹当主菜）；配餐只能从「汤羹/素菜/凉菜」中选
+3. 同一天的三道菜主食材不重复，口味/做法尽量错开
+4. 晚餐配餐要与晚餐主菜相搭（如主菜浓郁则配清淡汤），若候选里没有合适的配餐，side 可为 null
+5. 复杂度不设硬性限制，除非用户明确表达偏好
 ## 输出要求
 严格输出 JSON，结构：
 {
   "picks": [
-    {"index": 0, "reason": "这天安排的理由（≤20字）"}
+    {"lunch": {"index": 0, "reason": "理由（≤20字）"}, "dinner": {"index": 1, "reason": "理由（≤20字）"}, "side": {"index": 2, "reason": "理由（≤20字）"}}
   ]
 }
-picks 长度必须恰好为 ${days}，index 取自候选编号且不重复。`;
+picks 长度必须恰好为 ${days}；side 没有合适选择时置为 null。`;
 
   const meta = { model: '', configName: '', usage: { inputTokens: 0, outputTokens: 0 }, failed: true };
   try {
@@ -656,19 +669,28 @@ picks 长度必须恰好为 ${days}，index 取自候选编号且不重复。`;
     Object.assign(meta, { model: ai.model, configName: ai.configName || '', usage: ai.usage, failed: false });
     const picks = Array.isArray(ai.result?.picks) ? ai.result.picks : [];
     const seen = new Set();
-    const valid = picks.filter(p => {
-      const idx = Number(p?.index);
-      if (!Number.isInteger(idx) || idx < 0 || idx >= candidates.length) return false;
-      if (seen.has(idx)) return false;
+    /** 校验单个槽位：index 合法、不重复、类型符合 allowTypes */
+    const pickSlot = (m, allowTypes) => {
+      const idx = Number(m?.index);
+      if (!Number.isInteger(idx) || idx < 0 || idx >= candidates.length) return null;
+      if (seen.has(idx)) return null;
+      if (allowTypes && !allowTypes.includes(candidates[idx].dishType)) return null;
       seen.add(idx);
-      return true;
-    });
-    const picksOut = valid.length >= days
-      ? valid.slice(0, days).map(p => ({ index: Number(p.index), reason: String(p.reason || '').slice(0, 30) }))
-      : null;
+      return { index: idx, reason: String(m?.reason || '').slice(0, 30) };
+    };
+    const valid = picks
+      .map(p => {
+        const lunch = pickSlot(p?.lunch, MAIN_DISH_TYPES);
+        const dinner = pickSlot(p?.dinner, MAIN_DISH_TYPES);
+        // 配餐类型不合则降级为 null，不牵连主菜
+        const side = pickSlot(p?.side, SIDE_DISH_TYPES);
+        return { lunch, dinner, side };
+      })
+      .filter(p => p.lunch && p.dinner);
+    const picksOut = valid.length >= days ? valid.slice(0, days) : null;
     return { picks: picksOut, _meta: meta };
   } catch (e) {
-    console.warn('[AI] 周计划规划失败:', e.message);
+    console.warn('[AI] 多餐计划规划失败:', e.message);
     return { picks: null, _meta: meta };
   }
 }
@@ -730,7 +752,7 @@ function buildSuggestPrompt({ ingredients, mode, preferences, tasteSummary, coun
   return `# 任务：为用户挑选 ${count} 个候选菜名（${modeCfg.label}）
 ## 用户信息
 - 手头食材：${(ingredients || []).length ? (ingredients || []).join('、') : '未提供'}
-${intent ? `- 用户意图：${intent}（菜名须贴合意图）\n` : ''}${preferences ? `- 本次偏好：${preferences}\n` : ''}${tasteSummary ? `- 长期口味画像：${tasteSummary}\n` : ''}## 搭配要求：${modeCfg.rule}
+${intent ? `- 用户意图：${intent}（菜名须贴合意图）\n` : ''}${preferences ? `- 本次偏好：${preferences}\n` : ''}${tasteSummary ? `\n${tasteSummary}\n` : ''}## 搭配要求：${modeCfg.rule}
 ## 输出 JSON：{"dishes":[{"name":"菜名(4-8字,体现主食材)","reason":"≤25字推荐理由","dishType":"荤菜|素菜|汤羹|主食|凉菜","flavor":"清淡|咸鲜|香辣|酸甜|浓郁"}]}
 规则：${(ingredients || []).length ? '菜名必须能用用户已有食材做出（经典名菜可保留标志性主料，缺的算需采购）' : '按意图/偏好自由设计菜名'}；dishes 长度必须===${count}；只输出 JSON，不要解释。`;
 }
@@ -763,7 +785,7 @@ ${names.map((n, i) => `${i + 1}. ${n}`).join('\n')}
 ## 用户信息
 - 手头食材：${(ingredients || []).length ? (ingredients || []).join('、') : '未提供'}
 - 用餐人数：${people} 人
-${intent ? `- 用户意图：${intent}\n` : ''}${preferences ? `- 本次偏好：${preferences}\n` : ''}${tasteSummary ? `- 长期口味画像：${tasteSummary}\n` : ''}`;
+${intent ? `- 用户意图：${intent}\n` : ''}${preferences ? `- 本次偏好：${preferences}\n` : ''}${tasteSummary ? `\n${tasteSummary}\n` : ''}`;
   if (allergies && allergies.length) prompt += `- 过敏原（严禁出现）：${allergies.join('、')}\n`;
   if (healthConditions && healthConditions.length) prompt += `- 健康约束：${healthConditions.join('、')}\n`;
   if (difficulty) prompt += `- 烹饪难度要求：${difficulty}\n`;

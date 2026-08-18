@@ -40,7 +40,7 @@
           </view>
         </view>
 
-        <!-- 昵称区域：只读展示 -->
+        <!-- 昵称区域 -->
         <view class="user-card__info">
           <text class="user-card__name font-display">{{
             userStore.userInfo?.nickName || "微信用户"
@@ -50,6 +50,50 @@
               <text class="user-card__tag-text"
                 >剩余 {{ userStore.freeCount }} 次</text
               >
+            </view>
+          </view>
+        </view>
+
+        <!-- 编辑资料（头像/昵称自愿完善） -->
+        <view class="user-card__edit tap-scale" @tap="openEdit">
+          <text class="user-card__edit-text">编辑资料</text>
+        </view>
+      </view>
+
+      <!-- 编辑资料弹层：chooseAvatar + nickname 输入 -->
+      <view class="edit-mask" v-if="editOpen" @tap="closeEdit">
+        <view class="edit-panel" @tap.stop>
+          <text class="edit-panel__title font-display">编辑资料</text>
+          <button
+            class="edit-panel__avatar-btn"
+            open-type="chooseAvatar"
+            @chooseavatar="onChooseAvatar"
+          >
+            <image
+              v-if="editAvatarUrl"
+              class="edit-panel__avatar-img"
+              :src="editAvatarUrl"
+              mode="aspectFill"
+            ></image>
+            <view v-else class="edit-panel__avatar-empty">
+              <text class="edit-panel__avatar-empty-text">设置头像</text>
+            </view>
+          </button>
+          <text class="edit-panel__avatar-tip">点击头像更换</text>
+          <input
+            class="edit-panel__nickname"
+            type="nickname"
+            v-model="editNickName"
+            placeholder="点击输入昵称"
+          />
+          <view class="edit-panel__actions">
+            <view class="edit-panel__cancel tap-scale" @tap="closeEdit">
+              <text class="edit-panel__cancel-text">取消</text>
+            </view>
+            <view class="edit-panel__save tap-scale" @tap="saveEdit">
+              <text class="edit-panel__save-text">{{
+                editSaving ? "保存中…" : "保存"
+              }}</text>
             </view>
           </view>
         </view>
@@ -161,7 +205,11 @@
 
 <script>
 import { useUserStore } from "../../stores/user";
-import { getHealthProfile, getTasteProfile } from "../../utils/request";
+import {
+  getHealthProfile,
+  getTasteProfile,
+  uploadFile,
+} from "../../utils/request";
 import { getApiOrigin } from "../../utils/recipe-helpers";
 import TabBar from "../../components/TabBar.vue";
 
@@ -191,6 +239,11 @@ export default {
         info: "/static/icons/icon-info.svg",
         logout: "/static/icons/icon-logout.svg",
       },
+      // 编辑资料弹层
+      editOpen: false,
+      editNickName: "",
+      editAvatarTemp: "", // chooseAvatar 返回的临时路径
+      editSaving: false,
     };
   },
   computed: {
@@ -199,6 +252,10 @@ export default {
       if (!url) return '';
       if (url.startsWith('http')) return url;
       return getApiOrigin() + url;
+    },
+    /** 编辑弹层里显示的头像：新选的临时图优先，否则用当前头像 */
+    editAvatarUrl() {
+      return this.editAvatarTemp || this.fullAvatarUrl;
     },
     tasteSections() {
       const t = this.taste;
@@ -273,6 +330,42 @@ export default {
           }
         },
       });
+    },
+    // ===== 编辑头像/昵称（登录后自愿完善） =====
+    openEdit() {
+      this.editNickName = this.userStore.userInfo?.nickName || "";
+      this.editAvatarTemp = "";
+      this.editOpen = true;
+    },
+    closeEdit() {
+      this.editOpen = false;
+    },
+    onChooseAvatar(e) {
+      this.editAvatarTemp = e.detail.avatarUrl;
+    },
+    async saveEdit() {
+      if (this.editSaving) return;
+      const nickName = (this.editNickName || "").trim();
+      if (!nickName && !this.editAvatarTemp) {
+        uni.showToast({ title: "先换个头像或改个昵称吧", icon: "none" });
+        return;
+      }
+      this.editSaving = true;
+      try {
+        const payload = {};
+        if (nickName) payload.nickName = nickName;
+        if (this.editAvatarTemp) {
+          const upRes = await uploadFile(this.editAvatarTemp);
+          payload.avatarUrl = upRes.data?.url || "";
+        }
+        await this.userStore.updateUserProfile(payload);
+        uni.showToast({ title: "资料已更新", icon: "none" });
+        this.closeEdit();
+      } catch (err) {
+        uni.showToast({ title: err.message || "保存失败", icon: "none" });
+      } finally {
+        this.editSaving = false;
+      }
     },
   },
   onLoad() {
@@ -448,6 +541,148 @@ export default {
       .user-card__tag-text {
         color: var(--color-primary);
       }
+    }
+  }
+
+  &__edit {
+    flex-shrink: 0;
+    padding: 12rpx 26rpx;
+    border: 1rpx solid rgba(212, 175, 55, 0.5);
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: var(--radius-full);
+
+    &-text {
+      font-size: var(--font-xs);
+      color: var(--color-primary-dark);
+      font-weight: var(--weight-medium);
+    }
+  }
+}
+
+/* 编辑资料弹层 */
+.edit-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: rgba(26, 26, 23, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 64rpx;
+}
+
+.edit-panel {
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  box-shadow: var(--shadow-lg, 0 16rpx 48rpx rgba(26, 26, 23, 0.2));
+
+  &__title {
+    font-size: var(--font-md);
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+    margin-bottom: 8rpx;
+  }
+
+  &__avatar-btn {
+    width: 140rpx;
+    height: 140rpx;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  &__avatar-img {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 50%;
+    border: 4rpx solid var(--color-border);
+  }
+
+  &__avatar-empty {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 50%;
+    background: var(--color-base);
+    border: 2rpx dashed var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-text {
+      font-size: var(--font-xs);
+      color: var(--color-muted);
+    }
+  }
+
+  &__avatar-tip {
+    font-size: var(--font-xs);
+    color: var(--color-muted);
+  }
+
+  &__nickname {
+    width: 100%;
+    height: 76rpx;
+    padding: 0 28rpx;
+    background: var(--color-base);
+    border: 1rpx solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-sm);
+    color: var(--color-ink);
+  }
+
+  &__actions {
+    width: 100%;
+    display: flex;
+    gap: 20rpx;
+    margin-top: 8rpx;
+  }
+
+  &__cancel,
+  &__save {
+    flex: 1;
+    height: 76rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+  }
+
+  &__cancel {
+    border: 1rpx solid var(--color-border);
+
+    &-text {
+      font-size: var(--font-sm);
+      color: var(--color-muted);
+    }
+  }
+
+  &__save {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-primary);
+
+    &-text {
+      font-size: var(--font-sm);
+      color: #ffffff;
+      font-weight: var(--weight-semibold);
     }
   }
 }

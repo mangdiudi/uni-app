@@ -71,7 +71,8 @@
         </view>
       </view>
 
-      <!-- 今日抽一菜：决策抽卡 -->
+      <!-- [暂时注释] 今日抽一菜：与下方灵感推荐功能重叠，待重新设计后恢复 -->
+      <!--
       <view class="section" v-if="!loading && flatDishes.length > 0">
         <view class="section__header">
           <view class="section__heading">
@@ -116,6 +117,7 @@
           <view class="chevron-right gacha__arrow"></view>
         </view>
       </view>
+      -->
 
       <!-- 灵感推荐：随机 3 道（替代「今日推荐」+「大家都在看」） -->
       <view class="section" v-if="inspiration.length > 0">

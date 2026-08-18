@@ -56,7 +56,7 @@ async function trackEvent({ userId, recipeId = '', dishIndex = -1, eventType, so
     });
     // 正向行为增量更新口味画像（异步，不阻塞）
     if (userId && recipeId && eventType !== 'search') {
-      updateTasteProfile(userId, recipeId, eventType).catch(() => {});
+      updateTasteProfile(userId, recipeId, eventType, dishIndex).catch(() => {});
     }
     return true;
   } catch (e) {
@@ -71,7 +71,7 @@ function addWeight(map, key, weight) {
   map[key] = Math.max(0, (map[key] || 0) + weight);
 }
 
-async function updateTasteProfile(userId, recipeId, eventType) {
+async function updateTasteProfile(userId, recipeId, eventType, dishIndex = -1) {
   const weight = EVENT_WEIGHTS[eventType] || 0;
   if (weight === 0) return;
 
@@ -84,6 +84,7 @@ async function updateTasteProfile(userId, recipeId, eventType) {
   const cuisines = profile.cuisines || {};
   const flavors = profile.flavors || {};
   const dishTypes = profile.dishTypes || {};
+  const cookMethods = profile.cookMethods || {};
   const ingredients = profile.ingredients || {};
 
   // 菜谱内所有菜品的标签都计入（权重均摊），保持聚合简单稳定
@@ -92,6 +93,7 @@ async function updateTasteProfile(userId, recipeId, eventType) {
     addWeight(cuisines, dish.cuisine, weight);
     addWeight(flavors, dish.flavor, weight);
     addWeight(dishTypes, dish.dishType, weight);
+    addWeight(cookMethods, dish.cookMethod, weight);
     // 只记前 3 个食材（近似主料），避免调味料噪音
     (dish.ingredients || []).slice(0, 3).forEach(ing => {
       addWeight(ingredients, ing?.name, weight);
@@ -101,9 +103,30 @@ async function updateTasteProfile(userId, recipeId, eventType) {
   profile.cuisines = cuisines;
   profile.flavors = flavors;
   profile.dishTypes = dishTypes;
+  profile.cookMethods = cookMethods;
   // 食材 map 防膨胀：只保留权重 Top 60
   const sortedIngs = Object.entries(ingredients).sort((a, b) => b[1] - a[1]).slice(0, 60);
   profile.ingredients = Object.fromEntries(sortedIngs);
+
+  // 近期菜名（正向行为）：新菜名排前，防推荐重复
+  if (weight > 0) {
+    const names = dishIndex >= 0 && dishes[dishIndex]?.name
+      ? [String(dishes[dishIndex].name)]
+      : dishes.map(d => String(d.name || '')).filter(Boolean).slice(0, 3);
+    if (names.length) {
+      profile.recentDishes = [...new Set([...names, ...(profile.recentDishes || [])])].slice(0, 8);
+    }
+  }
+  // 跳过的菜（负向信号）：用户可能不喜欢这类，生成时规避
+  if (eventType === 'draw_skip') {
+    const skippedName = dishIndex >= 0
+      ? String(dishes[dishIndex]?.name || '')
+      : String(dishes[0]?.name || '');
+    if (skippedName) {
+      profile.skippedDishes = [...new Set([skippedName, ...(profile.skippedDishes || [])])].slice(0, 8);
+    }
+  }
+
   profile.eventCount = (profile.eventCount || 0) + 1;
   await profile.save();
 }
@@ -163,21 +186,35 @@ async function getDishScore(recipeId, dishIndex) {
   return scores.get(`${recipeId}:${dishIndex}`) || 0;
 }
 
-// ========== 口味画像 → 可读摘要（注入生成 prompt） ==========
+// ========== 口味画像 → 结构化摘要（注入生成 prompt） ==========
 function topKeys(map, n = 3) {
   return Object.entries(map || {}).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
 }
 
+/**
+ * 结构化口味画像：多维度偏好 + 近期菜名防重 + 负反馈规避
+ * 返回带标题的多行文本，直接嵌入 prompt；画像为空返回 ''
+ * 注意：画像是「偏好参考」而非硬约束，AI 仍可适度变换
+ */
 function buildTasteSummary(profile) {
   if (!profile || (profile.eventCount || 0) === 0) return '';
-  const parts = [];
+  const lines = [];
   const f = topKeys(profile.flavors);
-  if (f.length) parts.push(`口味偏${f.join('、')}`);
+  if (f.length) lines.push(`- 口味偏好：${f.join(' > ')}`);
   const c = topKeys(profile.cuisines);
-  if (c.length) parts.push(`喜欢${c.join('、')}菜`);
+  if (c.length) lines.push(`- 偏好菜系：${c.join('、')}`);
   const d = topKeys(profile.dishTypes);
-  if (d.length) parts.push(`常做${d.join('、')}`);
-  return parts.join('；');
+  if (d.length) lines.push(`- 常做菜式类型：${d.join('、')}`);
+  const m = topKeys(profile.cookMethods);
+  if (m.length) lines.push(`- 偏好烹饪方式：${m.join('、')}`);
+  const ing = topKeys(profile.ingredients, 5);
+  if (ing.length) lines.push(`- 常用食材：${ing.join('、')}`);
+  const recent = (profile.recentDishes || []).slice(0, 5);
+  if (recent.length) lines.push(`- 近期做过的菜：${recent.join('、')}（尽量避免重复推荐）`);
+  const skipped = (profile.skippedDishes || []).slice(0, 4);
+  if (skipped.length) lines.push(`- 近期跳过的菜：${skipped.join('、')}（用户可能不喜欢，避开同类风格）`);
+  if (!lines.length) return '';
+  return `## 用户口味画像（请贴合偏好，但非绝对约束，可适度换换口味）\n${lines.join('\n')}`;
 }
 
 module.exports = { trackEvent, updateTasteProfile, getDishScores, getDishScore, EVENT_WEIGHTS, buildTasteSummary };

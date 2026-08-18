@@ -114,10 +114,17 @@ export const getIntentRecipes = (data) => request({ url: '/api/recipe/intent', m
 // ========== 行为埋点（v4 新增，失败静默，不阻塞 UI） ==========
 export const reportBehavior = (data) => request({ url: '/api/behavior/report', method: 'POST', data, timeout: 5000 }).catch(() => {})
 
-// ========== 滚动晚餐计划（v4：服务端 A4 Planner 生成，3 天滚动窗口） ==========
+// ========== 用餐计划（v6：单天计划，每餐数组，可加菜/换菜/删菜，近3天防重） ==========
 export const getWeekPlan = () => request({ url: '/api/plan/current' })
 export const generateWeekPlan = () => request({ url: '/api/plan/generate', method: 'POST', data: {}, timeout: 120000 })
-export const swapWeekPlanDish = (date) => request({ url: '/api/plan/swap', method: 'POST', data: { date } })
+// 换一道：替换某餐第 index 道
+export const swapWeekPlanDish = (date, meal, index) => request({ url: '/api/plan/swap', method: 'POST', data: { date, meal, index } })
+// 手动指定：index 为 null 时追加（加一道），否则替换该位置
+export const setPlanManualDish = (date, meal, name, index = null) => request({ url: '/api/plan/manual-set', method: 'POST', data: { date, meal, name, index } })
+// 删除某餐第 index 道菜
+export const removePlanDish = (date, meal, index) => request({ url: '/api/plan/remove', method: 'POST', data: { date, meal, index } })
+// 手动指定输入联想（防抖调用）
+export const searchPlanDish = (name) => request({ url: `/api/plan/search-dish?name=${encodeURIComponent(name)}` })
 
 // ========== 分类相关 ==========
 export const getCategoryList = () => request({ url: '/api/category/list' })
